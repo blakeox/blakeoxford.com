@@ -7,6 +7,7 @@ from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
 from home import content as atlas_home
 from countries import build_country_pages
+from official import apply_official_presidential
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -36,7 +37,7 @@ def page_shell(title, description, route, body, assets=''):
     return head + NAV_ASSETS + assets + '</head><body>' + header(route) + '<main id="main-content" tabindex="-1">' + body + footer
 
 def homepage():
-    db = json.loads((overlay / 'regional-votes.json').read_text())
+    db = json.loads((target / 'regional-votes.json').read_text())
     geo = json.loads((overlay / 'regional-geography.json').read_text())
     return page_shell(
         'Latin America Election Atlas · Elections and voting history',
@@ -46,7 +47,7 @@ def homepage():
 def recent_page():
     head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore presidential and lower-house elections recorded across Latin America since 2020."><title>Recent elections · Latin America Election Atlas</title><link rel="icon" href="/brand/favicon.svg"><script src="/atlas-theme-v1.js"></script><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/atlas-design-v1.css"><link rel="stylesheet" href="/recent-v1.css"><script defer src="/recent-v1.js"></script>'
     footer = f'</main><div class="bo-site-footer">{PORTFOLIO_FOOTER}</div></body></html>'
-    return head + NAV_ASSETS + '</head><body>' + header('/elections') + '<main id="main-content" tabindex="-1">' + election_index(json.loads((overlay / 'regional-votes.json').read_text())) + footer
+    return head + NAV_ASSETS + '</head><body>' + header('/elections') + '<main id="main-content" tabindex="-1">' + election_index(json.loads((target / 'regional-votes.json').read_text())) + footer
 
 def docs():
     head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Connect your AI to the Election Atlas’s public election and context data with MCP."><title>Connect AI · Latin America Election Atlas</title><link rel="icon" href="/brand/favicon.svg"><script src="/atlas-theme-v1.js"></script><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/atlas-design-v1.css">'
@@ -88,9 +89,12 @@ for source in sorted(base.rglob('*')):
             (target / 'connect.html').write_text(docs())
     else:
         shutil.copyfile(input_file, path)
+votes_file = target / 'regional-votes.json'
+votes = apply_official_presidential(json.loads(votes_file.read_text()), root / 'latam-data/official')
+votes_file.write_text(json.dumps(votes, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
-build_country_pages(target, overlay, page_shell)
+build_country_pages(target, target, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
