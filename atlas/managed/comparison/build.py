@@ -113,7 +113,7 @@ def build_comparison(target, overlay, page_shell):
 <nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/countries">Countries</a><a href="/countries/arg">Argentina</a><span aria-current="page">Compare elections</span></nav>
 <header><p class="eyebrow">Argentina · Presidential first rounds</p><h1>Compare elections</h1>
 <p class="sub">October 2019 vs. October 2023. See where participation and vote share changed across the 24 electoral districts.</p>
-<p class="cmp-notice">{NOTICE} <a href="#compare-method">Sources and method</a></p></header>
+<p class="cmp-notice">{NOTICE} <a href="#compare-method">Sources and method</a> · <a href="/argentina-history">Explore Argentina’s earlier elections</a></p></header>
 <div class="cmp-controls panel" hidden><div class="cmp-field"><label for="cmp-metric">Map measure</label><select id="cmp-metric"><option value="turnout">{METRICS["turnout"]}</option><option value="juntos">{METRICS["juntos"]}</option></select></div>
 <div class="cmp-field"><label for="cmp-district">Electoral district</label><select id="cmp-district"><option value="">Choose a district</option>{options}</select></div>
 <a id="cmp-jump" href="#cmp-details" hidden>View district results</a><button type="button" id="cmp-copy" hidden>Copy view link</button><span id="cmp-status" role="status"></span></div>

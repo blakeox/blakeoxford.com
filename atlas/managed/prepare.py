@@ -8,6 +8,7 @@ from recent import content as election_index
 from home import content as atlas_home
 from countries import build_country_pages, map_country_list
 from comparison.build import build_comparison
+from history import build_history
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -98,10 +99,11 @@ for source in sorted(base.rglob('*')):
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, overlay, page_shell)
 build_comparison(target, overlay, page_shell)
+build_history(target, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
-for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'recent-v1.css', 'recent-v1.js', 'atlas-home-v1.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js'):
+for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'recent-v1.css', 'recent-v1.js', 'atlas-home-v1.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css'):
     shutil.copyfile(here / asset, target / asset)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')
