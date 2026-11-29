@@ -65,14 +65,14 @@ with sync_playwright() as p:
     missing_count=0
     for path in country_paths:
         assert page.goto(base+path).ok, path
-        assert [label.replace(' ', '') for label in page.locator('.ct-jump a').all_text_contents()] == [
-            f'{index:02}{title}'.replace(' ', '') for index, (_, title) in enumerate(contract, start=1)
+        assert page.locator('.ct-result-hub strong').all_text_contents() == [
+            'Presidential results','Local results','Voting trends','Population & economy'
         ], path
         assert page.locator('.ct-section').evaluate_all('(sections) => sections.map(s => s.id)') == [
             section for section,_ in contract
         ], path
         for key, title in contract:
-            assert page.locator(f'.ct-jump a[href="#{key}"]').count() == 1, path
+            assert page.locator(f'.ct-result-hub a[href="#{key}"]').count() == 1, path
             expect(page.locator(f'#{key} > .ct-section-head h2')).to_have_text(title)
             status=page.locator(f'#{key} > .ct-section-head .ct-status')
             if status.get_attribute('data-coverage') == 'missing':

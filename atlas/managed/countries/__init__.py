@@ -128,13 +128,6 @@ def empty_section(key, message):
             + f'<div class="ct-empty"><p>{esc(message)}</p></div></section>')
 
 
-def page_nav():
-    return '<nav class="ct-jump" aria-label="On this page">' + ''.join(
-        f'<a href="#{key}"><span aria-hidden="true">{index}</span>{esc(title)}</a>'
-        for key, (index, _, title) in SECTION_INFO.items()
-    ) + '</nav>'
-
-
 def presidential(country, code):
     name=country['name']
     records=sorted(country['pres'], key=lambda e:(e['year'],str(e.get('date',''))), reverse=True)
@@ -165,8 +158,10 @@ def presidential(country, code):
         details.append(f'<details class="ct-result" data-contest="{pkey}"{" open" if i==0 else ""}><summary>Candidate results · {esc(date_label(e.get("date"),year))}</summary>{round_details("First round",first,e.get("date"))}{round_details("Runoff",run,e.get("runDate"))}{note}<p class="ct-note">Source: {source_link(e.get("src"),e.get("url"))}. <a href="{href_map(code,"pres",pres_key(e),"#details")}">Open this election on the regional map</a>.</p></details>')
     plot=chart([list(reversed(line)) for line in series],'Share won by the leading candidate in each archived contest, not a continuous party trend. Runoffs are shown only where recorded.',['First-round leader','Runoff leader'])
     return f'''{section_open("presidential", f"{len(records)} contests · {span(records)}")}
-{plot}<details class="ct-data"><summary>Election history table</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">First-round date</th><th scope="col">First-round leader</th><th scope="col">Runoff leader</th></tr></thead><tbody>{"".join(history)}</tbody></table></div></details>
-<div class="ct-specific"><label class="ct-control" hidden>Inspect a contest<select name="pres" data-country-control="pres">{date_options(records,True)}</select></label><div id="ct-contest-results">{"".join(details)}</div></div></section>'''
+<div class="ct-specific"><label class="ct-control" hidden>Choose a presidential election<select name="pres" data-country-control="pres">{date_options(records,True)}</select></label><div id="ct-contest-results">{"".join(details)}</div></div>
+<details class="ct-data"><summary>Compare presidential elections over time</summary>{plot}</details>
+<details class="ct-data"><summary>Election history table</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">First-round date</th><th scope="col">First-round leader</th><th scope="col">Runoff leader</th></tr></thead><tbody>{"".join(history)}</tbody></table></div></details>
+</section>'''
 
 def bloc_section(records):
     records=sorted(records,key=lambda e:e['year'])
@@ -234,7 +229,7 @@ def district_section(code, country, shapes):
     header=section_open('districts', f'{len(records)} archive records · {span(records)}', f' data-country="{esc(code)}" data-default-leg="{latest["id"]}"')
     return f'''{header}
 <p>Explore lower-house results by constituency, not seat counts or presidential district totals. Mapped records are only those that match the reference boundaries.</p>{special}
-<div class="ct-district-controls"><label class="ct-control" hidden>Inspect a legislative election<select name="leg" data-country-control="leg">{date_options(records)}</select></label><a id="ct-district-link" href="{href_map(code,"leg",latest["id"],"#districts")}">Explore all constituencies for {latest['year']}</a></div>
+<div class="ct-district-controls"><label class="ct-control" hidden>Choose a legislative election<select name="leg" data-country-control="leg">{date_options(records)}</select></label><a id="ct-district-link" href="{href_map(code,"leg",latest["id"],"#districts")}">See {latest['year']} constituency results</a></div>
 <p id="ct-district-status" class="ct-note"><span>{len(current['points']):,} mapped of {current['count']:,} archived constituencies.</span> The archive links below include unmapped constituencies.</p>
 {geo}<details id="ct-mapped-data" class="ct-data" hidden><summary>Mapped districts table</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">Constituency</th><th scope="col">Local leader</th><th scope="col">Top-two margin</th></tr></thead><tbody id="ct-mapped-rows"></tbody></table></div></details>
 {historical}<details class="ct-data"><summary>All legislative archive years</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">Archived districts</th><th scope="col">Matched boundaries</th><th scope="col">Median margin</th><th scope="col">Results</th></tr></thead><tbody>{table_rows}</tbody></table></div></details>
@@ -271,19 +266,38 @@ def profile(code,country,context,shapes):
     note=f'<p class="ct-alert">{esc(country["note"])}'+(f' <a href="{esc(valid_url(country.get("url")))}">Coverage source</a>' if valid_url(country.get('url')) else '')+'</p>' if country.get('note') else ''
     argentina='<a href="/argentina">Argentina 2023 detailed atlas</a>' if code=='ARG' else ''
     csv_url=f'<a download href="/countries/{code.lower()}-presidential.csv">Download presidential CSV</a>' if country['pres'] else ''
-    scopes=[('presidential',country['pres']),('blocs',country['blocs']),('districts',country['leg'])]
+    has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
+    scopes=[('presidential','Presidential results',country['pres']),
+            ('districts','Local results',country['leg']),
+            ('blocs','Voting trends',country['blocs']),
+            ('country-context','Population & economy',[context] if has_context else [])]
     scope_cards=''.join(
-        f'<div><dt><a href="#{key}">{esc(SECTION_INFO[key][2])}</a></dt>'
-        f'<dd data-coverage="{"available" if records else "missing"}">{span(records) if records else "Not in archive"}</dd></div>'
-        for key,records in scopes
+        f'<li><a href="#{key}"><strong>{esc(label)}</strong>'
+        f'<span data-coverage="{"available" if records else "missing"}">'
+        f'{("2023 indicators" if key == "country-context" else span(records)) if records else "Not in archive"}</span>'
+        '<span class="ct-result-arrow" aria-hidden="true">›</span></a></li>'
+        for key,label,records in scopes
     )
     return f'''<div class="ct-page"><nav aria-label="Breadcrumb" class="ct-breadcrumb"><a href="/countries">All countries</a><span aria-hidden="true">›</span><a href="/countries#{region}">{esc(region_label)}</a><span aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span></nav>
 <header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns available in the archive over time.</p>
-<div class="ct-actions"><a class="ct-primary" href="{href_map(code)}">Show {esc(name)} on map</a>{argentina}{csv_url}</div>
-<dl class="ct-scope">{scope_cards}</dl>{note}
+<nav class="ct-result-hub" aria-label="On this page"><h2>Explore {esc(name)}’s results</h2><ul>{scope_cards}</ul></nav>
+<div class="ct-actions"><a href="{href_map(code)}">Show {esc(name)} on map</a>{argentina}{csv_url}</div>{note}
 <p class="ct-note">Coverage dates indicate the records in this Atlas, not all elections held. Older results may have different denominators or geographic coverage. <a href="/regional#atlas-methodology">Read the methodology</a>.</p></header>
-{page_nav()}
 {presidential(country,code)}{bloc_section(country['blocs'])}{district_section(code,country,shapes)}{country_context(context)}</div>'''
+
+def map_country_list(votes):
+    groups=[]
+    for region, (_, label) in REGION.items():
+        entries=sorted(
+            ((code, row['name']) for code, row in votes.items() if row['region']==region),
+            key=lambda item:item[1],
+        )
+        links=''.join(f'<li><a href="/countries/{esc(code.lower())}">{esc(name)}</a></li>' for code, name in entries)
+        groups.append(f'<li><strong>{esc(label)}</strong><ul>{links}</ul></li>')
+    return ('<details class="explorer-country-picker" id="map-country-list"><summary>Find a country</summary>'
+            '<div class="explorer-picker-content"><p>Open a country’s election history, trends and available local results.</p>'
+            '<ul class="explorer-picker-groups">'+''.join(groups)+'</ul>'
+            '<a class="explorer-picker-directory" href="/countries">Open the searchable country directory <span aria-hidden="true">›</span></a></div></details>')
 
 def directory(votes):
     body=[]
