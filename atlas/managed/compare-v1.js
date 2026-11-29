@@ -106,13 +106,13 @@ async function enableComparison() {
   window.addEventListener('popstate', readUrl);
   copy.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText(location.href);
+      await window.navigator.clipboard.writeText(location.href);
       status.textContent = 'View link copied.';
     } catch {
       status.textContent = 'Copy the address from your browser to share this view.';
     }
   });
-  copy.hidden = !navigator.clipboard;
+  copy.hidden = !window.navigator.clipboard;
   readUrl();
   controls.hidden = false;
   sortHeading.querySelector('span').hidden = true;
