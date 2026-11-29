@@ -90,3 +90,4 @@
 .ct-result-hub .ct-result-arrow{grid-column:2;grid-row:1/3;align-self:center;color:var(--runtime-accent-emphasis)}
 .ct-specific{margin-top:.8rem}
 @media(max-width:700px){.ct-result-hub ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.ct-timeline-link { display: inline-flex; min-height: 44px; align-items: center; gap: .65rem; font-weight: 700; }

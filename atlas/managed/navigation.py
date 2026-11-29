@@ -35,6 +35,7 @@ def header(page):
 {link('/regional','Map',css='atlas-core-link')}
 {link('/countries','Countries',css='atlas-core-link')}
 {link('/elections','Recent elections',css='atlas-core-link')}
+{link('/timelines','Timelines')}
 {group('Argentina 2023', ARGENTINA)}
 {link('/connect','Connect AI')}
 <div class="atlas-menu-theme"><label for="bo-theme">Theme</label><select class="bo-theme" id="bo-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
