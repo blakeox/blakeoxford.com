@@ -312,6 +312,11 @@ function details(){
    const cc=colors(e), lead={};for(const a of e.areas){if(tied(a))continue;const p=a[2][0][0];lead[p]=(lead[p]||0)+1;}
    const top=Object.entries(lead).sort((a,b)=>b[1]-a[1]);
    h+='<h3>Where each party led</h3>'+top.slice(0,12).map(([id,n])=>'<div class="candidate"><span><i class="swatch" style="background:'+cc[id]+'"></i>'+esc(e.parties[id]||id)+'</span><b>'+n+' of '+e.areas.length+'</b></div>').join('');
+   if(e.status==='certified'){
+    const seats=Object.entries(e.nationalSeats).sort((a,b)=>b[1]-a[1]);
+    h+='<h3>Certified seats</h3>'+seats.map(([id,n])=>'<div class="candidate"><span>'+esc(e.parties[id])+'</span><b>'+n+'</b></div>').join('');
+    h+='<p class="regional-mini muted">'+num.format(e.validVotes)+' valid votes across '+e.areas.length+' provinces. Seat counts are separate from vote shares.</p>';
+   }
    h+='<p class="regional-mini muted">Constituencies with usable party tallies. They vary in size; a local lead does not imply a seat win.'+(e.src?' '+sourceLink(e.src,e.url)+'.':'')+'</p><a href="#districts">Explore constituency results</a>';
   }
  }

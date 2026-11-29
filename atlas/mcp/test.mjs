@@ -75,6 +75,19 @@ if (http) {
  assert.equal(data.CRI.pres.at(-1).status,'certified');
  assert.equal(data.CRI.pres.at(-1).ballotsCast,2583185);
  assert.equal(data.CRI.pres.at(-1).date,'2026-02-01');
+ const leg=await call('legislative_constituencies',{country:'CRI',limit:10});
+ assert.equal(leg.election.date,'2026-02-01');
+ assert.equal(leg.election.status,'certified');
+ assert.equal(leg.election.validVotes,2544626);
+ assert.equal(leg.election.seatTotal,57);
+ assert.equal(leg.election.nationalSeats.find(e=>e.party==='PUEBLO SOBERANO').seats,31);
+ assert.equal(leg.sources[0].url,'https://www.tse.go.cr/juris/electorales/2363-E11-2026.html');
+ assert.equal(leg.items.length,7);
+ assert.equal(leg.items.reduce((sum,p)=>sum+p.validVotes,0),2544626);
+ assert.equal(leg.items.flatMap(p=>p.seats).reduce((sum,p)=>sum+p.seats,0),57);
+ assert.equal(new Set(data.CRI.leg.at(-1).areas.map(a=>a[4])).size,7);
+ assert.match(await (await f('/countries/cri')).text(),/2,544,626 valid votes/);
+ assert.match(await (await f('/elections')).text(),/7 provinces<\/strong><b>57 seats/);
 }
 assert.ok((await call('voting_bloc_trend',{country:'Chile',start_year:1993,end_year:2018})).observations.length>4);
 const elec=await call('legislative_constituencies',{country:'SLV',limit:1});assert.equal(elec.items.length,1);assert.equal(elec.nextOffset,1);
