@@ -50,7 +50,7 @@ for(const v of ['2025-03-26','2025-06-18','2025-11-25'])assert.equal((await rpc(
 assert.equal((await rpc('notifications/initialized',{}, {notification:true})).status,202);
 assert.equal((await rpc('server/discover',{},{modern:true})).result.supportedVersions[0],'2026-07-28');
 assert.equal((await rpc('tools/list',{}, {modern:true})).result.resultType,'complete');
-const tools=(await rpc('tools/list')).result.tools;assert.equal(tools.length,8);assert.ok(tools.every(x=>x.annotations.readOnlyHint));
+const tools=(await rpc('tools/list')).result.tools;assert.equal(tools.length,9);assert.ok(tools.every(x=>x.annotations.readOnlyHint));
 const call=async (name,args={},modern=false)=>{const res=await rpc('tools/call',{name,arguments:args},{modern});assert.ok(res.result?.structuredContent,JSON.stringify(res));return res.result.structuredContent;};
 assert.equal((await call('list_coverage')).countries.length,23);
 assert.equal((await call('list_coverage',{region:'Central America'})).countries.length,7);
@@ -69,9 +69,17 @@ const circuit=await call('argentina_2023_local',{province:'1',section_id:'13',ci
 const context=await call('country_context',{countries:['Argentina','Brazil','Belize']});assert.equal(context.countries[0].indicators.find(x=>x.key==='NY.GDP.PCAP.CD').value.toFixed(2),'14261.85');assert.equal(context.countries[2].indicators.find(x=>x.key==='GC.XPN.TRFT.ZS').value,null);
 assert.ok((await call('argentina_province_context',{province:'Cordoba'})).data.economy);
 assert.ok((await call('atlas_methodology')).sources.length>4);
+const comparison = await (await f('/compare-argentina.json')).json();
+const district = await call('argentina_election_comparison', {province:'Cordoba'});
+assert.equal(district.total, 1);
+assert.deepEqual(district.items[0], comparison.districts.find(x => x.id === '4'));
+assert.match(district.atlas, /district=4/);
+assert.equal((await call('argentina_election_comparison', {limit:1})).total, 24);
+assert.ok((await rpc('tools/call',{name:'argentina_election_comparison',arguments:{province:'not-a-district'}})).result.isError);
+
 assert.ok((await rpc('tools/call',{name:'country_context',arguments:{countries:['ARG'],extra:'x'}})).result.isError);
 assert.ok((await rpc('tools/call',{name:'argentina_2023_local',arguments:{province:'../../private'}})).result.isError);
-for(const u of ['/','/regional','/argentina','/local','/context','/south-america','/connect','/elections','/countries','/countries/arg','/countries/cub']){
+for(const u of ['/','/regional','/argentina','/local','/context','/south-america','/connect','/elections','/countries','/countries/arg','/countries/cub','/compare']){
  const r=await f(u);assert.equal(r.status,200,u);const html=await r.text();assert.match(html,/href="\/connect"/);if(u==='/'){assert.match(html,/The political geography of Latin America/);assert.match(html,/href="\/regional"/);} if(u==='/countries'){assert.match(html,/href="\/countries\/arg"/);assert.match(html,/href="\/countries\/cub"/);} if(u==='/elections'){assert.match(html,/<h1>Recent elections<\/h1>/);} if(u==='/connect'){assert.match(html,/Streamable HTTP/);assert.match(html,/https:\/\/atlas\.blakeoxford\.com\/mcp/);}
 }
-console.log('MCP transport, all 8 tools, input safety, and 11 Atlas paths passed',live?'(live)':http?'(local Cloudflare runtime)':'(legacy R2 fixture)');
+console.log('MCP transport, all 9 tools, input safety, and 12 Atlas paths passed',live?'(live)':http?'(local Cloudflare runtime)':'(legacy R2 fixture)');
