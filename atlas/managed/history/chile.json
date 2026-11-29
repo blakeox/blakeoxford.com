@@ -2,6 +2,8 @@
   "country": "Chile",
   "iso3": "CHL",
   "sources": {
+    "tricel1925": ["Tricel scrutiny and letter, Chamber transcript pp. 20–26","https://obtienearchivo.bcn.cl/obtienearchivo?id=recursoslegales%2F10221.3%2F12268%2F1%2FC19260301_01.pdf#page=12"],
+    "official1989": ["Official 1989 presidential table, Tricel returns","https://historial.servel.cl/SitioHistorico/paginas/1989/presidencial1v/pais/candidatos/total/1.htm"],
     "early": [
       "Congress Library: 1810–1811",
       "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1810-1811"
@@ -82,7 +84,7 @@
     {"date": "1831-06-02","kind": "college","title": "Congress proclaims José Joaquín Prieto","notes": "The recorded congressional count was of electors’ votes, not individual popular ballots.","source": ["pri"]},
     {"date": "1874-11-12","kind": "milestone","title": "Electoral reform changes registration and oversight","notes": "The law changed how registers and election boards were constituted; literacy and other requirements still limited participation.","source": ["law1874"]},
     {"date": "1888-08-09","kind": "milestone","title": "Property and income qualifications removed","notes": "Ending the property and income requirement did not establish universal suffrage.","source": ["law1888"]},
-    {"date": "1925-10-24","kind": "direct","title": "First direct presidential election","notes": "Emiliano Figueroa won the first direct presidential contest under the 1925 Constitution. Eligibility was narrower than today.","source": ["modern","servel"]},
+    {"date": "1925-10-24","kind": "direct","title": "First direct presidential election","notes": "Emiliano Figueroa won the first direct presidential contest under the 1925 Constitution. Eligibility was narrower than today.","source": ["tricel1925","modern","servel"],"figures": [["Emiliano Figueroa","185,987"],["José Santos Salas","74,091"]]},
     {"date": "1930-03-02","kind": "no_vote","title": "Congressional seats filled without a popular contest","notes": "Under Carlos Ibáñez del Campo, negotiated candidate lists replaced the regular parliamentary contest. This does not mark every type of voting as suspended until 1932.","source": ["termas"]},
     {"date": "1932-10-30","kind": "direct","title": "Presidential and congressional contests resume","notes": "A presidential and parliamentary vote took place following the dissolution of the Termal Congress.","source": ["modern","termas","servel"]},
     {"date": "1934-01-18","kind": "milestone","title": "Women gain municipal voting rights","notes": "Law 5,357 provided municipal but not national suffrage.","source": ["municipal"]},
@@ -100,9 +102,40 @@
     {"date": "1987-02-25","kind": "milestone","title": "Electoral registration reopens","notes": "Registry reopening preceded the 1988 plebiscite.","source": ["regime"]},
     {"date": "1988-10-05","kind": "plebiscite","title": "No wins the plebiscite on continued rule by Pinochet","notes": "The electoral tribunal adjudicated the vote. Of valid option votes, 55.99% were No; using all ballots the share is 54.71%.","source": ["1988","regime"]},
     {"date": "1989-07-30","kind": "plebiscite","title": "Constitutional reform referendum","notes": "This was a vote on constitutional reforms, separate from December’s presidential election.","source": ["regime"]},
-    {"date": "1989-12-14","kind": "direct","title": "Competitive presidential and congressional elections return","notes": "Patricio Aylwin won the presidential election before the formal handover.","source": ["1989","regime"]},
+    {"date": "1989-12-14","kind": "direct","title": "Competitive presidential and congressional elections return","notes": "Patricio Aylwin won the presidential election before the formal handover.","source": ["official1989","1989","regime"],"figures": [["Patricio Aylwin","3,850,571"],["Hernán Büchi","2,052,116"],["Francisco Javier Errázuriz","1,077,172"],["Valid votes","6,979,859"]]},
     {"date": "1990-03-11","kind": "milestone","title": "Elected government takes office","notes": "Aylwin took office, ending military rule.","source": ["1989","regime"]}
   ],
+  "presidential_1925": {
+    "date": "1925-10-24",
+    "source": "tricel1925",
+    "national": {"figueroa": 185987,"salas": 74091,"dispersos": 617,"cast": 260695,"registered": 302304},
+    "geography": "22 reporting provinces in the 1925 scrutiny, not a modern geography crosswalk",
+    "provinces": [
+      {"province": "Tarapacá","figueroa": 3122,"salas": 2318},
+      {"province": "Antofagasta","figueroa": 5177,"salas": 4185},
+      {"province": "Atacama","figueroa": 2443,"salas": 234},
+      {"province": "Coquimbo","figueroa": 7362,"salas": 1971},
+      {"province": "Aconcagua","figueroa": 5201,"salas": 1792},
+      {"province": "Valparaíso","figueroa": 17465,"salas": 12871},
+      {"province": "Santiago","figueroa": 34743,"salas": 22175},
+      {"province": "O’Higgins","figueroa": 6384,"salas": 2116},
+      {"province": "Colchagua","figueroa": 8692,"salas": 1515},
+      {"province": "Curicó","figueroa": 5112,"salas": 765},
+      {"province": "Talca","figueroa": 8207,"salas": 1420},
+      {"province": "Linares","figueroa": 6018,"salas": 842},
+      {"province": "Maule","figueroa": 6454,"salas": 401},
+      {"province": "Ñuble","figueroa": 10725,"salas": 1433},
+      {"province": "Concepción","figueroa": 11346,"salas": 6792},
+      {"province": "Arauco","figueroa": 3050,"salas": 1401},
+      {"province": "Bío-Bío","figueroa": 8747,"salas": 866},
+      {"province": "Malleco","figueroa": 6710,"salas": 1211},
+      {"province": "Cautín","figueroa": 7860,"salas": 2581},
+      {"province": "Valdivia","figueroa": 9964,"salas": 5140},
+      {"province": "Llanquihue","figueroa": 7583,"salas": 1829},
+      {"province": "Chiloé","figueroa": 3622,"salas": 233}
+    ]
+  },
+  "presidential_1989": {"date": "1989-12-14","source": "official1989","national": {"valid": 6979859,"candidates": [{"name": "Patricio Aylwin","votes": 3850571},{"name": "Hernán Büchi","votes": 2052116},{"name": "Francisco Javier Errázuriz","votes": 1077172}]}},
   "plebiscite_1988": {
     "date": "1988-10-05",
     "source": "1988",

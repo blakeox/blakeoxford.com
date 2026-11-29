@@ -145,6 +145,37 @@ def validate_chile(data):
         assert sum(row[field] for row in regions) == national[field], field
 
 
+    first, transition = data['presidential_1925'], data['presidential_1989']
+    assert all(r['source'] in rows[r['date']]['source'] for r in (first, transition))
+    provinces, totals = first['provinces'], first['national']
+    assert len(provinces) == len({r['province'] for r in provinces}) == 22
+    assert sum(r['figueroa'] for r in provinces) == totals['figueroa'] == 185_987
+    assert sum(r['salas'] for r in provinces) == totals['salas'] == 74_091
+    assert totals['figueroa'] + totals['salas'] + totals['dispersos'] == totals['cast'] == 260_695
+    assert totals['registered'] == 302_304
+    national89 = transition['national']
+    assert [c['votes'] for c in national89['candidates']] == [3_850_571, 2_052_116, 1_077_172]
+    assert sum(c['votes'] for c in national89['candidates']) == national89['valid'] == 6_979_859
+
+
+def chile_first_direct(result, sources):
+    national = result['national']
+    source = escape(sources[result['source']][1], quote=True)
+    rows = ''.join(
+        f'<tr><th scope="row">{escape(r["province"])}</th><td>{r["figueroa"]:,}</td><td>{r["salas"]:,}</td></tr>'
+        for r in result['provinces']
+    )
+    return f'''<section class="hist-method hist-breakdown panel" id="presidential-1925" aria-labelledby="presidential-1925-heading">
+<p class="eyebrow">24 October 1925 · First direct presidential election</p>
+<h2 id="presidential-1925-heading">The first direct presidential vote, province by province</h2>
+<p>Figueroa received 185,987 votes. The original ruling and the sum of the 22 province rows agree, despite a higher total sometimes cited later.</p>
+<p>The tribunal recorded {national['cast']:,} ballots and {national['registered']:,} registered voters. Its separate <i>dispersos</i> category includes {national['dispersos']:,} ballots for other names, blank or invalid ballots. The table shows only the two named candidates and does not imply provincial turnout. <a href="{source}">Read the original scrutiny (PDF)</a>.</p>
+<div class="hist-table-scroll" tabindex="0" role="region" aria-label="Scrollable 1925 province vote table">
+<table><caption>Candidate votes across 22 historical provinces</caption><thead><tr>
+<th scope="col">1925 province</th><th scope="col">Emiliano Figueroa</th><th scope="col">José Santos Salas</th>
+</tr></thead><tbody>{rows}</tbody></table></div></section>'''
+
+
 def chile_breakdown(result, sources):
     totals, regions = result['national'], result['regions']
     source = escape(sources[result['source']][1], quote=True)
@@ -178,17 +209,18 @@ def build_chile_history(target, page_shell):
     validate_chile(data)
 
     nav, sections = render_eras(data, CHILE_ERAS)
+    first = chile_first_direct(data['presidential_1925'], data['sources'])
     breakdown = chile_breakdown(data['plebiscite_1988'], data['sources'])
     body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/countries">Countries</a>
 <a href="/countries/chl">Chile</a><span aria-current="page">Election history</span></nav>
 <header><p class="eyebrow">Chile · Electoral history</p><h1>From the first Congress to the return of democracy</h1>
 <p class="sub">Follow Chile’s early parliamentary contests, the spread of voting rights, and the transition from military rule.</p></header>
-<nav class="hist-nav" aria-label="Historical eras">{nav}<a href="#plebiscite-results">1988 regional results</a></nav>
+<nav class="hist-nav" aria-label="Historical eras">{nav}<a href="#presidential-1925">1925 province results</a><a href="#plebiscite-results">1988 regional results</a></nav>
 <section class="hist-method panel" aria-labelledby="history-method"><h2 id="history-method">Read the timeline</h2>
 <p>Congressional selections, restricted consultations, and popular elections are separate events. The shaded military-rule period marks a break in regular national elections. It does not mean no ballots took place during those years.</p>
 <p>This is a selected chronology, not a complete list of every election. Figures from differing voting rules or eras are not a continuous vote-share series.</p>
 <p><a href="/countries/chl">Recent Chilean results and trends</a> · <a href="/argentina-history">Argentina’s historical timeline</a> · <a href="/chile-history.json">Download timeline and regional results</a></p></section>
-{sections}{breakdown}'''
+{sections}{first}{breakdown}'''
     (target / 'chile-history.html').write_text(page_shell(
         'Chile election history · Election Atlas',
         'Chile’s electoral history from 1810 to 1990, with definitive 1988 plebiscite results by historical region.',
