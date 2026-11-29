@@ -6,7 +6,7 @@ import shutil
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
 from home import content as atlas_home
-from countries import build_country_pages
+from countries import build_country_pages, map_country_list
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -85,6 +85,11 @@ for source in sorted(base.rglob('*')):
         html = re.sub(r'(<div class="bo-site-footer">).*?(</div>)', lambda match: match[1] + PORTFOLIO_FOOTER + match[2], html, count=1, flags=re.S)
         path.write_text(html)
         if rel == 'regional.html':
+            picker = '<!-- country-picker -->'
+            if picker not in html:
+                raise RuntimeError('Missing regional country picker slot')
+            html = html.replace(picker, map_country_list(json.loads((overlay / 'regional-votes.json').read_text())), 1)
+            path.write_text(html)
             (target / 'connect.html').write_text(docs())
     else:
         shutil.copyfile(input_file, path)
