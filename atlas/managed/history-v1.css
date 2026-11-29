@@ -1,0 +1,19 @@
+.hist-nav { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: 1rem; }
+.hist-nav a { display: flex; flex-direction: column; justify-content: center; min-height: 44px; padding: .45rem .8rem; background: var(--runtime-surface); border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); }
+.hist-nav small { color: var(--runtime-muted-foreground); }
+.hist-method, .hist-event { padding: clamp(.8rem, 2vw, 1.3rem); }
+.hist-era { margin-block: 2rem; scroll-margin-top: 1rem; }
+.hist-era ol { padding: 0; margin: .8rem 0 0; list-style: none; display: grid; gap: .7rem; }
+.hist-event { display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: .45rem; }
+.hist-event.hist-break { border-inline-start: .3rem solid var(--runtime-accent); background: var(--runtime-surface-subtle); }
+.hist-kind { font-weight: 700; font-size: .88rem; color: var(--runtime-accent-emphasis); }
+.hist-party { margin-inline-start: .45rem; color: var(--runtime-muted-foreground); font-weight: 400; }
+.hist-date { font-variant-numeric: tabular-nums; font-weight: 650; }
+.hist-event h3 { margin-block: .15rem .35rem; }
+.hist-event summary { cursor: pointer; display: list-item; padding-block: .5rem; }
+.hist-event a { overflow-wrap: anywhere; }
+.hist-figures { display: grid; gap: .5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr)); margin-block: .55rem; }
+.hist-figures div { min-width: 0; padding: .45rem .65rem; background: var(--runtime-surface-subtle); border-radius: var(--size-radius-lg); }
+.hist-figures dt { color: var(--runtime-muted-foreground); font-size: .88rem; overflow-wrap: anywhere; }
+.hist-figures dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+@media (min-width: 48rem) { .hist-event { grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; } }
