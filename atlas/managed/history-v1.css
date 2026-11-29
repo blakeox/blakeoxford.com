@@ -23,3 +23,7 @@
 .hist-table-scroll caption { font-weight: 650; text-align: start; margin-block-end: .5rem; }
 .hist-table-scroll th, .hist-table-scroll td { border-block-end: 1px solid var(--runtime-border); padding: .45rem .55rem; text-align: start; }
 .hist-table-scroll td { white-space: nowrap; }
+.timeline-directory { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr)); gap: .65rem; margin: 0; padding: 0; list-style: none; }
+.timeline-directory a { display: grid; gap: .3rem; padding: .85rem; min-height: 44px; border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); background: var(--runtime-surface); }
+.timeline-directory small, .timeline-source { color: var(--runtime-muted-foreground); }
+.timeline-source { font-size: .9rem; }
