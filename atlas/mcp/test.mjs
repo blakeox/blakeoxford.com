@@ -92,3 +92,33 @@ assert.equal(history.presidential_1989.national.valid, 6979859);
 assert.equal(history.plebiscite_1988.national.no, 3967579);
 assert.equal(history.events.find(e => e.date === '1973-09-11').end, '1990-03-11');
 console.log('MCP transport, all 9 tools, input safety, and 16 Atlas paths passed',live?'(live)':http?'(local Cloudflare runtime)':'(legacy R2 fixture)');
+
+const directory = await f('/timelines');
+assert.equal(directory.status, 200);
+assert.match(await directory.text(), /<h1>Country election timelines<\/h1>/);
+const slugs = ['arg','blz','bol','bra','chl','col','cri','cub','dom','ecu','gtm','guy','hnd','hti','mex','nic','pan','per','pry','slv','sur','ury','ven'];
+for (const slug of slugs) {
+ const profile = await f('/countries/'+slug);
+ assert.equal(profile.status, 200);
+ assert.ok((await profile.text()).includes('href="/timelines/'+slug+'"'));
+ const [page, data] = await Promise.all([f('/timelines/'+slug), f('/timelines/'+slug+'.json')]);
+ assert.equal(page.status, 200, slug);
+ assert.match(await page.text(), /A missing year is not evidence that voting stopped/);
+ assert.equal(data.status, 200, slug);
+ const timeline = await data.json();
+ assert.equal(timeline.code, slug.toUpperCase());
+ assert.equal(timeline.scope, 'selected_archive_records');
+ assert.ok(timeline.events.length > 0, slug);
+ const dates = timeline.events.map(e=>e.date);
+ assert.deepEqual(dates, [...dates].sort().reverse());
+ for (const e of timeline.events) {
+  assert.ok(e.source);
+  assert.match(e.date, /^\d{4}(-\d{2}(-\d{2})?)?$/);
+  if (e.href) assert.ok(e.href.startsWith('/regional?') && !e.href.includes('&amp;'));
+ }
+ if (slug === 'cub') assert.deepEqual(timeline.events.map(e=>e.type), ['indirect','assembly_ballot']);
+ if (slug === 'arg') assert.equal(timeline.extended_history, '/argentina-history');
+ if (slug === 'chl') assert.equal(timeline.extended_history, '/chile-history');
+ if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'));
+}
+console.log('All 23 country timeline pages and JSON exports passed.');
