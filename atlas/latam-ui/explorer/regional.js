@@ -346,7 +346,7 @@ function districtTable(){
   }).join('')+'</svg><p class="regional-mini muted">'+clean.length+' of '+e.areas.length+' archive areas mapped to present-day boundaries.</p></div>';
  }
  const a=e.areas[district];
- out.innerHTML='<div class="rank-head"><h2>Constituency strongholds</h2><span class="muted">'+esc(db[country].name)+' · '+esc(date(e))+'</span></div><div class="district-controls"><label>Track a party<select id="local-party">'+option('','All parties · local leads',localParty)+pOpts.map(([p,n])=>option(p,n,localParty)).join('')+'</select></label><label>Inspect a constituency<select id="district-picker">'+option(-1,'Choose a constituency',district)+e.areas.map((a,i)=>option(i,a[0]+(a[1]?' · '+a[1]:''),district)).join('')+'</select></label></div>'+
+ out.innerHTML='<div class="rank-head"><h2>Constituency strongholds</h2><span class="muted">'+esc(db[country].name)+' · '+esc(date(e))+'</span><a class="district-profile-return" href="'+countryUrl(country)+'?leg='+encodeURIComponent(e.id)+'#districts">Back to '+esc(db[country].name)+' profile</a></div><div class="district-controls"><label>Track a party<select id="local-party">'+option('','All parties · local leads',localParty)+pOpts.map(([p,n])=>option(p,n,localParty)).join('')+'</select></label><label>Inspect a constituency<select id="district-picker">'+option(-1,'Choose a constituency',district)+e.areas.map((a,i)=>option(i,a[0]+(a[1]?' · '+a[1]:''),district)).join('')+'</select></label></div>'+
  '<div class="district-grid '+(svg?'':'table-only')+'">'+svg+'<div id="district-result">'+(a?'<h3>'+esc(a[0])+'</h3>'+bars(shares(a).map(([p,s,v])=>[e.parties[p],num.format(v)+' tallies',s,cc[p]]),99)+(a[3]?'<p class="regional-note">'+esc(a[3])+'</p>':''):'<p class="muted">'+(svg?'Select a shape or a constituency below.':'Boundaries are not matched for this election; use the constituency table.')+'</p>')+'</div></div>'+
  '<div class="table-wrap"><table><thead><tr><th scope="col">Constituency</th><th scope="col">Local leader</th><th scope="col">'+(localParty?'Selected party':'Top-two gap')+'</th></tr></thead><tbody>'+filtered.map(([i,a,s])=>{
  const v=localParty?pct(s.find(r=>r[0]===localParty)?.[1]):Number.isFinite(localMargin(a))?fmt.format(localMargin(a))+' pp':'—';
@@ -368,7 +368,7 @@ function render(){
  selection.hidden=!country;
  selection.innerHTML=country?'<span>Highlighted: <strong>'+esc(db[country].name)+'</strong></span><a href="'+countryUrl(country)+'">Open '+esc(db[country].name)+' profile <span aria-hidden="true">›</span></a>':'';
  const n=countries().filter(k=>Number.isFinite(value(k,pick(k)))).length;
- $('summary').textContent=n+' of '+countries().length+' countries have data for this map. '+(O[metric]?'Context only; country panel keeps election results.':mode==='blocs'?'Historical presidential first-round blocs, 1990–2018.':mode==='pres'?'National presidential return coverage varies by country.':'Reported lower-house constituency coverage varies by country.');
+ $('summary').textContent=n+' of '+countries().length+' countries '+(O[metric]?'have this context measure.':mode==='blocs'?'have comparable voting blocs (1990–2018).':mode==='pres'?'have presidential returns.':'have lower-house constituency returns.');
 }
 function resetSelection(){electionId='';district=-1;localParty='';}
 function setRegion(value){camera=null;region=value;country=value==='Mexico'?'MEX':'';resetSelection();writeState(true);render();}
@@ -409,4 +409,5 @@ compactControls.addEventListener('change',adjustControls);adjustControls();
 let resize;
 window.addEventListener('resize',()=>{clearTimeout(resize);resize=setTimeout(()=>{if(!$('map').contains(document.activeElement))map();},120);});
 render();
+if (location.hash==='#districts' && !$('districts').hidden) $('districts').scrollIntoView({block:'start'});
 })();

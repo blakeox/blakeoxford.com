@@ -131,3 +131,22 @@ main .atlas-explorer .explorer-map :is(h2,p,.muted,label,a){color:var(--runtime-
  .explorer-toolbar{margin-bottom:.55rem}
  .map-click-help{margin-bottom:.25rem}
 }
+
+/* Wayfinding is distinct from analytical highlighting and works without JS. */
+.explorer-country-picker{margin:0 0 .6rem;padding:0;background:var(--runtime-surface);border:1px solid var(--runtime-border);border-radius:10px}
+.explorer-country-picker>summary{display:list-item;min-height:44px;padding:.6rem .8rem;cursor:pointer;color:var(--runtime-accent-emphasis);font-weight:750}
+.explorer-country-picker[open]>summary{border-bottom:1px solid var(--runtime-border)}
+.explorer-picker-content{padding:.55rem .8rem .75rem}
+.explorer-picker-content p{margin:0 0 .5rem;color:var(--runtime-muted-foreground);font-size:.87rem}
+.explorer-picker-groups,.explorer-picker-groups ul{list-style:none;margin:0;padding:0}
+.explorer-picker-groups{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.65rem 1rem}
+.explorer-picker-groups strong{display:block;font-size:.87rem;color:var(--runtime-muted-foreground)}
+.explorer-picker-groups a,.explorer-picker-directory{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
+.explorer-picker-directory{margin-top:.25rem;border-top:1px solid var(--runtime-border);width:100%}
+@media(max-width:560px){
+ .explorer-picker-groups{grid-template-columns:repeat(2,minmax(0,1fr));max-height:min(19rem,45dvh);overflow:auto;overscroll-behavior:contain}
+ .explorer-intro{margin-bottom:.48rem}
+ .explorer-toolbar,.explorer-country-picker{margin-bottom:.42rem}
+ .explorer-map-head p.regional-status{font-size:.81rem}
+}
+.district-profile-return{display:inline-flex;align-items:center;min-height:44px;font-weight:650}
