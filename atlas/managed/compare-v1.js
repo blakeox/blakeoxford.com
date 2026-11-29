@@ -62,7 +62,6 @@ async function enableComparison() {
     sort.setAttribute('aria-label', order === 'desc' ? 'Sort by largest decrease' : 'Sort by largest increase');
     sort.textContent = order === 'desc' ? 'Change ↓' : order === 'asc' ? 'Change ↑' : 'Change';
     jump.hidden = !district.value;
-    jump.href = district.value ? `#district-${district.value}` : '#cmp-details';
     for (const panel of panels) panel.hidden = panel.id !== `district-${district.value}`;
   }
   function readUrl() {
