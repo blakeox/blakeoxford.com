@@ -26,7 +26,7 @@
     url.hash = 'districts';
     const anchor=$('ct-district-link');
     anchor.href=url.pathname+url.search+url.hash;
-    anchor.textContent='Explore all constituencies for '+result.year;
+    anchor.textContent='See '+result.year+' constituency results';
     $('ct-district-status').textContent=num.format(result.points.length)+' mapped of '+num.format(result.count)+' archived constituencies.'
       +(result.omitted ? ' '+num.format(result.omitted)+' additional records excluded by the archive’s validation rules.' : '')
       +(!result.points.length ? ' No one-to-one boundary matches are available for this election. Use the results link to read the constituency tables.' : '');

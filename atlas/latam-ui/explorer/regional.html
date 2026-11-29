@@ -10,6 +10,7 @@
   <div><p class="eyebrow">Political geography</p><h1>Explore the map</h1><p class="sub">Explore elections, population and economic data across 23 countries.</p></div>
   <div class="explorer-entry-links"><a class="explorer-sources" href="#atlas-methodology">Sources &amp; coverage <span aria-hidden="true">↓</span></a></div>
 </header>
+<!-- country-picker -->
 <section class="explorer-toolbar" aria-label="Map controls">
   <div class="explorer-regions" aria-label="Region shortcuts">
     <button type="button" data-region="both" aria-pressed="true" aria-label="All regions">All regions</button>
@@ -21,7 +22,7 @@
   <div class="explorer-options">
     <label class="explorer-mobile-region">Region<select id="region"><option value="both">All regions</option><option value="South America">South America</option><option value="Central America">Central America</option><option value="Mexico">Mexico</option><option value="Caribbean">Selected Caribbean</option></select></label>
     <label>Data layer<select id="map-mode"><option value="pres">Presidential results</option><option value="blocs">Historical voting blocs</option><option value="leg">Legislative strongholds</option><option value="context">Population &amp; economy</option></select></label>
-    <details class="explorer-refine" id="map-refine" open><summary>Map filters</summary><div class="explorer-refine-fields">
+    <details class="explorer-refine" id="map-refine" open><summary>More map filters</summary><div class="explorer-refine-fields">
       <label>Highlight on map<select id="country"></select></label>
       <label>Color by<select id="metric"></select></label>
       <label id="atlas-period"><span id="period-label">Latest in atlas as of</span><select id="period"></select></label>
@@ -32,7 +33,7 @@
 <nav id="atlas-trail" class="bo-drill-trail" aria-label="Current geography"></nav>
 <div class="regional-grid explorer-grid">
   <section class="regional-map explorer-map" aria-labelledby="map-title">
-    <div class="explorer-map-head"><div><h2 id="map-title">Regional map</h2><p class="map-click-help">Tap a country to open its election history. <a href="/countries">Find a country by name</a>.</p><p id="summary" role="status">Loading election data…</p></div>
+    <div class="explorer-map-head"><div><h2 id="map-title">Regional map</h2><p class="map-click-help">Tap a country to open its election history.</p><p id="summary" role="status">Loading election data…</p></div>
     <details class="explorer-label-options"><summary>Map labels</summary><div class="geo-toggles"><label><input type="checkbox" id="names" checked> Country names</label><label><input type="checkbox" id="physical"> Rivers &amp; terrain</label></div></details></div>
     <div id="map-selection" hidden></div><div class="explorer-canvas" id="map-canvas">
       <svg id="map" role="group" tabindex="0" aria-label="Open a country profile from the map" aria-describedby="map-help"></svg>
@@ -40,7 +41,7 @@
     </div>
     <div id="legend" class="explorer-legend" aria-label="Map legend"></div>
   </section>
-  <section class="regional-detail explorer-detail" id="details" tabindex="-1" aria-label="Country profile"></section>
+  <section class="regional-detail explorer-detail" id="details" tabindex="-1" aria-label="Map results preview"></section>
 </div>
 <section id="districts" class="panel rank" hidden></section>
 <section id="compare" class="panel rank"></section>
