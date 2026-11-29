@@ -2,7 +2,7 @@ import { atlasMcp } from '../mcp/server.mjs';
 
 const dataFiles = new Set([
   'regional-votes.json', 'regional-context.json', 'south-data.json',
-  'context-data.json', 'results.csv', 'local/index.json',
+  'context-data.json', 'results.csv', 'local/index.json', 'compare-argentina.json',
 ]);
 
 export default {
