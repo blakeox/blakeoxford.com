@@ -264,7 +264,7 @@ def profile(code,country,context,shapes):
     name=country['name']
     region,region_label=REGION[country['region']]
     note=f'<p class="ct-alert">{esc(country["note"])}'+(f' <a href="{esc(valid_url(country.get("url")))}">Coverage source</a>' if valid_url(country.get('url')) else '')+'</p>' if country.get('note') else ''
-    argentina='<a href="/argentina">Argentina 2023 detailed atlas</a><a href="/compare">Compare 2019 vs. 2023</a>' if code=='ARG' else ''
+    argentina='<a href="/argentina">Argentina 2023 detailed atlas</a><a href="/compare">Compare 2019 vs. 2023</a><a href="/argentina-history">Election history since 1826</a>' if code=='ARG' else ''
     csv_url=f'<a download href="/countries/{code.lower()}-presidential.csv">Download presidential CSV</a>' if country['pres'] else ''
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
     scopes=[('presidential','Presidential results',country['pres']),
