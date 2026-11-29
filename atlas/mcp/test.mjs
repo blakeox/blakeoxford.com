@@ -119,6 +119,21 @@ for (const slug of slugs) {
  if (slug === 'cub') assert.deepEqual(timeline.events.map(e=>e.type), ['indirect','assembly_ballot']);
  if (slug === 'arg') assert.equal(timeline.extended_history, '/argentina-history');
  if (slug === 'chl') assert.equal(timeline.extended_history, '/chile-history');
+ if (slug === 'bra') assert.equal(timeline.extended_history, '/brazil-history');
  if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'));
 }
 console.log('All 23 country timeline pages and JSON exports passed.');
+const brazilPage = await f('/brazil-history');
+assert.equal(brazilPage.status, 200);
+assert.match(await brazilPage.text(), /Estado Novo marked a suspension/);
+const brazilResponse = await f('/brazil-history.json');
+assert.equal(brazilResponse.status, 200);
+const brazil = await brazilResponse.json();
+assert.equal(brazil.events.length,22);
+const brazilEvents = Object.fromEntries(brazil.events.map(e=>[e.date,e]));
+assert.equal(brazilEvents['1937-11-10'].kind,'no_vote');
+assert.equal(brazilEvents['1964-04-01'].end,'1985-03-15');
+assert.equal(brazilEvents['1982-11-15'].kind,'legislative');
+assert.equal(brazilEvents['1985-01-15'].kind,'college');
+assert.equal(brazilEvents['1985-03-15'].kind,'milestone');
+assert.deepEqual(brazilEvents['1989-12-17'].figures,[['Fernando Collor','35,089,998 runoff votes']]);

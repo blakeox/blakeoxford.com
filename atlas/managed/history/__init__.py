@@ -227,3 +227,33 @@ def build_chile_history(target, page_shell):
         '/chile-history', body, '<link rel="stylesheet" href="/history-v1.css">'), encoding='utf-8')
     (target / 'chile-history.json').write_text(
         json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
+
+
+def build_brazil_history(target, page_shell):
+    data = json.loads((HERE / 'brazil.json').read_text(encoding='utf-8'))
+    validate(data, 'Brazil')
+    by_date = {event['date']: event for event in data['events']}
+    assert by_date['1937-11-10']['kind'] == 'no_vote'
+    assert by_date['1964-04-01']['end'] == '1985-03-15'
+    assert by_date['1985-01-15']['kind'] == 'college'
+    assert by_date['1989-12-17']['kind'] == 'runoff'
+    nav, sections = render_eras(data, [
+        ('empire-and-republic', 'Cortes, empire and republic', '1821–1930', '1821', '1930-10-24'),
+        ('vargas-and-democracy', 'Franchise, Estado Novo and return to voting', '1930–1963', '1930-10-24', '1964-04-01'),
+        ('military-and-transition', 'Military rule and the return to direct voting', '1964–1993', '1964-04-01', '1994'),
+    ])
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/timelines">All timelines</a>
+<a href="/timelines/bra">Brazil timeline</a><span aria-current="page">Extended history</span></nav>
+<header><p class="eyebrow">Brazil · Electoral history</p><h1>From the Portuguese Cortes to direct presidential voting</h1>
+<p class="sub">Follow major changes in who could vote, what offices were on the ballot, and how Brazil returned to direct presidential elections.</p></header>
+<nav class="hist-nav" aria-label="Historical eras">{nav}</nav>
+<section class="hist-method panel"><h2>Read the timeline</h2>
+<p>The Estado Novo marked a suspension of political elections. During military rule after 1964, direct presidential voting stopped, while other ballots continued under restrictions. The 1985 indirect selection, the civilian handover, and the 1989 popular vote are separate events.</p>
+<p>This chronology is selective. <a href="/timelines/bra">Open Brazil’s archive timeline</a> · <a href="/brazil-history.json">Download historical data</a></p></section>
+{sections}'''
+    (target / 'brazil-history.html').write_text(page_shell(
+        'Brazil election history · Election Atlas',
+        'Brazil’s electoral history from the 1821 Cortes to the 1993 plebiscite.',
+        '/brazil-history', body, '<link rel="stylesheet" href="/history-v1.css">'), encoding='utf-8')
+    (target / 'brazil-history.json').write_text(
+        json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
