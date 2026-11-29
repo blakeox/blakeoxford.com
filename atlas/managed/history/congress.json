@@ -1,0 +1,32 @@
+{
+  "ARG": {"source":"Cámara Nacional Electoral / Dirección Nacional Electoral","contests":[
+    {"date":"2025-10-26","lower":127,"upper":24,"upper_scope":"Eight electoral districts renewed one third of the Senate.","url":"https://www.electoral.gob.ar/nuevo/paginas/btn/actas2025.php","rules_url":"https://www.electoral.gob.ar/nuevo/paginas/pdf/2025%20-%20Cargos%20que%20se%20eligen.pdf"},
+    {"date":"2023-10-22","lower":130,"upper":24,"upper_scope":"Eight electoral districts elected senators. Neither congressional chamber was on the presidential runoff ballot.","url":"https://www.electoral.gob.ar/nuevo/paginas/btn/elecc2023.php","rules_url":"https://www.electoral.gob.ar/nuevo/paginas/pdf/Manual_Autoridad_de_Mesa_2023.pdf"},
+    {"date":"2021-11-14","lower":127,"upper":24,"upper_scope":"Eight electoral districts elected senators.","url":"https://www.argentina.gob.ar/dine/resultados-electorales/elecciones-2021","rules_url":"https://www.electoral.gob.ar/nuevo/paginas/pdf/AE%20059-21.pdf"}
+  ]},
+  "BRA": {"source":"Tribunal Superior Eleitoral","contests":[
+    {"date":"2026-10-04","lower":513,"upper":54,"upper_scope":"Two seats per state and the Federal District, renewing 54 of 81 seats. The presidential runoff did not renew Congress.","url":"https://www.tse.jus.br/eleicoes/eleicoes-2026-content/divulgacao-dos-resultados-das-eleicoes-2026","rules_url":"https://www.tse.jus.br/comunicacao/noticias/2026/Setembro/faltam-21-dias-conheca-os-cargos-em-disputa-nas-eleicoes-2026"},
+    {"date":"2022-10-02","lower":513,"upper":27,"upper_scope":"One seat per state and the Federal District, renewing 27 of 81 seats.","url":"https://www.tse.jus.br/comunicacao/noticias/2022/Outubro/100-das-secoes-totalizadas-confira-como-ficou-o-quadro-eleitoral-apos-o-1o-turno"},
+    {"date":"2018-10-07","lower":null,"upper":null,"url":"https://www.tse.jus.br/eleicoes/historia/cronologia-das-eleicoes"},
+    {"date":"2014-10-05","lower":null,"upper":null,"url":"https://www.tse.jus.br/eleicoes/historia/cronologia-das-eleicoes"}
+  ]},
+  "CHL": {"source":"Servicio Electoral de Chile","contests":[
+    {"date":"2025-11-16","lower":155,"upper":23,"upper_scope":"Senate renewal was limited to seven regions.","url":"https://www.servel.cl/resultados-preliminares-eleccion-presidencial-y-parlamentarias-2025/","result_status":"The linked Servel returns are preliminary.","rules_url":"https://www.servel.cl/metodo-dhondt/"},
+    {"date":"2021-11-21","lower":null,"upper":null,"url":"https://www.servel.cl/biblioteca-de-documentos/procesos-electorales/presidenciales-parlamentarias-y-consejeros-regionales-2021/"},
+    {"date":"2017-11-19","lower":null,"upper":null,"url":"https://www.servel.cl/biblioteca-de-documentos/procesos-electorales/presidenciales-parlamentarias-y-consejeros-regionales-2017/"}
+  ]},
+  "MEX": {"source":"Instituto Nacional Electoral","contests":[
+    {"date":"2024-06-02","lower":500,"upper":128,"url":"https://www.ine.mx/voto-y-elecciones/resultados-electorales/","rules_url":"https://centralelectoral.ine.mx/wp-content/uploads/2024/08/Anteproyecto-de-acuerdo-para-asignacion-de-Senadurias-de-Representacion-Proporcional.pdf"},
+    {"date":"2021-06-06","lower":500,"url":"https://computos2021.ine.mx/bienvenida","rules_url":"https://www.ine.mx/voto-y-elecciones/elecciones-2021/eleccion-federal-2021/"}
+  ]},
+  "URY": {"source":"Corte Electoral","contests":[
+    {"date":"2024-10-27","lower":null,"upper":null,"url":"https://www.gub.uy/corte-electoral/datos-y-estadisticas/estadisticas/resultados-elecciones-nacionales-del-2024"},
+    {"date":"2019-10-27","lower":null,"upper":null,"url":"https://www.gub.uy/corte-electoral/tematica/elecciones-nacionales-2019"}
+  ]},
+  "BOL": {"source":"Órgano Electoral Plurinacional","contests":[{"date":"2025-08-17","lower":130,"upper":36,"url":"https://web.oep.org.bo/elecciones-generales-2025/asambleistas-elegidos/","rules_url":"https://web.oep.org.bo/wp-content/uploads/2025/10/11-10-2025-SEPARATA-2DA-VUELTA-FINAL-1.pdf"}]},
+  "COL": {"source":"Registraduría Nacional del Estado Civil","contests":[{"date":"2026-03-08","lower":null,"upper":null,"url":"https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/index.html","upper_scope":"The election portal distinguishes information-only preliminary counts (preconteo) from official scrutiny (escrutinios)."}]},
+  "DOM": {"source":"Junta Central Electoral","contests":[{"date":"2024-05-19","lower":null,"upper":null,"url":"https://elecciones2024.jce.gob.do/resultados-presidenciales-y-congresuales"}]},
+  "ECU": {"source":"Consejo Nacional Electoral","contests":[{"date":"2025-02-09","lower":151,"unicameral":true,"url":"https://www.cne.gob.ec/cne-proclama-resultados-definitivos-y-adjudica-escanos-de-asambleistas-nacionales-y-parlamentarios-andinos/","rules_url":"https://www.cne.gob.ec/censo-poblacional-incremento-a-151-el-numero-de-asambleistas-a-elegirse-en-el-2025/"}]},
+  "PER": {"source":"Jurado Nacional de Elecciones","contests":[{"date":"2026-04-12","lower":130,"upper":60,"upper_scope":"The Senate returned in 2026 as Peru restored a bicameral Congress. This election is distinct from the presidential runoff.","url":"https://portal.jne.gob.pe/portal/Pagina/Ver/979/page/Elecciones-Generales-2026/","rules_url":"https://infogob.jne.gob.pe/General/ObtenerArchivo?fileURL=5vERTxnRCqcnMuGgxRTDp2rV96k9nwg9psOFQKvP17g%3DEx&isDownLoad=False&tk=X1LyfiSPCUU%3DLi"}]},
+  "PRY": {"source":"Tribunal Superior de Justicia Electoral","contests":[{"date":"2023-04-30","lower":null,"upper":null,"url":"https://tsje.gov.py/noticias/leer/10577/actualizacion-y-depuracion.html"}]}
+}
