@@ -79,7 +79,16 @@ assert.ok((await rpc('tools/call',{name:'argentina_election_comparison',argument
 
 assert.ok((await rpc('tools/call',{name:'country_context',arguments:{countries:['ARG'],extra:'x'}})).result.isError);
 assert.ok((await rpc('tools/call',{name:'argentina_2023_local',arguments:{province:'../../private'}})).result.isError);
-for(const u of ['/','/regional','/argentina','/local','/context','/south-america','/connect','/elections','/countries','/countries/arg','/countries/cub','/compare','/argentina-history']){
+for(const u of ['/','/regional','/argentina','/local','/context','/south-america','/connect','/elections','/countries','/countries/arg','/countries/cub','/compare','/argentina-history','/countries/chl','/chile-history']){
  const r=await f(u);assert.equal(r.status,200,u);const html=await r.text();assert.match(html,/href="\/connect"/);if(u==='/'){assert.match(html,/The political geography of Latin America/);assert.match(html,/href="\/regional"/);} if(u==='/countries'){assert.match(html,/href="\/countries\/arg"/);assert.match(html,/href="\/countries\/cub"/);} if(u==='/elections'){assert.match(html,/<h1>Recent elections<\/h1>/);} if(u==='/connect'){assert.match(html,/Streamable HTTP/);assert.match(html,/https:\/\/atlas\.blakeoxford\.com\/mcp/);}
 }
-console.log('MCP transport, all 9 tools, input safety, and 13 Atlas paths passed',live?'(live)':http?'(local Cloudflare runtime)':'(legacy R2 fixture)');
+const chile = await f('/chile-history.json');
+assert.equal(chile.status, 200);
+const history = await chile.json();
+assert.equal(history.plebiscite_1988.regions.length, 13);
+assert.equal(history.presidential_1925.provinces.length, 22);
+assert.equal(history.presidential_1925.national.figueroa, 185987);
+assert.equal(history.presidential_1989.national.valid, 6979859);
+assert.equal(history.plebiscite_1988.national.no, 3967579);
+assert.equal(history.events.find(e => e.date === '1973-09-11').end, '1990-03-11');
+console.log('MCP transport, all 9 tools, input safety, and 16 Atlas paths passed',live?'(live)':http?'(local Cloudflare runtime)':'(legacy R2 fixture)');
