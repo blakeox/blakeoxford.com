@@ -265,6 +265,7 @@ def profile(code,country,context,shapes):
     region,region_label=REGION[country['region']]
     note=f'<p class="ct-alert">{esc(country["note"])}'+(f' <a href="{esc(valid_url(country.get("url")))}">Coverage source</a>' if valid_url(country.get('url')) else '')+'</p>' if country.get('note') else ''
     argentina='<a href="/argentina">Argentina 2023 detailed atlas</a><a href="/compare">Compare 2019 vs. 2023</a><a href="/argentina-history">Election history since 1826</a>' if code=='ARG' else ''
+    chile='<a href="/chile-history">Election history since 1810</a>' if code=='CHL' else ''
     csv_url=f'<a download href="/countries/{code.lower()}-presidential.csv">Download presidential CSV</a>' if country['pres'] else ''
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
     scopes=[('presidential','Presidential results',country['pres']),
@@ -281,7 +282,7 @@ def profile(code,country,context,shapes):
     return f'''<div class="ct-page"><nav aria-label="Breadcrumb" class="ct-breadcrumb"><a href="/countries">All countries</a><span aria-hidden="true">›</span><a href="/countries#{region}">{esc(region_label)}</a><span aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span></nav>
 <header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns available in the archive over time.</p>
 <nav class="ct-result-hub" aria-label="On this page"><h2>Explore {esc(name)}’s results</h2><ul>{scope_cards}</ul></nav>
-<div class="ct-actions"><a href="{href_map(code)}">Show {esc(name)} on map</a>{argentina}{csv_url}</div>{note}
+<div class="ct-actions"><a href="{href_map(code)}">Show {esc(name)} on map</a>{argentina}{chile}{csv_url}</div>{note}
 <p class="ct-note">Coverage dates indicate the records in this Atlas, not all elections held. Older results may have different denominators or geographic coverage. <a href="/regional#atlas-methodology">Read the methodology</a>.</p></header>
 {presidential(country,code)}{bloc_section(country['blocs'])}{district_section(code,country,shapes)}{country_context(context)}</div>'''
 

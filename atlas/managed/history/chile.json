@@ -1,0 +1,138 @@
+{
+  "country": "Chile",
+  "iso3": "CHL",
+  "sources": {
+    "early": [
+      "Congress Library: 1810–1811",
+      "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1810-1811"
+    ],
+    "decree": [
+      "Decree recording the 1826 congressional selection",
+      "https://www.bcn.cl/leychile/navegar?idNorma=1064058"
+    ],
+    "pri": [
+      "Congress Library: Early Republic",
+      "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1823-1833"
+    ],
+    "law1874": [
+      "Electoral law of 1874",
+      "https://www.bcn.cl/leychile/navegar?i=1023193"
+    ],
+    "law1888": [
+      "Congress Library: electoral reform of 1888",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F62783&periodo=1833-1891"
+    ],
+    "modern": [
+      "Congress Library: 1925–1973",
+      "https://www.bcn.cl/historiapolitica/hitos_periodo/detalle_periodo.html?per=1925-1973"
+    ],
+    "termas": [
+      "Congress Library: appointment of the Termal Congress",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F62977&periodo=1925-1973"
+    ],
+    "municipal": [
+      "Congress Library: history of Law 5,357",
+      "https://www.bcn.cl/historiapolitica/mujeres_en_el_congreso/historias_de_leyes?id=Historia_L5357&per=1949-1973"
+    ],
+    "franchise": [
+      "Congress Library: voting rules 1925–1973",
+      "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1925-1973"
+    ],
+    "servel": [
+      "Servel historical returns, 1925–1973",
+      "https://www.servel.cl/resultados-electorales-1925-1973/"
+    ],
+    "allende": [
+      "Congress Library: September 1970 presidential election",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63763&periodo=1925-1973"
+    ],
+    "plenary": [
+      "Official minutes: plenary election of 24 October 1970",
+      "https://obtienearchivo.bcn.cl/obtienearchivo?id=recursoslegales%2F10221.3%2F43843%2F1%2FCP19701024_CP.pdf"
+    ],
+    "last": [
+      "Congress Library: 1973 congressional election",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63135"
+    ],
+    "regime": [
+      "Congress Library: 1973–1990",
+      "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1973-1990"
+    ],
+    "1978": [
+      "Congress Library: January 1978 consultation",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63185&periodo=1973-1990"
+    ],
+    "1980": [
+      "Congress Library: September 1980 plebiscite",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63186&periodo=1973-1990"
+    ],
+    "1988": [
+      "Tricel: definitive judgment and regional returns",
+      "https://tribunalcalificador.cl/wp-content/uploads/2020/11/SENTENCIA-PLEBISCITO-1988.pdf"
+    ],
+    "1989": [
+      "Congress Library: 1989 presidential election",
+      "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63764"
+    ]
+  },
+  "events": [
+    {"date": "1810-12-15","kind": "milestone","title": "Early electoral regulation","notes": "This early rule preceded the First National Congress; it was not a presidential ballot.","source": ["early"]},
+    {"date": "1811-05-06","kind": "legislative","title": "First parliamentary election","notes": "The Congress Library dates the first parliamentary election here. The date does not imply simultaneous voting across all localities or universal suffrage.","source": ["early"]},
+    {"date": "1826-07-08","kind": "congress","title": "Congress selects Manuel Blanco Encalada","notes": "The decree records a selection by Congress, not a direct presidential vote.","source": ["decree"]},
+    {"date": "1831-06-02","kind": "college","title": "Congress proclaims José Joaquín Prieto","notes": "The recorded congressional count was of electors’ votes, not individual popular ballots.","source": ["pri"]},
+    {"date": "1874-11-12","kind": "milestone","title": "Electoral reform changes registration and oversight","notes": "The law changed how registers and election boards were constituted; literacy and other requirements still limited participation.","source": ["law1874"]},
+    {"date": "1888-08-09","kind": "milestone","title": "Property and income qualifications removed","notes": "Ending the property and income requirement did not establish universal suffrage.","source": ["law1888"]},
+    {"date": "1925-10-24","kind": "direct","title": "First direct presidential election","notes": "Emiliano Figueroa won the first direct presidential contest under the 1925 Constitution. Eligibility was narrower than today.","source": ["modern","servel"]},
+    {"date": "1930-03-02","kind": "no_vote","title": "Congressional seats filled without a popular contest","notes": "Under Carlos Ibáñez del Campo, negotiated candidate lists replaced the regular parliamentary contest. This does not mark every type of voting as suspended until 1932.","source": ["termas"]},
+    {"date": "1932-10-30","kind": "direct","title": "Presidential and congressional contests resume","notes": "A presidential and parliamentary vote took place following the dissolution of the Termal Congress.","source": ["modern","termas","servel"]},
+    {"date": "1934-01-18","kind": "milestone","title": "Women gain municipal voting rights","notes": "Law 5,357 provided municipal but not national suffrage.","source": ["municipal"]},
+    {"date": "1935-04-07","kind": "municipal","title": "Women first vote in municipal elections","notes": "This did not yet include presidential or congressional contests.","source": ["municipal"]},
+    {"date": "1949-01-08","kind": "milestone","title": "Women gain national voting rights","notes": "Law 9,292 extended national suffrage; the first presidential vote including women followed in 1952.","source": ["franchise"]},
+    {"date": "1952","kind": "direct","title": "Women vote in a presidential election for the first time","notes": "Carlos Ibáñez del Campo returned to the presidency. This milestone concerns participation in the presidential vote, not the earlier grant of municipal suffrage.","source": ["franchise","modern","servel"]},
+    {"date": "1970-01-23","kind": "milestone","title": "Voting age lowered to 18; literacy barrier removed","notes": "The reform extended eligibility to citizens who could not read or write.","source": ["franchise"]},
+    {"date": "1970-09-04","kind": "direct","title": "Salvador Allende leads the popular vote","notes": "No candidate won an absolute majority. Under the 1925 Constitution, Congress selected between the two leading candidates.","source": ["allende","plenary","servel"]},
+    {"date": "1970-10-24","kind": "congress","title": "Congress elects and proclaims Allende","notes": "This was a constitutional decision by Congress following September’s vote, not a second popular round.","source": ["plenary"]},
+    {"date": "1973-03-04","kind": "legislative","title": "Last congressional election before the coup","notes": "This was a regular parliamentary contest, not a presidential vote.","source": ["last","servel"]},
+    {"date": "1973-09-11","kind": "military","title": "Military rule interrupts regular national elections","notes": "The coup began military rule. The transition vote and competitive elections came before the handover, so the regime dates and ballot dates overlap.","source": ["regime"],"end": "1990-03-11"},
+    {"date": "1973-11-19","kind": "milestone","title": "Existing electoral registers invalidated","notes": "Decree Law 130 made the pre-coup voter registers lapse.","source": ["regime"]},
+    {"date": "1978-01-04","kind": "restricted_consultation","title": "Regime holds a national consultation","notes": "Political parties were banned. This consultation should not be read as a return to competitive elections.","source": ["1978"]},
+    {"date": "1980-09-11","kind": "restricted_plebiscite","title": "Disputed constitutional plebiscite","notes": "The vote took place without the regular electoral registers and without the electoral tribunal operating.","source": ["1980"]},
+    {"date": "1987-02-25","kind": "milestone","title": "Electoral registration reopens","notes": "Registry reopening preceded the 1988 plebiscite.","source": ["regime"]},
+    {"date": "1988-10-05","kind": "plebiscite","title": "No wins the plebiscite on continued rule by Pinochet","notes": "The electoral tribunal adjudicated the vote. Of valid option votes, 55.99% were No; using all ballots the share is 54.71%.","source": ["1988","regime"]},
+    {"date": "1989-07-30","kind": "plebiscite","title": "Constitutional reform referendum","notes": "This was a vote on constitutional reforms, separate from December’s presidential election.","source": ["regime"]},
+    {"date": "1989-12-14","kind": "direct","title": "Competitive presidential and congressional elections return","notes": "Patricio Aylwin won the presidential election before the formal handover.","source": ["1989","regime"]},
+    {"date": "1990-03-11","kind": "milestone","title": "Elected government takes office","notes": "Aylwin took office, ending military rule.","source": ["1989","regime"]}
+  ],
+  "plebiscite_1988": {
+    "date": "1988-10-05",
+    "source": "1988",
+    "national": {
+      "yes": 3119110,
+      "no": 3967579,
+      "invalid": 94594,
+      "blank": 70660,
+      "registered": 7429404,
+      "ballots": 7251943,
+      "valid": 7086689,
+      "no_share_of_valid": 55.98635696,
+      "no_share_of_ballots": 54.71056515
+    },
+    "geography": "13 electoral regions as reported in 1988; no modern boundary crosswalk",
+    "registered_viii": "Computed from the printed national registration less the 12 legible regional counts.",
+    "regions": [
+      {"code": "I","label": "Tarapacá","yes": 75849,"no": 93800,"invalid": 3188,"blank": 2176,"registered": 181745,"ballots": 175013,"valid": 169649,"no_share_of_valid": 55.29062948,"no_share_of_ballots": 53.59601858},
+      {"code": "II","label": "Antofagasta","yes": 84259,"no": 130052,"invalid": 4159,"blank": 2592,"registered": 228808,"ballots": 221062,"valid": 214311,"no_share_of_valid": 60.68377265,"no_share_of_ballots": 58.83055432},
+      {"code": "III","label": "Atacama","yes": 49400,"no": 63293,"invalid": 1704,"blank": 1833,"registered": 119938,"ballots": 116230,"valid": 112693,"no_share_of_valid": 56.16409182,"no_share_of_ballots": 54.45495999},
+      {"code": "IV","label": "Coquimbo","yes": 114250,"no": 133997,"invalid": 4148,"blank": 3876,"registered": 262914,"ballots": 256271,"valid": 248247,"no_share_of_valid": 53.97728875,"no_share_of_ballots": 52.28722719},
+      {"code": "V","label": "Valparaíso","yes": 324058,"no": 434997,"invalid": 11261,"blank": 7505,"registered": 799964,"ballots": 777821,"valid": 759055,"no_share_of_valid": 57.30770498,"no_share_of_ballots": 55.92507788},
+      {"code": "VI","label": "O’Higgins","yes": 164430,"no": 208574,"invalid": 4684,"blank": 3876,"registered": 387337,"ballots": 381564,"valid": 373004,"no_share_of_valid": 55.91736282,"no_share_of_ballots": 54.66291369},
+      {"code": "VII","label": "Maule","yes": 220742,"no": 231348,"invalid": 5327,"blank": 4351,"registered": 470020,"ballots": 461768,"valid": 452090,"no_share_of_valid": 51.17299653,"no_share_of_ballots": 50.10048336},
+      {"code": "VIII","label": "Biobío","yes": 409513,"no": 506513,"invalid": 11937,"blank": 10219,"registered": 958635,"ballots": 938182,"valid": 916026,"no_share_of_valid": 55.29460954,"no_share_of_ballots": 53.9887783},
+      {"code": "IX","label": "La Araucanía","yes": 220090,"no": 187071,"invalid": 5630,"blank": 4645,"registered": 431565,"ballots": 417436,"valid": 407161,"no_share_of_valid": 45.94521577,"no_share_of_ballots": 44.81429489},
+      {"code": "X","label": "Los Lagos","yes": 242457,"no": 240984,"invalid": 6486,"blank": 4704,"registered": 509991,"ballots": 494631,"valid": 483441,"no_share_of_valid": 49.84765463,"no_share_of_ballots": 48.71995488},
+      {"code": "XI","label": "Aysén","yes": 19238,"no": 19245,"invalid": 436,"blank": 406,"registered": 41435,"ballots": 39325,"valid": 38483,"no_share_of_valid": 50.00909493,"no_share_of_ballots": 48.93833439},
+      {"code": "XII","label": "Magallanes y La Antártica","yes": 35549,"no": 48372,"invalid": 934,"blank": 813,"registered": 89941,"ballots": 85668,"valid": 83921,"no_share_of_valid": 57.63992326,"no_share_of_ballots": 56.46449083},
+      {"code": "XIII","label": "Metropolitana","yes": 1159275,"no": 1669333,"invalid": 34700,"blank": 23664,"registered": 2947111,"ballots": 2886972,"valid": 2828608,"no_share_of_valid": 59.0160602,"no_share_of_ballots": 57.82297161}
+    ]
+  }
+}

@@ -4,3 +4,9 @@ The chronology is manually curated from linked primary records and openly availa
 Dates can be exact ISO dates or years, never invented months or days. Interruption ranges overlap transition ballots by design: a vote does not mean the old regime ended that day. The Guide does not index every parliamentary or provincial election. Keep verified election figures in the stage and denominator named by their source, not as a single vote-share series. For 1983 and 1989, national DINE workbooks are in the sources (1983 uses the embedded spreadsheet). 2019 national certified figures are the GENERAL tab, separate from provisional district totals used in Compare. The 1916–1928 and 1958–1973 figures come from the works cited on the relevant cards; publishing the leading ticket does not claim complete party results.
 
 Run `python managed/prepare.py` to build the history page and its JSON. Run `CHROMIUM_BIN=<chromium> python managed/test-history-browser.py <base-url>` against Cloudflare dev for the no-JavaScript route, source links, and responsive layout.
+
+## Chile: selected electoral chronology and the 1988 plebiscite
+
+Chile’s track covers selected events from the 1810 electoral rule to the March 1990 handover. Early congressional or electoral-college selection, direct voting, military rule, restricted consultations and transition plebiscites are shown as distinct events. The December 1989 elections precede the March handover.
+
+The 1988 results use the Tribunal Calificador de Elecciones definitive ruling. The national total and all 13 regional rows reconcile, including blank and invalid ballots. The Biobío registration count is the published national count less the 12 legible regional counts. Use historical reporting regions, not present-day regional polygons. The HTML table shows the two options and their margin; full denominators and counts are in the JSON download.

@@ -17,3 +17,9 @@
 .hist-figures dt { color: var(--runtime-muted-foreground); font-size: .88rem; overflow-wrap: anywhere; }
 .hist-figures dd { margin: 0; font-weight: 650; font-variant-numeric: tabular-nums; }
 @media (min-width: 48rem) { .hist-event { grid-template-columns: 11rem minmax(0, 1fr); gap: 1rem; } }
+.hist-breakdown { scroll-margin-top: 1rem; margin-block: 2rem; }
+.hist-table-scroll { overflow-x: auto; margin-block-start: 1rem; }
+.hist-table-scroll table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.hist-table-scroll caption { font-weight: 650; text-align: start; margin-block-end: .5rem; }
+.hist-table-scroll th, .hist-table-scroll td { border-block-end: 1px solid var(--runtime-border); padding: .45rem .55rem; text-align: start; }
+.hist-table-scroll td { white-space: nowrap; }
