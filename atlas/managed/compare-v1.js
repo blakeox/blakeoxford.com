@@ -1,5 +1,4 @@
 'use strict';
-
 async function enableComparison() {
   const controls = document.querySelector('.cmp-controls');
   const metric = document.querySelector('#cmp-metric');
@@ -21,10 +20,17 @@ async function enableComparison() {
   const data = await res.json();
   const byId = new Map(data.districts.map((row) => [row.id, row]));
   const signed = (value) => Math.abs(value) < 0.005 ? '0.00 pp' : `${value > 0 ? '+' : ''}${value.toFixed(2)} pp`;
-  const band = (v) => v < -5 ? 'down2' : v < -1 ? 'down1' : v <= 1 ? 'flat' : v <= 5 ? 'up1' : 'up2';
-
+  const map = heading.closest('.cmp-map');
+  const key = [...map.querySelectorAll('.cmp-key li')];
+  const turnoutLegend = key.map((li) => li.textContent);
+  const shareLegend = ['Below −25', '−25 to below −20', '−20 to below −15', '−15 to below −10', '−10 and above'];
+  const band = (v, m) => m === 'juntos' ?
+    (v < -25 ? 'down2' : v < -20 ? 'down1' : v < -15 ? 'flat' : v < -10 ? 'up1' : 'up2') :
+    (v < -5 ? 'down2' : v < -1 ? 'down1' : v <= 1 ? 'flat' : v <= 5 ? 'up1' : 'up2');
   function draw() {
     const m = metric.value;
+    map.dataset.measure = m;
+    key.forEach((li, i) => { li.textContent = (m === 'juntos' ? shareLegend : turnoutLegend)[i]; });
     caption.textContent = data.metrics[m];
     heading.textContent = m === 'turnout' ? 'Turnout change' : 'Juntos por el Cambio vote-share change';
     for (const a of anchors) {
@@ -35,7 +41,7 @@ async function enableComparison() {
       if (selected) a.setAttribute('aria-current', 'true');
       else a.removeAttribute('aria-current');
       if (path) {
-        path.setAttribute('class', band(v.changePp));
+        path.setAttribute('class', band(v.changePp, m));
         a.setAttribute('aria-label', `${row.name}: ${signed(v.changePp)}`);
         a.querySelector('title').textContent = `${row.name}: ${signed(v.changePp)}`;
       } else {
@@ -59,7 +65,6 @@ async function enableComparison() {
     jump.href = district.value ? `#district-${district.value}` : '#cmp-details';
     for (const panel of panels) panel.hidden = panel.id !== `district-${district.value}`;
   }
-
   function readUrl() {
     const url = new URL(location.href);
     const m = url.searchParams.get('metric');
@@ -70,7 +75,6 @@ async function enableComparison() {
     order = requestedOrder === 'asc' || requestedOrder === 'desc' ? requestedOrder : '';
     draw();
   }
-
   function writeUrl() {
     const params = new URLSearchParams();
     if (metric.value !== 'turnout') params.set('metric', metric.value);
@@ -79,7 +83,6 @@ async function enableComparison() {
     history.replaceState(null, '', location.pathname + (params.size ? `?${params}` : ''));
     draw();
   }
-
   sort.addEventListener('click', () => {
     order = order === 'desc' ? 'asc' : 'desc';
     writeUrl();
@@ -115,5 +118,4 @@ async function enableComparison() {
   sortHeading.querySelector('span').hidden = true;
   sort.hidden = false;
 }
-
 enableComparison().catch(() => { /* The static turnout map and all district results remain available. */ });

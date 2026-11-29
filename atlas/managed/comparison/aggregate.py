@@ -56,6 +56,6 @@ if __name__ == '__main__':
         result = aggregate(path, year)
         print(f'  "{year}": {{"sha256":"{result["sha256"]}", "districts": {{')
         entries = [f'    "{key}":{compact(row)}' for key, row in result['districts'].items()]
-        print(',\n'.join(', '.join(entries[n:n + 3]) for n in range(0, len(entries), 3)))
+        print(',\n'.join(', '.join(entries[n:n + 6]) for n in range(0, len(entries), 6)))
         print('  }}' + (',' if i == 0 else ''))
     print('}')

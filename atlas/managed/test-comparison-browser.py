@@ -16,6 +16,7 @@ with sync_playwright() as p:
         expect(page.locator('.cmp-map svg path')).to_have_count(24)
         page.get_by_label('Map measure').select_option('juntos')
         expect(page.locator('#cmp-caption')).to_have_text('Juntos por el Cambio vote share')
+        assert len(set(page.locator('.cmp-map path').evaluate_all('(el) => el.map(e => e.getAttribute("class"))'))) >= 4
         page.get_by_role('button',name='Sort by largest increase').click()
         expect(page.locator('#cmp-sort-heading')).to_have_attribute('aria-sort','descending')
         rows = page.locator('.cmp-table tbody tr')

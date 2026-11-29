@@ -35,5 +35,9 @@
 #cmp-sort { font: inherit; padding: .35rem .2rem; cursor: pointer; }
 .cmp-field { grid-template-columns: minmax(0, 1fr); flex: 1 1 15rem; }
 .cmp-field select { width: 100%; }
-.cmp-layout > *, .cmp-scroll { min-width: 0; }
 @media (max-width: 53.99rem) { .cmp-layout { grid-template-columns: minmax(0, 1fr); } }
+.cmp-map[data-measure=juntos] .down2 { --cmp-fill: #8c421d; }
+.cmp-map[data-measure=juntos] .down1 { --cmp-fill: #b66431; color: #161617; }
+.cmp-map[data-measure=juntos] .flat { --cmp-fill: #dc9c64; }
+.cmp-map[data-measure=juntos] .up1 { --cmp-fill: #f1c994; }
+.cmp-map[data-measure=juntos] .up2 { --cmp-fill: #fae7c9; color: #171b20; }
