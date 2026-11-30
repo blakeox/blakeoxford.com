@@ -30,3 +30,9 @@
 .hist-coverage-key { display: grid; gap: .3rem; padding-inline-start: 1.35rem; }
 #seat-results > article + article { margin-block-start: .9rem; }
 #seat-results td:last-child { text-align: end; }
+
+.hist-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; padding: .85rem 1rem; }
+.hist-filter label { font-weight: 650; }
+.hist-filter select { min-height: 44px; max-width: 100%; min-width: 0; padding: .35rem .6rem; font: inherit; color: var(--runtime-foreground); background: var(--runtime-surface); border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); }
+.hist-filter [role="status"] { margin: 0; color: var(--runtime-muted-foreground); font-size: .875rem; }
+[data-timeline-records] [hidden] { display: none; }

@@ -80,7 +80,12 @@ for (const row of ledger.iberian_peers) {
   assert.equal(peerComparison.included_in_latin_america_totals, false);
 }
 
+assert.match(await html('/timeline-filter-v1.js'), /data-timeline-records/);
 for (const row of ledger.latin_america) {
+  const [timelinePage, timelineData] = await Promise.all([html(row.timeline), data(row.timeline + '.json')]);
+  assert.match(timelinePage, /data-timeline-filter hidden/);
+  assert.ok(timelinePage.includes(`All records (${timelineData.events.length})`));
+  assert.equal([...timelinePage.matchAll(/data-group="/g)].length, timelineData.events.length);
   assert.ok(row.compare);
   const page = await html(row.compare);
   assert.match(page, /<h1>.*[Cc]ompar/);
