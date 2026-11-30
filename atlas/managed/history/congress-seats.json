@@ -504,6 +504,339 @@
       ]
     }
   ],
+  "CRI": [
+    {
+      "date": "2026-02-01",
+      "chamber": "lower",
+      "chamber_name": "Legislative Assembly",
+      "seats_at_stake": 57,
+      "chamber_size": 57,
+      "result_status": "official_allocation",
+      "source": "Tribunal Supremo de Elecciones, official seat distribution",
+      "source_url": "https://www.tse.go.cr/comunicado1173.html",
+      "note": "The final election declaration covers all seven provinces and all 57 seats.",
+      "party_seats": [
+        {
+          "party": "Pueblo Soberano",
+          "seats_won": 31
+        },
+        {
+          "party": "Liberación Nacional",
+          "seats_won": 17
+        },
+        {
+          "party": "Frente Amplio",
+          "seats_won": 7
+        },
+        {
+          "party": "Unidad Social Cristiana",
+          "seats_won": 1
+        },
+        {
+          "party": "Coalición Agenda Ciudadana",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://www.tse.go.cr/juris/relevantes/2363-E11-2026.html"
+    },
+    {
+      "date": "2022-02-06",
+      "chamber": "lower",
+      "chamber_name": "Legislative Assembly",
+      "seats_at_stake": 57,
+      "chamber_size": 57,
+      "result_status": "official_allocation",
+      "source": "Tribunal Supremo de Elecciones, declaration 1555-E11-2022",
+      "source_url": "https://www.tse.go.cr/juris/relevantes/1555-E11-2022.html",
+      "note": "Party totals sum all seven provincial allocations. The separate April presidential runoff did not elect deputies.",
+      "party_seats": [
+        {
+          "party": "Liberación Nacional",
+          "seats_won": 19
+        },
+        {
+          "party": "Progreso Social Democrático",
+          "seats_won": 10
+        },
+        {
+          "party": "Unidad Social Cristiana",
+          "seats_won": 9
+        },
+        {
+          "party": "Nueva República",
+          "seats_won": 7
+        },
+        {
+          "party": "Liberal Progresista",
+          "seats_won": 6
+        },
+        {
+          "party": "Frente Amplio",
+          "seats_won": 6
+        }
+      ],
+      "definitive_returns_url": "https://www.tse.go.cr/pdf/informes_gestion/inf-final_Sra_Luz_Retana_Chinchilla.pdf"
+    }
+  ],
+  "GTM": [
+    {
+      "date": "2023-06-25",
+      "chamber": "lower",
+      "chamber_name": "Congress of the Republic",
+      "seats_at_stake": 160,
+      "chamber_size": 160,
+      "result_status": "official_allocation",
+      "source": "Tribunal Supremo Electoral, publication of final congressional adjudications",
+      "source_url": "https://tse.org.gt/index.php/comunicacion/noticias/tse-oficializa-resultados-de-diputaciones-al-congreso-y-parlacen",
+      "note": "These election allocations combine 32 national-list and 128 district seats. Valor and Valor–Unionista are separately counted election labels. The separately elected PARLACEN delegates are excluded.",
+      "party_seats": [
+        {
+          "party": "Vamos por una Guatemala Diferente",
+          "seats_won": 39
+        },
+        {
+          "party": "Unidad Nacional de la Esperanza",
+          "seats_won": 28
+        },
+        {
+          "party": "Movimiento Semilla",
+          "seats_won": 23
+        },
+        {
+          "party": "Cabal",
+          "seats_won": 18
+        },
+        {
+          "party": "Visión con Valores",
+          "seats_won": 11
+        },
+        {
+          "party": "Valor",
+          "seats_won": 7
+        },
+        {
+          "party": "Todos",
+          "seats_won": 6
+        },
+        {
+          "party": "Coalición Valor–Unionista",
+          "seats_won": 5
+        },
+        {
+          "party": "Voluntad, Oportunidad y Solidaridad",
+          "seats_won": 4
+        },
+        {
+          "party": "Bienestar Nacional",
+          "seats_won": 4
+        },
+        {
+          "party": "Victoria",
+          "seats_won": 3
+        },
+        {
+          "party": "Partido Político Nosotros",
+          "seats_won": 3
+        },
+        {
+          "party": "Compromiso, Renovación y Orden",
+          "seats_won": 3
+        },
+        {
+          "party": "Azul",
+          "seats_won": 2
+        },
+        {
+          "party": "Comunidad Elefante",
+          "seats_won": 2
+        },
+        {
+          "party": "URNG-Maíz–Winaq",
+          "seats_won": 1
+        },
+        {
+          "party": "Cambio",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://www.tse.org.gt/images/memoriaselec/me/2023_Memoria_Elecciones.pdf#page=338"
+    }
+  ],
+  "SLV": [
+    {
+      "date": "2024-02-04",
+      "chamber": "lower",
+      "chamber_name": "Legislative Assembly",
+      "seats_at_stake": 60,
+      "chamber_size": 60,
+      "result_status": "official_allocation",
+      "source": "Tribunal Supremo Electoral, final legislative scrutiny",
+      "source_url": "https://tse.gob.sv/publico/prensa/359",
+      "note": "The final count covers 60 elected principal deputies. Alternates and the separate PARLACEN election are not counted.",
+      "party_seats": [
+        {
+          "party": "Nuevas Ideas",
+          "seats_won": 54
+        },
+        {
+          "party": "Alianza Republicana Nacionalista (ARENA)",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido de Concertación Nacional (PCN)",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Demócrata Cristiano (PDC)",
+          "seats_won": 1
+        },
+        {
+          "party": "Vamos",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2021-02-28",
+      "chamber": "lower",
+      "chamber_name": "Legislative Assembly",
+      "seats_at_stake": 84,
+      "chamber_size": 84,
+      "result_status": "official_allocation",
+      "source": "Legislative Assembly, 2021 opening protocol, section II",
+      "source_url": "https://transparencia.asamblea.gob.sv/sites/default/files/2022-03/Protocolo_de_Entendimiento_Legislatura_2021_2024.pdf#page=1",
+      "note": "Election-result allocations are presented using the Legislature’s opening-protocol group labels, which combine joint-list seats with the group receiving them. They are not a count of later caucus changes.",
+      "party_seats": [
+        {
+          "party": "Nuevas Ideas",
+          "seats_won": 56
+        },
+        {
+          "party": "Alianza Republicana Nacionalista (ARENA)",
+          "seats_won": 14
+        },
+        {
+          "party": "Gran Alianza por la Unidad Nacional (GANA)",
+          "seats_won": 5
+        },
+        {
+          "party": "Frente Farabundo Martí para la Liberación Nacional (FMLN)",
+          "seats_won": 4
+        },
+        {
+          "party": "Partido de Concertación Nacional (PCN)",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Demócrata Cristiano (PDC)",
+          "seats_won": 1
+        },
+        {
+          "party": "Vamos",
+          "seats_won": 1
+        },
+        {
+          "party": "Nuestro Tiempo",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "PAN": [
+    {
+      "date": "2024-05-05",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 71,
+      "chamber_size": 71,
+      "result_status": "official_allocation",
+      "source": "Tribunal Electoral, Informe a la Nación 2024, tables 30 and 30.1",
+      "source_url": "https://sineisen.tribunal-electoral.gob.pa/portal/article?articleId=78734",
+      "note": "The post-election report reconciles all 71 seats from circuit proclamations. It separates seat-winning parties from alliance headings and counts nonparty candidacies as libre postulación; the May 6 election-night report is not the source.",
+      "party_seats": [
+        {
+          "party": "Libre postulación (independents)",
+          "seats_won": 20
+        },
+        {
+          "party": "Realizando Metas",
+          "seats_won": 14
+        },
+        {
+          "party": "Partido Revolucionario Democrático",
+          "seats_won": 13
+        },
+        {
+          "party": "Partido Panameñista",
+          "seats_won": 8
+        },
+        {
+          "party": "Cambio Democrático",
+          "seats_won": 8
+        },
+        {
+          "party": "Movimiento Otro Camino",
+          "seats_won": 3
+        },
+        {
+          "party": "Partido Alianza",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Popular",
+          "seats_won": 2
+        },
+        {
+          "party": "Molirena",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "BLZ": [
+    {
+      "date": "2025-03-12",
+      "chamber": "lower",
+      "chamber_name": "House of Representatives",
+      "seats_at_stake": 31,
+      "chamber_size": 31,
+      "result_status": "official_allocation",
+      "source": "Elections and Boundaries Commission, official divisional results",
+      "source_url": "https://elections.gov.bz/wp-content/uploads/2025/03/Official-Results-Final.pdf",
+      "note": "The 31 returned seats include the two uncontested PUP divisions of Pickstock and Fort George. UDP is reported as one party here; the source marks successful UDP candidates using UDP (T) for three seats and UDP (S) for two.",
+      "party_seats": [
+        {
+          "party": "People’s United Party (PUP)",
+          "seats_won": 26
+        },
+        {
+          "party": "United Democratic Party (UDP)",
+          "seats_won": 5
+        }
+      ]
+    },
+    {
+      "date": "2020-11-11",
+      "chamber": "lower",
+      "chamber_name": "House of Representatives",
+      "seats_at_stake": 31,
+      "chamber_size": 31,
+      "result_status": "official_allocation",
+      "source": "Elections and Boundaries Department, official divisional results",
+      "source_url": "https://elections.gov.bz/wp-content/uploads/2023/12/2020-General-Election-Results-1.pdf",
+      "note": "Party allocations count each of the 31 electoral division winners. The appointed Senate is excluded.",
+      "party_seats": [
+        {
+          "party": "People’s United Party (PUP)",
+          "seats_won": 26
+        },
+        {
+          "party": "United Democratic Party (UDP)",
+          "seats_won": 5
+        }
+      ]
+    }
+  ],
   "BOL": [
     {
       "date": "2025-08-17",
@@ -614,6 +947,118 @@
         },
         {
           "party": "Conciencia Democrática Nacional (Yo Creo)",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "HND": [
+    {
+      "date": "2025-11-30",
+      "chamber": "lower",
+      "chamber_name": "National Congress",
+      "seats_at_stake": 128,
+      "chamber_size": 128,
+      "result_status": "official_allocation",
+      "source": "Consejo Nacional Electoral, La Gaceta No. 37,054, Certification 3014-2025",
+      "source_url": "https://www.tsc.gob.hn/web/leyes/Certificacion-3014-2025.pdf#page=26",
+      "note": "Counts elected principal deputies across 18 departments in the gazetted declaration. Alternates and the separately elected PARLACEN delegation are excluded.",
+      "party_seats": [
+        {
+          "party": "Partido Nacional de Honduras",
+          "seats_won": 49
+        },
+        {
+          "party": "Partido Liberal de Honduras",
+          "seats_won": 41
+        },
+        {
+          "party": "Libertad y Refundación (LIBRE)",
+          "seats_won": 35
+        },
+        {
+          "party": "Partido Innovación y Unidad Social Demócrata (PINU-SD)",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Demócrata Cristiano de Honduras",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2021-11-28",
+      "chamber": "lower",
+      "chamber_name": "National Congress",
+      "seats_at_stake": 128,
+      "chamber_size": 128,
+      "result_status": "official_allocation",
+      "source": "Consejo Nacional Electoral, Certifications 2678-2021 and 2679-2021",
+      "source_url": "https://www.tsc.gob.hn/web/leyes/Certificacion_2678-2021.pdf#page=7",
+      "note": "Combines the gazetted counts with the subsequent certified declaration for Colón and Francisco Morazán. The latter confirms Francisco Morazán’s party count and adds four Colón seats: two LIBRE, one Nacional and one Liberal.",
+      "party_seats": [
+        {
+          "party": "Libertad y Refundación (LIBRE)",
+          "seats_won": 50
+        },
+        {
+          "party": "Partido Nacional de Honduras",
+          "seats_won": 44
+        },
+        {
+          "party": "Partido Liberal de Honduras",
+          "seats_won": 22
+        },
+        {
+          "party": "Partido Salvador de Honduras",
+          "seats_won": 10
+        },
+        {
+          "party": "Partido Demócrata Cristiano de Honduras",
+          "seats_won": 1
+        },
+        {
+          "party": "Partido Anticorrupción",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://www.cne.hn/documentos/Acu-2021/Certificacion%202679-2021%20Declaratoria%20EG2021%20Diputados%20Colon%20y%20FM.PDF"
+    }
+  ],
+  "NIC": [
+    {
+      "date": "2021-11-07",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 90,
+      "chamber_size": 91,
+      "result_status": "official_allocation",
+      "source": "Consejo Supremo Electoral, final proclamation of elected members",
+      "source_url": "https://cse.gob.ni/sites/default/files/documentos/certificacion_cse_sobre_electos.pdf",
+      "note": "The table counts the 90 directly elected seats only. The 91-member legislature also included the presidential runner-up, whose seat was not directly contested in the Assembly election.",
+      "party_seats": [
+        {
+          "party": "Alianza Frente Sandinista de Liberación Nacional (FSLN)",
+          "seats_won": 75
+        },
+        {
+          "party": "Partido Liberal Constitucionalista (PLC)",
+          "seats_won": 9
+        },
+        {
+          "party": "Alianza Liberal Nicaragüense (ALN)",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Liberal Independiente (PLI)",
+          "seats_won": 2
+        },
+        {
+          "party": "Alianza por la República (APRE)",
+          "seats_won": 1
+        },
+        {
+          "party": "YATAMA",
           "seats_won": 1
         }
       ]
