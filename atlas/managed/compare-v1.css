@@ -41,3 +41,4 @@
 .cmp-map[data-measure=juntos] .flat { --cmp-fill: #dc9c64; }
 .cmp-map[data-measure=juntos] .up1 { --cmp-fill: #f1c994; }
 .cmp-map[data-measure=juntos] .up2 { --cmp-fill: #fae7c9; color: #171b20; }
+[data-mx-sort] { font: inherit; padding: .35rem .2rem; cursor: pointer; }

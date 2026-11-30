@@ -1,0 +1,58 @@
+{
+  "ARG": [
+    {
+      "date": "1931-11-08",
+      "type": "restricted_ballot",
+      "title": "A presidential election with a barred ticket",
+      "note": "The military government barred the Radical Civic Union’s Alvear–Güemes ticket. A national ballot took place, but the principal Radical ticket was not allowed to compete.",
+      "source": "Argentine Senate: Political History",
+      "url": "https://www.senado.gob.ar/bundles/senadomicrositios/pdf/museo/publicaciones/historia_politica.pdf"
+    },
+    {
+      "date": "1976-03-24",
+      "end": "1983-10-30",
+      "type": "election_interruption",
+      "title": "No national presidential election under the dictatorship",
+      "note": "The March 1976 coup removed the elected president. The next national presidential election was held on October 30, 1983; the new government took office in December.",
+      "source": "Argentina’s official decree on the restoration of democracy",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-877-2022-377444/texto"
+    },
+    {
+      "date": "1983-10-30",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1983 presidential election held; full results not indexed here",
+      "note": "The national electoral authority publishes returns. This timeline does not include them as a regular results record; the extended history covers the return-to-democracy ballot.",
+      "source": "Argentina’s national electoral authority: official 1983 returns",
+      "url": "https://www.argentina.gob.ar/dine/elecciones-1983/presidente-y-vicepresidente"
+    }
+  ],
+  "CHL": [
+    {
+      "date": "1973-09-11",
+      "end": "1989-12-14",
+      "type": "election_interruption",
+      "title": "Regular presidential and congressional elections suspended",
+      "note": "The 1973 coup interrupted regular national elections. Consultations and plebiscites, including the 1988 transition vote, took place before competitive presidential and congressional elections resumed in December 1989.",
+      "source": "Chile’s Library of Congress: electoral processes, 1973–1990",
+      "url": "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1973-1990"
+    },
+    {
+      "date": "1980-09-11",
+      "type": "restricted_ballot",
+      "title": "Constitutional plebiscite without electoral registers",
+      "note": "The military government held a nationwide ballot on the constitution without voter registers or an independent electoral tribunal. This was not a presidential or congressional election.",
+      "source": "Chile’s Library of Congress: 1980 constitutional plebiscite",
+      "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63186&periodo=1973-1990"
+    },
+    {
+      "date": "1989-12-14",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1989 presidential election held; full results not indexed here",
+      "note": "Official national returns are published and summarized in the extended history. They are not yet indexed as a regular results record in this timeline.",
+      "source": "Chile’s Electoral Service: historical 1989 presidential returns",
+      "url": "https://historial.servel.cl/SitioHistorico/paginas/1989/presidencial1v/pais/candidatos/total/1.htm"
+    }
+  ]
+}
