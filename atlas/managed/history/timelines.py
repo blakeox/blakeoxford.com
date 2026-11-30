@@ -7,6 +7,7 @@ from pathlib import Path
 
 from countries import REGION, SOURCES, href_map, pres_key, valid_url
 
+CONGRESS = json.loads(Path(__file__).with_name('congress.json').read_text(encoding='utf-8'))
 CSS = '<link rel="stylesheet" href="/history-v1.css">'
 FILTER_ASSET = '<script type="module" src="/timeline-filter-v1.js"></script>'
 HISTORY = {
@@ -23,13 +24,13 @@ CUBA = [
      'url': 'https://www.pbs.org/newshour/world/cubas-parliament-ratifies-president-diaz-canel-for-new-5-year-term'},
 ]
 LABELS = {'presidential': 'Presidential vote', 'runoff': 'Presidential runoff',
-          'legislative': 'Lower-house vote', 'assembly_ballot': 'National Assembly ballot',
+          'legislative': 'Lower-house or unicameral vote', 'senate': 'Senate vote', 'assembly_ballot': 'National Assembly ballot',
           'indirect': 'Chosen by Assembly'}
 
 
 EVENT_GROUPS = {
     'presidential': ('Presidential', {'presidential', 'runoff', 'indirect'}),
-    'congressional': ('Congressional', {'legislative', 'assembly_ballot'}),
+    'congressional': ('Congressional', {'legislative', 'senate', 'assembly_ballot'}),
 }
 GROUP_BY_TYPE = {kind: group for group, (_, types) in EVENT_GROUPS.items() for kind in types}
 
@@ -63,15 +64,46 @@ def rows(code, country):
                 'source': source, 'url': valid_url(contest.get('url')) or SOURCES.get(source),
                 'href': href_map(code, 'pres', pres_key(contest)),
             })
+    congress = CONGRESS.get(code, {})
+    verified = {row['date'][:7]: row for row in congress.get('contests', [])}
+    lower_months = [f"{e['year']}-{int(e['month']):02d}" for e in country['leg']]
+    qualified_lower = set()
     for contest in country['leg']:
         when = str(contest.get('date') or f"{contest['year']}-{int(contest['month']):02d}")
         count = len(contest['areas'])
+        election = verified.get(when[:7], {}) if lower_months.count(when[:7]) == 1 else {}
+        if len(when) == 10 and election.get('date') != when:
+            election = {}
+        if election:
+            qualified_lower.add(when[:7])
         events.append({
-            'date': when, 'type': 'legislative', 'title': 'Lower-house constituency records',
+            'date': election.get('date', when), 'type': 'legislative', 'title': 'Legislative constituency results',
+            'chamber': ('unicameral' if election.get('unicameral') else 'lower') if election else 'lower_or_unicameral',
             'note': f"{count:,} {'constituency' if count == 1 else 'constituencies'} in this archive record. Coverage can be partial; this is not a national vote or seat total.",
             'source': contest.get('src') or 'CLEA', 'url': valid_url(contest.get('url')) or SOURCES['CLEA'],
             'href': href_map(code, 'leg', contest['id'], '#districts'),
+            **({'seats_at_stake': election['lower']} if election.get('lower') is not None else {}),
+            **({'official_url': election['url'], 'official_source': congress['source']} if election else {}),
+            **({'rules_url': election['rules_url']} if election.get('rules_url') else {}),
+            **({'official_results_status': election['result_status']} if election.get('result_status') else {}),
         })
+    for when, election in verified.items():
+        for chamber, label, event_type in [('lower', 'Lower-house election', 'legislative'), ('upper', 'Senate election', 'senate')]:
+            if chamber not in election or (chamber == 'lower' and when in qualified_lower):
+                continue
+            item = {
+                'date': election['date'], 'type': event_type, 'title': 'National Assembly election' if election.get('unicameral') else label,
+                'chamber': 'upper' if chamber == 'upper' else 'unicameral' if election.get('unicameral') else 'lower',
+                'note': election.get('upper_scope', '') if chamber == 'upper' else '',
+                'source': congress['source'], 'url': election['url'],
+            }
+            if election[chamber] is not None:
+                item['seats_at_stake'] = election[chamber]
+            if election.get('rules_url'):
+                item['rules_url'] = election['rules_url']
+            if election.get('result_status'):
+                item['official_results_status'] = election['result_status']
+            events.append(item)
     return sorted(events, key=lambda e: (e['date'], e['type']), reverse=True)
 
 
@@ -90,10 +122,16 @@ def event_html(event):
     source = event['source']
     source_html = f'<a href="{escape(event["url"])}">{escape(source)}</a>' if event.get('url') else escape(source)
     details = f' · <a href="{event["href"]}">Explore results</a>' if event.get('href') else ''
+    official = (f' · <a href="{escape(event["official_url"])}">Official source: {escape(event["official_source"])}</a>'
+                if event.get('official_url') else '')
+    rules = f' · <a href="{escape(event["rules_url"])}">Election rules and seats</a>' if event.get('rules_url') else ''
+    kind = {'lower': 'Lower-house vote', 'unicameral': 'Unicameral legislature vote'}.get(event.get('chamber'), LABELS[event['type']])
+    seats = f'<p><strong>{event["seats_at_stake"]:,} seats at stake</strong></p>' if 'seats_at_stake' in event else ''
+    note = ' '.join(part for part in (event['note'], event.get('official_results_status')) if part)
     return (f'<li class="hist-event panel" data-event="{event["type"]}" data-group="{GROUP_BY_TYPE[event["type"]]}">'
             f'<p class="hist-date"><time datetime="{event["date"]}">{date_text(event["date"])}</time></p>'
-            f'<div><p class="hist-kind">{LABELS[event["type"]]}</p><h3>{escape(event["title"])}</h3>'
-            f'<p>{escape(event["note"])}</p><p class="timeline-source">{source_html}{details}</p></div></li>')
+            f'<div><p class="hist-kind">{kind}</p><h3>{escape(event["title"])}</h3>'
+            f'{seats}{f"<p>{escape(note)}</p>" if note else ""}<p class="timeline-source">{source_html}{official}{details}{rules}</p></div></li>')
 
 
 def period(events):
@@ -118,11 +156,31 @@ def build_timelines(target, overlay, page_shell):
         groups.append(f'<section class="hist-era" id="{slug}"><h2>{label}</h2><ul class="timeline-directory">{links}</ul></section>')
     menu = ''.join(f'<a href="#{slug}">{label}</a>' for slug, label in REGION.values())
     intro = f'''<header><p class="eyebrow">Latin America Election Atlas</p><h1>Country election timelines</h1>
-<p class="sub">Browse dated election records for all {len(votes)} countries in the Atlas. Each page distinguishes archived ballots from gaps in coverage.</p></header>
+<p class="sub">Browse dated election records for all {len(votes)} countries in the Atlas. Browse presidential ballots, congressional elections by chamber, and gaps in the archive.</p></header>
 <nav class="hist-nav" aria-label="Regions">{menu}</nav>{''.join(groups)}'''
     (target / 'timelines.html').write_text(page_shell('Country election timelines', 'Browse election timelines across Latin America.', '/timelines', intro, CSS), encoding='utf-8')
     for code, country in votes.items():
         name, slug, events = escape(country['name']), code.lower(), country_records[code]
+        congress_events = [e for e in events if e['type'] in ('legislative', 'senate', 'assembly_ballot')]
+        congress_path = f'/timelines/{slug}/congress'
+        congress_folder = folder / slug
+        congress_folder.mkdir(exist_ok=True)
+        chambers = [
+            ('house', 'Lower house or unicameral legislature', [e for e in congress_events if e['type'] != 'senate']),
+            ('senate', 'Senate', [e for e in congress_events if e['type'] == 'senate']),
+        ]
+        chamber_links = ''.join(f'<a href="#{key}">{title} ({len(entries)})</a>' for key, title, entries in chambers)
+        chamber_sections = ''.join(
+            f'<section class="hist-era" id="{key}"><h2>{title}</h2>'
+            + ('<ol>' + ''.join(event_html(e) for e in entries) + '</ol>' if entries else '<p>No records for this chamber in this archive. This can mean it does not exist, was not elected directly, or has not yet been indexed.</p>')
+            + '</section>' for key, title, entries in chambers)
+        congress_body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/timelines">All timelines</a>
+<a href="/timelines/{slug}">{name} timeline</a><span aria-current="page">Congress</span></nav>
+<header><p class="eyebrow">Country election timeline</p><h1>{name} congressional elections</h1>
+<p class="sub">Legislative election records by chamber, newest first. Seats at stake are the seats voters were electing, not seats won by a party or the full chamber size.</p></header>
+<nav class="hist-nav" aria-label="Chambers">{chamber_links}</nav>
+{chamber_sections}<p><a href="/timelines/{slug}.json">Download full timeline data</a></p>'''
+        (congress_folder / 'congress.html').write_text(page_shell(f'{name} congressional elections', f'Browse legislative elections by chamber for {name}.', congress_path, congress_body, CSS), encoding='utf-8')
         decades = sorted({int(e['date'][:4]) // 10 * 10 for e in events}, reverse=True)
         jumps = ''.join(f'<a href="#years-{d}" data-decade-link="{d}">{d}s</a>' for d in decades)
         chapters = ''.join(
@@ -142,7 +200,7 @@ def build_timelines(target, overlay, page_shell):
 <section class="hist-method panel"><h2>Archive coverage</h2><p>{len(events)} dated entries · {period(events)}</p>
 <p>This is a selected archive, not a list of every election held. A missing year is not evidence that voting stopped. A first-round leader is not necessarily the eventual winner.</p>
 {f'<p>{escape(coverage_note)}</p>' if coverage_note else ''}
-<p><a href="/countries/{slug}">Country results and voting trends</a> · <a href="/timelines/{slug}.json">Download timeline data</a></p></section>
+<p><a href="/countries/{slug}">Country results and voting trends</a> · <a href="{congress_path}">Congressional elections by chamber</a> · <a href="/timelines/{slug}.json">Download timeline data</a></p></section>
 {extended}<div id="timeline-records" data-timeline-records>{filter_controls(events)}
 <nav class="hist-nav" aria-label="Jump to decade">{jumps}</nav>{chapters}</div>'''
         path = f'/timelines/{slug}'
@@ -152,4 +210,5 @@ def build_timelines(target, overlay, page_shell):
         (folder / f'{slug}.json').write_text(json.dumps({
             'country': country['name'], 'code': code, 'scope': 'selected_archive_records', 'events': payload,
             'extended_history': HISTORY[code][1] if code in HISTORY else None,
+            'congress_href': congress_path,
         }, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
