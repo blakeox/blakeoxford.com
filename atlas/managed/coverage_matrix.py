@@ -1,0 +1,97 @@
+"""Build a coverage ledger from actual published Atlas routes and registries."""
+import json
+from html import escape
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+ASSETS = '<link rel="stylesheet" href="/coverage-v1.css">'
+
+
+def read(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def build_coverage(target, overlay, page_shell):
+    votes = read(overlay / 'regional-votes.json')
+    registered = read(HERE / 'history' / 'congress.json')
+    rows = []
+    for code, country in votes.items():
+        slug = code.lower()
+        timeline = read(target / 'timelines' / f'{slug}.json')
+        annotated = sorted({event['type'] for event in timeline['events']
+                            if event['type'] in timeline.get('coverage_categories', {})})
+        seats = timeline.get('congress_seat_results', [])
+        compare_file = target / 'compare' / f'{slug}.json'
+        comparison = read(compare_file) if compare_file.is_file() else {}
+        compare_path = '/compare' if code == 'ARG' else f'/compare/{slug}'
+        if code in {'ARG', 'MEX'}:
+            compare_status = 'available'
+            compare_note = 'District comparison' if code == 'ARG' else 'Federal-entity comparison'
+        elif comparison.get('status') == 'available':
+            compare_status = 'available'
+            compare_note = 'National comparison'
+        elif comparison.get('status') == 'not_comparable':
+            compare_status = 'not_comparable'
+            compare_note = ('Legislative comparison' if comparison.get('legislative_comparison_href') else 'No comparable pair')
+        else:
+            compare_status = 'not_indexed'
+            compare_note = 'Not indexed'
+            compare_path = None
+        rows.append({
+            'code': code, 'name': country['name'], 'region': country['region'],
+            'profile': f'/countries/{slug}', 'timeline': f'/timelines/{slug}',
+            'congress': timeline['congress_href'], 'compare': compare_path,
+            'comparison_status': compare_status, 'comparison_label': compare_note,
+            'legislative_comparison_href': comparison.get('legislative_comparison_href'),
+            'sourced_congressional_dates': len({event['date'] for event in registered.get(code, {}).get('contests', [])}
+                | {event['date'] for event in timeline['events'] if event['type'] == 'assembly_ballot' and event.get('seats_at_stake')}),
+            'party_seat_tables': len(seats),
+            'party_seat_coverage_note': timeline.get('congress_seat_coverage_note'),
+            'provisional_party_seat_tables': sum(r['result_status'] == 'official_provisional' for r in seats),
+            'historical_annotations': annotated,
+        })
+    rows.sort(key=lambda row: (row['region'], row['name']))
+    peers = []
+    for slug in ('esp', 'prt'):
+        record = read(target / 'iberia' / f'{slug}.json')
+        compare = f'/iberia/{slug}/compare' if (target / 'iberia' / slug / 'compare.html').is_file() else None
+        peers.append({'code': record['iso3'], 'name': record['name'], 'profile': f'/iberia/{slug}',
+                      'compare': compare, 'selected_elections': len(record['elections']),
+                      'included_in_latin_america_totals': False})
+    output = {'latin_america_count': len(rows), 'latin_america': rows, 'iberian_peers': peers}
+    (target / 'coverage.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    (target / 'coverage-v1.css').write_text((HERE / 'coverage-v1.css').read_text(), encoding='utf-8')
+
+    def row_html(row):
+        def link(url, title):
+            return f'<a href="{escape(url, quote=True)}">{escape(title)}</a>' if url else escape(title)
+        congress = row['sourced_congressional_dates']
+        seat_tables = row['party_seat_tables']
+        provisional = row['provisional_party_seat_tables']
+        count = f'{congress} sourced' if congress else 'Archive only or no returns'
+        seats_label = (f'{seat_tables} indexed' + (f', {provisional} provisional' if provisional else '')
+                       if seat_tables else 'Not indexed')
+        annotations = len(row['historical_annotations'])
+        return (f'<tr><th scope="row">{link(row["profile"], row["name"])}</th>'
+                f'<td>{escape(row["region"])}</td><td>{link(row["legislative_comparison_href"] or row["compare"], row["comparison_label"])}</td>'
+                f'<td>{link(row["congress"], count)}</td><td>{link(row["congress"], seats_label)}</td>'
+                f'<td>{link(row["timeline"], f"{annotations} documented types" if annotations else "Timeline")}</td></tr>')
+
+    peer_links = ''.join(f'<li><a href="{p["profile"]}">{escape(p["name"])}</a>'
+                         + (f' · <a href="{p["compare"]}">Compare elections</a>' if p['compare'] else '')
+                         + '</li>' for p in peers)
+    body = f'''<header><p class="eyebrow">Latin America Election Atlas</p><h1>Election coverage by country</h1>
+<p class="sub">See what can be compared, where congressional results are sourced, and which historical gaps are documented.</p></header>
+<section class="panel atlas-coverage"><h2>Latin America · {len(rows)} countries</h2>
+<p>“Not indexed” describes this Atlas, not whether an election took place. National comparison pages are not a claim of comparable local boundaries. A sourced election date does not necessarily include a party seat table.</p>
+<div class="atlas-coverage-scroll" tabindex="0" role="region" aria-label="Country coverage table">
+<table><caption>Indexed datasets and coverage by country</caption><thead><tr>
+<th scope="col">Country</th><th scope="col">Region</th><th scope="col">Compare</th>
+<th scope="col">National congressional dates</th><th scope="col">Party seat tables</th><th scope="col">History</th>
+</tr></thead><tbody>{''.join(map(row_html, rows))}</tbody></table></div></section>
+<section class="panel atlas-coverage"><h2>Iberian peers</h2><p>Spain and Portugal are separate from Latin American coverage totals.</p><ul>{peer_links}</ul></section>
+<p><a href="/coverage.json">Download the coverage ledger JSON</a></p>'''
+    (target / 'coverage.html').write_text(page_shell(
+        'Election coverage by country · Election Atlas',
+        'See country comparisons, national congressional coverage, and documented history in the Election Atlas.',
+        '/coverage', body, ASSETS), encoding='utf-8')

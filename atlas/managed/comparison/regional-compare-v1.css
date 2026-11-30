@@ -1,0 +1,10 @@
+.rc-stage { margin-block: 1.5rem; }
+.rc-panel { margin-block: .7rem; padding: clamp(.75rem, 2.5vw, 1.25rem); }
+.rc-panel summary { cursor: pointer; font-weight: 700; min-height: 44px; padding-block: .65rem; }
+.rc-panel summary:focus-visible { outline: 2px solid var(--runtime-accent); outline-offset: .1rem; }
+.rc-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: .8rem; }
+.rc-ballot { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); padding: .8rem; }
+.rc-ballot time { font-variant-numeric: tabular-nums; }
+.rc-ballot p, .rc-panel p { margin-block: .55rem; }
+.rc-ballot span { margin-inline-start: .2rem; font-variant-numeric: tabular-nums; }
+.rc-source { font-size: .9rem; }

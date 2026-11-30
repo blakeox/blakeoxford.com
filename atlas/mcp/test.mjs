@@ -101,24 +101,56 @@ for (const slug of slugs) {
  const profile = await f('/countries/'+slug);
  assert.equal(profile.status, 200);
  assert.ok((await profile.text()).includes('href="/timelines/'+slug+'"'));
- const [page, data] = await Promise.all([f('/timelines/'+slug), f('/timelines/'+slug+'.json')]);
+ const congressPath = '/timelines/'+slug+'/congress';
+ const [page, data, congress] = await Promise.all([f('/timelines/'+slug), f('/timelines/'+slug+'.json'), f(congressPath)]);
+ assert.equal(congress.status, 200, slug);
+ const congressHtml = await congress.text();
+ assert.match(congressHtml, /aria-label="Chambers"/);
+ assert.ok(!congressHtml.includes('data-event="presidential"'));
  assert.equal(page.status, 200, slug);
  assert.match(await page.text(), /A missing year is not evidence that voting stopped/);
  assert.equal(data.status, 200, slug);
  const timeline = await data.json();
  assert.equal(timeline.code, slug.toUpperCase());
  assert.equal(timeline.scope, 'selected_archive_records');
+ assert.equal(timeline.congress_href, congressPath);
  assert.ok(timeline.events.length > 0, slug);
  const dates = timeline.events.map(e=>e.date);
  assert.deepEqual(dates, [...dates].sort().reverse());
  for (const e of timeline.events) {
   assert.ok(e.source);
   assert.match(e.date, /^\d{4}(-\d{2}(-\d{2})?)?$/);
+  if (e.type === 'senate') assert.equal(e.chamber, 'upper');
+  if (e.seats_at_stake !== undefined) assert.ok(Number.isInteger(e.seats_at_stake) && e.seats_at_stake > 0);
   if (e.href) assert.ok(e.href.startsWith('/regional?') && !e.href.includes('&amp;'));
  }
- if (slug === 'cub') assert.deepEqual(timeline.events.map(e=>e.type), ['indirect','assembly_ballot']);
- if (slug === 'arg') assert.equal(timeline.extended_history, '/argentina-history');
+ if (slug === 'cub') {
+  assert.deepEqual(timeline.events.filter(e=>!(e.type in timeline.coverage_categories)).map(e=>e.type), ['indirect','assembly_ballot']);
+  assert.equal(timeline.events.find(e=>e.type==='assembly_ballot').seats_at_stake,470);
+ }
+ if (slug === 'arg') {
+  assert.equal(timeline.extended_history, '/argentina-history');
+  const election = timeline.events.filter(e=>e.date==='2025-10-26');
+  assert.deepEqual(election.map(e=>[e.type,e.seats_at_stake]), [['senate',24],['legislative',127]]);
+  assert.equal(timeline.events.filter(e=>e.type==='senate').length,3);
+ }
+ if (slug === 'per') {
+  const election = timeline.events.filter(e=>e.date==='2026-04-12');
+  assert.deepEqual(election.map(e=>[e.type,e.seats_at_stake]), [['senate',60],['legislative',130]]);
+ }
+ if (slug === 'mex') {
+  const election = timeline.events.filter(e=>e.type==='legislative' && e.date.startsWith('2024-06'));
+  assert.equal(election.length,1);
+  assert.equal(election[0].date,'2024-06-02');
+  assert.ok(election[0].href && election[0].official_url);
+ }
+ if (slug === 'ecu') assert.ok(timeline.events.some(e=>e.chamber==='unicameral' && e.seats_at_stake===151));
+ if (slug === 'hti') {
+  const senate=timeline.events.find(e=>e.date==='2015-08-09' && e.type==='senate');
+  assert.equal(senate.seats_at_stake,20);
+  assert.match(senate.note,/not all elected/);
+ }
  if (slug === 'chl') assert.equal(timeline.extended_history, '/chile-history');
- if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'));
+ if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'||e.type==='archive_gap'));
 }
-console.log('All 23 country timeline pages and JSON exports passed.');
+console.log('All 23 country timeline pages, JSON exports and congressional views passed.');

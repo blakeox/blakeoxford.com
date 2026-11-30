@@ -16,3 +16,14 @@ The adjudicated 1925 data show the two named candidates by 22 historical provinc
 ## Shared country timelines
 
 The build generates `/timelines`, a timeline for each country in the regional archive, and a JSON export next to each page. Data comes from the existing presidential and lower-house archives, plus separately sourced institutional records for Cuba. The index reflects the input dataset automatically as coverage grows. Month-only and year-only dates are kept at their original precision; the listing order within a partial date does not establish the actual order of events. Source notes and the dedicated Argentina and Chile chronologies remain separate from the comparative archive. Never infer no elections, dictatorship, or zero votes from an absent record.
+
+### Congressional coverage
+- Country timelines keep CLEA constituency coverage and its limitations alongside a chamber-specific view. Selected national electoral authority records add exact dates, Senate contests, and seats at stake. These counts are not party results or total membership; missing values are omitted.
+- A verified national lower-house poll enriches a matching Atlas record only within the same calendar month; the original constituency result link and coverage note remain. The national sources, a distinct rules link when useful, and any preliminary-return status also travel in the JSON export.
+- An absent Senate record means no archived row for that chamber, not that a country necessarily lacks a Senate. No party seat totals are inferred from partial returns.
+
+### Historical exceptions and archive coverage
+
+`coverage.json` records selected dates from the Argentina and Chile chronologies. Its three statuses are `election_interruption` (regular election for the named office or chamber did not take place), `restricted_ballot` (a ballot occurred but competition or oversight was restricted), and `archive_gap` (an individually sourced election occurred but the regular timeline has not indexed its returns). An interruption’s end date is the resumption ballot, not necessarily the transfer of power. Plebiscites can occur inside an interruption of regular elections. The renderer retires a specific archive-gap note when the same office/date has been indexed; it never generates gap claims from missing years. These annotations appear in the timeline and JSON, not as congressional results or in record totals.
+
+After generating assets, run `python managed/history/test_coverage.py` to verify rendered annotations and that normal election routes keep their existing counts.
