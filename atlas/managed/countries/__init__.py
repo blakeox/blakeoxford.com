@@ -263,6 +263,15 @@ def national_csv(country):
 COUNTRY_VIEW_ASSETS = '<link rel="stylesheet" href="/countries/views-v1.css"><script defer src="/countries/views-v1.js"></script>'
 COMPARE_ROUTES = {'ARG': ('/compare', '2019 vs. 2023'), 'MEX': ('/compare/mex', '2018 vs. 2024')}
 
+def country_map_defaults(country):
+    """Use the most recent result in an available election archive."""
+    if country['pres']:
+        return {'map_view': 'pres', 'map_key': pres_key(country['pres'][-1])}
+    if country['leg']:
+        return {'map_view': 'leg', 'map_key': country['leg'][-1]['id']}
+    return {'map_view': 'pres'}
+
+
 def country_views(code, name, active, *, map_view='pres', map_key=None):
     """Country-level wayfinding; unavailable comparison coverage is explicit."""
     if not re.fullmatch('[A-Z]{3}', code):
@@ -298,12 +307,7 @@ def profile(code,country,context,shapes):
     chile='<a href="/chile-history">Election history since 1810</a>' if code=='CHL' else ''
     csv_url=f'<a download href="/countries/{code.lower()}-presidential.csv">Download presidential CSV</a>' if country['pres'] else ''
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
-    if country['pres']:
-        map_view, map_key = 'pres', pres_key(country['pres'][-1])
-    elif country['leg']:
-        map_view, map_key = 'leg', country['leg'][-1]['id']
-    else:
-        map_view, map_key = 'pres', None
+    map_defaults = country_map_defaults(country)
     scopes=[('presidential','Presidential results',country['pres']),
             ('districts','Local results',country['leg']),
             ('blocs','Voting trends',country['blocs']),
@@ -317,7 +321,7 @@ def profile(code,country,context,shapes):
     )
     return f'''<div class="ct-page"><nav aria-label="Breadcrumb" class="ct-breadcrumb"><a href="/countries">All countries</a><span aria-hidden="true">›</span><a href="/countries#{region}">{esc(region_label)}</a><span aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span></nav>
 <header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns available in the archive over time.</p>
-{country_views(code,name,'results',map_view=map_view,map_key=map_key)}
+{country_views(code,name,'results',**map_defaults)}
 <nav class="ct-result-hub" aria-label="On this page"><h2>Explore {esc(name)}’s results</h2><ul>{scope_cards}</ul></nav>
 {f'<div class="ct-actions">{argentina}{chile}{csv_url}</div>' if argentina or chile or csv_url else ""}{note}
 <p class="ct-note">Coverage dates indicate the records in this Atlas, not all elections held. Older results may have different denominators or geographic coverage. <a href="/regional#atlas-methodology">Read the methodology</a>.</p></header>

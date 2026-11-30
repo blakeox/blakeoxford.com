@@ -5,7 +5,7 @@ from html import escape
 import json
 from pathlib import Path
 
-from countries import COUNTRY_VIEW_ASSETS, REGION, SOURCES, country_views, href_map, pres_key, valid_url
+from countries import COUNTRY_VIEW_ASSETS, REGION, SOURCES, country_map_defaults, country_views, href_map, pres_key, valid_url
 
 from .seat_results import RESULTS as SEAT_RESULTS, SEAT_GAPS, render_seat_results, validate as validate_seat_results
 
@@ -191,6 +191,7 @@ def build_timelines(target, overlay, page_shell):
     (target / 'timelines.html').write_text(page_shell('Country election timelines', 'Browse election timelines across Latin America.', '/timelines', intro, CSS), encoding='utf-8')
     for code, country in votes.items():
         name, slug, events = escape(country['name']), code.lower(), country_records[code]
+        map_defaults = country_map_defaults(country)
         seat_results = SEAT_RESULTS.get(code, [])
         seat_gap = SEAT_GAPS.get(code, '') if not seat_results else ''
         seat_gap_html = f'<section class="hist-method panel"><h2>Party seat coverage</h2><p>{escape(seat_gap)}</p></section>' if seat_gap else ''
@@ -213,7 +214,7 @@ def build_timelines(target, overlay, page_shell):
 <a href="/timelines/{slug}">{name} timeline</a><span aria-current="page">Congress</span></nav>
 <header><p class="eyebrow">Country election timeline</p><h1>{name} congressional elections</h1>
 <p class="sub">Legislative election records by chamber, newest first. Seats at stake are the seats voters were electing, not seats won by a party or the full chamber size.</p></header>
-{country_views(code, country['name'], 'congress')}
+{country_views(code, country['name'], 'congress', **map_defaults)}
 <nav class="hist-nav" aria-label="Chambers">{chamber_links}</nav>
 {render_seat_results(seat_results, date_text)}{seat_gap_html}{chamber_sections}<p><a href="/timelines/{slug}.json">Download full timeline data</a></p>'''
         (congress_folder / 'congress.html').write_text(page_shell(f'{name} congressional elections', f'Browse legislative elections by chamber for {name}.', congress_path, congress_body, CSS + COUNTRY_VIEW_ASSETS), encoding='utf-8')
@@ -235,7 +236,7 @@ def build_timelines(target, overlay, page_shell):
 <header><p class="eyebrow">Country election timeline</p><h1>{name} election timeline</h1>
 <p class="sub">Recorded elections and institutional events, newest first.</p>
 <p><a href="#timeline-records">Jump to dated records</a></p></header>
-{country_views(code, country['name'], 'timeline')}
+{country_views(code, country['name'], 'timeline', **map_defaults)}
 <section class="hist-method panel"><h2>Archive coverage</h2><p>{len(events)} dated entries · {period(events)}</p>
 <p>This is a selected archive, not a list of every election held. A missing year is not evidence that voting stopped. A first-round leader is not necessarily the eventual winner.</p>
 <ul class="hist-coverage-key">

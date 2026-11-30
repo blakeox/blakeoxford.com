@@ -97,7 +97,11 @@ for (const row of ledger.latin_america) {
   if (row.legislative_comparison_href) {
     assert.equal(comparison.legislative_comparison_href, row.legislative_comparison_href);
     assert.ok(page.includes('href="' + row.legislative_comparison_href + '"'));
-    assert.match(await html(row.legislative_comparison_href), /Compare legislative elections/);
+    const chamber = await html(row.legislative_comparison_href);
+    assert.match(chamber, /Compare legislative elections/);
+    for (const view of [timelinePage, await html(row.congress), page, chamber]) {
+      assert.match(view, /data-country-map data-map-mode="leg"[^>]*(?:[?&]|&amp;)view=leg(?:[&#]|"|&amp;)/);
+    }
   }
 }
 assert.deepEqual(ledger.latin_america.filter((r) => r.legislative_comparison_href).map((r) => r.code).sort(), ['BLZ', 'GUY', 'SUR']);
