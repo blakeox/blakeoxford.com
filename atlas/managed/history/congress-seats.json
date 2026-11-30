@@ -1,0 +1,184 @@
+{
+  "ARG": [
+    {
+      "date": "2025-10-26",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 127,
+      "chamber_size": 257,
+      "result_status": "official_provisional",
+      "source": "Observatorio Político Electoral, provisional seat distribution",
+      "source_url": "https://www.argentina.gob.ar/sites/default/files/2025/09/nacional-provisorio.pdf#page=3",
+      "note": "The official provisional report groups elected members by its force or bloc labels. This is a partial renewal, not the composition of the full chamber. Definitive district returns are available separately.",
+      "party_seats": [
+        {
+          "party": "La Libertad Avanza",
+          "seats_won": 64
+        },
+        {
+          "party": "Fuerza Patria",
+          "seats_won": 46
+        },
+        {
+          "party": "Provincias Unidas",
+          "seats_won": 5
+        },
+        {
+          "party": "Frente de Izquierda y de Trabajadores",
+          "seats_won": 3
+        },
+        {
+          "party": "Independencia",
+          "seats_won": 2
+        },
+        {
+          "party": "Ciudadanos Unidos",
+          "seats_won": 1
+        },
+        {
+          "party": "Frente Jujuy Crece",
+          "seats_won": 1
+        },
+        {
+          "party": "La Neuquinidad",
+          "seats_won": 1
+        },
+        {
+          "party": "Por San Juan",
+          "seats_won": 1
+        },
+        {
+          "party": "Primero los Salteños",
+          "seats_won": 1
+        },
+        {
+          "party": "Renovador de la Concordia",
+          "seats_won": 1
+        },
+        {
+          "party": "Vamos Corrientes",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://www.electoral.gob.ar/nuevo/paginas/btn/actas2025.php"
+    },
+    {
+      "date": "2025-10-26",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 24,
+      "chamber_size": 72,
+      "result_status": "official_provisional",
+      "source": "Observatorio Político Electoral, provisional seat distribution",
+      "source_url": "https://www.argentina.gob.ar/sites/default/files/2025/09/nacional-provisorio.pdf#page=6",
+      "note": "The official provisional report groups elected members by its force or bloc labels. This is a partial renewal, not the composition of the full chamber. Definitive district returns are available separately.",
+      "party_seats": [
+        {
+          "party": "La Libertad Avanza",
+          "seats_won": 13
+        },
+        {
+          "party": "Fuerza Patria",
+          "seats_won": 9
+        },
+        {
+          "party": "La Neuquinidad",
+          "seats_won": 1
+        },
+        {
+          "party": "Primero los Salteños",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://www.electoral.gob.ar/nuevo/paginas/btn/actas2025.php"
+    }
+  ],
+  "MEX": [
+    {
+      "date": "2024-06-02",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 500,
+      "chamber_size": 500,
+      "result_status": "official_allocation",
+      "source": "Instituto Nacional Electoral, INE/CG2129/2024",
+      "source_url": "https://portal.ine.mx/wp-content/uploads/2024/09/SE-Comparativo-Resultado2024-Diputaciones.pdf",
+      "note": "All chamber seats were renewed. These totals combine constituency and proportional allocations by electoral party; they do not track subsequent parliamentary groups or alliances.",
+      "party_seats": [
+        {
+          "party": "Morena",
+          "seats_won": 236
+        },
+        {
+          "party": "PVEM",
+          "seats_won": 77
+        },
+        {
+          "party": "PAN",
+          "seats_won": 72
+        },
+        {
+          "party": "PT",
+          "seats_won": 51
+        },
+        {
+          "party": "PRI",
+          "seats_won": 35
+        },
+        {
+          "party": "Movimiento Ciudadano",
+          "seats_won": 27
+        },
+        {
+          "party": "PRD",
+          "seats_won": 1
+        },
+        {
+          "party": "Independent",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2024-06-02",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 128,
+      "chamber_size": 128,
+      "result_status": "official_allocation",
+      "source": "Instituto Nacional Electoral, INE/CG2130/2024",
+      "source_url": "https://portal.ine.mx/wp-content/uploads/2024/09/SE-Comparativo-Resultado2024-Senaduria.pdf",
+      "note": "All chamber seats were renewed. These totals combine constituency and proportional allocations by electoral party; they do not track subsequent parliamentary groups or alliances.",
+      "party_seats": [
+        {
+          "party": "Morena",
+          "seats_won": 60
+        },
+        {
+          "party": "PAN",
+          "seats_won": 22
+        },
+        {
+          "party": "PRI",
+          "seats_won": 16
+        },
+        {
+          "party": "PVEM",
+          "seats_won": 14
+        },
+        {
+          "party": "PT",
+          "seats_won": 9
+        },
+        {
+          "party": "Movimiento Ciudadano",
+          "seats_won": 5
+        },
+        {
+          "party": "PRD",
+          "seats_won": 2
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@ from pathlib import Path
 
 from countries import REGION, SOURCES, href_map, pres_key, valid_url
 
+from .seat_results import RESULTS as SEAT_RESULTS, SEAT_GAPS, render_seat_results, validate as validate_seat_results
+
 CONGRESS = json.loads(Path(__file__).with_name('congress.json').read_text(encoding='utf-8'))
 CSS = '<link rel="stylesheet" href="/history-v1.css">'
 FILTER_ASSET = '<script type="module" src="/timeline-filter-v1.js"></script>'
@@ -79,7 +81,7 @@ def rows(code, country):
         events.append({
             'date': election.get('date', when), 'type': 'legislative', 'title': 'Legislative constituency results',
             'chamber': ('unicameral' if election.get('unicameral') else 'lower') if election else 'lower_or_unicameral',
-            'note': f"{count:,} {'constituency' if count == 1 else 'constituencies'} in this archive record. Coverage can be partial; this is not a national vote or seat total.",
+            'note': f"{count:,} {'constituency' if count == 1 else 'constituencies'} in this archive record. Coverage can be partial; this is not a national vote or seat total." + (f" {election['lower_scope']}" if election.get('lower_scope') else ''),
             'source': contest.get('src') or 'CLEA', 'url': valid_url(contest.get('url')) or SOURCES['CLEA'],
             'href': href_map(code, 'leg', contest['id'], '#districts'),
             **({'seats_at_stake': election['lower']} if election.get('lower') is not None else {}),
@@ -94,7 +96,7 @@ def rows(code, country):
             item = {
                 'date': election['date'], 'type': event_type, 'title': 'National Assembly election' if election.get('unicameral') else label,
                 'chamber': 'upper' if chamber == 'upper' else 'unicameral' if election.get('unicameral') else 'lower',
-                'note': election.get('upper_scope', '') if chamber == 'upper' else '',
+                'note': election.get(f'{chamber}_scope', ''),
                 'source': congress['source'], 'url': election['url'],
             }
             if election[chamber] is not None:
@@ -142,6 +144,7 @@ def period(events):
 
 
 def build_timelines(target, overlay, page_shell):
+    validate_seat_results(CONGRESS)
     votes = json.loads((overlay / 'regional-votes.json').read_text())
     folder = target / 'timelines'
     folder.mkdir(exist_ok=True)
@@ -161,6 +164,9 @@ def build_timelines(target, overlay, page_shell):
     (target / 'timelines.html').write_text(page_shell('Country election timelines', 'Browse election timelines across Latin America.', '/timelines', intro, CSS), encoding='utf-8')
     for code, country in votes.items():
         name, slug, events = escape(country['name']), code.lower(), country_records[code]
+        seat_results = SEAT_RESULTS.get(code, [])
+        seat_gap = SEAT_GAPS.get(code, '') if not seat_results else ''
+        seat_gap_html = f'<section class="hist-method panel"><h2>Party seat coverage</h2><p>{escape(seat_gap)}</p></section>' if seat_gap else ''
         congress_events = [e for e in events if e['type'] in ('legislative', 'senate', 'assembly_ballot')]
         congress_path = f'/timelines/{slug}/congress'
         congress_folder = folder / slug
@@ -170,6 +176,8 @@ def build_timelines(target, overlay, page_shell):
             ('senate', 'Senate', [e for e in congress_events if e['type'] == 'senate']),
         ]
         chamber_links = ''.join(f'<a href="#{key}">{title} ({len(entries)})</a>' for key, title, entries in chambers)
+        if seat_results:
+            chamber_links = '<a href="#seat-results">Seats won by party</a>' + chamber_links
         chamber_sections = ''.join(
             f'<section class="hist-era" id="{key}"><h2>{title}</h2>'
             + ('<ol>' + ''.join(event_html(e) for e in entries) + '</ol>' if entries else '<p>No records for this chamber in this archive. This can mean it does not exist, was not elected directly, or has not yet been indexed.</p>')
@@ -179,7 +187,7 @@ def build_timelines(target, overlay, page_shell):
 <header><p class="eyebrow">Country election timeline</p><h1>{name} congressional elections</h1>
 <p class="sub">Legislative election records by chamber, newest first. Seats at stake are the seats voters were electing, not seats won by a party or the full chamber size.</p></header>
 <nav class="hist-nav" aria-label="Chambers">{chamber_links}</nav>
-{chamber_sections}<p><a href="/timelines/{slug}.json">Download full timeline data</a></p>'''
+{render_seat_results(seat_results, date_text)}{seat_gap_html}{chamber_sections}<p><a href="/timelines/{slug}.json">Download full timeline data</a></p>'''
         (congress_folder / 'congress.html').write_text(page_shell(f'{name} congressional elections', f'Browse legislative elections by chamber for {name}.', congress_path, congress_body, CSS), encoding='utf-8')
         decades = sorted({int(e['date'][:4]) // 10 * 10 for e in events}, reverse=True)
         jumps = ''.join(f'<a href="#years-{d}" data-decade-link="{d}">{d}s</a>' for d in decades)
@@ -211,4 +219,5 @@ def build_timelines(target, overlay, page_shell):
             'country': country['name'], 'code': code, 'scope': 'selected_archive_records', 'events': payload,
             'extended_history': HISTORY[code][1] if code in HISTORY else None,
             'congress_href': congress_path,
+            **({'congress_seat_results': seat_results} if seat_results else {}),
         }, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
