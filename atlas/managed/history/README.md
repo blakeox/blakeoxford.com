@@ -16,3 +16,8 @@ The adjudicated 1925 data show the two named candidates by 22 historical provinc
 ## Shared country timelines
 
 The build generates `/timelines`, a timeline for each country in the regional archive, and a JSON export next to each page. Data comes from the existing presidential and lower-house archives, plus separately sourced institutional records for Cuba. The index reflects the input dataset automatically as coverage grows. Month-only and year-only dates are kept at their original precision; the listing order within a partial date does not establish the actual order of events. Source notes and the dedicated Argentina and Chile chronologies remain separate from the comparative archive. Never infer no elections, dictatorship, or zero votes from an absent record.
+
+### Congressional coverage
+- Country timelines keep CLEA constituency coverage and its limitations alongside a chamber-specific view. Selected national electoral authority records add exact dates, Senate contests, and seats at stake. These counts are not party results or total membership; missing values are omitted.
+- A verified national lower-house poll enriches a matching Atlas record only within the same calendar month; the original constituency result link and coverage note remain. The national sources, a distinct rules link when useful, and any preliminary-return status also travel in the JSON export.
+- An absent Senate record means no archived row for that chamber, not that a country necessarily lacks a Senate. No party seat totals are inferred from partial returns.

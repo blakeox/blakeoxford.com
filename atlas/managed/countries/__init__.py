@@ -281,7 +281,7 @@ def profile(code,country,context,shapes):
     )
     return f'''<div class="ct-page"><nav aria-label="Breadcrumb" class="ct-breadcrumb"><a href="/countries">All countries</a><span aria-hidden="true">›</span><a href="/countries#{region}">{esc(region_label)}</a><span aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span></nav>
 <header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns available in the archive over time.</p>
-<p><a class="ct-timeline-link" href="/timelines/{code.lower()}">View election timeline <span aria-hidden="true">›</span></a></p>
+<p><a class="ct-timeline-link" href="/timelines/{code.lower()}">View election timeline <span aria-hidden="true">›</span></a> · <a href="/timelines/{code.lower()}/congress">Congressional elections</a></p>
 <nav class="ct-result-hub" aria-label="On this page"><h2>Explore {esc(name)}’s results</h2><ul>{scope_cards}</ul></nav>
 <div class="ct-actions"><a href="{href_map(code)}">Show {esc(name)} on map</a>{argentina}{chile}{csv_url}</div>{note}
 <p class="ct-note">Coverage dates indicate the records in this Atlas, not all elections held. Older results may have different denominators or geographic coverage. <a href="/regional#atlas-methodology">Read the methodology</a>.</p></header>
