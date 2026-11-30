@@ -12,7 +12,7 @@ with sync_playwright() as p:
         category = page.get_by_label('Show records')
         all_count = page.locator('[data-group]').count()
         expect(page.get_by_role('status')).to_have_text(f'Showing {all_count} of {all_count} records.')
-        for group in ('presidential', 'congressional'):
+        for group in ('presidential', 'congressional', 'context'):
             category.select_option(group)
             count = page.locator(f'[data-group="{group}"]').count()
             assert 0 < count < all_count
