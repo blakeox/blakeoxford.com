@@ -12,7 +12,7 @@ PORTFOLIO_FOOTER = f'<a href="{PORTFOLIO}/">Blake Oxford</a> · <a href="{PORTFO
 def header(page):
     def link(url, label, note='', element_id='', css=''):
         attrs = (f' id="{element_id}"' if element_id else '') + (f' class="{css}"' if css else '')
-        attrs += ' aria-current="page"' if url == page else (' aria-current="location"' if url in {'/countries', '/timelines', '/iberia'} and page.startswith(url + '/') else '')
+        attrs += ' aria-current="page"' if url == page else (' aria-current="location"' if url == '/countries' and page.startswith('/countries/') else '')
         description = f'<small>{escape(note)}</small>' if note else ''
         return f'<a href="{escape(url)}"{attrs}><span>{escape(label)}</span>{description}</a>'
 
@@ -36,7 +36,6 @@ def header(page):
 {link('/countries','Countries',css='atlas-core-link')}
 {link('/elections','Recent elections',css='atlas-core-link')}
 {link('/timelines','Timelines')}
-{link('/iberia','Iberian peers')}
 {group('Argentina 2023', ARGENTINA)}
 {link('/connect','Connect AI')}
 <div class="atlas-menu-theme"><label for="bo-theme">Theme</label><select class="bo-theme" id="bo-theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></div>
