@@ -88,6 +88,7 @@ def content(db, geo):
     <li><a href="/argentina"><span>Argentina 2023: results by province and circuit</span>{ARROW}</a></li>
     <li><a href="/south-america"><span>South America population and economy</span>{ARROW}</a></li>
     <li><a href="/iberia"><span>Iberian peers: Spain and Portugal</span>{ARROW}</a></li>
+    <li><a href="/coverage"><span>Election coverage by country</span>{ARROW}</a></li>
     <li><a href="/regional#atlas-methodology"><span>Sources, data &amp; methodology</span>{ARROW}</a></li>
     <li><a href="/connect"><span>Connect AI to Atlas data</span>{ARROW}</a></li></ul>
   </section>

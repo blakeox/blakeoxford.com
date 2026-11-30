@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
+import { URL } from "node:url";
 
 const base = process.env.ATLAS_TEST_URL;
 assert.ok(base, 'Set ATLAS_TEST_URL to a running Atlas instance');
 async function response(path) {
-  const result = await fetch(new URL(path, base), { signal: AbortSignal.timeout(20_000) });
+  const result = await globalThis.fetch(new URL(path, base), { signal: globalThis.AbortSignal.timeout(20_000) });
   assert.equal(result.status, 200, path);
   return result;
 }
@@ -63,4 +64,37 @@ for (const slug of ['arg', 'mex']) {
   assert.ok(profile.includes('href="/timelines/' + slug + '/congress"'));
   assert.ok(timeline.includes('href="/countries/' + slug + '"'));
 }
-console.log('Country navigation, Mexico comparison, congressional results and separate Iberian coverage passed.');
+
+
+const ledger = await data('/coverage.json');
+assert.equal(ledger.latin_america_count, 23);
+assert.equal(ledger.latin_america.length, 23);
+assert.deepEqual(ledger.iberian_peers.map((r) => r.code), ['ESP', 'PRT']);
+assert.match(await html('/coverage'), /Election coverage by country/);
+assert.ok(ledger.latin_america.every((r) => r.sourced_congressional_dates > 0));
+assert.ok(ledger.latin_america.every((r) => r.historical_annotations.length > 0));
+for (const row of ledger.iberian_peers) {
+  assert.equal(row.included_in_latin_america_totals, false);
+  assert.match(await html(row.compare), /Compare/);
+  const peerComparison = await data(row.compare + '.json');
+  assert.equal(peerComparison.included_in_latin_america_totals, false);
+}
+
+for (const row of ledger.latin_america) {
+  assert.ok(row.compare);
+  const page = await html(row.compare);
+  assert.match(page, /<h1>.*[Cc]ompar/);
+  if (['ARG', 'MEX'].includes(row.code)) continue;
+  const comparison = await data(row.compare + '.json');
+  assert.equal(comparison.status, row.comparison_status);
+  assert.equal(comparison.pair_count > 0, comparison.status === 'available');
+  if (!comparison.pair_count) assert.ok(comparison.reason);
+  if (row.legislative_comparison_href) {
+    assert.equal(comparison.legislative_comparison_href, row.legislative_comparison_href);
+    assert.ok(page.includes('href="' + row.legislative_comparison_href + '"'));
+    assert.match(await html(row.legislative_comparison_href), /Compare legislative elections/);
+  }
+}
+assert.deepEqual(ledger.latin_america.filter((r) => r.legislative_comparison_href).map((r) => r.code).sort(), ['BLZ', 'GUY', 'SUR']);
+assert.deepEqual(ledger.latin_america.filter((r) => !r.party_seat_tables).map((r) => r.code).sort(), ['CUB', 'HTI']);
+console.log('All 25 country comparisons or explicit gaps, timelines, seat coverage and Iberian peer routes passed.');

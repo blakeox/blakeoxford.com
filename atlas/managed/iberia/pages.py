@@ -6,6 +6,8 @@ from pathlib import Path
 from shutil import copyfile
 from urllib.parse import urlsplit
 
+from .comparison import build_comparison
+
 HERE = Path(__file__).parent
 ASSETS = '<link rel="stylesheet" href="/iberia-v1.css">'
 MONTHS = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split()
@@ -88,7 +90,7 @@ def peer_page(slug, peer, page_shell):
   <p class="sub">Selected parliamentary results and the transition to democracy.</p>
 </header>
 <nav class="ib-nav" aria-label="{safename} profile sections">
-  <a href="#results">Election results</a><a href="#chronology">Democratic transition</a><a href="#method">Sources and scope</a>
+  <a href="#results">Election results</a><a href="/iberia/{slug}/compare">Compare elections</a><a href="#chronology">Democratic transition</a><a href="#method">Sources and scope</a>
 </nav>
 <section id="results" aria-labelledby="ib-results">
   <h2 id="ib-results">Parliamentary elections</h2>
@@ -117,6 +119,8 @@ def build_iberia(target, page_shell):
         export = {'scope': 'iberian_peer', 'included_in_latin_america_totals': False, **peer}
         (folder / f'{slug}.html').write_text(peer_page(slug, peer, page_shell), encoding='utf-8')
         (folder / f'{slug}.json').write_text(json.dumps(export, ensure_ascii=False) + '\n', encoding='utf-8')
+
+        build_comparison(folder, slug, peer, page_shell, source_html, date_html, peer_nav(None), ASSETS)
 
     cards = ''.join(f'<li><a href="/iberia/{slug}"><strong>{escape(peer["name"])}</strong><span>{escape(peer["chamber"])} results and democratic transition</span></a></li>' for slug, peer in peers.items())
     body = f"""

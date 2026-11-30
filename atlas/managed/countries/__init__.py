@@ -273,7 +273,7 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('results', 'Results', f'/countries/{slug}', ''),
         ('timeline', 'Timeline', f'/timelines/{slug}', 'View election timeline'),
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
-        ('compare', 'Compare', compare[0] if compare else None, f'Compare {compare[1]}' if compare else ''),
+        ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
     items = []
     for key, label, href, accessible_label in views:
@@ -347,7 +347,7 @@ def directory(votes):
             detail=f'Archive through {max(slots)}' if slots else 'Context and coverage notes'
             cards.append(f'<li data-country="{k.lower()}"><a href="/countries/{k.lower()}"><strong>{esc(c["name"])}</strong><span>{esc(detail)}</span><b aria-hidden="true">›</b></a></li>')
         body.append(f'<section class="ct-directory-region" id="{slug}"><header><h2>{esc(label)}</h2><span>{len(group)} {"country" if len(group)==1 else "countries"}</span></header><ul>{"".join(cards)}</ul></section>')
-    return f'<div class="ct-page ct-directory"><header class="ct-hero"><p class="eyebrow">Latin America Election Atlas</p><h1>Country profiles</h1><p class="sub">Explore election history, voting trends and local results across all {len(votes)} countries in the Atlas.</p><p class="ct-map-return"><a href="/regional">Browse on the map <span aria-hidden="true">›</span></a> · <a href="/timelines">Browse election timelines</a></p></header><div class="ct-find" hidden><label for="ct-country-query">Find a country</label><input type="search" id="ct-country-query" placeholder="e.g. Brazil" autocomplete="off" spellcheck="false"><p id="ct-country-count" role="status">{len(votes)} countries</p><p id="ct-country-empty" hidden>No matches. Try a shorter name.</p></div><nav class="ct-jump" aria-label="Select a region">'+''.join(f'<a href="#{slug}">{esc(label)}</a>' for slug,label in REGION.values())+'</nav>'+''.join(body)+'</div>'
+    return f'<div class="ct-page ct-directory"><header class="ct-hero"><p class="eyebrow">Latin America Election Atlas</p><h1>Country profiles</h1><p class="sub">Explore election history, voting trends and local results across {len(votes)} Latin American countries.</p><p class="ct-map-return"><a href="/regional">Browse on the map <span aria-hidden="true">›</span></a> · <a href="/timelines">Browse election timelines</a> · <a href="/coverage">Check coverage by country</a> · <a href="/iberia">Iberian peers</a></p></header><div class="ct-find" hidden><label for="ct-country-query">Find a country</label><input type="search" id="ct-country-query" placeholder="e.g. Brazil" autocomplete="off" spellcheck="false"><p id="ct-country-count" role="status">{len(votes)} countries</p><p id="ct-country-empty" hidden>No matches. Try a shorter name.</p></div><nav class="ct-jump" aria-label="Select a region">'+''.join(f'<a href="#{slug}">{esc(label)}</a>' for slug,label in REGION.values())+'</nav>'+''.join(body)+'</div>'
 
 def build_country_pages(target, overlay, page_shell):
     votes=json.loads((overlay/'regional-votes.json').read_text())

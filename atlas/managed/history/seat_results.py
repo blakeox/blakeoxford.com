@@ -9,6 +9,10 @@ STATUSES = {
     'official_provisional': 'Official provisional distribution',
     'official_allocation': 'Official allocation',
 }
+SEAT_GAPS = {
+    'CUB': 'The indexed 2023 Assembly ballot had one nominated candidate per seat; it is not comparable to a multiparty seat allocation.',
+    'HTI': 'The indexed 2015 legislative cycle had disputed and incomplete rounds. The Atlas does not currently provide a reconciled nationwide party allocation.',
+}
 RESULTS = json.loads(Path(__file__).with_name('congress-seats.json').read_text(encoding='utf-8'))
 
 
@@ -32,8 +36,9 @@ def validate(congress):
                 or len({row['party'].strip().casefold() for row in parties}) != len(parties)):
                 raise ValueError(f'{code} {key}: incomplete or duplicate party seat allocation')
             urls = [result['source_url']]
-            if 'definitive_returns_url' in result:
-                urls.append(result['definitive_returns_url'])
+            for key in ('definitive_returns_url', 'corroboration_url'):
+                if key in result:
+                    urls.append(result[key])
             if (result['result_status'] not in STATUSES or not result['source'].strip()
                 or any((parts := urlsplit(url)).scheme != 'https' or not parts.hostname for url in urls)):
                 raise ValueError(f'{code} {key}: missing or invalid source metadata')
@@ -53,7 +58,9 @@ def render_seat_results(results, date_text):
         )
         further = ''
         if result.get('definitive_returns_url'):
-            further = f' · <a href="{escape(result["definitive_returns_url"])}">Definitive district returns</a>'
+            further = f' · <a href="{escape(result["definitive_returns_url"])}">Definitive election records</a>'
+        if result.get('corroboration_url'):
+            further += f' · <a href="{escape(result["corroboration_url"])}">Independent institutional reference</a>'
         cards.append(f'''<article class="hist-method panel">
 <h3>{title} · {when}</h3>
 <p class="hist-kind">{status}</p>

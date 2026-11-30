@@ -6,11 +6,14 @@ import shutil
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
 from home import content as atlas_home
-from countries import build_country_pages, map_country_list
+from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_views, map_country_list
 from comparison.build import build_comparison
+from comparison.regional import build_regional_comparisons
+from comparison.chamber_fallback import build_chamber_fallbacks
 from history import build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
+from coverage_matrix import build_coverage
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -101,10 +104,13 @@ for source in sorted(base.rglob('*')):
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, overlay, page_shell)
 build_comparison(target, overlay, page_shell)
+chamber_peers = build_chamber_fallbacks(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
+build_regional_comparisons(target, overlay, page_shell, country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
 build_history(target, page_shell)
 build_chile_history(target, page_shell)
 build_timelines(target, overlay, page_shell)
 build_iberia(target, page_shell)
+build_coverage(target, overlay, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')

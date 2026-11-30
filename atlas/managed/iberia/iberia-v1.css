@@ -21,3 +21,14 @@
 .ib-breakdown td span { vertical-align: middle; }
 .ib-bar { display: inline-block; width: 65%; margin-inline-end: .4rem; height: .5rem; border: 1px solid var(--runtime-border); border-radius: 1rem; background: var(--runtime-surface-subtle); }
 .ib-bar span { display: block; min-width: 1px; width: var(--ib-share); height: 100%; border-radius: inherit; background: var(--runtime-accent-emphasis); }
+
+.ib-compare-scroll { overflow-x: auto; }
+.ib-compare-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.ib-compare-table caption { text-align: start; margin-block-end: .35rem; }
+.ib-compare-table :is(th, td) { padding: .55rem .35rem; border-bottom: 1px solid var(--runtime-border); text-align: end; }
+.ib-compare-table th:first-child { text-align: start; }
+.ib-compare-table small { display: block; color: var(--runtime-muted-foreground); }
+.ib-unmatched { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: .8rem; }
+.ib-unmatched-list { padding-inline-start: 0; list-style: none; }
+.ib-unmatched-list li { display: flex; justify-content: space-between; gap: .65rem; }
+.ib-unmatched-list li > :last-child { flex-shrink: 0; font-variant-numeric: tabular-nums; }

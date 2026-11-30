@@ -33,5 +33,5 @@ for code, resumption in [('ARG', '1983-10-30'), ('CHL', '1989-12-14')]:
         {'type': 'presidential', 'date': resumption}
     ]))
 
-assert coverage_rows('MEX', []) == []
+assert coverage_rows('XXX', []) == []
 print('Sourced historical statuses, endpoints, and archive-gap suppression passed.')

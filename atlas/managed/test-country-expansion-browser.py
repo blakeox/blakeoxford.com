@@ -59,5 +59,23 @@ with sync_playwright() as p:
             page.get_by_text('View seats by party or alliance', exact=True).first.click()
         expect(page.get_by_role('table').first).to_be_visible()
         no_horizontal_overflow(page)
+    ledger = page.request.get(base + '/coverage.json').json()
+    assert page.goto(base + '/coverage').ok
+    expect(page.get_by_role('table')).to_be_visible()
+    no_horizontal_overflow(page)
+    for row in ledger['latin_america']:
+        assert page.goto(base + row['compare']).ok, row['code']
+        expect(page.get_by_role('heading', level=1)).to_contain_text('Compare')
+        no_horizontal_overflow(page)
+        fallback = row.get('legislative_comparison_href')
+        if fallback:
+            page.get_by_role('link', name='Compare legislative seats instead').click()
+            assert urlsplit(page.url).path == fallback
+            expect(page.get_by_role('table').first).to_be_visible()
+            no_horizontal_overflow(page)
+    for row in ledger['iberian_peers']:
+        assert page.goto(base + row['compare']).ok
+        expect(page.get_by_role('table').first).to_be_visible()
+        no_horizontal_overflow(page)
     browser.close()
 print('Country navigation, congressional tables, comparison and Iberia passed responsive and no-JS browser checks.')

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from countries import COUNTRY_VIEW_ASSETS, REGION, SOURCES, country_views, href_map, pres_key, valid_url
 
-from .seat_results import RESULTS as SEAT_RESULTS, render_seat_results, validate as validate_seat_results
+from .seat_results import RESULTS as SEAT_RESULTS, SEAT_GAPS, render_seat_results, validate as validate_seat_results
 
 COVERAGE = json.loads(Path(__file__).with_name('coverage.json').read_text(encoding='utf-8'))
 CONGRESS = json.loads(Path(__file__).with_name('congress.json').read_text(encoding='utf-8'))
@@ -19,7 +19,11 @@ HISTORY = {
 CUBA = [
     {'date': '2023-03-26', 'type': 'assembly_ballot', 'title': 'National Assembly vote',
      'note': 'All 470 candidates were elected to 470 seats; reported turnout was 75.9%. These are not multiparty vote shares.',
-     'source': 'IPU Parline', 'url': 'https://data.ipu.org/parliament/CU/CU-LC01/election/CU-LC01-E20230326/'},
+     'chamber': 'unicameral', 'seats_at_stake': 470,
+     'source': 'Cuban National Electoral Council results, published by Granma',
+     'url': 'https://www.granma.cu/cuba/2023-03-30/resultados-finales-confirman-participacion-mayoritaria-del-pueblo-en-elecciones-nacionales-30-03-2023-22-03-05',
+     'official_source': 'IPU election record supplied by the National Assembly',
+     'official_url': 'https://data.ipu.org/parliament/CU/CU-LC01/election/CU-LC01-E20230326/'},
     {'date': '2023-04-19', 'type': 'indirect', 'title': 'Assembly re-elects Miguel Díaz-Canel',
      'note': 'The National Assembly voted for the president. This was not a direct presidential ballot.',
      'source': 'Associated Press report on the Assembly vote',
@@ -169,6 +173,8 @@ def build_timelines(target, overlay, page_shell):
     for code, country in votes.items():
         name, slug, events = escape(country['name']), code.lower(), country_records[code]
         seat_results = SEAT_RESULTS.get(code, [])
+        seat_gap = SEAT_GAPS.get(code, '') if not seat_results else ''
+        seat_gap_html = f'<section class="hist-method panel"><h2>Party seat coverage</h2><p>{escape(seat_gap)}</p></section>' if seat_gap else ''
         congress_events = [e for e in events if e['type'] in ('legislative', 'senate', 'assembly_ballot')]
         congress_path = f'/timelines/{slug}/congress'
         congress_folder = folder / slug
@@ -190,7 +196,7 @@ def build_timelines(target, overlay, page_shell):
 <p class="sub">Legislative election records by chamber, newest first. Seats at stake are the seats voters were electing, not seats won by a party or the full chamber size.</p></header>
 {country_views(code, country['name'], 'congress')}
 <nav class="hist-nav" aria-label="Chambers">{chamber_links}</nav>
-{render_seat_results(seat_results, date_text)}{chamber_sections}<p><a href="/timelines/{slug}.json">Download full timeline data</a></p>'''
+{render_seat_results(seat_results, date_text)}{seat_gap_html}{chamber_sections}<p><a href="/timelines/{slug}.json">Download full timeline data</a></p>'''
         (congress_folder / 'congress.html').write_text(page_shell(f'{name} congressional elections', f'Browse legislative elections by chamber for {name}.', congress_path, congress_body, CSS + COUNTRY_VIEW_ASSETS), encoding='utf-8')
         contextual = coverage_rows(code, events)
         timeline = sorted(events + contextual, key=lambda e: (e['date'], e['type']), reverse=True)
@@ -230,4 +236,5 @@ def build_timelines(target, overlay, page_shell):
             'extended_history': HISTORY[code][1] if code in HISTORY else None,
             'congress_href': congress_path,
             **({'congress_seat_results': seat_results} if seat_results else {}),
+            **({'congress_seat_coverage_note': seat_gap} if seat_gap else {}),
         }, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')
