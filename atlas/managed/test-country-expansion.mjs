@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { URL } from "node:url";
+import { URL } from 'node:url';
 
 const base = process.env.ATLAS_TEST_URL;
 assert.ok(base, 'Set ATLAS_TEST_URL to a running Atlas instance');
