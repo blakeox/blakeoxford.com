@@ -238,5 +238,73 @@
         "url": "https://tsje.gov.py/noticias/leer/10577/actualizacion-y-depuracion.html"
       }
     ]
+  },
+  "CRI": {
+    "source": "Tribunal Supremo de Elecciones de Costa Rica",
+    "contests": [
+      {
+        "date": "2026-02-01",
+        "lower": 57,
+        "unicameral": true,
+        "url": "https://www.tse.go.cr/juris/electorales/2363-E11-2026.html",
+        "rules_url": "https://www.tse.go.cr/pdf/normativa/21-2025_Decreto_de_convocatoria_a_elecciones_1_feb_2026.pdf"
+      },
+      {
+        "date": "2022-02-06",
+        "lower": 57,
+        "unicameral": true,
+        "url": "https://tse.go.cr/pdf/elecciones/computovotos_febrero_abril_2022.pdf",
+        "rules_url": "https://tse.go.cr/actas/2021/50-2021-del-10-de-junio-de-2021.html"
+      }
+    ]
+  },
+  "GTM": {
+    "source": "Tribunal Supremo Electoral de Guatemala",
+    "contests": [
+      {
+        "date": "2023-06-25",
+        "lower": 160,
+        "unicameral": true,
+        "url": "https://tse.org.gt/index.php/comunicacion/noticias/tse-oficializa-resultados-de-diputaciones-al-congreso-y-parlacen",
+        "rules_url": "https://tse.org.gt/publicaciones/acuerdos/acuerdos-2023"
+      },
+      {
+        "date": "2019-06-16",
+        "lower": 160,
+        "unicameral": true,
+        "url": "https://tse.org.gt/images/memoriaselec/me/2019_Memoria_Elecciones.pdf",
+        "rules_url": "https://www.tse.org.gt/images/Decretos2019/1-2019.pdf"
+      }
+    ]
+  },
+  "SLV": {
+    "source": "Tribunal Supremo Electoral de El Salvador",
+    "contests": [
+      {
+        "date": "2024-02-04",
+        "lower": 60,
+        "unicameral": true,
+        "url": "https://tse.gob.sv/publico/prensa/359",
+        "rules_url": "https://www.diariooficial.gob.sv/seleccion/31031"
+      },
+      {
+        "date": "2021-02-28",
+        "lower": 84,
+        "unicameral": true,
+        "url": "https://transparencia.tse.gob.sv/laip_tse/index.php/component/content/article/2-uncategorised/57-resultados-de-los-escrutinios",
+        "rules_url": "https://tse.gob.sv/publico/prensa/265"
+      }
+    ]
+  },
+  "PAN": {
+    "source": "Tribunal Electoral de Panamá",
+    "contests": [
+      {
+        "date": "2024-05-05",
+        "lower": 71,
+        "unicameral": true,
+        "url": "https://sineisen.tribunal-electoral.gob.pa/portal/article?articleId=63947"
+      }
+    ]
   }
 }
