@@ -1,13 +1,6 @@
 # Latin America Election Atlas
 
-Public project: https://atlas.blakeoxford.com. Explore national elections, historical voting blocs, constituency results where available, and country context across 23 Latin American countries. Spain and Portugal are separate Iberian peers, not part of the regional counts.
-
-## Comparison and legislative coverage
-
-- Country profiles preserve the selected election when switching between results, timeline, congress, comparison and the map where supported.
-- The coverage ledger shows what is comparable, sourced, provisional, or not yet indexed. National presidential comparisons use compatible stages and report the denominator; Mexico uses INE federal-entity totals rather than comparing reconfigured districts. Both include downloadable data and a no-JavaScript view.
-- Congressional coverage separates seats at stake from seats won by party and does not infer control from partial renewals. Historical timeline annotations distinguish documented interruptions, restricted ballots and results not yet indexed.
-- The Iberian peer pages provide selected parliamentary results and democratic transitions with separate source links and JSON exports; they do not change the Latin America map or MCP coverage.
+Public project: https://atlas.blakeoxford.com. Explore national elections, historical voting blocs, constituency results where available, and country context across 23 countries.
 
 ## Build
 

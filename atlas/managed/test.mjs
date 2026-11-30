@@ -26,13 +26,7 @@ try{
  }
  if(!started)throw Error('Cloudflare local runtime did not start.');
  const [code]=await once(run(process.execPath,[tests],{env:{...process.env,ATLAS_TEST_URL:base}}),'exit');
- if(code!==0) {
-  process.exitCode=code??1;
- } else {
-  const countryExpansion=fileURLToPath(new URL('./test-country-expansion.mjs',import.meta.url));
-  const [expansionCode]=await once(run(process.execPath,[countryExpansion],{env:{...process.env,ATLAS_TEST_URL:base}}),'exit');
-  process.exitCode=expansionCode??1;
- }
+ process.exitCode=code??1;
 } finally {
  try{process.kill(-dev.pid,'SIGTERM');}catch{/* The process may have already exited. */}
  await rm(scratch,{recursive:true,force:true});
