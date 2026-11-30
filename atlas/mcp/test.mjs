@@ -124,7 +124,10 @@ for (const slug of slugs) {
   if (e.seats_at_stake !== undefined) assert.ok(Number.isInteger(e.seats_at_stake) && e.seats_at_stake > 0);
   if (e.href) assert.ok(e.href.startsWith('/regional?') && !e.href.includes('&amp;'));
  }
- if (slug === 'cub') assert.deepEqual(timeline.events.map(e=>e.type), ['indirect','assembly_ballot']);
+ if (slug === 'cub') {
+  assert.deepEqual(timeline.events.filter(e=>!(e.type in timeline.coverage_categories)).map(e=>e.type), ['indirect','assembly_ballot']);
+  assert.equal(timeline.events.find(e=>e.type==='assembly_ballot').seats_at_stake,470);
+ }
  if (slug === 'arg') {
   assert.equal(timeline.extended_history, '/argentina-history');
   const election = timeline.events.filter(e=>e.date==='2025-10-26');
@@ -144,6 +147,6 @@ for (const slug of slugs) {
  if (slug === 'ecu') assert.ok(timeline.events.some(e=>e.chamber==='unicameral' && e.seats_at_stake===151));
  if (slug === 'hti') assert.match(congressHtml, /No records for this chamber/);
  if (slug === 'chl') assert.equal(timeline.extended_history, '/chile-history');
- if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'));
+ if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'||e.type==='archive_gap'));
 }
 console.log('All 23 country timeline pages, JSON exports and congressional views passed.');
