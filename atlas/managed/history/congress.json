@@ -306,5 +306,92 @@
         "url": "https://sineisen.tribunal-electoral.gob.pa/portal/article?articleId=63947"
       }
     ]
+  },
+  "BLZ": {
+    "source": "Elections and Boundaries Department of Belize",
+    "contests": [
+      {
+        "date": "2025-03-12",
+        "lower": 31,
+        "url": "https://elections.gov.bz/wp-content/uploads/2025/03/Official-Results-Final.pdf",
+        "rules_url": "https://www.nationalassembly.gov.bz/wp-content/uploads/2023/09/Constitution-of-Belize-as-of-7-Nov.-2022.pdf",
+        "lower_scope": "Two divisions, Pickstock and Fort George, were uncontested; 29 of the 31 divisions held a competitive poll. The Senate is appointed."
+      },
+      {
+        "date": "2020-11-11",
+        "lower": 31,
+        "url": "https://elections.gov.bz/wp-content/uploads/2023/12/2020-General-Election-Results-1.pdf"
+      }
+    ]
+  },
+  "GUY": {
+    "source": "Guyana Elections Commission / Government of Guyana",
+    "contests": [
+      {
+        "date": "2025-09-01",
+        "lower": 65,
+        "unicameral": true,
+        "url": "https://www.gecom.org.gy/public/home/results/gre2025",
+        "rules_url": "https://www.gecom.org.gy/public/home/faqs",
+        "lower_scope": "25 geographic seats and 40 national top-up seats."
+      },
+      {
+        "date": "2020-03-02",
+        "lower": 65,
+        "unicameral": true,
+        "url": "https://digitallibrary.un.org/record/3988492/files/CCPR_C_GUY_3-EN.pdf",
+        "lower_scope": "25 geographic seats and 40 national top-up seats."
+      }
+    ]
+  },
+  "HND": {
+    "source": "Consejo Nacional Electoral de Honduras / La Gaceta",
+    "contests": [
+      {
+        "date": "2025-11-30",
+        "lower": 128,
+        "unicameral": true,
+        "url": "https://www.tsc.gob.hn/web/leyes/Certificacion-3014-2025.pdf"
+      },
+      {
+        "date": "2021-11-28",
+        "lower": 128,
+        "unicameral": true,
+        "url": "https://www.tsc.gob.hn/web/leyes/Certificacion_2678-2021.pdf"
+      }
+    ]
+  },
+  "NIC": {
+    "source": "Consejo Supremo Electoral de Nicaragua",
+    "contests": [
+      {
+        "date": "2021-11-07",
+        "lower": 90,
+        "unicameral": true,
+        "url": "https://cse.gob.ni/sites/default/files/documentos/certificacion_cse_sobre_electos.pdf",
+        "rules_url": "https://www.pgr.gob.ni/PDF/2021/GACETA/GACETA_06_05_2021.pdf",
+        "lower_scope": "90 seats were directly contested. The presidential runner-up received a separate seat, bringing the proclamation to 91 members."
+      }
+    ]
+  },
+  "SUR": {
+    "source": "Centraal Hoofdstembureau van Suriname",
+    "contests": [
+      {
+        "date": "2025-05-25",
+        "lower": 51,
+        "unicameral": true,
+        "url": "https://chs.gov.sr/wp-content/uploads/2025/06/Zetel-toekenning-DNA-25-mei-2025-1.pdf",
+        "rules_url": "https://verkiezingen.gov.sr/actualiteit/biza-houdt-infosessie-verkiezingen-voor-de-media",
+        "lower_scope": "First election under nationwide proportional allocation; the assembly stayed at 51 seats."
+      },
+      {
+        "date": "2020-05-25",
+        "lower": 51,
+        "unicameral": true,
+        "url": "https://verkiezingen.gov.sr/storage/pdf/verslagen/2020/verslag_chs_verkiezingen_25_mei_2020.pdf",
+        "lower_scope": "These 51 seats were allocated by district, before the 2023 reform."
+      }
+    ]
   }
 }

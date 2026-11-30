@@ -61,7 +61,7 @@ def rows(code, country):
         events.append({
             'date': election.get('date', when), 'type': 'legislative', 'title': 'Legislative constituency results',
             'chamber': ('unicameral' if election.get('unicameral') else 'lower') if election else 'lower_or_unicameral',
-            'note': f"{count:,} {'constituency' if count == 1 else 'constituencies'} in this archive record. Coverage can be partial; this is not a national vote or seat total.",
+            'note': f"{count:,} {'constituency' if count == 1 else 'constituencies'} in this archive record. Coverage can be partial; this is not a national vote or seat total." + (f" {election['lower_scope']}" if election.get('lower_scope') else ''),
             'source': contest.get('src') or 'CLEA', 'url': valid_url(contest.get('url')) or SOURCES['CLEA'],
             'href': href_map(code, 'leg', contest['id'], '#districts'),
             **({'seats_at_stake': election['lower']} if election.get('lower') is not None else {}),
@@ -76,7 +76,7 @@ def rows(code, country):
             item = {
                 'date': election['date'], 'type': event_type, 'title': 'National Assembly election' if election.get('unicameral') else label,
                 'chamber': 'upper' if chamber == 'upper' else 'unicameral' if election.get('unicameral') else 'lower',
-                'note': election.get('upper_scope', '') if chamber == 'upper' else '',
+                'note': election.get(f'{chamber}_scope', ''),
                 'source': congress['source'], 'url': election['url'],
             }
             if election[chamber] is not None:
