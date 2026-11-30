@@ -180,5 +180,443 @@
         }
       ]
     }
+  ],
+  "URY": [
+    {
+      "date": "2024-10-27",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Representatives",
+      "seats_at_stake": 99,
+      "chamber_size": 99,
+      "result_status": "official_allocation",
+      "source": "Corte Electoral — Acta 10755",
+      "source_url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2024-11/ACTA%2010755%20FIRMADA.pdf#page=7",
+      "note": "Certified seats by lema, the electoral party label used in the proclamation.",
+      "party_seats": [
+        {
+          "party": "Frente Amplio",
+          "seats_won": 48
+        },
+        {
+          "party": "Partido Nacional",
+          "seats_won": 29
+        },
+        {
+          "party": "Partido Colorado",
+          "seats_won": 17
+        },
+        {
+          "party": "Cabildo Abierto",
+          "seats_won": 2
+        },
+        {
+          "party": "Identidad Soberana",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Independiente",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2024-10-27",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 30,
+      "chamber_size": 31,
+      "result_status": "official_allocation",
+      "source": "Corte Electoral — Acta 10754",
+      "source_url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2025-02/ACTA%2010754%20FIRMADA.28112024141122_0.pdf#page=4",
+      "note": "Thirty senators were directly elected. The separately elected vice president joins the Senate ex officio; this table does not count that seat for any party.",
+      "party_seats": [
+        {
+          "party": "Frente Amplio",
+          "seats_won": 16
+        },
+        {
+          "party": "Partido Nacional",
+          "seats_won": 9
+        },
+        {
+          "party": "Partido Colorado",
+          "seats_won": 5
+        }
+      ]
+    }
+  ],
+  "CHL": [
+    {
+      "date": "2025-11-16",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 155,
+      "chamber_size": 155,
+      "result_status": "official_allocation",
+      "source": "Biblioteca del Congreso Nacional — certified results by electoral pact",
+      "source_url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F104033&periodo=1990-2022",
+      "note": "The national legislature’s history archive summarizes certified results by electoral pact, not by later caucus.",
+      "party_seats": [
+        {
+          "party": "Unidad por Chile",
+          "seats_won": 61
+        },
+        {
+          "party": "Cambio por Chile",
+          "seats_won": 42
+        },
+        {
+          "party": "Chile Grande y Unido",
+          "seats_won": 34
+        },
+        {
+          "party": "Partido de la Gente",
+          "seats_won": 14
+        },
+        {
+          "party": "Verdes, Regionalistas y Humanistas",
+          "seats_won": 3
+        },
+        {
+          "party": "Other candidacies",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://tribunalcalificador.cl/el-tribunal-calificador-de-elecciones-dicta-sentencia-de-calificacion-y-proclamacion-de-la-eleccion-de-senadores-y-diputados-2025/"
+    },
+    {
+      "date": "2025-11-16",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 23,
+      "chamber_size": 50,
+      "result_status": "official_allocation",
+      "source": "Biblioteca del Congreso Nacional — certified results by electoral pact",
+      "source_url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F104033&periodo=1990-2022",
+      "note": "Seven regions elected senators. The table counts only the 23 seats in this partial renewal, using electoral pacts.",
+      "party_seats": [
+        {
+          "party": "Unidad por Chile",
+          "seats_won": 11
+        },
+        {
+          "party": "Cambio por Chile",
+          "seats_won": 6
+        },
+        {
+          "party": "Chile Grande y Unido",
+          "seats_won": 5
+        },
+        {
+          "party": "Verdes, Regionalistas y Humanistas",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://tribunalcalificador.cl/el-tribunal-calificador-de-elecciones-dicta-sentencia-de-calificacion-y-proclamacion-de-la-eleccion-de-senadores-y-diputados-2025/"
+    }
+  ],
+  "BRA": [
+    {
+      "date": "2026-10-04",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 513,
+      "chamber_size": 513,
+      "result_status": "official_allocation",
+      "source": "Chamber of Deputies — election results by party or federation",
+      "source_url": "https://www.camara.leg.br/internet/agencia/infograficos-html5/eleicoes2026/federacao.html",
+      "note": "The Chamber’s 2026 tally groups candidates by the party or electoral federation listed in its official table. This is not a later caucus count.",
+      "party_seats": [
+        {
+          "party": "PL",
+          "seats_won": 121
+        },
+        {
+          "party": "PT/PCdoB/PV",
+          "seats_won": 88
+        },
+        {
+          "party": "União/PP",
+          "seats_won": 87
+        },
+        {
+          "party": "PSD",
+          "seats_won": 43
+        },
+        {
+          "party": "Republicanos",
+          "seats_won": 41
+        },
+        {
+          "party": "MDB",
+          "seats_won": 36
+        },
+        {
+          "party": "Podemos",
+          "seats_won": 27
+        },
+        {
+          "party": "PSB",
+          "seats_won": 15
+        },
+        {
+          "party": "PSOL/Rede",
+          "seats_won": 15
+        },
+        {
+          "party": "PSDB/Cidadania",
+          "seats_won": 11
+        },
+        {
+          "party": "Novo",
+          "seats_won": 10
+        },
+        {
+          "party": "PRD/Solidariedade",
+          "seats_won": 7
+        },
+        {
+          "party": "PDT",
+          "seats_won": 6
+        },
+        {
+          "party": "Avante",
+          "seats_won": 5
+        },
+        {
+          "party": "Missão",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "chamber": "upper",
+      "chamber_name": "Federal Senate",
+      "seats_at_stake": 54,
+      "chamber_size": 81,
+      "result_status": "official_provisional",
+      "source": "Federal Senate — nationwide election-day winner list",
+      "source_url": "https://www12.senado.leg.br/noticias/materias/2026/10/04/conheca-os-54-senadores-eleitos-neste-domingo",
+      "note": "Aggregated by ballot-time party from the official Senate winner list, counting each state and the Federal District once. This is the election-day return, not final caucus membership. The Senate later noted pending candidate-registration litigation in Paraná.",
+      "party_seats": [
+        {
+          "party": "PL",
+          "seats_won": 19
+        },
+        {
+          "party": "MDB",
+          "seats_won": 7
+        },
+        {
+          "party": "PT",
+          "seats_won": 6
+        },
+        {
+          "party": "Novo",
+          "seats_won": 3
+        },
+        {
+          "party": "PP",
+          "seats_won": 3
+        },
+        {
+          "party": "PSB",
+          "seats_won": 3
+        },
+        {
+          "party": "União",
+          "seats_won": 3
+        },
+        {
+          "party": "PSD",
+          "seats_won": 2
+        },
+        {
+          "party": "PSDB",
+          "seats_won": 2
+        },
+        {
+          "party": "Podemos",
+          "seats_won": 2
+        },
+        {
+          "party": "Republicanos",
+          "seats_won": 2
+        },
+        {
+          "party": "PDT",
+          "seats_won": 1
+        },
+        {
+          "party": "Rede",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2022-10-02",
+      "chamber": "upper",
+      "chamber_name": "Federal Senate",
+      "seats_at_stake": 27,
+      "chamber_size": 81,
+      "result_status": "official_allocation",
+      "source": "Federal Senate — 2022 winner list",
+      "source_url": "https://www12.senado.leg.br/assessoria-de-imprensa/releases/eleicao-de-2022-altera-composicao-partidaria-do-senado",
+      "note": "Aggregated by election-time party from the Senate’s list of the 27 elected senators, not from subsequent caucus affiliation.",
+      "party_seats": [
+        {
+          "party": "PL",
+          "seats_won": 8
+        },
+        {
+          "party": "UNIÃO",
+          "seats_won": 5
+        },
+        {
+          "party": "PT",
+          "seats_won": 4
+        },
+        {
+          "party": "PP",
+          "seats_won": 3
+        },
+        {
+          "party": "PSD",
+          "seats_won": 2
+        },
+        {
+          "party": "Republicanos",
+          "seats_won": 2
+        },
+        {
+          "party": "MDB",
+          "seats_won": 1
+        },
+        {
+          "party": "PSB",
+          "seats_won": 1
+        },
+        {
+          "party": "PSC",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "BOL": [
+    {
+      "date": "2025-08-17",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 130,
+      "chamber_size": 130,
+      "result_status": "official_allocation",
+      "source": "Bolivia’s Plurinational Electoral Organ: elected members",
+      "source_url": "https://web.oep.org.bo/elecciones-generales-2025/asambleistas-elegidos/",
+      "note": "Includes 63 single-member, 60 party-list and seven special Indigenous seats. These figures exclude supra-state representatives.",
+      "party_seats": [
+        {
+          "party": "Partido Demócrata Cristiano (PDC)",
+          "seats_won": 49
+        },
+        {
+          "party": "Alianza Libre",
+          "seats_won": 39
+        },
+        {
+          "party": "Alianza Unidad",
+          "seats_won": 26
+        },
+        {
+          "party": "Alianza Popular",
+          "seats_won": 8
+        },
+        {
+          "party": "APB–Súmate",
+          "seats_won": 5
+        },
+        {
+          "party": "Movimiento al Socialismo (MAS-IPSP)",
+          "seats_won": 2
+        },
+        {
+          "party": "Bía Yuqui",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2025-08-17",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 36,
+      "chamber_size": 36,
+      "result_status": "official_allocation",
+      "source": "Bolivia’s Plurinational Electoral Organ: elected members",
+      "source_url": "https://web.oep.org.bo/elecciones-generales-2025/asambleistas-elegidos/",
+      "note": "All 36 Senate seats were elected in the August general election, not the presidential runoff.",
+      "party_seats": [
+        {
+          "party": "Partido Demócrata Cristiano (PDC)",
+          "seats_won": 16
+        },
+        {
+          "party": "Alianza Libre",
+          "seats_won": 12
+        },
+        {
+          "party": "Alianza Unidad",
+          "seats_won": 7
+        },
+        {
+          "party": "APB–Súmate",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "PRY": [
+    {
+      "date": "2023-04-30",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 45,
+      "chamber_size": 45,
+      "result_status": "official_allocation",
+      "source": "Paraguay’s Superior Tribunal of Electoral Justice: final proclamation No. 15/2023",
+      "source_url": "https://digestolegislativo.gov.py/ups/leyes/12514.pdf",
+      "note": "Counts principal senators by the lists under which they were proclaimed. Alternates and later party or caucus switches are excluded.",
+      "party_seats": [
+        {
+          "party": "Asociación Nacional Republicana (Partido Colorado)",
+          "seats_won": 23
+        },
+        {
+          "party": "Alianza Senadores por la Patria (ASPP)",
+          "seats_won": 12
+        },
+        {
+          "party": "Partido Cruzada Nacional (PCN)",
+          "seats_won": 5
+        },
+        {
+          "party": "Alianza Encuentro Nacional (AEN)",
+          "seats_won": 2
+        },
+        {
+          "party": "Partido Patria Querida (PPQ)",
+          "seats_won": 1
+        },
+        {
+          "party": "Frente Guasu Ñemongeta (FGÑ)",
+          "seats_won": 1
+        },
+        {
+          "party": "Conciencia Democrática Nacional (Yo Creo)",
+          "seats_won": 1
+        }
+      ]
+    }
   ]
 }
