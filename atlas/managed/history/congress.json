@@ -1,0 +1,432 @@
+{
+  "ARG": {
+    "source": "Cámara Nacional Electoral / Dirección Nacional Electoral",
+    "contests": [
+      {
+        "date": "2025-10-26",
+        "lower": 127,
+        "upper": 24,
+        "upper_scope": "Eight electoral districts renewed one third of the Senate.",
+        "url": "https://www.electoral.gob.ar/nuevo/paginas/btn/actas2025.php",
+        "rules_url": "https://www.electoral.gob.ar/nuevo/paginas/pdf/2025%20-%20Cargos%20que%20se%20eligen.pdf"
+      },
+      {
+        "date": "2023-10-22",
+        "lower": 130,
+        "upper": 24,
+        "upper_scope": "Eight electoral districts elected senators. Neither congressional chamber was on the presidential runoff ballot.",
+        "url": "https://www.electoral.gob.ar/nuevo/paginas/btn/elecc2023.php",
+        "rules_url": "https://www.electoral.gob.ar/nuevo/paginas/pdf/Manual_Autoridad_de_Mesa_2023.pdf"
+      },
+      {
+        "date": "2021-11-14",
+        "lower": 127,
+        "upper": 24,
+        "upper_scope": "Eight electoral districts elected senators.",
+        "url": "https://www.argentina.gob.ar/dine/resultados-electorales/elecciones-2021",
+        "rules_url": "https://www.electoral.gob.ar/nuevo/paginas/pdf/AE%20059-21.pdf"
+      }
+    ]
+  },
+  "BRA": {
+    "source": "Tribunal Superior Eleitoral",
+    "contests": [
+      {
+        "date": "2026-10-04",
+        "lower": 513,
+        "upper": 54,
+        "upper_scope": "Two seats per state and the Federal District, renewing 54 of 81 seats. The presidential runoff did not renew Congress.",
+        "url": "https://www.tse.jus.br/eleicoes/eleicoes-2026-content/divulgacao-dos-resultados-das-eleicoes-2026",
+        "rules_url": "https://www.tse.jus.br/comunicacao/noticias/2026/Setembro/faltam-21-dias-conheca-os-cargos-em-disputa-nas-eleicoes-2026"
+      },
+      {
+        "date": "2022-10-02",
+        "lower": 513,
+        "upper": 27,
+        "upper_scope": "One seat per state and the Federal District, renewing 27 of 81 seats.",
+        "url": "https://www.tse.jus.br/comunicacao/noticias/2022/Outubro/100-das-secoes-totalizadas-confira-como-ficou-o-quadro-eleitoral-apos-o-1o-turno"
+      },
+      {
+        "date": "2018-10-07",
+        "lower": null,
+        "upper": null,
+        "url": "https://www.tse.jus.br/eleicoes/historia/cronologia-das-eleicoes"
+      },
+      {
+        "date": "2014-10-05",
+        "lower": null,
+        "upper": null,
+        "url": "https://www.tse.jus.br/eleicoes/historia/cronologia-das-eleicoes"
+      }
+    ]
+  },
+  "CHL": {
+    "source": "Tribunal Calificador de Elecciones / Biblioteca del Congreso Nacional",
+    "contests": [
+      {
+        "date": "2025-11-16",
+        "lower": 155,
+        "upper": 23,
+        "url": "https://tribunalcalificador.cl/el-tribunal-calificador-de-elecciones-dicta-sentencia-de-calificacion-y-proclamacion-de-la-eleccion-de-senadores-y-diputados-2025/",
+        "rules_url": "https://www.servel.cl/metodo-dhondt/",
+        "upper_scope": "Seven regions renewed 23 of the 50 elected Senate seats."
+      },
+      {
+        "date": "2021-11-21",
+        "lower": 155,
+        "upper": 27,
+        "url": "https://tribunalcalificador.cl/resultados_de_elecciones/",
+        "rules_url": "https://www.bcn.cl/leychile/Navegar?idLey=20840",
+        "upper_scope": "Nine regions elected 27 senators, completing the expansion to 50 elected seats."
+      },
+      {
+        "date": "2017-11-19",
+        "lower": 155,
+        "upper": 23,
+        "url": "https://tribunalcalificador.cl/resultados_de_elecciones/",
+        "rules_url": "https://www.bcn.cl/leychile/Navegar?idLey=20840",
+        "upper_scope": "Seven regions elected 23 senators under the first parliamentary election of the proportional system."
+      },
+      {
+        "date": "1989-12-14",
+        "lower": 120,
+        "upper": 38,
+        "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63210&periodo=1973-1990",
+        "upper_scope": "Voters elected 38 senators. Nine separately designated senators also joined the restored chamber in 1990."
+      },
+      {
+        "date": "1973-03-04",
+        "lower": 150,
+        "upper": 25,
+        "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63135",
+        "rules_url": "https://www.bcn.cl/leychile/navegar?idNorma=241203&idParte=",
+        "upper_scope": "Five provincial groupings renewed half of the 50-seat Senate."
+      }
+    ]
+  },
+  "MEX": {
+    "source": "Instituto Nacional Electoral",
+    "contests": [
+      {
+        "date": "2024-06-02",
+        "lower": 500,
+        "upper": 128,
+        "url": "https://www.ine.mx/voto-y-elecciones/resultados-electorales/",
+        "rules_url": "https://centralelectoral.ine.mx/wp-content/uploads/2024/08/Anteproyecto-de-acuerdo-para-asignacion-de-Senadurias-de-Representacion-Proporcional.pdf"
+      },
+      {
+        "date": "2021-06-06",
+        "lower": 500,
+        "url": "https://computos2021.ine.mx/bienvenida",
+        "rules_url": "https://www.ine.mx/voto-y-elecciones/elecciones-2021/eleccion-federal-2021/"
+      }
+    ]
+  },
+  "URY": {
+    "source": "Corte Electoral",
+    "contests": [
+      {
+        "date": "2024-10-27",
+        "lower": 99,
+        "upper": 30,
+        "url": "https://www.gub.uy/corte-electoral/comunicacion/comunicados/proclamaciones-senadores-representantes-juntas-electorales",
+        "rules_url": "https://www.impo.com.uy/bases/constitucion/1967-1967/94",
+        "upper_scope": "Thirty senators were elected nationwide. The vice president joins the Senate separately."
+      },
+      {
+        "date": "2019-10-27",
+        "lower": 99,
+        "upper": 30,
+        "url": "https://www.gub.uy/corte-electoral/elecciones-nacionales",
+        "rules_url": "https://www.impo.com.uy/bases/constitucion/1967-1967/94",
+        "upper_scope": "Thirty senators were elected nationwide. The vice president joins the Senate separately."
+      },
+      {
+        "date": "1989-11-26",
+        "lower": 99,
+        "upper": 30,
+        "url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2023-08/Eleccion_Nacional_1989.pdf"
+      },
+      {
+        "date": "1984-11-25",
+        "lower": 99,
+        "upper": 30,
+        "url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2023-08/Eleccion_Nacional_1984.pdf",
+        "upper_scope": "Thirty senators were elected nationwide in the transition election. Some major political figures remained barred from candidacy."
+      },
+      {
+        "date": "1971-11-28",
+        "lower": 99,
+        "upper": 30,
+        "url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2023-08/Eleccion_nacional_1971.pdf"
+      },
+      {
+        "date": "1966-11-27",
+        "lower": 99,
+        "upper": 30,
+        "url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2023-08/Eleccion_Nacional_1966.pdf"
+      }
+    ]
+  },
+  "BOL": {
+    "source": "Órgano Electoral Plurinacional",
+    "contests": [
+      {
+        "date": "2025-08-17",
+        "lower": 130,
+        "upper": 36,
+        "url": "https://web.oep.org.bo/elecciones-generales-2025/asambleistas-elegidos/",
+        "rules_url": "https://web.oep.org.bo/wp-content/uploads/2025/10/11-10-2025-SEPARATA-2DA-VUELTA-FINAL-1.pdf"
+      }
+    ]
+  },
+  "COL": {
+    "source": "Registraduría Nacional del Estado Civil / Consejo Nacional Electoral",
+    "contests": [
+      {
+        "date": "2026-03-08",
+        "lower": 181,
+        "upper": 102,
+        "url": "https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/index.html",
+        "rules_url": "https://registraduria.gov.co/Se-abrieron-las-urnas-para-las-elecciones-de-Congreso-y-las-consultas.html",
+        "lower_scope": "The official election authority reported 181 seats being directly elected. The election includes 16 special peace constituencies and excludes the later opposition seat assigned from the presidential election.",
+        "upper_scope": "Voters elected 100 senators in the ordinary national district and two in the special Indigenous constituency. The additional Senate opposition seat is awarded separately from the presidential election."
+      }
+    ]
+  },
+  "DOM": {
+    "source": "Junta Central Electoral",
+    "contests": [
+      {
+        "date": "2024-05-19",
+        "lower": 190,
+        "upper": 32,
+        "url": "https://elecciones2024.jce.gob.do/inicio/os/i/ref/app"
+      }
+    ]
+  },
+  "ECU": {
+    "source": "Consejo Nacional Electoral",
+    "contests": [
+      {
+        "date": "2025-02-09",
+        "lower": 151,
+        "unicameral": true,
+        "url": "https://www.cne.gob.ec/cne-proclama-resultados-definitivos-y-adjudica-escanos-de-asambleistas-nacionales-y-parlamentarios-andinos/",
+        "rules_url": "https://www.cne.gob.ec/censo-poblacional-incremento-a-151-el-numero-de-asambleistas-a-elegirse-en-el-2025/"
+      }
+    ]
+  },
+  "PER": {
+    "source": "Jurado Nacional de Elecciones",
+    "contests": [
+      {
+        "date": "2026-04-12",
+        "lower": 130,
+        "upper": 60,
+        "upper_scope": "The Senate returned in 2026 as Peru restored a bicameral Congress. This election is distinct from the presidential runoff.",
+        "url": "https://portal.jne.gob.pe/portal/Pagina/Ver/979/page/Elecciones-Generales-2026/",
+        "rules_url": "https://infogob.jne.gob.pe/General/ObtenerArchivo?fileURL=5vERTxnRCqcnMuGgxRTDp2rV96k9nwg9psOFQKvP17g%3DEx&isDownLoad=False&tk=X1LyfiSPCUU%3DLi"
+      }
+    ]
+  },
+  "PRY": {
+    "source": "Tribunal Superior de Justicia Electoral",
+    "contests": [
+      {
+        "date": "2023-04-30",
+        "lower": 80,
+        "upper": 45,
+        "url": "https://tsje.gov.py/noticias/leer/10577/actualizacion-y-depuracion.html"
+      }
+    ]
+  },
+  "CRI": {
+    "source": "Tribunal Supremo de Elecciones de Costa Rica",
+    "contests": [
+      {
+        "date": "2026-02-01",
+        "lower": 57,
+        "unicameral": true,
+        "url": "https://www.tse.go.cr/juris/electorales/2363-E11-2026.html",
+        "rules_url": "https://www.tse.go.cr/pdf/normativa/21-2025_Decreto_de_convocatoria_a_elecciones_1_feb_2026.pdf"
+      },
+      {
+        "date": "2022-02-06",
+        "lower": 57,
+        "unicameral": true,
+        "url": "https://tse.go.cr/pdf/elecciones/computovotos_febrero_abril_2022.pdf",
+        "rules_url": "https://tse.go.cr/actas/2021/50-2021-del-10-de-junio-de-2021.html"
+      }
+    ]
+  },
+  "GTM": {
+    "source": "Tribunal Supremo Electoral de Guatemala",
+    "contests": [
+      {
+        "date": "2023-06-25",
+        "lower": 160,
+        "unicameral": true,
+        "url": "https://tse.org.gt/index.php/comunicacion/noticias/tse-oficializa-resultados-de-diputaciones-al-congreso-y-parlacen",
+        "rules_url": "https://tse.org.gt/publicaciones/acuerdos/acuerdos-2023"
+      },
+      {
+        "date": "2019-06-16",
+        "lower": 160,
+        "unicameral": true,
+        "url": "https://tse.org.gt/images/memoriaselec/me/2019_Memoria_Elecciones.pdf",
+        "rules_url": "https://www.tse.org.gt/images/Decretos2019/1-2019.pdf"
+      }
+    ]
+  },
+  "SLV": {
+    "source": "Tribunal Supremo Electoral de El Salvador",
+    "contests": [
+      {
+        "date": "2024-02-04",
+        "lower": 60,
+        "unicameral": true,
+        "url": "https://tse.gob.sv/publico/prensa/359",
+        "rules_url": "https://www.diariooficial.gob.sv/seleccion/31031"
+      },
+      {
+        "date": "2021-02-28",
+        "lower": 84,
+        "unicameral": true,
+        "url": "https://transparencia.tse.gob.sv/laip_tse/index.php/component/content/article/2-uncategorised/57-resultados-de-los-escrutinios",
+        "rules_url": "https://tse.gob.sv/publico/prensa/265"
+      }
+    ]
+  },
+  "PAN": {
+    "source": "Tribunal Electoral de Panamá",
+    "contests": [
+      {
+        "date": "2024-05-05",
+        "lower": 71,
+        "unicameral": true,
+        "url": "https://sineisen.tribunal-electoral.gob.pa/portal/article?articleId=63947"
+      }
+    ]
+  },
+  "BLZ": {
+    "source": "Elections and Boundaries Department of Belize",
+    "contests": [
+      {
+        "date": "2025-03-12",
+        "lower": 31,
+        "url": "https://elections.gov.bz/wp-content/uploads/2025/03/Official-Results-Final.pdf",
+        "rules_url": "https://www.nationalassembly.gov.bz/wp-content/uploads/2023/09/Constitution-of-Belize-as-of-7-Nov.-2022.pdf",
+        "lower_scope": "Two divisions, Pickstock and Fort George, were uncontested; 29 of the 31 divisions held a competitive poll. The Senate is appointed."
+      },
+      {
+        "date": "2020-11-11",
+        "lower": 31,
+        "url": "https://elections.gov.bz/wp-content/uploads/2023/12/2020-General-Election-Results-1.pdf"
+      }
+    ]
+  },
+  "GUY": {
+    "source": "Guyana Elections Commission / Government of Guyana",
+    "contests": [
+      {
+        "date": "2025-09-01",
+        "lower": 65,
+        "unicameral": true,
+        "url": "https://www.gecom.org.gy/public/home/results/gre2025",
+        "rules_url": "https://www.gecom.org.gy/public/home/faqs",
+        "lower_scope": "25 geographic seats and 40 national top-up seats."
+      },
+      {
+        "date": "2020-03-02",
+        "lower": 65,
+        "unicameral": true,
+        "url": "https://digitallibrary.un.org/record/3988492/files/CCPR_C_GUY_3-EN.pdf",
+        "lower_scope": "25 geographic seats and 40 national top-up seats."
+      }
+    ]
+  },
+  "HND": {
+    "source": "Consejo Nacional Electoral de Honduras / La Gaceta",
+    "contests": [
+      {
+        "date": "2025-11-30",
+        "lower": 128,
+        "unicameral": true,
+        "url": "https://www.tsc.gob.hn/web/leyes/Certificacion-3014-2025.pdf"
+      },
+      {
+        "date": "2021-11-28",
+        "lower": 128,
+        "unicameral": true,
+        "url": "https://www.tsc.gob.hn/web/leyes/Certificacion_2678-2021.pdf"
+      }
+    ]
+  },
+  "NIC": {
+    "source": "Consejo Supremo Electoral de Nicaragua",
+    "contests": [
+      {
+        "date": "2021-11-07",
+        "lower": 90,
+        "unicameral": true,
+        "url": "https://cse.gob.ni/sites/default/files/documentos/certificacion_cse_sobre_electos.pdf",
+        "rules_url": "https://www.pgr.gob.ni/PDF/2021/GACETA/GACETA_06_05_2021.pdf",
+        "lower_scope": "90 seats were directly contested. The presidential runner-up received a separate seat, bringing the proclamation to 91 members."
+      }
+    ]
+  },
+  "SUR": {
+    "source": "Centraal Hoofdstembureau van Suriname",
+    "contests": [
+      {
+        "date": "2025-05-25",
+        "lower": 51,
+        "unicameral": true,
+        "url": "https://chs.gov.sr/wp-content/uploads/2025/06/Zetel-toekenning-DNA-25-mei-2025-1.pdf",
+        "rules_url": "https://verkiezingen.gov.sr/actualiteit/biza-houdt-infosessie-verkiezingen-voor-de-media",
+        "lower_scope": "First election under nationwide proportional allocation; the assembly stayed at 51 seats."
+      },
+      {
+        "date": "2020-05-25",
+        "lower": 51,
+        "unicameral": true,
+        "url": "https://verkiezingen.gov.sr/storage/pdf/verslagen/2020/verslag_chs_verkiezingen_25_mei_2020.pdf",
+        "lower_scope": "These 51 seats were allocated by district, before the 2023 reform."
+      }
+    ]
+  },
+  "HTI": {
+    "source": "United Nations MINUSTAH — election cycle report S/2016/225",
+    "contests": [
+      {
+        "date": "2015-08-09",
+        "lower": 119,
+        "upper": 20,
+        "url": "https://minustah.unmissions.org/sites/default/files/s2016225_fr_0.pdf#page=1",
+        "lower_scope": "Seats targeted in the legislative cycle beginning August 9; the October runoff and subsequent completion were separate, and not all seats were filled in these first two rounds.",
+        "upper_scope": "Twenty of the 30 Senate seats were targeted by this election cycle, not all elected at its opening round."
+      }
+    ]
+  },
+  "VEN": {
+    "source": "Venezuelan National Electoral Council announcements / public government sources",
+    "contests": [
+      {
+        "date": "2025-06-01",
+        "lower": 3,
+        "unicameral": true,
+        "url": "https://anzoategui.gob.ve/comunidades-indigenas-de-anzoategui-eligieron-legisladores-que-los-representaran-en-la-an-y-el-cleanz/",
+        "lower_scope": "Three Indigenous representatives were selected in a separate, indirect vote. They were not elected on the May 25 ballot."
+      },
+      {
+        "date": "2025-05-25",
+        "lower": 282,
+        "unicameral": true,
+        "url": "https://www.telesurtv.net/venezuela-nueva-asamblea-nacional-cne/",
+        "rules_url": "https://www.icj-cij.org/sites/default/files/case-related/171/171-20250501-ord-01-00-en.pdf",
+        "lower_scope": "The CNE announced all 282 seats contested on May 25. Three Indigenous seats were selected in a separate June 1 vote. The stated distribution includes seats attributed to disputed Essequibo, administered by Guyana. The ICJ order directed Venezuela not to conduct or prepare elections in the disputed territory."
+      }
+    ]
+  }
+}

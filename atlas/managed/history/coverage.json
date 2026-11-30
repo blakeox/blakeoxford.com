@@ -1,0 +1,388 @@
+{
+  "ARG": [
+    {
+      "date": "1931-11-08",
+      "type": "restricted_ballot",
+      "title": "A presidential election with a barred ticket",
+      "note": "The military government barred the Radical Civic Union’s Alvear–Güemes ticket. A national ballot took place, but the principal Radical ticket was not allowed to compete.",
+      "source": "Argentine Senate: Political History",
+      "url": "https://www.senado.gob.ar/bundles/senadomicrositios/pdf/museo/publicaciones/historia_politica.pdf"
+    },
+    {
+      "date": "1976-03-24",
+      "end": "1983-10-30",
+      "type": "election_interruption",
+      "title": "No national presidential election under the dictatorship",
+      "note": "The March 1976 coup removed the elected president. The next national presidential election was held on October 30, 1983; the new government took office in December.",
+      "source": "Argentina’s official decree on the restoration of democracy",
+      "url": "https://www.argentina.gob.ar/normativa/nacional/decreto-877-2022-377444/texto"
+    },
+    {
+      "date": "1983-10-30",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1983 presidential election held; full results not indexed here",
+      "note": "The national electoral authority publishes returns. This timeline does not include them as a regular results record; the extended history covers the return-to-democracy ballot.",
+      "source": "Argentina’s national electoral authority: official 1983 returns",
+      "url": "https://www.argentina.gob.ar/dine/elecciones-1983/presidente-y-vicepresidente"
+    }
+  ],
+  "CHL": [
+    {
+      "date": "1973-09-11",
+      "end": "1989-12-14",
+      "type": "election_interruption",
+      "title": "Regular presidential and congressional elections suspended",
+      "note": "The 1973 coup interrupted regular national elections. Consultations and plebiscites, including the 1988 transition vote, took place before competitive presidential and congressional elections resumed in December 1989.",
+      "source": "Chile’s Library of Congress: electoral processes, 1973–1990",
+      "url": "https://www.bcn.cl/historiapolitica/elecciones/index.html?periodo=1973-1990"
+    },
+    {
+      "date": "1980-09-11",
+      "type": "restricted_ballot",
+      "title": "Constitutional plebiscite without electoral registers",
+      "note": "The military government held a nationwide ballot on the constitution without voter registers or an independent electoral tribunal. This was not a presidential or congressional election.",
+      "source": "Chile’s Library of Congress: 1980 constitutional plebiscite",
+      "url": "https://www.bcn.cl/historiapolitica/elecciones/detalle_eleccion?handle=10221.1%2F63186&periodo=1973-1990"
+    },
+    {
+      "date": "1989-12-14",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1989 presidential election held; full results not indexed here",
+      "note": "Official national returns are published and summarized in the extended history. They are not yet indexed as a regular results record in this timeline.",
+      "source": "Chile’s Electoral Service: historical 1989 presidential returns",
+      "url": "https://historial.servel.cl/SitioHistorico/paginas/1989/presidencial1v/pais/candidatos/total/1.htm"
+    }
+  ],
+  "BRA": [
+    {
+      "date": "1964",
+      "end": "1989-11-15",
+      "type": "election_interruption",
+      "title": "Direct presidential elections interrupted",
+      "note": "The military regime began in 1964 and ended in 1985. Presidents were chosen indirectly during that regime; direct legislative and local ballots did take place in some years. Direct presidential voting resumed with the first round on November 15, 1989.",
+      "source": "Brazil’s Superior Electoral Court: election chronology",
+      "url": "https://www.tse.jus.br/eleicoes/historia/cronologia-das-eleicoes"
+    },
+    {
+      "date": "1989-11-15",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1989 presidential first-round returns not indexed here",
+      "note": "The electoral court publishes results for the 1989 presidential contest. The first round was held November 15; the December 17 runoff was a separate ballot.",
+      "source": "Brazil’s Superior Electoral Court: 1989 official results",
+      "url": "https://www.tse.jus.br/eleicoes/eleicoes-anteriores/eleicoes-1989/resultados"
+    }
+  ],
+  "ECU": [
+    {
+      "date": "1972",
+      "end": "1978-07-16",
+      "type": "election_interruption",
+      "title": "Regular presidential elections interrupted under military rule",
+      "note": "Military rule began in 1972. The transition included a constitutional referendum and the first presidential round on July 16, 1978. Its April 1979 runoff and the civilian government taking office in August 1979 were separate milestones.",
+      "source": "Ecuador’s National Electoral Council: history of democracy",
+      "url": "https://www.cne.gob.ec/images/ABC/cartilla_1_final.pdf"
+    },
+    {
+      "date": "1978-07-16",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1978 presidential first-round returns not indexed here",
+      "note": "The electoral council’s historical volume records the first round on July 16, 1978 and the separate runoff on April 29, 1979.",
+      "source": "Ecuador’s National Electoral Council: presidential election returns, 1948–2017",
+      "url": "https://www.cne.gob.ec/wp-content/uploads/2022/05/libro_presidentes_1948_2017-2.pdf"
+    }
+  ],
+  "MEX": [
+    {
+      "date": "1976-07-04",
+      "type": "restricted_ballot",
+      "title": "Presidential ballot with one registered candidate",
+      "note": "José López Portillo was the only legally registered presidential candidate. A ballot took place, but voters did not have a second registered presidential candidate.",
+      "source": "Mexico’s National Electoral Institute: electoral history lecture",
+      "url": "https://centralelectoral.ine.mx/2021/09/02/version-estenografica-de-la-conferencia-magistral-estacional-de-verano-2021-democracia-e-historia-electoral-dictada-por-el-doctor-javier-garciadiego-dantan/"
+    }
+  ],
+  "PER": [
+    {
+      "date": "1968-10-03",
+      "end": "1980-05-18",
+      "type": "election_interruption",
+      "title": "Regular presidential and legislative elections interrupted",
+      "note": "The 1968 coup dissolved Congress. A separate constituent-assembly election took place in 1978. Regular presidential and congressional voting resumed in May 1980, ahead of the elected government taking office in July.",
+      "source": "Congress of Peru: historical parliamentary chronology",
+      "url": "https://www3.congreso.gob.pe/participacion/museo/congreso/presidentes-1951-2000/"
+    },
+    {
+      "date": "1980-05-18",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1980 presidential returns not indexed here",
+      "note": "The electoral jury publishes the national presidential results for the 1980 return to general elections.",
+      "source": "Peru’s National Jury of Elections: 1980 presidential results",
+      "url": "https://infogob.jne.gob.pe/Eleccion/FichaEleccion/elecciones-generales-1980-presidencial_candidatos-y-resultados_lChObgWsPqI%3Dhg"
+    }
+  ],
+  "PRY": [
+    {
+      "date": "1988-02-14",
+      "type": "restricted_ballot",
+      "title": "Presidential election under Stroessner",
+      "note": "A presidential ballot took place. The Inter-American Commission documented serious restrictions on political opposition and the conditions of the electoral process under the regime.",
+      "source": "Inter-American Commission on Human Rights: 1987–88 Paraguay monitoring report",
+      "url": "https://cidh.oas.org/annualrep/87.88sp/cap.4e.htm"
+    },
+    {
+      "date": "1989-05-01",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1989 transition presidential results not indexed here",
+      "note": "After Stroessner was removed in February, a presidential election was held in May to complete the interrupted term. It was distinct from the elections under the 1992 constitution.",
+      "source": "Paraguay’s National Secretariat of Culture: the 1989 transition",
+      "url": "https://cultura.gov.py/2011/05/el-derrocamiento-de-la-dictadura-de-alfredo-stroessner-en-1989/"
+    }
+  ],
+  "URY": [
+    {
+      "date": "1973-06-27",
+      "end": "1984-11-25",
+      "type": "election_interruption",
+      "title": "Regular national elections interrupted",
+      "note": "The June 1973 coup dissolved parliament; the scheduled 1976 national election was suspended. The 1980 constitutional plebiscite and 1982 internal party elections were different ballots. National elections resumed in November 1984, before elected officials took office in 1985.",
+      "source": "Uruguay’s Electoral Court: institutional history",
+      "url": "https://www.gub.uy/corte-electoral/institucional/creacion-evolucion-historica"
+    },
+    {
+      "date": "1984-11-25",
+      "type": "restricted_ballot",
+      "title": "Transition election with candidates still barred",
+      "note": "The national election marked the return to elected government, but Wilson Ferreira Aldunate and Líber Seregni could not stand. This restriction did not mean the election was cancelled.",
+      "source": "Montevideo Departmental Board: parliamentary record on the transition",
+      "url": "https://www.juntamvd.gub.uy/viejo/data/actas/194/sesion-050812.htm"
+    },
+    {
+      "date": "1984-11-25",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1984 national results not indexed in this presidential timeline",
+      "note": "The Electoral Court publishes national results by party for the 1984 election. This timeline does not yet reproduce those results.",
+      "source": "Uruguay’s Electoral Court: 1984 national election results",
+      "url": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2023-08/Eleccion_Nacional_1984.pdf"
+    }
+  ],
+  "VEN": [
+    {
+      "date": "1952-11-30",
+      "type": "restricted_ballot",
+      "title": "Constituent election count stopped by the governing junta",
+      "note": "Venezuelans voted for a constituent body, not directly for president. The governing junta halted the count; Marcos Pérez Jiménez consolidated control days later.",
+      "source": "Venezuela’s Presidential Commission for the Central University: historical account",
+      "url": "https://comisionpresidencialucv.gob.ve/1957-ucv-dictadura/"
+    },
+    {
+      "date": "2024-07-28",
+      "type": "restricted_ballot",
+      "title": "Presidential vote held; declared results not independently verified",
+      "note": "The invited Carter Center mission documented restrictions and an uneven campaign. It said it could not corroborate the electoral authority’s declared results because polling-station results were not published; this entry does not assign a winner.",
+      "source": "The Carter Center: invited election observation mission statement",
+      "url": "https://www.cartercenter.org/news/venezuela-073024/"
+    }
+  ],
+  "BLZ": [
+    {
+      "date": "1984-12-14",
+      "type": "archive_gap",
+      "archive_type": "legislative",
+      "title": "1984 House election held; constituency returns not indexed here",
+      "note": "Belize's Elections and Boundaries Department publishes the constituency returns; 28 House seats were at stake in the first general election after independence. This was not a direct vote for prime minister.",
+      "source": "Belize Elections and Boundaries Department: 1984 and 1989 General Election Results",
+      "url": "https://elections.gov.bz/wp-content/uploads/2025/03/Belize-General-Elections-Results-1984-and-1989.docx.pdf"
+    }
+  ],
+  "CRI": [
+    {
+      "date": "1953-07-26",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1953 presidential election held; returns not indexed here",
+      "note": "The electoral tribunal publishes the presidential results by province for the first election it organized with constitutional standing after the 1948 civil war and 1949 constitution.",
+      "source": "Costa Rica's Tribunal Supremo de Elecciones: historical presidential scrutiny",
+      "url": "https://www.tse.go.cr/pdf/ifed/historia_electoral.pdf"
+    }
+  ],
+  "CUB": [
+    {
+      "date": "2023-03-26",
+      "type": "restricted_ballot",
+      "title": "National Assembly ballot with one candidate per seat",
+      "note": "Voters could approve all or some of the nominated candidates; there were 470 candidates for 470 seats. This was a legislative ballot, not a direct presidential vote.",
+      "source": "Inter-Parliamentary Union: election record supplied by Cuba's National Assembly",
+      "url": "https://data.ipu.org/parliament/CU/CU-LC01/election/CU-LC01-E20230326/"
+    }
+  ],
+  "DOM": [
+    {
+      "date": "1978-05-16",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1978 presidential election held; results not indexed here",
+      "note": "The electoral authority's official gazette lists the votes by candidacy and certifies the election of Antonio Guzmán Fernández. The linked record also covers other elected offices.",
+      "source": "Dominican Republic's Junta Central Electoral: official gazette no. 9483",
+      "url": "https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?PortalId=1&TabId=190&command=core_download&entryid=9747&language=es-ES"
+    }
+  ],
+  "GTM": [
+    {
+      "date": "1985-11-03",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1985 presidential first round held; results not indexed here",
+      "note": "The electoral tribunal records the general election of November 3 and the presidential runoff of December 8, won by Vinicio Cerezo. This entry marks the first round, not the runoff.",
+      "source": "Guatemala's Tribunal Supremo Electoral: 1985 election report",
+      "url": "https://www.tse.org.gt/images/memoriaselec/Memoria_1985.pdf"
+    }
+  ],
+  "HND": [
+    {
+      "date": "2025-11-30",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "2025 presidential election held; official declaration not indexed here",
+      "note": "Certification 3014-2025 is the national electoral council's presidential declaration. The congressional election on the same day is a separate contest.",
+      "source": "Honduras's Consejo Nacional Electoral: official gazette no. 37,054",
+      "url": "https://www.tsc.gob.hn/web/leyes/Certificacion-3014-2025.pdf"
+    }
+  ],
+  "HTI": [
+    {
+      "date": "1990-12-16",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1990 presidential election held; results not indexed here",
+      "note": "The United Nations observer group's report records Jean-Bertrand Aristide's presidential victory in December 1990. Follow-up voting in January 1991 concerned other races.",
+      "source": "United Nations Observer Group for the Verification of Elections in Haiti: report A/45/870/Add.1",
+      "url": "https://digitallibrary.un.org/record/109304/files/A_45_870_Add.1-EN.pdf"
+    },
+    {
+      "date": "2023-01-09",
+      "type": "election_interruption",
+      "title": "No elected national officials after the final Senate terms expired",
+      "note": "The UN mission reported that the last ten Senate mandates expired on January 9 without replacement. This marks the point at which no elected officials remained; it does not claim that the interruption has a known end date.",
+      "source": "United Nations Integrated Office in Haiti: January 24, 2023 Security Council briefing",
+      "url": "https://www.unmissions.org/en/binuh/news/remarks-of-special-representative-helen-la-lime-security-council-open-briefing-on-haiti"
+    }
+  ],
+  "NIC": [
+    {
+      "date": "1984-11-04",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1984 presidential election held; returns not indexed here",
+      "note": "The official gazette publishes the electoral council's final presidential and National Assembly results.",
+      "source": "Nicaragua's Consejo Supremo Electoral: official gazette no. 225",
+      "url": "https://cse.gob.ni/sites/default/files/documentos/1984_gaceta_225_22-11-1984_1.pdf"
+    }
+  ],
+  "PAN": [
+    {
+      "date": "1989-05-07",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1989 general election held; subsequent rulings not indexed here",
+      "note": "The Electoral Tribunal annulled the May 7 elections, then revoked its annulment in December. The Supreme Court's judicial registry records that sequence. The record does not say that no ballot occurred.",
+      "source": "Panama's Supreme Court of Justice: May 1994 judicial registry",
+      "url": "https://www.organojudicial.gob.pa/uploads/blogs.dir/2/2025/07/406/registro-judicial-mayo-1994.pdf"
+    }
+  ],
+  "SLV": [
+    {
+      "date": "1984-05-06",
+      "type": "archive_gap",
+      "archive_type": "runoff",
+      "title": "1984 presidential runoff held; results not indexed here",
+      "note": "The United Nations report reproduces the Salvadoran government's official runoff figures and records that the electoral council proclaimed José Napoleón Duarte. The first round took place on March 25.",
+      "source": "United Nations special representative: report E/CN.4/1985/18, paragraphs 25–26",
+      "url": "https://digitallibrary.un.org/record/82021/files/E_CN.4_1985_18-ES.pdf"
+    }
+  ],
+  "BOL": [
+    {
+      "date": "1978-07-09",
+      "type": "restricted_ballot",
+      "title": "Presidential results annulled after voting irregularities",
+      "note": "Bolivians voted on July 9. The electoral court annulled the results on July 20 after finding serious irregularities, including more reported votes than registered voters. The result was not a valid mandate.",
+      "source": "Bolivia’s Plurinational Electoral Organ: history of the democratic transition",
+      "url": "https://www.oep.org.bo/wp-content/uploads/2023/07/Cartilla_El_Camino_de_las_Democracias_2023.pdf"
+    },
+    {
+      "date": "1980-06-29",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1980 presidential returns not indexed here",
+      "note": "The electoral authority publishes the 1980 national popular vote. A subsequent coup blocked the elected Congress from assuming its role on schedule; members from that election ultimately returned and elected the president in October 1982.",
+      "source": "Bolivia’s Plurinational Electoral Organ: 1980 general election returns",
+      "url": "https://observatoriodemocraciaintercultural.oep.org.bo/democracia-representativa/ejercicio-de-la-democracia-representativa/eleccion-de-autoridades/elecciones-generales/elecciones-generales-por-gestion/elecciones-generales-1980/"
+    }
+  ],
+  "COL": [
+    {
+      "date": "1970-04-19",
+      "type": "restricted_ballot",
+      "title": "Presidential voting under the National Front alternation rule",
+      "note": "A presidential ballot took place during the National Front. The constitutional arrangement reserved successive presidential terms alternately for the Liberal and Conservative parties, limiting competition between parties without cancelling the vote.",
+      "source": "Colombia’s Congress: 1968 constitutional amendment",
+      "url": "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=71230"
+    },
+    {
+      "date": "1970-04-19",
+      "type": "archive_gap",
+      "archive_type": "presidential",
+      "title": "1970 presidential returns not indexed here",
+      "note": "The national civil registry’s official statistical publication documents returns from the April 1970 presidential ballot and the concurrent legislative contests.",
+      "source": "Colombia’s National Civil Registry: 1970 official electoral statistics catalogue",
+      "url": "https://biblioteca.registraduria.gov.co/opac_css/index.php?id=839&lvl=notice_display"
+    }
+  ],
+  "GUY": [
+    {
+      "date": "1991-12-15",
+      "end": "1992-10-05",
+      "type": "election_interruption",
+      "title": "Scheduled general election postponed over the voters list",
+      "note": "The planned December 1991 vote was postponed amid unresolved concerns about the voter register. The general and regional elections were held on October 5, 1992 after changes to electoral administration and registration. This was a postponement of one election, not a claim that no earlier elections occurred.",
+      "source": "IFES: contemporaneous Guyana Election Assistance Project final report",
+      "url": "https://www.ifes.org/publications/final-report-guyana-election-assistance-project-october-1990-november-1992"
+    },
+    {
+      "date": "1992-10-05",
+      "type": "archive_gap",
+      "archive_type": "legislative",
+      "title": "1992 National Assembly returns not indexed here",
+      "note": "A general and regional election took place on October 5. The Commonwealth observer report documents the process following the electoral reforms; this Atlas does not yet carry the corresponding National Assembly returns.",
+      "source": "Commonwealth Observer Group: report on Guyana’s 1992 general and regional elections",
+      "url": "https://thecommonwealth.org/publications/general-and-regional-elections-guyana-5-october-1992"
+    }
+  ],
+  "SUR": [
+    {
+      "date": "1980-02-25",
+      "end": "1987-11-25",
+      "type": "election_interruption",
+      "title": "Elected national legislature interrupted after the military coup",
+      "note": "After the February 1980 coup, the existing parliament was suspended in August; the transitional parliament formed in 1985 was appointed. A separate constitutional referendum took place in 1987 before a general election restored an elected legislature.",
+      "source": "Government of Suriname: parliamentary history teaching guide",
+      "url": "https://gov.sr/wp-content/uploads/2023/10/Reader-SWO-leerjaar-10_Final.pdf"
+    },
+    {
+      "date": "1987-11-25",
+      "type": "archive_gap",
+      "archive_type": "legislative",
+      "title": "1987 National Assembly returns not indexed here",
+      "note": "Suriname’s Independent Electoral Bureau published the report on the November 1987 general election. The legislative vote is documented separately from the later selection of the president.",
+      "source": "Suriname’s Independent Electoral Bureau: 1987 general election report",
+      "url": "https://verkiezingen.gov.sr/storage/pdf/verslagen/1987/uitslag-verkiezingen-25-november-1987-okb.pdf"
+    }
+  ]
+}
