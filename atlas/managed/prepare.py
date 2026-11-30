@@ -106,7 +106,7 @@ build_timelines(target, overlay, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
-for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'recent-v1.css', 'recent-v1.js', 'atlas-home-v1.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css'):
+for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'recent-v1.css', 'recent-v1.js', 'atlas-home-v1.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js'):
     shutil.copyfile(here / asset, target / asset)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')

@@ -8,6 +8,7 @@ from pathlib import Path
 from countries import REGION, SOURCES, href_map, pres_key, valid_url
 
 CSS = '<link rel="stylesheet" href="/history-v1.css">'
+FILTER_ASSET = '<script type="module" src="/timeline-filter-v1.js"></script>'
 HISTORY = {
     'ARG': ('1821–2023', '/argentina-history', 'From congressional selection and early elections through democratic interruptions and restoration.'),
     'CHL': ('1810–1990', '/chile-history', 'From the first congressional elections through military rule and the 1988 transition plebiscite.'),
@@ -24,6 +25,23 @@ CUBA = [
 LABELS = {'presidential': 'Presidential vote', 'runoff': 'Presidential runoff',
           'legislative': 'Lower-house vote', 'assembly_ballot': 'National Assembly ballot',
           'indirect': 'Chosen by Assembly'}
+
+
+EVENT_GROUPS = {
+    'presidential': ('Presidential', {'presidential', 'runoff', 'indirect'}),
+    'congressional': ('Congressional', {'legislative', 'assembly_ballot'}),
+}
+GROUP_BY_TYPE = {kind: group for group, (_, types) in EVENT_GROUPS.items() for kind in types}
+
+
+def filter_controls(events):
+    counts = {group: sum(GROUP_BY_TYPE[e['type']] == group for e in events) for group in EVENT_GROUPS}
+    options = ''.join(f'<option value="{group}">{escape(label)} ({counts[group]})</option>'
+                      for group, (label, _) in EVENT_GROUPS.items() if counts[group])
+    return f'''<div class="hist-filter panel" data-timeline-filter hidden>
+<label for="timeline-category">Show records</label>
+<select id="timeline-category"><option value="all">All records ({len(events)})</option>{options}</select>
+<p role="status" aria-atomic="true"></p></div>'''
 
 
 def rows(code, country):
@@ -72,7 +90,7 @@ def event_html(event):
     source = event['source']
     source_html = f'<a href="{escape(event["url"])}">{escape(source)}</a>' if event.get('url') else escape(source)
     details = f' · <a href="{event["href"]}">Explore results</a>' if event.get('href') else ''
-    return (f'<li class="hist-event panel" data-event="{event["type"]}">'
+    return (f'<li class="hist-event panel" data-event="{event["type"]}" data-group="{GROUP_BY_TYPE[event["type"]]}">'
             f'<p class="hist-date"><time datetime="{event["date"]}">{date_text(event["date"])}</time></p>'
             f'<div><p class="hist-kind">{LABELS[event["type"]]}</p><h3>{escape(event["title"])}</h3>'
             f'<p>{escape(event["note"])}</p><p class="timeline-source">{source_html}{details}</p></div></li>')
@@ -106,9 +124,9 @@ def build_timelines(target, overlay, page_shell):
     for code, country in votes.items():
         name, slug, events = escape(country['name']), code.lower(), country_records[code]
         decades = sorted({int(e['date'][:4]) // 10 * 10 for e in events}, reverse=True)
-        jumps = ''.join(f'<a href="#years-{d}">{d}s</a>' for d in decades)
+        jumps = ''.join(f'<a href="#years-{d}" data-decade-link="{d}">{d}s</a>' for d in decades)
         chapters = ''.join(
-            f'<section id="years-{d}" class="hist-era"><h2>{d}s</h2><ol>'
+            f'<section id="years-{d}" class="hist-era" data-decade="{d}"><h2>{d}s</h2><ol>'
             + ''.join(event_html(e) for e in events if d <= int(e['date'][:4]) < d + 10)
             + '</ol></section>' for d in decades)
         extended = ''
@@ -119,14 +137,16 @@ def build_timelines(target, overlay, page_shell):
         body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/timelines">All timelines</a>
 <a href="/countries/{slug}">{name}</a><span aria-current="page">Timeline</span></nav>
 <header><p class="eyebrow">Country election timeline</p><h1>{name} election timeline</h1>
-<p class="sub">Recorded elections and institutional events, newest first.</p></header>
+<p class="sub">Recorded elections and institutional events, newest first.</p>
+<p><a href="#timeline-records">Jump to dated records</a></p></header>
 <section class="hist-method panel"><h2>Archive coverage</h2><p>{len(events)} dated entries · {period(events)}</p>
 <p>This is a selected archive, not a list of every election held. A missing year is not evidence that voting stopped. A first-round leader is not necessarily the eventual winner.</p>
 {f'<p>{escape(coverage_note)}</p>' if coverage_note else ''}
 <p><a href="/countries/{slug}">Country results and voting trends</a> · <a href="/timelines/{slug}.json">Download timeline data</a></p></section>
-{extended}<nav class="hist-nav" aria-label="Jump to decade">{jumps}</nav>{chapters}'''
+{extended}<div id="timeline-records" data-timeline-records>{filter_controls(events)}
+<nav class="hist-nav" aria-label="Jump to decade">{jumps}</nav>{chapters}</div>'''
         path = f'/timelines/{slug}'
-        (folder / f'{slug}.html').write_text(page_shell(f'{name} election timeline', f'Browse dated election records for {name}.', path, body, CSS), encoding='utf-8')
+        (folder / f'{slug}.html').write_text(page_shell(f'{name} election timeline', f'Browse dated election records for {name}.', path, body, CSS + FILTER_ASSET), encoding='utf-8')
         # Links from href_map are HTML-escaped for rendering, not for data consumers.
         payload = [dict(e, **({'href': e['href'].replace('&amp;', '&')} if 'href' in e else {})) for e in events]
         (folder / f'{slug}.json').write_text(json.dumps({

@@ -27,3 +27,9 @@
 .timeline-directory a { display: grid; gap: .3rem; padding: .85rem; min-height: 44px; border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); background: var(--runtime-surface); }
 .timeline-directory small, .timeline-source { color: var(--runtime-muted-foreground); }
 .timeline-source { font-size: .9rem; }
+
+.hist-filter { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; padding: .85rem 1rem; }
+.hist-filter label { font-weight: 650; }
+.hist-filter select { min-height: 44px; max-width: 100%; min-width: 0; padding: .35rem .6rem; font: inherit; color: var(--runtime-foreground); background: var(--runtime-surface); border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); }
+.hist-filter [role="status"] { margin: 0; color: var(--runtime-muted-foreground); font-size: .875rem; }
+[data-timeline-records] [hidden] { display: none; }
