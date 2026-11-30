@@ -1,7 +1,6 @@
 'use strict';
 async function enableComparison() {
   const controls = document.querySelector('.cmp-controls');
-  if (!controls || controls.hasAttribute('data-mx-controls')) return;
   const metric = document.querySelector('#cmp-metric');
   const district = document.querySelector('#cmp-district');
   const copy = document.querySelector('#cmp-copy');
@@ -76,8 +75,7 @@ async function enableComparison() {
     draw();
   }
   function writeUrl() {
-    const params = new URLSearchParams(location.search);
-    for (const owned of ['metric', 'sort', 'district']) params.delete(owned);
+    const params = new URLSearchParams();
     if (metric.value !== 'turnout') params.set('metric', metric.value);
     if (order) params.set('sort', order);
     if (district.value) params.set('district', district.value);
@@ -120,44 +118,3 @@ async function enableComparison() {
   sort.hidden = false;
 }
 enableComparison().catch(() => { /* The static turnout map and all district results remain available. */ });
-
-function enableMexicoComparison() {
-  const controls = document.querySelector('[data-mx-controls]');
-  if (!controls) return;
-  const select = controls.querySelector('#mx-entity');
-  const jumps = [...controls.querySelectorAll('[data-mx-jump]')];
-  function selectFromHash() {
-    const value = /^#district-(\d+)$/.exec(location.hash)?.[1] || '';
-    select.value = jumps.some((link) => link.dataset.mxJump === value) ? value : '';
-    synchronizeJump();
-  }
-  function synchronizeJump() {
-    for (const link of jumps) link.hidden = link.dataset.mxJump !== select.value;
-  }
-  select.addEventListener('change', synchronizeJump);
-  window.addEventListener('hashchange', selectFromHash);
-  for (const link of jumps) {
-    link.addEventListener('click', (event) => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-      const heading = document.getElementById(link.hash.slice(1))?.querySelector('h2');
-      if (heading) window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
-    });
-  }
-  selectFromHash();
-  controls.hidden = false;
-  for (const button of document.querySelectorAll('[data-mx-sort]')) {
-    const heading = button.closest('th');
-    const tbody = button.closest('table').tBodies[0];
-    button.addEventListener('click', () => {
-      const ascending = heading.getAttribute('aria-sort') === 'descending';
-      [...tbody.rows].sort((a, b) => (Number(a.dataset.mxChange) - Number(b.dataset.mxChange)) *
-        (ascending ? 1 : -1) || a.rowIndex - b.rowIndex).forEach((row) => tbody.append(row));
-      heading.setAttribute('aria-sort', ascending ? 'ascending' : 'descending');
-      button.textContent = ascending ? 'Change ↑' : 'Change ↓';
-      button.focus();
-    });
-    heading.querySelector('span').hidden = true;
-    button.hidden = false;
-  }
-}
-enableMexicoComparison();

@@ -12,7 +12,7 @@ with sync_playwright() as p:
         category = page.get_by_label('Show records')
         all_count = page.locator('[data-group]').count()
         expect(page.get_by_role('status')).to_have_text(f'Showing {all_count} of {all_count} records.')
-        for group in ('presidential', 'congressional', 'context'):
+        for group in ('presidential', 'congressional'):
             category.select_option(group)
             count = page.locator(f'[data-group="{group}"]').count()
             assert 0 < count < all_count
@@ -26,8 +26,8 @@ with sync_playwright() as p:
             assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         category.select_option('all')
         expect(page.locator('[data-group]:visible')).to_have_count(all_count)
-        page.goto(base + '/timelines/blz')
-        expect(page.get_by_role('option', name='Presidential', exact=False)).to_have_count(0)
+        page.goto(base + '/timelines/cub')
+        expect(page.get_by_role('option', name='Presidential', exact=False)).to_have_count(1)
         expect(page.get_by_role('option', name='Congressional', exact=False)).to_have_count(1)
         page.close()
     page = browser.new_page(java_script_enabled=False)

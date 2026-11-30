@@ -30,17 +30,7 @@ const regions = [
 const regionKey=Object.fromEntries([['both',''],...regions.map(([short,name])=>[name,short])]);
 const regionName=Object.fromEntries(regions.map(([short,name])=>[short,name]));
 const displayRegion = r => regions.find(x=>x[1]===r)?.[2] || 'All regions';
-function countryUrl(code) {
- const path='/countries/'+encodeURIComponent(code.toLowerCase());
- if(!['pres','leg'].includes(mode))return path;
- const election=code===country?selected():pick(code);
- if(!election)return path;
- // The regional default already agrees with the profile default. Carry explicit
- // selections, earlier windows and legislative mode through the country route.
- if(mode==='pres'&&windowId==='0'&&!(code===country&&electionId))return path;
- const key=String(election.id??election.date??election.year);
- return path+'?'+new URLSearchParams({[mode]:key,map:mode})+(mode==='leg'?'#districts':'#presidential');
-}
+const countryUrl = code => '/countries/' + encodeURIComponent(code.toLowerCase());
 const sourceLink = (name, url) => {
  const label=esc(name||'Source');
  if(typeof url!=='string')return label;
@@ -351,7 +341,7 @@ function districtTable(){
   }).join('')+'</svg><p class="regional-mini muted">'+clean.length+' of '+e.areas.length+' archive areas mapped to present-day boundaries.</p></div>';
  }
  const a=e.areas[district];
- out.innerHTML='<div class="rank-head"><h2>Constituency strongholds</h2><span class="muted">'+esc(db[country].name)+' · '+esc(date(e))+'</span><a class="district-profile-return" href="'+countryUrl(country)+'">Back to '+esc(db[country].name)+' profile</a></div><div class="district-controls"><label>Track a party<select id="local-party">'+option('','All parties · local leads',localParty)+pOpts.map(([p,n])=>option(p,n,localParty)).join('')+'</select></label><label>Inspect a constituency<select id="district-picker">'+option(-1,'Choose a constituency',district)+e.areas.map((a,i)=>option(i,a[0]+(a[1]?' · '+a[1]:''),district)).join('')+'</select></label></div>'+
+ out.innerHTML='<div class="rank-head"><h2>Constituency strongholds</h2><span class="muted">'+esc(db[country].name)+' · '+esc(date(e))+'</span><a class="district-profile-return" href="'+countryUrl(country)+'?leg='+encodeURIComponent(e.id)+'#districts">Back to '+esc(db[country].name)+' profile</a></div><div class="district-controls"><label>Track a party<select id="local-party">'+option('','All parties · local leads',localParty)+pOpts.map(([p,n])=>option(p,n,localParty)).join('')+'</select></label><label>Inspect a constituency<select id="district-picker">'+option(-1,'Choose a constituency',district)+e.areas.map((a,i)=>option(i,a[0]+(a[1]?' · '+a[1]:''),district)).join('')+'</select></label></div>'+
  '<div class="district-grid '+(svg?'':'table-only')+'">'+svg+'<div id="district-result">'+(a?'<h3>'+esc(a[0])+'</h3>'+bars(shares(a).map(([p,s,v])=>[e.parties[p],num.format(v)+' tallies',s,cc[p]]),99)+(a[3]?'<p class="regional-note">'+esc(a[3])+'</p>':''):'<p class="muted">'+(svg?'Select a shape or a constituency below.':'Boundaries are not matched for this election; use the constituency table.')+'</p>')+'</div></div>'+
  '<div class="table-wrap"><table><thead><tr><th scope="col">Constituency</th><th scope="col">Local leader</th><th scope="col">'+(localParty?'Selected party':'Top-two gap')+'</th></tr></thead><tbody>'+filtered.map(([i,a,s])=>{
  const v=localParty?pct(s.find(r=>r[0]===localParty)?.[1]):Number.isFinite(localMargin(a))?fmt.format(localMargin(a))+' pp':'—';

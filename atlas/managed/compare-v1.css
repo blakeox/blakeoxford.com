@@ -31,7 +31,7 @@
 .cmp-years ul { list-style: none; padding: 0; margin: .5rem 0 0; }
 .cmp-years li { display: flex; justify-content: space-between; gap: .55rem; padding-block: .16rem; border-bottom: 1px solid var(--runtime-border); }
 .cmp-method a { overflow-wrap: anywhere; }
-:is(#cmp-jump, [data-mx-jump]):not([hidden]) { min-height: 44px; display: inline-flex; align-items: center; }
+#cmp-jump:not([hidden]) { min-height: 44px; display: inline-flex; align-items: center; }
 #cmp-sort { font: inherit; padding: .35rem .2rem; cursor: pointer; }
 .cmp-field { grid-template-columns: minmax(0, 1fr); flex: 1 1 15rem; }
 .cmp-field select { width: 100%; }
@@ -41,4 +41,3 @@
 .cmp-map[data-measure=juntos] .flat { --cmp-fill: #dc9c64; }
 .cmp-map[data-measure=juntos] .up1 { --cmp-fill: #f1c994; }
 .cmp-map[data-measure=juntos] .up2 { --cmp-fill: #fae7c9; color: #171b20; }
-[data-mx-sort] { font: inherit; padding: .35rem .2rem; cursor: pointer; }
