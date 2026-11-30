@@ -181,14 +181,16 @@
     ]
   },
   "COL": {
-    "source": "Registraduría Nacional del Estado Civil",
+    "source": "Registraduría Nacional del Estado Civil / Consejo Nacional Electoral",
     "contests": [
       {
         "date": "2026-03-08",
-        "lower": null,
-        "upper": null,
+        "lower": 181,
+        "upper": 102,
         "url": "https://wapp.registraduria.gov.co/electoral/2026/congreso-de-la-republica/index.html",
-        "upper_scope": "The election portal distinguishes information-only preliminary counts (preconteo) from official scrutiny (escrutinios)."
+        "rules_url": "https://registraduria.gov.co/Se-abrieron-las-urnas-para-las-elecciones-de-Congreso-y-las-consultas.html",
+        "lower_scope": "The official election authority reported 181 seats being directly elected. The election includes 16 special peace constituencies and excludes the later opposition seat assigned from the presidential election.",
+        "upper_scope": "Voters elected 100 senators in the ordinary national district and two in the special Indigenous constituency. The additional Senate opposition seat is awarded separately from the presidential election."
       }
     ]
   },
@@ -197,9 +199,9 @@
     "contests": [
       {
         "date": "2024-05-19",
-        "lower": null,
-        "upper": null,
-        "url": "https://elecciones2024.jce.gob.do/resultados-presidenciales-y-congresuales"
+        "lower": 190,
+        "upper": 32,
+        "url": "https://elecciones2024.jce.gob.do/inicio/os/i/ref/app"
       }
     ]
   },
@@ -391,6 +393,39 @@
         "unicameral": true,
         "url": "https://verkiezingen.gov.sr/storage/pdf/verslagen/2020/verslag_chs_verkiezingen_25_mei_2020.pdf",
         "lower_scope": "These 51 seats were allocated by district, before the 2023 reform."
+      }
+    ]
+  },
+  "HTI": {
+    "source": "United Nations MINUSTAH — election cycle report S/2016/225",
+    "contests": [
+      {
+        "date": "2015-08-09",
+        "lower": 119,
+        "upper": 20,
+        "url": "https://minustah.unmissions.org/sites/default/files/s2016225_fr_0.pdf#page=1",
+        "lower_scope": "Seats targeted in the legislative cycle beginning August 9; the October runoff and subsequent completion were separate, and not all seats were filled in these first two rounds.",
+        "upper_scope": "Twenty of the 30 Senate seats were targeted by this election cycle, not all elected at its opening round."
+      }
+    ]
+  },
+  "VEN": {
+    "source": "Venezuelan National Electoral Council announcements / public government sources",
+    "contests": [
+      {
+        "date": "2025-06-01",
+        "lower": 3,
+        "unicameral": true,
+        "url": "https://anzoategui.gob.ve/comunidades-indigenas-de-anzoategui-eligieron-legisladores-que-los-representaran-en-la-an-y-el-cleanz/",
+        "lower_scope": "Three Indigenous representatives were selected in a separate, indirect vote. They were not elected on the May 25 ballot."
+      },
+      {
+        "date": "2025-05-25",
+        "lower": 282,
+        "unicameral": true,
+        "url": "https://www.telesurtv.net/venezuela-nueva-asamblea-nacional-cne/",
+        "rules_url": "https://www.icj-cij.org/sites/default/files/case-related/171/171-20250501-ord-01-00-en.pdf",
+        "lower_scope": "The CNE announced all 282 seats contested on May 25. Three Indigenous seats were selected in a separate June 1 vote. The stated distribution includes seats attributed to disputed Essequibo, administered by Guyana. The ICJ order directed Venezuela not to conduct or prepare elections in the disputed territory."
       }
     ]
   }

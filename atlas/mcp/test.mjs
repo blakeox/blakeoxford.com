@@ -145,7 +145,11 @@ for (const slug of slugs) {
   assert.ok(election[0].href && election[0].official_url);
  }
  if (slug === 'ecu') assert.ok(timeline.events.some(e=>e.chamber==='unicameral' && e.seats_at_stake===151));
- if (slug === 'hti') assert.match(congressHtml, /No records for this chamber/);
+ if (slug === 'hti') {
+  const senate=timeline.events.find(e=>e.date==='2015-08-09' && e.type==='senate');
+  assert.equal(senate.seats_at_stake,20);
+  assert.match(senate.note,/not all elected/);
+ }
  if (slug === 'chl') assert.equal(timeline.extended_history, '/chile-history');
  if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'||e.type==='archive_gap'));
 }
