@@ -36,3 +36,6 @@
 
 #seat-results > article + article { margin-block-start: .9rem; }
 #seat-results td:last-child { text-align: end; }
+
+.hist-event.hist-break { border-inline-start: .3rem solid var(--runtime-accent); background: var(--runtime-surface-subtle); }
+.hist-coverage-key { display: grid; gap: .3rem; padding-inline-start: 1.35rem; }
