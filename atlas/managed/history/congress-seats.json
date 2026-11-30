@@ -837,6 +837,282 @@
       ]
     }
   ],
+  "COL": [
+    {
+      "date": "2026-03-08",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 102,
+      "chamber_size": 103,
+      "result_status": "official_allocation",
+      "source": "Consejo Nacional Electoral, Resolution E-3328 (published by the Senate)",
+      "source_url": "https://www.senado.gov.co/index.php/el-senado/noticias/7464-senadores-electos-reciben-sus-credenciales-oficiales-ante-el-cne",
+      "note": "Includes 100 seats elected in the ordinary district and two in the special Indigenous constituency. The separately awarded presidential runner-up seat is not part of the election tally. The national ordinary distribution is independently tabulated by the Bogotá Political Affairs Observatory.",
+      "definitive_returns_url": "https://www.gobiernobogota.gov.co/sites/default/files/2026-10/DINVOAPO-0306-RECOMPOSICION_POLITICA_2026.pdf#page=23",
+      "party_seats": [
+        {
+          "party": "Pacto Histórico",
+          "seats_won": 25
+        },
+        {
+          "party": "Centro Democrático",
+          "seats_won": 17
+        },
+        {
+          "party": "Partido Liberal",
+          "seats_won": 13
+        },
+        {
+          "party": "Alianza por Colombia",
+          "seats_won": 11
+        },
+        {
+          "party": "Partido Conservador",
+          "seats_won": 10
+        },
+        {
+          "party": "Partido de la U",
+          "seats_won": 8
+        },
+        {
+          "party": "Cambio Radical–ALMA",
+          "seats_won": 7
+        },
+        {
+          "party": "Ahora Colombia",
+          "seats_won": 5
+        },
+        {
+          "party": "Salvación Nacional",
+          "seats_won": 4
+        },
+        {
+          "party": "Movimiento Alternativo Indígena y Social (MAIS)",
+          "seats_won": 1
+        },
+        {
+          "party": "Autoridades Indígenas de Colombia (AICO)",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "GUY": [
+    {
+      "date": "2025-09-01",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 65,
+      "chamber_size": 65,
+      "result_status": "official_allocation",
+      "source": "Guyana Elections Commission declaration, reported by the Department of Public Information",
+      "source_url": "https://dpi.gov.gy/peoples-progressive-party-civic-wins-2025-general-and-regional-elections/",
+      "note": "Covers the 65 elected National Assembly seats, including geographical seats and national top-up seats. APNU competed in 2025 without its former 2020 AFC alliance; the two electoral labels are not directly interchangeable.",
+      "party_seats": [
+        {
+          "party": "People’s Progressive Party/Civic (PPP/C)",
+          "seats_won": 36
+        },
+        {
+          "party": "We Invest in Nationhood (WIN)",
+          "seats_won": 16
+        },
+        {
+          "party": "A Partnership for National Unity (APNU)",
+          "seats_won": 12
+        },
+        {
+          "party": "Forward Guyana Movement (FGM)",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2020-03-02",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 65,
+      "chamber_size": 65,
+      "result_status": "official_allocation",
+      "source": "Guyana Elections Commission declaration after recount, reported by the Department of Public Information",
+      "source_url": "https://dpi.gov.gy/ceo-report-shows-win-for-ppp/",
+      "note": "Based on the final nationwide recount, not the earlier disputed commission report. The ANUG, LJP and TNM joined list obtained one seat collectively.",
+      "party_seats": [
+        {
+          "party": "People’s Progressive Party/Civic (PPP/C)",
+          "seats_won": 33
+        },
+        {
+          "party": "A Partnership for National Unity + Alliance for Change (APNU+AFC)",
+          "seats_won": 31
+        },
+        {
+          "party": "ANUG–LJP–TNM joinder list",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
+  "SUR": [
+    {
+      "date": "2025-05-25",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 51,
+      "chamber_size": 51,
+      "result_status": "official_allocation",
+      "source": "Centraal Hoofdstembureau — formally established election results",
+      "source_url": "https://verkiezingen.gov.sr/actualiteit/chs-stelt-verkiezingsuitslag-vast",
+      "note": "These were the first National Assembly elections after the move to a single nationwide proportional allocation. Changes in seats from 2020 reflect both votes and the change from district-based allocation.",
+      "party_seats": [
+        {
+          "party": "Nationale Democratische Partij (NDP)",
+          "seats_won": 18
+        },
+        {
+          "party": "Vooruitstrevende Hervormings Partij (VHP)",
+          "seats_won": 17
+        },
+        {
+          "party": "Algemene Bevrijdings- en Ontwikkelingspartij (ABOP)",
+          "seats_won": 6
+        },
+        {
+          "party": "Nationale Partij Suriname (NPS)",
+          "seats_won": 6
+        },
+        {
+          "party": "Pertjajah Luhur (PL)",
+          "seats_won": 2
+        },
+        {
+          "party": "Broederschap en Eenheid in de Politiek (BEP)",
+          "seats_won": 1
+        },
+        {
+          "party": "Alternatief 2020 (A20)",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2020-05-25",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 51,
+      "chamber_size": 51,
+      "result_status": "official_allocation",
+      "source": "National Assembly of Suriname — elected members by party, Parliamentary Review 2020–2025",
+      "source_url": "https://www.dna.sr/media/4hopqysl/online-boekwerk-dna-parlementaire-reflectie-2020-2025-meer-dan-alleen-wetgeving_1.pdf",
+      "note": "The 2020 election apportioned seats by district. Party labels follow the Assembly’s retrospective count of members elected in 2020.",
+      "party_seats": [
+        {
+          "party": "Vooruitstrevende Hervormings Partij (VHP)",
+          "seats_won": 20
+        },
+        {
+          "party": "Nationale Democratische Partij (NDP)",
+          "seats_won": 16
+        },
+        {
+          "party": "Algemene Bevrijdings- en Ontwikkelingspartij (ABOP)",
+          "seats_won": 8
+        },
+        {
+          "party": "Nationale Partij Suriname (NPS)",
+          "seats_won": 3
+        },
+        {
+          "party": "Broederschap en Eenheid in de Politiek (BEP)",
+          "seats_won": 2
+        },
+        {
+          "party": "Pertjajah Luhur (PL)",
+          "seats_won": 2
+        }
+      ]
+    }
+  ],
+  "DOM": [
+    {
+      "date": "2024-05-19",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 190,
+      "chamber_size": 190,
+      "result_status": "official_allocation",
+      "source": "Junta Central Electoral, official winners workbook",
+      "source_url": "https://elecciones2024.jce.gob.do/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=52043&Method=attachment&language=en-US&PortalId=0&TabId=37",
+      "note": "Counts 178 territorial, five national and seven overseas deputies. Labels follow the election authority’s published party or alliance column, so PLD and PLD Y ALIADOS are counted separately. PARLACEN representatives are excluded.",
+      "party_seats": [
+        {
+          "party": "PRM Y ALIADOS",
+          "seats_won": 146
+        },
+        {
+          "party": "FP Y ALIADOS",
+          "seats_won": 28
+        },
+        {
+          "party": "PLD Y ALIADOS",
+          "seats_won": 9
+        },
+        {
+          "party": "PLD",
+          "seats_won": 4
+        },
+        {
+          "party": "PRD Y ALIADOS",
+          "seats_won": 2
+        },
+        {
+          "party": "PCR Y ALIADOS",
+          "seats_won": 1
+        }
+      ]
+    },
+    {
+      "date": "2024-05-19",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 32,
+      "chamber_size": 32,
+      "result_status": "official_allocation",
+      "source": "Junta Central Electoral, official winners workbook",
+      "source_url": "https://elecciones2024.jce.gob.do/DesktopModules/Bring2mind/DMX/API/Entries/Download?Command=Core_Download&EntryId=52043&Method=attachment&language=en-US&PortalId=0&TabId=37",
+      "note": "All 32 Senate seats are included. Counts use the ballot alliance labels in the official winners workbook, not later caucuses. PARLACEN representatives are excluded.",
+      "party_seats": [
+        {
+          "party": "PRM Y ALIADOS",
+          "seats_won": 24
+        },
+        {
+          "party": "FP Y ALIADOS",
+          "seats_won": 3
+        },
+        {
+          "party": "APD Y ALIADOS",
+          "seats_won": 1
+        },
+        {
+          "party": "PRI Y ALIADOS",
+          "seats_won": 1
+        },
+        {
+          "party": "PLR Y ALIADOS",
+          "seats_won": 1
+        },
+        {
+          "party": "PRSC Y ALIADOS",
+          "seats_won": 1
+        },
+        {
+          "party": "PPG Y ALIADOS",
+          "seats_won": 1
+        }
+      ]
+    }
+  ],
   "BOL": [
     {
       "date": "2025-08-17",
@@ -907,6 +1183,136 @@
           "seats_won": 1
         }
       ]
+    }
+  ],
+  "ECU": [
+    {
+      "date": "2025-02-09",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 151,
+      "chamber_size": 151,
+      "result_status": "official_allocation",
+      "source": "IPU Parline: election allocation compiled from Ecuador’s official results",
+      "source_url": "https://data.ipu.org/parliament/EC/EC-LC01/election/EC-LC01-E20250209/",
+      "note": "Includes nationwide, provincial and overseas seats. The groups are election-time lists and alliances; they do not describe subsequent caucuses.",
+      "party_seats": [
+        {
+          "party": "Revolución Ciudadana–RETO",
+          "seats_won": 67
+        },
+        {
+          "party": "Acción Democrática Nacional (ADN)",
+          "seats_won": 66
+        },
+        {
+          "party": "Pachakutik",
+          "seats_won": 9
+        },
+        {
+          "party": "Partido Social Cristiano (PSC)",
+          "seats_won": 4
+        },
+        {
+          "party": "PSC–Democracia Sí–Partido Sociedad Patriótica",
+          "seats_won": 1
+        },
+        {
+          "party": "Movimiento Construye",
+          "seats_won": 1
+        },
+        {
+          "party": "Pueblo, Igualdad y Democracia–Unidad Popular–Partido Socialista Ecuatoriano",
+          "seats_won": 1
+        },
+        {
+          "party": "Acuerdo Ciudadano",
+          "seats_won": 1
+        },
+        {
+          "party": "Sur Unido",
+          "seats_won": 1
+        }
+      ],
+      "definitive_returns_url": "https://www.cne.gob.ec/cne-proclama-resultados-definitivos-y-adjudica-escanos-de-asambleistas-nacionales-y-parlamentarios-andinos/"
+    }
+  ],
+  "PER": [
+    {
+      "date": "2026-04-12",
+      "chamber": "lower",
+      "chamber_name": "Chamber of Deputies",
+      "seats_at_stake": 130,
+      "chamber_size": 130,
+      "result_status": "official_allocation",
+      "source": "Peru’s National Jury of Elections: official congressional allocation report",
+      "source_url": "https://infogob.jne.gob.pe/General/ObtenerArchivo?fileURL=5vERTxnRCqcnMuGgxRTDp2rV96k9nwg9psOFQKvP17g%3DEx&isDownLoad=False&tk=f%2BsW8u2bYLI%3Dsu",
+      "note": "The JNE proclaimed all 130 deputies. The figures are the election allocation, not a count of later caucus membership.",
+      "party_seats": [
+        {
+          "party": "Fuerza Popular",
+          "seats_won": 41
+        },
+        {
+          "party": "Juntos por el Perú",
+          "seats_won": 32
+        },
+        {
+          "party": "Partido del Buen Gobierno",
+          "seats_won": 18
+        },
+        {
+          "party": "Renovación Popular",
+          "seats_won": 15
+        },
+        {
+          "party": "Partido Cívico Obras",
+          "seats_won": 14
+        },
+        {
+          "party": "Ahora Nación–AN",
+          "seats_won": 10
+        }
+      ],
+      "definitive_returns_url": "https://portal.jne.gob.pe/portal/Pagina/Ver/979/page/Elecciones-Generales-2026/"
+    },
+    {
+      "date": "2026-04-12",
+      "chamber": "upper",
+      "chamber_name": "Senate",
+      "seats_at_stake": 60,
+      "chamber_size": 60,
+      "result_status": "official_allocation",
+      "source": "Peru’s National Jury of Elections: official congressional allocation report",
+      "source_url": "https://infogob.jne.gob.pe/General/ObtenerArchivo?fileURL=5vERTxnRCqcnMuGgxRTDp2rV96k9nwg9psOFQKvP17g%3DEx&isDownLoad=False&tk=f%2BsW8u2bYLI%3Dsu",
+      "note": "The table combines the 30 nationally elected seats with the 30 seats elected in multiple districts. The presidential runoff was separate.",
+      "party_seats": [
+        {
+          "party": "Fuerza Popular",
+          "seats_won": 22
+        },
+        {
+          "party": "Juntos por el Perú",
+          "seats_won": 14
+        },
+        {
+          "party": "Partido del Buen Gobierno",
+          "seats_won": 7
+        },
+        {
+          "party": "Renovación Popular",
+          "seats_won": 8
+        },
+        {
+          "party": "Partido Cívico Obras",
+          "seats_won": 5
+        },
+        {
+          "party": "Ahora Nación–AN",
+          "seats_won": 4
+        }
+      ],
+      "definitive_returns_url": "https://portal.jne.gob.pe/portal/Pagina/Ver/979/page/Elecciones-Generales-2026/"
     }
   ],
   "PRY": [
@@ -1062,6 +1468,42 @@
           "seats_won": 1
         }
       ]
+    }
+  ],
+  "VEN": [
+    {
+      "date": "2025-05-25",
+      "chamber": "lower",
+      "chamber_name": "National Assembly",
+      "seats_at_stake": 282,
+      "chamber_size": 285,
+      "result_status": "official_allocation",
+      "source": "National Electoral Council proclamation reported by teleSUR",
+      "source_url": "https://www.telesurtv.net/venezuela-nueva-asamblea-nacional-cne/",
+      "note": "The CNE-announced allocation covers 282 seats on the May 25 ballot, not all 285 chamber seats. Three Indigenous representatives were chosen separately. This records the announced allocation, not an independent validation of the electoral process or disputed territorial claims.",
+      "party_seats": [
+        {
+          "party": "Gran Polo Patriótico Simón Bolívar (GPPSB)",
+          "seats_won": 253
+        },
+        {
+          "party": "Alianza Democrática",
+          "seats_won": 13
+        },
+        {
+          "party": "Alianza UNT Única",
+          "seats_won": 11
+        },
+        {
+          "party": "Alianza Fuerza Vecinal",
+          "seats_won": 4
+        },
+        {
+          "party": "Alianza del Lápiz",
+          "seats_won": 1
+        }
+      ],
+      "corroboration_url": "https://data.ipu.org/parliament/VE/VE-LC01/election/VE-LC01-E20250525/"
     }
   ]
 }
