@@ -125,27 +125,24 @@ function enableMexicoComparison() {
   const controls = document.querySelector('[data-mx-controls]');
   if (!controls) return;
   const select = controls.querySelector('#mx-entity');
-  const jump = controls.querySelector('#cmp-jump');
+  const jumps = [...controls.querySelectorAll('[data-mx-jump]')];
   function selectFromHash() {
     const value = /^#district-(\d+)$/.exec(location.hash)?.[1] || '';
-    select.value = [...select.options].some((option) => option.value === value) ? value : '';
+    select.value = jumps.some((link) => link.dataset.mxJump === value) ? value : '';
     synchronizeJump();
   }
   function synchronizeJump() {
-    jump.hidden = !select.value;
-    jump.href = select.value ? `#district-${select.value}` : '#cmp-details';
+    for (const link of jumps) link.hidden = link.dataset.mxJump !== select.value;
   }
   select.addEventListener('change', synchronizeJump);
   window.addEventListener('hashchange', selectFromHash);
-  jump.addEventListener('click', (event) => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-    const target = document.getElementById(`district-${select.value}`);
-    if (!target) return;
-    event.preventDefault();
-    if (location.hash !== `#${target.id}`) history.pushState(null, '', `#${target.id}`);
-    target.scrollIntoView();
-    target.querySelector('h2')?.focus({ preventScroll: true });
-  });
+  for (const link of jumps) {
+    link.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const heading = document.getElementById(link.hash.slice(1))?.querySelector('h2');
+      if (heading) requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+    });
+  }
   selectFromHash();
   controls.hidden = false;
   for (const button of document.querySelectorAll('[data-mx-sort]')) {

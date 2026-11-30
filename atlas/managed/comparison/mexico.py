@@ -103,6 +103,8 @@ def build_mexico(target, page_shell, views='', view_assets=''):
                           f'<ul>{tickets}</ul>{other}</p><p><a href="{ob["sourceUrl"]}">INE entity totals · {y}</a></p></div>')
         panels.append(f'<article class="panel cmp-district" id="district-{r["id"]}"><h2 tabindex="-1">{escape(r["name"])}</h2><div class="cmp-years">{"".join(blocks)}</div></article>')
     options = ''.join(f'<option value="{r["id"]}">{escape(r["name"])}</option>' for r in data['districts'])
+    jumps = ''.join(f'<a data-mx-jump="{r["id"]}" href="#district-{r["id"]}" hidden>View entity results</a>'
+                    for r in data['districts'])
     sources = ''.join(f'<li><a href="{s["url"]}">{s["label"]}</a></li>' for s in SOURCES)
     body = f'''
 <nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/countries">Countries</a><a href="/countries/mex">Mexico</a><span aria-current="page">Compare elections</span></nav>
@@ -113,7 +115,7 @@ def build_mexico(target, page_shell, views='', view_assets=''):
 <p><a href="#turnout">Turnout</a> · <a href="#morena-led">Morena-led ticket</a> · <a href="#cmp-details">Entity details</a> · <a href="/compare">Compare Argentina</a></p>
 <div data-mx-controls class="cmp-controls panel" hidden><div class="cmp-field"><label for="mx-entity">Federal entity</label>
 <select id="mx-entity"><option value="">Choose a federal entity</option>{options}</select></div>
-<a id="cmp-jump" href="#cmp-details" hidden>View entity results</a></div>
+{jumps}</div>
 <div class="cmp-layout">{"".join(tables)}</div>
 <section id="compare-method" class="panel cmp-method"><h2>Sources and method</h2><p>{METHOD}</p><ul>{sources}</ul>
 <p><a download href="/compare-mexico.csv">Download comparison CSV</a> · <a href="/compare-mexico.json">Full results JSON</a></p></section>
