@@ -2,6 +2,7 @@
 import csv
 import json
 import unicodedata
+from countries import COUNTRY_VIEW_ASSETS, country_views
 from html import escape
 from pathlib import Path
 
@@ -114,6 +115,7 @@ def build_comparison(target, overlay, page_shell):
 <header><p class="eyebrow">Argentina · Presidential first rounds</p><h1>Compare elections</h1>
 <p class="sub">October 2019 vs. October 2023. See where participation and vote share changed across the 24 electoral districts.</p>
 <p class="cmp-notice">{NOTICE} <a href="#compare-method">Sources and method</a> · <a href="/argentina-history">Explore Argentina’s earlier elections</a></p></header>
+{country_views("ARG", "Argentina", "compare")}
 <div class="cmp-controls panel" hidden><div class="cmp-field"><label for="cmp-metric">Map measure</label><select id="cmp-metric"><option value="turnout">{METRICS["turnout"]}</option><option value="juntos">{METRICS["juntos"]}</option></select></div>
 <div class="cmp-field"><label for="cmp-district">Electoral district</label><select id="cmp-district"><option value="">Choose a district</option>{options}</select></div>
 <a id="cmp-jump" href="#cmp-details" hidden>View district results</a><button type="button" id="cmp-copy" hidden>Copy view link</button><span id="cmp-status" role="status"></span></div>
@@ -136,5 +138,5 @@ def build_comparison(target, overlay, page_shell):
 <p><a download href="/compare-argentina.csv">Download comparison CSV</a> · <a href="/compare-argentina.json">Full results JSON</a> · <a href="/connect">Connect AI with MCP</a></p></section>'''
     page = page_shell('Compare elections in Argentina · Election Atlas',
                       'Compare Argentina’s 2019 and 2023 first-round presidential elections by district.',
-                      '/compare', body, '<link rel="stylesheet" href="/compare-v1.css"><script defer src="/compare-v1.js"></script>')
+                      '/compare', body, '<link rel="stylesheet" href="/compare-v1.css"><script defer src="/compare-v1.js"></script>' + COUNTRY_VIEW_ASSETS)
     (target / 'compare.html').write_text(page)
