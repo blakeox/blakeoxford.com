@@ -260,14 +260,54 @@ def national_csv(country):
                 writer.writerow([e['year'],r,d,*bits,e.get('src')])
     return out.getvalue()
 
+COUNTRY_VIEW_ASSETS = '<link rel="stylesheet" href="/countries/views-v1.css"><script defer src="/countries/views-v1.js"></script>'
+COMPARE_ROUTES = {'ARG': ('/compare', '2019 vs. 2023')}
+
+def country_map_defaults(country):
+    """Use the most recent result in an available election archive."""
+    if country['pres']:
+        return {'map_view': 'pres', 'map_key': pres_key(country['pres'][-1])}
+    if country['leg']:
+        return {'map_view': 'leg', 'map_key': country['leg'][-1]['id']}
+    return {'map_view': 'pres'}
+
+
+def country_views(code, name, active, *, map_view='pres', map_key=None):
+    """Country-level wayfinding; unavailable comparison coverage is explicit."""
+    if not re.fullmatch('[A-Z]{3}', code):
+        raise ValueError(f'Invalid country code: {code}')
+    slug = code.lower()
+    compare = COMPARE_ROUTES.get(code)
+    views = [
+        ('results', 'Results', f'/countries/{slug}', ''),
+        ('timeline', 'Timeline', f'/timelines/{slug}', 'View election timeline'),
+        ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
+        ('compare', 'Compare', compare[0] if compare else None, f'Compare {compare[1]}' if compare else 'Compare elections'),
+    ]
+    items = []
+    for key, label, href, accessible_label in views:
+        current = ' aria-current="page"' if key == active else ''
+        aria = f' aria-label="{esc(accessible_label)}"' if accessible_label else ''
+        if href:
+            items.append(f'<li><a data-country-view="{key}" href="{esc(href)}"{current}{aria}>{label}</a></li>')
+        else:
+            items.append('<li><span class="ct-view-unavailable">Compare <small>Not available</small></span></li>')
+    map_link = ''
+    if map_view is not None:
+        map_href = href_map(code, map_view, map_key, '#districts' if map_view == 'leg' else '#details')
+        map_link = (f'<a class="ct-view-map" data-country-map data-map-mode="{esc(map_view)}" href="{map_href}">'
+                    f'Show {esc(name)} on map</a>')
+    return f'<nav class="ct-views" aria-label="{esc(name)} election views"><ul>{"".join(items)}</ul>{map_link}</nav>'
+
 def profile(code,country,context,shapes):
     name=country['name']
     region,region_label=REGION[country['region']]
     note=f'<p class="ct-alert">{esc(country["note"])}'+(f' <a href="{esc(valid_url(country.get("url")))}">Coverage source</a>' if valid_url(country.get('url')) else '')+'</p>' if country.get('note') else ''
-    argentina='<a href="/argentina">Argentina 2023 detailed atlas</a><a href="/compare">Compare 2019 vs. 2023</a><a href="/argentina-history">Election history since 1826</a>' if code=='ARG' else ''
+    argentina='<a href="/argentina">Argentina 2023 detailed atlas</a><a href="/argentina-history">Election history since 1826</a>' if code=='ARG' else ''
     chile='<a href="/chile-history">Election history since 1810</a>' if code=='CHL' else ''
     csv_url=f'<a download href="/countries/{code.lower()}-presidential.csv">Download presidential CSV</a>' if country['pres'] else ''
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
+    map_defaults = country_map_defaults(country)
     scopes=[('presidential','Presidential results',country['pres']),
             ('districts','Local results',country['leg']),
             ('blocs','Voting trends',country['blocs']),
@@ -281,9 +321,9 @@ def profile(code,country,context,shapes):
     )
     return f'''<div class="ct-page"><nav aria-label="Breadcrumb" class="ct-breadcrumb"><a href="/countries">All countries</a><span aria-hidden="true">›</span><a href="/countries#{region}">{esc(region_label)}</a><span aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span></nav>
 <header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns available in the archive over time.</p>
-<p><a class="ct-timeline-link" href="/timelines/{code.lower()}">View election timeline <span aria-hidden="true">›</span></a> · <a href="/timelines/{code.lower()}/congress">Congressional elections</a></p>
+{country_views(code,name,'results',**map_defaults)}
 <nav class="ct-result-hub" aria-label="On this page"><h2>Explore {esc(name)}’s results</h2><ul>{scope_cards}</ul></nav>
-<div class="ct-actions"><a href="{href_map(code)}">Show {esc(name)} on map</a>{argentina}{chile}{csv_url}</div>{note}
+{f'<div class="ct-actions">{argentina}{chile}{csv_url}</div>' if argentina or chile or csv_url else ""}{note}
 <p class="ct-note">Coverage dates indicate the records in this Atlas, not all elections held. Older results may have different denominators or geographic coverage. <a href="/regional#atlas-methodology">Read the methodology</a>.</p></header>
 {presidential(country,code)}{bloc_section(country['blocs'])}{district_section(code,country,shapes)}{country_context(context)}</div>'''
 
@@ -319,7 +359,7 @@ def build_country_pages(target, overlay, page_shell):
     geography=json.loads((overlay/'regional-geography.json').read_text())['districts']
     folder=target/'countries'
     folder.mkdir(exist_ok=True)
-    assets='<link rel="stylesheet" href="/countries/profile-v2.css"><script defer src="/countries/profile-v1.js"></script>'
+    assets='<link rel="stylesheet" href="/countries/profile-v2.css"><script defer src="/countries/profile-v1.js"></script>' + COUNTRY_VIEW_ASSETS
     (target/'countries.html').write_text(page_shell('Country profiles','Explore election history and voting trends across the countries in the Atlas.','/countries',directory(votes),assets+'<link rel="stylesheet" href="/countries/directory-v1.css"><script defer src="/countries/directory-v1.js"></script>'))
     for code,row in votes.items():
         if not re.fullmatch('[A-Z]{3}',code):
@@ -328,5 +368,5 @@ def build_country_pages(target, overlay, page_shell):
         (folder/f'{slug}.html').write_text(page_shell(f'{row["name"]} election history',f'Explore {row["name"]} election results, voting trends, constituency coverage and national context.',f'/countries/{slug}',profile(code,row,contexts.get(code,{}),geography.get(code,[])),assets))
         if row['pres']:
             (folder/f'{slug}-presidential.csv').write_text(national_csv(row))
-    for file in ('profile-v1.css','profile-v2.css','profile-v1.js','directory-v1.css','directory-v1.js'):
+    for file in ('profile-v1.css','profile-v2.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
         shutil.copyfile(Path(__file__).parent/file, folder/file)
