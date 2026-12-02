@@ -258,4 +258,5 @@ def build_timelines(target, overlay, page_shell):
             'extended_history': HISTORY[code][1] if code in HISTORY else None,
             'congress_href': congress_path,
             **({'congress_seat_results': seat_results} if seat_results else {}),
+            **({'congress_seat_coverage_note': seat_gap} if seat_gap else {}),
         }, ensure_ascii=False, separators=(',', ':')) + '\n', encoding='utf-8')

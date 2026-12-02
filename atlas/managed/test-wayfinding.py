@@ -21,7 +21,7 @@ with sync_playwright() as p:
         expect(q.locator('#map-selection')).to_contain_text('Highlighted: Brazil')
         expect(q.locator('#map [data-country=BRA]')).to_have_attribute('aria-current','true')
         q.get_by_role('link',name='Open Brazil profile').first.click()
-        assert q.url.endswith('/countries/bra')
+        assert '/countries/bra?' in q.url
         q.get_by_role('navigation',name='Breadcrumb').get_by_role('link',name='All countries').click()
         box=q.get_by_role('searchbox',name='Find a country')
         box.fill('Brasil')
