@@ -282,7 +282,7 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('results', 'Results', f'/countries/{slug}', ''),
         ('timeline', 'Timeline', f'/timelines/{slug}', 'View election timeline'),
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
-        ('compare', 'Compare', compare[0] if compare else None, f'Compare {compare[1]}' if compare else 'Compare elections'),
+        ('compare', 'Compare', compare[0] if compare else (None if code == 'MEX' else f'/compare/{slug}'), f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
     items = []
     for key, label, href, accessible_label in views:

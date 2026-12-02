@@ -26,6 +26,11 @@ with sync_playwright() as p:
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')
             assert page.request.get(base + path).ok
+        compare = nav.locator('[data-country-view=compare]')
+        if country.endswith('/mex'):
+            assert compare.count() == 0
+        else:
+            assert page.request.get(base + compare.get_attribute('href')).ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), country
     page.close()
 
