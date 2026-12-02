@@ -72,10 +72,11 @@ def build_coverage(target, overlay, page_shell):
         seats_label = (f'{seat_tables} indexed' + (f', {provisional} provisional' if provisional else '')
                        if seat_tables else 'Not indexed')
         annotations = len(row['historical_annotations'])
+        history = f'{annotations} documented type' + ('s' if annotations != 1 else '') if annotations else 'Timeline'
         return (f'<tr><th scope="row">{link(row["profile"], row["name"])}</th>'
                 f'<td>{escape(row["region"])}</td><td>{link(row["legislative_comparison_href"] or row["compare"], row["comparison_label"])}</td>'
                 f'<td>{link(row["congress"], count)}</td><td>{link(row["congress"], seats_label)}</td>'
-                f'<td>{link(row["timeline"], f"{annotations} documented types" if annotations else "Timeline")}</td></tr>')
+                f'<td>{link(row["timeline"], history)}</td></tr>')
 
     peer_links = ''.join(f'<li><a href="{p["profile"]}">{escape(p["name"])}</a>'
                          + (f' · <a href="{p["compare"]}">Compare elections</a>' if p['compare'] else '')

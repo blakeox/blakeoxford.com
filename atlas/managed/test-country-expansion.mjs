@@ -70,7 +70,11 @@ const ledger = await data('/coverage.json');
 assert.equal(ledger.latin_america_count, 23);
 assert.equal(ledger.latin_america.length, 23);
 assert.deepEqual(ledger.iberian_peers.map((r) => r.code), ['ESP', 'PRT']);
-assert.match(await html('/coverage'), /Election coverage by country/);
+const coveragePage = await html('/coverage');
+assert.match(coveragePage, /Election coverage by country/);
+assert.match(coveragePage, />1 documented type<\/a>/);
+assert.match(coveragePage, />[2-9] documented types<\/a>/);
+assert.doesNotMatch(coveragePage, />1 documented types<\/a>/);
 assert.ok(ledger.latin_america.every((r) => r.sourced_congressional_dates > 0));
 assert.ok(ledger.latin_america.every((r) => r.historical_annotations.length > 0));
 for (const row of ledger.iberian_peers) {
