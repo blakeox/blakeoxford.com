@@ -2,6 +2,7 @@
 import csv
 import json
 import unicodedata
+from comparison.mexico import build_mexico
 from countries import COUNTRY_VIEW_ASSETS, country_views
 from html import escape
 from pathlib import Path
@@ -77,6 +78,7 @@ def display_change(x):
     return f'{x:+.2f} pp' if abs(x) >= 0.005 else '0.00 pp'
 
 def build_comparison(target, overlay, page_shell):
+    build_mexico(target, page_shell, country_views("MEX", "Mexico", "compare"), COUNTRY_VIEW_ASSETS)
     data = inputs()
     rows = data['districts']
     (target / 'compare-argentina.json').write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
@@ -135,7 +137,7 @@ def build_comparison(target, overlay, page_shell):
 <section id="cmp-details" aria-label="District details">{"".join(panels)}</section>
 <section id="compare-method" class="panel cmp-method"><h2>Sources and method</h2><p>{METHOD}</p>
 <ul><li><a href="{SOURCES["2019"]["url"]}">DINE · 2019 general election</a></li><li><a href="{SOURCES["2023"]["url"]}">DINE · 2023 general election</a></li></ul>
-<p><a download href="/compare-argentina.csv">Download comparison CSV</a> · <a href="/compare-argentina.json">Full results JSON</a> · <a href="/connect">Connect AI with MCP</a></p></section>'''
+<p><a download href="/compare-argentina.csv">Download comparison CSV</a> · <a href="/compare-argentina.json">Full results JSON</a> · <a href="/connect">Connect AI with MCP</a> · <a href="/compare/mex">Compare Mexico</a></p></section>'''
     page = page_shell('Compare elections in Argentina · Election Atlas',
                       'Compare Argentina’s 2019 and 2023 first-round presidential elections by district.',
                       '/compare', body, '<link rel="stylesheet" href="/compare-v1.css"><script defer src="/compare-v1.js"></script>' + COUNTRY_VIEW_ASSETS)
