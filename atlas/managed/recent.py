@@ -97,7 +97,7 @@ def content(db):
     coverage = ''.join(f'<li><a href="/countries/{k.lower()}">{escape(row["name"])}</a><span>{counts[k]} {"election" if counts[k]==1 else "elections"} since {FROM_YEAR}</span></li>'
         for k,row in sorted(db.items(),key=lambda item:item[1]['name']))
     return f'''<div class="recent-elections">
-<header class="recent-hero"><p class="eyebrow">Latin America Election Atlas</p><h1>Recent elections</h1>
+<header class="recent-hero"><p class="eyebrow">Latin America Election Atlas</p><h1>Recent elections</h1> <p><a href="/upcoming">See upcoming elections</a></p>
 <p class="sub">Browse presidential and lower-house elections recorded in the Atlas since {FROM_YEAR}, newest first.</p>
 <p class="recent-scope">This is an archive index, not a live tracker. Countries, years and contests may be missing. Presidential rounds are grouped into one election.</p></header>
 <form class="recent-filters" id="recent-filters" aria-label="Filter recent elections" hidden>

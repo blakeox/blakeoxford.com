@@ -35,6 +35,7 @@ def header(page):
 {link('/regional','Map',css='atlas-core-link')}
 {link('/countries','Countries',css='atlas-core-link')}
 {link('/elections','Recent elections',css='atlas-core-link')}
+{link('/upcoming','Upcoming elections')}
 {link('/timelines','Timelines')}
 {link('/iberia','Iberian peers')}
 {group('Argentina 2023', ARGENTINA)}

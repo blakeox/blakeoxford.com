@@ -1,0 +1,47 @@
+"""Exercise source data and responsive calendar UX with a controlled client date."""
+from datetime import datetime, timezone
+import os
+import sys
+from urllib.parse import urlsplit
+
+from playwright.sync_api import expect, sync_playwright
+
+base = sys.argv[1]
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN'), args=['--no-sandbox'])
+    for width in (320, 390, 1051, 1280):
+        page = browser.new_page(viewport={'width': width, 'height': 850}, timezone_id='UTC')
+        page.clock.set_fixed_time(datetime(2026, 12, 1, 12, tzinfo=timezone.utc))
+        errors = []
+        page.on('pageerror', lambda error: errors.append(str(error)))
+        assert page.goto(base + '/upcoming').ok
+        payload = page.request.get(base + '/upcoming.json').json()
+        rows = payload['events']
+        assert len(rows) == len({r['id'] for r in rows}) == 12
+        assert all(urlsplit(r['source_url']).scheme == 'https' for r in rows)
+        assert all(page.request.get(base + r['profile']).ok for r in rows)
+        assert next(r for r in rows if r['id'] == 'prt-azores')['date'] == '2028-09'
+        expect(page.locator('[data-next-vote]')).to_have_attribute('href', '#per-regional-runoffs')
+        expect(page.get_by_role('status')).to_have_text('11 of 11 future dates')
+        page.get_by_label('Region', exact=True).select_option('Central America')
+        expect(page.get_by_role('status')).to_have_text('2 of 11 future dates')
+        page.get_by_label('Date confidence', exact=True).select_option('preliminary')
+        expect(page.get_by_role('status')).to_have_text('1 of 11 future dates')
+        page.get_by_label('Year', exact=True).select_option('2028')
+        expect(page.get_by_text('No elections match these filters.')).to_be_visible()
+        page.get_by_role('button', name='Reset').click()
+        expect(page.get_by_role('status')).to_have_text('11 of 11 future dates')
+        page.evaluate("location.hash = 'esp-parliament'")
+        expect(page.locator('#esp-parliament')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        assert not errors, errors
+        page.close()
+    page = browser.new_page(java_script_enabled=False, viewport={'width': 390,'height': 850})
+    assert page.goto(base + '/upcoming').ok
+    expect(page.get_by_role('heading', name='Upcoming elections')).to_be_visible()
+    expect(page.locator('.up-filter')).to_be_hidden()
+    expect(page.locator('#mex-legislative-local')).to_be_visible()
+    expect(page.locator('#esp-local')).to_contain_text('Statutory estimate')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    browser.close()
+print('Upcoming calendar data, navigation, filters, mobile and no-JS passed.')
