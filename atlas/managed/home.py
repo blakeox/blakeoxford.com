@@ -80,7 +80,7 @@ def content(db, geo):
     <h2 id="home-recent-title">Recent elections</h2>
     <p>Newest results in the Atlas, not a live election feed.</p>
     <ul>{"".join(rows)}</ul>
-    <a class="home-text-link" href="/elections">View the election archive {ARROW}</a>
+    <a class="home-text-link" href="/elections">View the election archive {ARROW}</a> <p><a href="/upcoming">See upcoming elections</a></p>
   </section>
   <section class="home-deeper" aria-labelledby="home-deeper-title">
     <h2 id="home-deeper-title">Go deeper</h2>
