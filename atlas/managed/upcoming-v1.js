@@ -40,7 +40,7 @@
     item.scrollIntoView({block:'start'});
   }
   form.addEventListener('change', render);
-  form.addEventListener('reset', () => requestAnimationFrame(render));
+  form.addEventListener('reset', () => window.requestAnimationFrame(render));
   window.addEventListener('hashchange', revealHash);
   form.hidden = false;
   render();
