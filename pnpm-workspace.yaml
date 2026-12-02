@@ -17,10 +17,10 @@ overrides:
   '@emnapi/core': '1.11.3'
   '@emnapi/runtime': '1.11.3'
   nanoid: '3.3.18'
-  # GHSA-g3hv-75wg-m249: preserve CJS/ESM exports with the patched matcher.
-  minimatch: '11.0.1'
-  # GHSA-3g3m-2fjr-6pw4: keep modern glob consumers on patched traversal.
-  'glob@>=9 <14.0.2': '14.0.2'
+  # GHSA-c859-jr93-m5j4 and GHSA-cf2h-pxjq-68xw: patched matcher.
+  minimatch: '11.0.8'
+  # GHSA-qxr8-q827-836c: keep modern glob consumers on patched traversal.
+  'glob@>=9 <14.0.6': '14.0.6'
   brace-expansion: '^5.0.12'
   rollup: '4.59.0'
   undici: '7.30.1'
@@ -62,8 +62,15 @@ overrides:
   picomatch: '2.3.2'
   # GHSA-ch52-4w7c-c8xp: astro pulls http-cache-semantics@4.2.0; 4.3.0 contains the fix.
   http-cache-semantics: '4.3.0'
-  # GHSA-474x-hrwr-fgx4: quadratic stop-node scan via @astrojs/rss.
-  fast-xml-parser: '5.12.0'
+  # GHSA-7cfw-w2rf-f3jc: patched XML validator used via @astrojs/rss.
+  fast-xml-parser: '5.12.1'
+  # GHSA-ghv9-86vm-4v8m: keep the legacy command runner on the patched 7.x line.
+  'cross-spawn@>=7 <7.1.0': '7.1.0'
+  # GHSA-37g9-w4hg-h9qr: use the respective major-version fixes.
+  'ws@>=7 <7.5.14': '7.5.14'
+  'ws@>=8 <8.23.0': '8.23.0'
+  # GHSA-6jpm-p5cq-9q44: Vite's optional minifier.
+  'terser@>=5 <5.51.3': '5.51.3'
 
 peerDependencyRules:
   allowedVersions:
