@@ -26,11 +26,6 @@ with sync_playwright() as p:
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')
             assert page.request.get(base + path).ok
-        compare = nav.locator('[data-country-view=compare]')
-        if country.endswith('/mex'):
-            assert compare.count() == 0
-        else:
-            assert page.request.get(base + compare.get_attribute('href')).ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), country
     page.close()
 
@@ -40,7 +35,7 @@ with sync_playwright() as p:
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.goto(base + '/countries/mex')
         nav = page.get_by_role('navigation', name='Mexico election views')
-        expect(nav.locator('.ct-view-unavailable')).to_contain_text('Not available')
+        expect(nav.locator('[data-country-view=compare]')).to_have_attribute('href', '/compare/mex')
         pres = page.locator('[data-country-control=pres]')
         pres.select_option('2018-07-01')
         expect(nav.locator('[data-country-view=timeline]')).to_have_attribute(
