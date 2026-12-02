@@ -1,0 +1,73 @@
+"""Unit and output smoke tests for same-stage national election comparisons."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from comparison.regional import ballot, build_regional_comparisons, structure_comparison
+
+OVERLAY = Path(__file__).resolve().parents[2] / 'latam-ui' / 'output'
+PROFILES = json.loads((OVERLAY / 'regional-votes.json').read_text())
+MISSING = {'BLZ', 'CUB', 'GUY', 'HTI', 'SUR'}
+
+
+class RegionalComparisonTest(unittest.TestCase):
+    def test_coverage_and_links(self):
+        with TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            build_regional_comparisons(out, OVERLAY, lambda title, desc, route, body, css: css + body)
+            outputs = out / 'compare'
+            self.assertEqual(len(list(outputs.glob('*.json'))), 21)
+            self.assertEqual(len(list(outputs.glob('*.html'))), 21)
+            for code in set(PROFILES) - {'ARG', 'MEX'}:
+                slug = code.lower()
+                data = json.loads((outputs / f'{slug}.json').read_text())
+                page = (outputs / f'{slug}.html').read_text()
+                self.assertIn(f'/countries/{slug}', page)
+                self.assertEqual(data['pair_count'], len(data['pairs']))
+                if code in MISSING:
+                    self.assertEqual(data['status'], 'not_comparable')
+                    self.assertEqual(data['pair_count'], 0)
+                    self.assertTrue(data['reason'])
+                    self.assertIn('No presidential comparison available', page)
+                else:
+                    self.assertEqual(data['status'], 'available')
+                    self.assertGreater(data['pair_count'], 0)
+                    self.assertIsNone(data['reason'])
+                    self.assertIn('<details class="panel rc-panel" open>', page)
+                    self.assertIn('Turnout is not calculated', page)
+
+    def test_source_and_exact_denominator(self):
+        ecuador = structure_comparison('ECU', PROFILES['ECU'])
+        old, new = ecuador['ballots']['runoff']
+        self.assertEqual((old['date'], new['date']), ('2023-10-15', '2025-04-13'))
+        self.assertEqual((old['candidate_vote_denominator'], new['candidate_vote_denominator']), (10132226, 10553878))
+        self.assertEqual(new['source']['type'], 'official_proclamation')
+        self.assertAlmostEqual(ecuador['pairs'][0]['leader_margin_change_pp'], 7.5872, 4)
+        peru = structure_comparison('PER', PROFILES['PER'])
+        self.assertEqual([r['date'] for r in peru['ballots']['runoff']][-2:], ['2016-06-05', '2021-06-06'])
+        bolivia = structure_comparison('BOL', PROFILES['BOL'])
+        self.assertNotIn('2019-10-20', [r['date'] for r in bolivia['ballots']['first']])
+        self.assertTrue(bolivia['context_sources'])
+
+    def test_no_reconstructed_missing_votes(self):
+        bad = [('A', '', 40, 4), ('B', '', 50, 5)]
+        self.assertIsNone(ballot('XX', '2020-06-06', 'first', bad, 'Official', 'https://example.com', 'archive'))
+        for country, rows in PROFILES.items():
+            if country in {'ARG', 'MEX'}:
+                continue
+            data = structure_comparison(country, rows)
+            ballots = data['ballots']
+            for pair in data['pairs']:
+                stage = pair['stage']
+                members = {x['date']: x for x in ballots[stage]}
+                self.assertTrue(pair['older'] in members and pair['newer'] in members)
+                self.assertLess(pair['older'], pair['newer'])
+                for row in members.values():
+                    self.assertEqual(row['stage'], stage)
+                    self.assertEqual(sum(x['votes'] for x in row['candidates']), row['candidate_vote_denominator'])
+                    self.assertNotIn('turnout', row)
+
+
+if __name__ == '__main__':
+    unittest.main()
