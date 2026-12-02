@@ -13,6 +13,7 @@ from comparison.chamber_fallback import build_chamber_fallbacks
 from history import build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
+from coverage_matrix import build_coverage
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -104,8 +105,10 @@ for source in sorted(base.rglob('*')):
 build_country_pages(target, overlay, page_shell)
 comparison_votes = json.loads((overlay / 'regional-votes.json').read_text())
 
+
 def comparison_country_views(code, name, active):
     return country_views(code, name, active, **country_map_defaults(comparison_votes[code]))
+
 
 build_comparison(target, overlay, page_shell)
 chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
@@ -114,6 +117,7 @@ build_history(target, page_shell)
 build_chile_history(target, page_shell)
 build_timelines(target, overlay, page_shell)
 build_iberia(target, page_shell)
+build_coverage(target, overlay, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
