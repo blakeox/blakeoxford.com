@@ -328,5 +328,335 @@
       },
       "sha256": "97812ec202788d327df1d5280a586a4738364e3415dd7056c66da0633d571467"
     }
+  },
+  "12": {
+    "2018": {
+      "name": "GUERRERO",
+      "registered": 2516286,
+      "ballots": 1613138,
+      "tallies": {
+        "PAN_PRD_MC": 217838,
+        "PRI_PVEM_NA": 285799,
+        "PT_MORENA_PES": 1018163,
+        "CI_39987": 277,
+        "CI_76991": 24531,
+        "CNR": 362,
+        "VN": 66168
+      },
+      "sha256": "29f92e08183503b11ef2bfb4aefb18f5a60164decff2c990fbf0ab9445e48ef0"
+    },
+    "2024": {
+      "name": "GUERRERO",
+      "registered": 2651803,
+      "ballots": 1550100,
+      "tallies": {
+        "MC": 98827,
+        "PAN_PRI_PRD": 291130,
+        "PVEM_PT_MORENA": 1110844,
+        "CNR": 1430,
+        "VN": 47869
+      },
+      "sha256": "343fe61999dad85a91d0787562221bdc61dc17eadb0140a3066b7dfabee562d3"
+    }
+  },
+  "13": {
+    "2018": {
+      "name": "HIDALGO",
+      "registered": 2122657,
+      "ballots": 1394912,
+      "tallies": {
+        "PAN_PRD_MC": 188028,
+        "PRI_PVEM_NA": 257548,
+        "PT_MORENA_PES": 850863,
+        "CI_39987": 473,
+        "CI_76991": 59630,
+        "CNR": 454,
+        "VN": 37916
+      },
+      "sha256": "312679adb3007a7c9c79d23143eb63b24ada48c71e7533e01ad4b985ff51fb5e"
+    },
+    "2024": {
+      "name": "HIDALGO",
+      "registered": 2391872,
+      "ballots": 1547961,
+      "tallies": {
+        "MC": 159899,
+        "PAN_PRI_PRD": 307056,
+        "PVEM_PT_MORENA": 1043873,
+        "CNR": 1586,
+        "VN": 35547
+      },
+      "sha256": "f7414df174274763535f19d1845cc198fa86ec1b69e0af5e46eb0d195c3daad6"
+    }
+  },
+  "14": {
+    "2018": {
+      "name": "JALISCO",
+      "registered": 5913395,
+      "ballots": 3499823,
+      "tallies": {
+        "PAN_PRD_MC": 1179300,
+        "PRI_PVEM_NA": 509157,
+        "PT_MORENA_PES": 1461348,
+        "CI_39987": 3152,
+        "CI_76991": 246924,
+        "CNR": 2954,
+        "VN": 96988
+      },
+      "sha256": "da2352e9a66f59c7d95d8426575e02a782727a38445cc9ec6127b6eae522f53f"
+    },
+    "2024": {
+      "name": "JALISCO",
+      "registered": 6643371,
+      "ballots": 3872339,
+      "tallies": {
+        "MC": 670462,
+        "PAN_PRI_PRD": 1384825,
+        "PVEM_PT_MORENA": 1720921,
+        "CNR": 8652,
+        "VN": 87479
+      },
+      "sha256": "e529b74d733189b4ac2d6590d5d120714d46175519752840195b889d2c0cb70e"
+    }
+  },
+  "15": {
+    "2018": {
+      "name": "MÉXICO",
+      "registered": 11842184,
+      "ballots": 8040160,
+      "tallies": {
+        "PAN_PRD_MC": 1549824,
+        "PRI_PVEM_NA": 1548662,
+        "PT_MORENA_PES": 4373267,
+        "CI_39987": 3092,
+        "CI_76991": 383684,
+        "CNR": 4653,
+        "VN": 176978
+      },
+      "sha256": "8ecce1d2cdccd695837cb50d75a0ddcd6cd1afced6ca4fafc2ea8401ca306da7"
+    },
+    "2024": {
+      "name": "MÉXICO",
+      "registered": 13047896,
+      "ballots": 8457177,
+      "tallies": {
+        "MC": 905529,
+        "PAN_PRI_PRD": 2241267,
+        "PVEM_PT_MORENA": 5125040,
+        "CNR": 10882,
+        "VN": 174459
+      },
+      "sha256": "8918a00db8d5d7f46e739e0d9b7fdc05c19af2f2a4578e2848a1c061d7657ed9"
+    }
+  },
+  "16": {
+    "2018": {
+      "name": "MICHOACÁN",
+      "registered": 3387169,
+      "ballots": 1980955,
+      "tallies": {
+        "PAN_PRD_MC": 443805,
+        "PRI_PVEM_NA": 335854,
+        "PT_MORENA_PES": 991154,
+        "CI_39987": 1176,
+        "CI_76991": 122469,
+        "CNR": 1097,
+        "VN": 85400
+      },
+      "sha256": "3b8427a8e9aec99d1b6d607d19c2744f987d6a1c0f52cbcdb3b655ad91347344"
+    },
+    "2024": {
+      "name": "MICHOACÁN",
+      "registered": 3709890,
+      "ballots": 2071174,
+      "tallies": {
+        "MC": 250391,
+        "PAN_PRI_PRD": 607301,
+        "PVEM_PT_MORENA": 1140630,
+        "CNR": 3808,
+        "VN": 69044
+      },
+      "sha256": "422c8c11dbd9ccc4fdd9d0af62926b2352a515d91ca15185bcfdf3e49d8d67e4"
+    }
+  },
+  "17": {
+    "2018": {
+      "name": "MORELOS",
+      "registered": 1442849,
+      "ballots": 968190,
+      "tallies": {
+        "PAN_PRD_MC": 142553,
+        "PRI_PVEM_NA": 99506,
+        "PT_MORENA_PES": 638689,
+        "CI_39987": 680,
+        "CI_76991": 60083,
+        "CNR": 510,
+        "VN": 26169
+      },
+      "sha256": "383379f6b9a7494ee0447bd2a60ebff0f9b0091c45c75eac2f1ea63199e0b73d"
+    },
+    "2024": {
+      "name": "MORELOS",
+      "registered": 1554378,
+      "ballots": 989777,
+      "tallies": {
+        "MC": 126294,
+        "PAN_PRI_PRD": 211169,
+        "PVEM_PT_MORENA": 631526,
+        "CNR": 1075,
+        "VN": 19713
+      },
+      "sha256": "47cdd5fc21d101c53832df617340d7df964c5904b1d84a1b0e71c5026418f3ef"
+    }
+  },
+  "18": {
+    "2018": {
+      "name": "NAYARIT",
+      "registered": 848895,
+      "ballots": 484676,
+      "tallies": {
+        "PAN_PRD_MC": 79818,
+        "PRI_PVEM_NA": 66447,
+        "PT_MORENA_PES": 315816,
+        "CI_39987": 280,
+        "CI_76991": 10382,
+        "CNR": 183,
+        "VN": 11750
+      },
+      "sha256": "2a09c568870be76d5d1ddc1e4d8232a9565cf98c419758c52c1eb686fea82390"
+    },
+    "2024": {
+      "name": "NAYARIT",
+      "registered": 953638,
+      "ballots": 541715,
+      "tallies": {
+        "MC": 74621,
+        "PAN_PRI_PRD": 109487,
+        "PVEM_PT_MORENA": 342762,
+        "CNR": 711,
+        "VN": 14134
+      },
+      "sha256": "222ac209d2f7fdeaf1e59b9f53881485a82ab322bd2f262619ecd3168d40abf3"
+    }
+  },
+  "19": {
+    "2018": {
+      "name": "NUEVO LEÓN",
+      "registered": 3906712,
+      "ballots": 2178762,
+      "tallies": {
+        "PAN_PRD_MC": 703866,
+        "PRI_PVEM_NA": 315379,
+        "PT_MORENA_PES": 748104,
+        "CI_39987": 2000,
+        "CI_76991": 360050,
+        "CNR": 1931,
+        "VN": 47432
+      },
+      "sha256": "99fb2766bdf8c0172a2175406fbfe1126f9359bba68460c8a7e429ea70e2b34a"
+    },
+    "2024": {
+      "name": "NUEVO LEÓN",
+      "registered": 4477542,
+      "ballots": 2563876,
+      "tallies": {
+        "MC": 463002,
+        "PAN_PRI_PRD": 888064,
+        "PVEM_PT_MORENA": 1159159,
+        "CNR": 3398,
+        "VN": 50253
+      },
+      "sha256": "ee03f2e127b14bfb4c2b07fd19432911e1292495519e90250f2a55dc62790359"
+    }
+  },
+  "20": {
+    "2018": {
+      "name": "OAXACA",
+      "registered": 2869998,
+      "ballots": 1929457,
+      "tallies": {
+        "PAN_PRD_MC": 221686,
+        "PRI_PVEM_NA": 342108,
+        "PT_MORENA_PES": 1260562,
+        "CI_39987": 931,
+        "CI_76991": 39020,
+        "CNR": 548,
+        "VN": 64602
+      },
+      "sha256": "640e14ec897174d87d7268d5747d7083ad81d27f79fc0c53a42e6da0a131164c"
+    },
+    "2024": {
+      "name": "OAXACA",
+      "registered": 3120558,
+      "ballots": 1887077,
+      "tallies": {
+        "MC": 124621,
+        "PAN_PRI_PRD": 271981,
+        "PVEM_PT_MORENA": 1441211,
+        "CNR": 1633,
+        "VN": 47631
+      },
+      "sha256": "1ff0507fb631a859ab2a3d885d030b225016ad08647a55754e328f1dab46032f"
+    }
+  },
+  "21": {
+    "2018": {
+      "name": "PUEBLA",
+      "registered": 4511388,
+      "ballots": 3082787,
+      "tallies": {
+        "PAN_PRD_MC": 618397,
+        "PRI_PVEM_NA": 490737,
+        "PT_MORENA_PES": 1754596,
+        "CI_39987": 1562,
+        "CI_76991": 113461,
+        "CNR": 1509,
+        "VN": 102525
+      },
+      "sha256": "75cc7117c937cab794536ab07a87725f7143e23a1f4b86343f564551729bf588"
+    },
+    "2024": {
+      "name": "PUEBLA",
+      "registered": 4992480,
+      "ballots": 3292952,
+      "tallies": {
+        "MC": 332071,
+        "PAN_PRI_PRD": 716148,
+        "PVEM_PT_MORENA": 2146741,
+        "CNR": 4102,
+        "VN": 93890
+      },
+      "sha256": "68093c4fc4a93e87a9fb4eade8eb77634b340c87ec5040689e47a0331228a098"
+    }
+  },
+  "22": {
+    "2018": {
+      "name": "QUERÉTARO",
+      "registered": 1585370,
+      "ballots": 1025361,
+      "tallies": {
+        "PAN_PRD_MC": 347664,
+        "PRI_PVEM_NA": 150927,
+        "PT_MORENA_PES": 424162,
+        "CI_39987": 1347,
+        "CI_76991": 72905,
+        "CNR": 855,
+        "VN": 27501
+      },
+      "sha256": "fe5cd72c2a75da4fc7166aa9f2f47fe06507594ae22243210dd46fa3ee9c5dd8"
+    },
+    "2024": {
+      "name": "QUERÉTARO",
+      "registered": 1904182,
+      "ballots": 1218458,
+      "tallies": {
+        "MC": 116117,
+        "PAN_PRI_PRD": 449501,
+        "PVEM_PT_MORENA": 622335,
+        "CNR": 2957,
+        "VN": 27548
+      },
+      "sha256": "50d0389bf037576870bf73013850ea5ec1b2c47562bbb9ae3a2736451be55685"
+    }
   }
 }
