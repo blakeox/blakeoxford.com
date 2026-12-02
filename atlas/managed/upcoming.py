@@ -8,8 +8,8 @@ LABELS = {'scheduled': 'Official schedule', 'preliminary': 'Preliminary date',
           'statutory': 'Statutory estimate'}
 COUNTRIES = {
     'PER': ('Peru', 'South America'), 'SLV': ('El Salvador', 'Central America'),
-    'MEX': ('Mexico', 'North America'), 'GTM': ('Guatemala', 'Central America'),
-    'HTI': ('Haiti', 'Caribbean'), 'ARG': ('Argentina', 'South America'),
+    'MEX': ('Mexico', 'Mexico'), 'GTM': ('Guatemala', 'Central America'),
+    'HTI': ('Haiti', 'Selected Caribbean'), 'ARG': ('Argentina', 'South America'),
     'COL': ('Colombia', 'South America'), 'ESP': ('Spain', 'Iberian peers'),
     'PRT': ('Portugal', 'Iberian peers'),
 }

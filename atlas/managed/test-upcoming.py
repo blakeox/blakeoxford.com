@@ -21,6 +21,14 @@ with sync_playwright() as p:
         assert all(urlsplit(r['source_url']).scheme == 'https' for r in rows)
         assert all(page.request.get(base + r['profile']).ok for r in rows)
         assert next(r for r in rows if r['id'] == 'prt-azores')['date'] == '2028-09'
+        assert {r['country']: r['region'] for r in rows} == {
+            'Peru': 'South America', 'El Salvador': 'Central America',
+            'Mexico': 'Mexico', 'Guatemala': 'Central America', 'Haiti': 'Selected Caribbean',
+            'Argentina': 'South America', 'Colombia': 'South America',
+            'Spain': 'Iberian peers', 'Portugal': 'Iberian peers',
+        }
+        expect(page.get_by_role('option', name='Mexico', exact=True)).to_have_count(1)
+        expect(page.get_by_role('option', name='Selected Caribbean', exact=True)).to_have_count(1)
         expect(page.locator('[data-next-vote]')).to_have_attribute('href', '#per-regional-runoffs')
         expect(page.get_by_role('status')).to_have_text('11 of 11 future dates')
         page.get_by_label('Region', exact=True).select_option('Central America')
