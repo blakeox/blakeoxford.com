@@ -190,8 +190,11 @@ def page_body(data, country_views):
 <p class="sub">Compare the lead, top tickets, and candidate votes in national results from the same stage.</p></header>{views}'''
     note += ''.join(f'<p>{source_link(source)}</p>' for source in data.get('context_sources', []))
     if data['status'] == 'not_comparable':
+        chamber_link = ''
+        if data.get('legislative_comparison_href'):
+            chamber_link = f'<p><a href="{escape(data["legislative_comparison_href"], quote=True)}">Compare legislative seats instead</a></p>'
         return top + f'''<section class="panel rc-panel"><h2>No presidential comparison available</h2>
-<p>{escape(data['reason'])}</p><p><a href="/timelines/{slug}">Election timeline</a> ·
+<p>{escape(data['reason'])}</p>{chamber_link}<p><a href="/timelines/{slug}">Election timeline</a> ·
 <a href="/timelines/{slug}/congress">Congressional elections</a> · <a href="/compare/{slug}.json">Coverage JSON</a></p></section>'''
     sections = []
     for stage, label in STAGES.items():
@@ -216,7 +219,7 @@ def page_body(data, country_views):
 <p><a href="/compare/{slug}.json">Download comparison data (JSON)</a></p></section>'''
 
 
-def build_regional_comparisons(target, overlay, page_shell, country_views=None, view_assets=''):
+def build_regional_comparisons(target, overlay, page_shell, country_views=None, view_assets='', *, chamber_peers=()):
     target = Path(target)
     votes = json.loads((Path(overlay) / 'regional-votes.json').read_text(encoding='utf-8'))
     output = target / 'compare'
@@ -226,6 +229,8 @@ def build_regional_comparisons(target, overlay, page_shell, country_views=None, 
             continue
         slug = code.lower()
         data = structure_comparison(code, country)
+        if slug in chamber_peers:
+            data['legislative_comparison_href'] = f'/compare/{slug}/congress'
         path = f'/compare/{slug}'
         page = page_shell(f'Compare elections in {data["name"]} · Election Atlas',
                           f'Same-stage national presidential comparisons for {data["name"]}.',

@@ -9,6 +9,7 @@ from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
+from comparison.chamber_fallback import build_chamber_fallbacks
 from history import build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
@@ -107,7 +108,8 @@ def comparison_country_views(code, name, active):
     return country_views(code, name, active, **country_map_defaults(comparison_votes[code]))
 
 build_comparison(target, overlay, page_shell)
-build_regional_comparisons(target, overlay, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
+chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
+build_regional_comparisons(target, overlay, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
 build_history(target, page_shell)
 build_chile_history(target, page_shell)
 build_timelines(target, overlay, page_shell)
