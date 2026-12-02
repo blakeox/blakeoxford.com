@@ -140,7 +140,13 @@ function enableMexicoComparison() {
     link.addEventListener('click', (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       const heading = document.getElementById(link.hash.slice(1))?.querySelector('h2');
-      if (heading) window.requestAnimationFrame(() => heading.focus({ preventScroll: true }));
+      if (!heading) return;
+      const repeatJump = location.hash === link.hash;
+      if (repeatJump) event.preventDefault();
+      window.requestAnimationFrame(() => {
+        if (repeatJump) heading.scrollIntoView({ block: 'start' });
+        heading.focus({ preventScroll: true });
+      });
     });
   }
   selectFromHash();
