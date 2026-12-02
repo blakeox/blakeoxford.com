@@ -58,6 +58,11 @@ class ChamberFallbackTest(unittest.TestCase):
                 self.assertIn('scope="row"', text)
                 self.assertIn(f'href="{route}.json"', text)
                 self.assertIn('Source', text)
+                if slug == 'sur':
+                    comparability = text.split('id="chamber-unmatched"', 1)[1].split('</section>', 1)[0]
+                    self.assertIn('A20', comparability)
+                    self.assertIn('2025', comparability)
+                    self.assertNotIn('<ul></ul>', comparability)
 
 
 if __name__ == '__main__':

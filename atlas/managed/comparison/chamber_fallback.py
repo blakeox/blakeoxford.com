@@ -126,7 +126,8 @@ def draw(slug, data, page_shell, nav, assets):
         + ''.join(f'<li><span>{escape(item["party"])}</span><span>{count_share(item)}</span></li>'
             for item in data['unmatched_by_date'][row['date']])
         + '</ul></div>' for row in (old, new)
-    ) if any(data['unmatched_by_date'].values()) else ''
+        if data['unmatched_by_date'][row['date']]
+    )
     sources = ''.join(
         f'<li>{when(row)}: <a href="{escape(row["source_url"], quote=True)}">{escape(row["source"])}</a>. '
         f'{escape(row["note"])}</li>' for row in (old, new)
