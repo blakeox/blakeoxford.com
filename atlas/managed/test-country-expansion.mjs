@@ -1,0 +1,113 @@
+import assert from 'node:assert/strict';
+import { URL } from 'node:url';
+
+const base = process.env.ATLAS_TEST_URL;
+assert.ok(base, 'Set ATLAS_TEST_URL to a running Atlas instance');
+async function response(path) {
+  const result = await globalThis.fetch(new URL(path, base), { signal: globalThis.AbortSignal.timeout(20_000) });
+  assert.equal(result.status, 200, path);
+  return result;
+}
+const html = async (path) => (await response(path)).text();
+const data = async (path) => (await response(path)).json();
+
+const [home, countries, timelines, iberia] = await Promise.all(
+  ['/', '/countries', '/timelines', '/iberia'].map(html),
+);
+assert.match(home, /23<\/strong> Latin American countries/);
+assert.match(home, /href="\/iberia"/);
+assert.doesNotMatch(countries, /href="\/countries\/(?:esp|prt)"/);
+assert.doesNotMatch(timelines, /href="\/timelines\/(?:esp|prt)"/);
+for (const [slug, name] of [['esp', 'Spain'], ['prt', 'Portugal']]) {
+  assert.ok(iberia.includes('href="/iberia/' + slug + '"'));
+  const [page, exportData] = await Promise.all([
+    html('/iberia/' + slug), data('/iberia/' + slug + '.json'),
+  ]);
+  assert.ok(page.includes(name));
+  assert.equal(exportData.scope, 'iberian_peer');
+  assert.equal(exportData.included_in_latin_america_totals, false);
+  assert.equal(exportData.iso3, slug.toUpperCase());
+  assert.ok(exportData.elections.length > 0);
+}
+
+const [mexico, table, mexicoCsv, congress, archive] = await Promise.all([
+  html('/compare/mex'),
+  data('/compare-mexico.json'),
+  (await response('/compare-mexico.csv')).text(),
+  html('/timelines/mex/congress'),
+  data('/timelines/mex.json'),
+]);
+assert.match(mexico, /Mexico/);
+assert.match(mexico, /2018/);
+assert.match(mexico, /2024/);
+assert.match(mexicoCsv, /2018/);
+assert.equal(table.districts.length, 32);
+for (const row of table.districts) {
+  assert.ok(row.years['2018'] && row.years['2024']);
+  assert.ok(Number.isFinite(row.metrics.turnout.changePp) || row.metrics.turnout.changePp === null);
+}
+assert.match(congress, /seats won/i);
+assert.equal(archive.congress_seat_results.length, 2);
+for (const row of archive.congress_seat_results) {
+  assert.equal(row.party_seats.reduce((sum, party) => sum + party.seats_won, 0), row.seats_at_stake);
+  assert.equal(row.seats_at_stake, row.chamber_size);
+}
+const arg = await data('/timelines/arg.json');
+assert.ok(arg.congress_seat_results.every((row) => row.seats_at_stake < row.chamber_size));
+for (const timeline of [arg, await data('/timelines/chl.json')]) {
+  for (const status of ['election_interruption', 'restricted_ballot', 'archive_gap']) {
+    assert.ok(timeline.events.some((event) => event.type === status && event.url.startsWith('https://')));
+  }
+}
+for (const slug of ['arg', 'mex']) {
+  const [profile, timeline] = await Promise.all([html('/countries/' + slug), html('/timelines/' + slug)]);
+  assert.ok(profile.includes('href="/timelines/' + slug + '/congress"'));
+  assert.ok(timeline.includes('href="/countries/' + slug + '"'));
+}
+
+
+const ledger = await data('/coverage.json');
+assert.equal(ledger.latin_america_count, 23);
+assert.equal(ledger.latin_america.length, 23);
+assert.deepEqual(ledger.iberian_peers.map((r) => r.code), ['ESP', 'PRT']);
+const coveragePage = await html('/coverage');
+assert.match(coveragePage, /Election coverage by country/);
+assert.match(coveragePage, />1 documented type<\/a>/);
+assert.match(coveragePage, />[2-9] documented types<\/a>/);
+assert.doesNotMatch(coveragePage, />1 documented types<\/a>/);
+assert.ok(ledger.latin_america.every((r) => r.sourced_congressional_dates > 0));
+assert.ok(ledger.latin_america.every((r) => r.historical_annotations.length > 0));
+for (const row of ledger.iberian_peers) {
+  assert.equal(row.included_in_latin_america_totals, false);
+  assert.match(await html(row.compare), /Compare/);
+  const peerComparison = await data(row.compare + '.json');
+  assert.equal(peerComparison.included_in_latin_america_totals, false);
+}
+
+assert.match(await html('/timeline-filter-v1.js'), /data-timeline-records/);
+for (const row of ledger.latin_america) {
+  const [timelinePage, timelineData] = await Promise.all([html(row.timeline), data(row.timeline + '.json')]);
+  assert.match(timelinePage, /data-timeline-filter hidden/);
+  assert.ok(timelinePage.includes(`All records (${timelineData.events.length})`));
+  assert.equal([...timelinePage.matchAll(/data-group="/g)].length, timelineData.events.length);
+  assert.ok(row.compare);
+  const page = await html(row.compare);
+  assert.match(page, /<h1>.*[Cc]ompar/);
+  if (['ARG', 'MEX'].includes(row.code)) continue;
+  const comparison = await data(row.compare + '.json');
+  assert.equal(comparison.status, row.comparison_status);
+  assert.equal(comparison.pair_count > 0, comparison.status === 'available');
+  if (!comparison.pair_count) assert.ok(comparison.reason);
+  if (row.legislative_comparison_href) {
+    assert.equal(comparison.legislative_comparison_href, row.legislative_comparison_href);
+    assert.ok(page.includes('href="' + row.legislative_comparison_href + '"'));
+    const chamber = await html(row.legislative_comparison_href);
+    assert.match(chamber, /Compare legislative elections/);
+    for (const view of [timelinePage, await html(row.congress), page, chamber]) {
+      assert.match(view, /data-country-map data-map-mode="leg"[^>]*(?:[?&]|&amp;)view=leg(?:[&#]|"|&amp;)/);
+    }
+  }
+}
+assert.deepEqual(ledger.latin_america.filter((r) => r.legislative_comparison_href).map((r) => r.code).sort(), ['BLZ', 'GUY', 'SUR']);
+assert.deepEqual(ledger.latin_america.filter((r) => !r.party_seat_tables).map((r) => r.code).sort(), ['CUB', 'HTI']);
+console.log('All 25 country comparisons or explicit gaps, timelines, seat coverage and Iberian peer routes passed.');
