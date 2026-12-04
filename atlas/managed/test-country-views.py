@@ -18,11 +18,18 @@ with sync_playwright() as p:
     for country in countries:
         assert page.goto(base + country).ok
         nav = page.locator('.ct-views')
-        extra = ['Regional'] if country == '/countries/guy' else []
-        assert nav.locator('li').count() == 4 + len(extra)
-        assert [s.split()[0] for s in nav.locator('li').all_text_contents()] == [
-            'Results', 'Timeline', 'Congress', 'Compare',
-        ] + extra
+        expected = ['Results', 'Timeline', 'Congress', 'Compare']
+        if country == '/countries/nic':
+            expected.insert(3, 'Regional councils')
+        if country == '/countries/ury':
+            expected.insert(3, 'Departments')
+        if country == '/countries/bra':
+            expected.insert(3, 'State elections')
+        if country == '/countries/cub':
+            expected.append('Local elections')
+        if country == '/countries/guy':
+            expected.append('Regional councils')
+        assert nav.locator('li').all_text_contents() == expected
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')
