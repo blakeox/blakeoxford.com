@@ -45,8 +45,8 @@ EVENTS = (
      'CNE official notice list', 'https://www.cne.pt/content/eleicoes-referendos',
      'Ferreira do Alentejo, Paçô and Rapoula do Côa. Not a national or general local election.'),
     ('cri-municipal', 'CRI', 'Municipal elections', '2028-02-06', None, 'announced',
-     'TSE party registration notice', 'https://www.tse.go.cr/comunicado1202.html',
-     'The TSE names February 6 for all 84 cantons in its party registration notice. The formal election call is separate.'),
+     'TSE notice, final sentence', 'https://www.tse.go.cr/comunicado1202.html#:~:text=Las%20Elecciones%20Municipales%20se%20celebrar%C3%A1n%20el%20domingo%206%20de%20febrero%20de%202028%20en%20los%2084%20cantones%20del%20pa%C3%ADs',
+     'The final sentence of the August 3, 2026 TSE notice gives the polling day for all 84 cantons. This is not the formal election call.'),
     ('prt-azores', 'PRT', 'Azores regional legislature', '2028-09', '2028-10', 'preliminary',
      'CNE indicative calendar', CNE, 'September–October window; no polling day has been announced.'),
 )
