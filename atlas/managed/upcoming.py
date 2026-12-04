@@ -5,10 +5,10 @@ from html import escape
 import json
 
 LABELS = {'scheduled': 'Official schedule', 'preliminary': 'Preliminary date',
-          'statutory': 'Statutory estimate'}
+          'statutory': 'Statutory estimate', 'announced': 'Authority-announced date'}
 COUNTRIES = {
     'PER': ('Peru', 'South America'), 'SLV': ('El Salvador', 'Central America'),
-    'MEX': ('Mexico', 'Mexico'), 'GTM': ('Guatemala', 'Central America'),
+    'CRI': ('Costa Rica', 'Central America'), 'MEX': ('Mexico', 'Mexico'), 'GTM': ('Guatemala', 'Central America'),
     'HTI': ('Haiti', 'Selected Caribbean'), 'ARG': ('Argentina', 'South America'),
     'COL': ('Colombia', 'South America'), 'ESP': ('Spain', 'Iberian peers'),
     'PRT': ('Portugal', 'Iberian peers'),
@@ -44,6 +44,9 @@ EVENTS = (
     ('prt-parish', 'PRT', 'Select parish assembly by-elections', '2027-01-10', None, 'scheduled',
      'CNE official notice list', 'https://www.cne.pt/content/eleicoes-referendos',
      'Ferreira do Alentejo, Paçô and Rapoula do Côa. Not a national or general local election.'),
+    ('cri-municipal', 'CRI', 'Municipal elections', '2028-02-06', None, 'announced',
+     'TSE party registration notice', 'https://www.tse.go.cr/comunicado1202.html',
+     'The TSE names February 6 for all 84 cantons in its party registration notice. The formal election call is separate.'),
     ('prt-azores', 'PRT', 'Azores regional legislature', '2028-09', '2028-10', 'preliminary',
      'CNE indicative calendar', CNE, 'September–October window; no polling day has been announced.'),
 )
@@ -107,7 +110,7 @@ def build_upcoming(target, page_shell):
 <div class="up-grid">{''.join(map(card, future))}</div></section>
 <details class="panel up-archive" {'open' if past else ''}><summary>Past scheduled dates <span>Not a results list</span></summary>
 <div class="up-grid">{''.join(map(card, reversed(past)))}</div></details>
-<section class="panel up-method"><h2>How to read the calendar</h2><p>Official schedules may still change. Preliminary dates come from an indicative calendar and may represent a window. Statutory dates are estimates from current election law, not an official call. This is a selected calendar; no entry does not mean no election.</p></section></div>'''
+<section class="panel up-method"><h2>How to read the calendar</h2><p>Official schedules may still change. An authority-announced date comes from the election authority, but is not itself a formal call. Preliminary dates come from an indicative calendar and may represent a window. Statutory dates are estimates from current election law, not an official call. This is a selected calendar; no entry does not mean no election.</p></section></div>'''
     assets = '<link rel="stylesheet" href="/upcoming-v1.css"><script defer src="/upcoming-v1.js"></script>'
     (target / 'upcoming.html').write_text(page_shell('Upcoming elections · Election Atlas',
         'Official, preliminary and estimated voting dates across Latin America and the Iberian peers.',
