@@ -64,8 +64,8 @@ overrides:
   http-cache-semantics: '4.3.0'
   # GHSA-7cfw-w2rf-f3jc: patched XML validator used via @astrojs/rss.
   fast-xml-parser: '5.12.1'
-  # GHSA-ghv9-86vm-4v8m: keep the legacy command runner on the patched 7.x line.
-  'cross-spawn@>=7 <7.1.0': '7.1.0'
+  # GHSA-w3gc-668g-rf8f: keep the command runner on the patched 7.x line.
+  'cross-spawn@>=7 <7.1.1': '7.1.1'
   # GHSA-37g9-w4hg-h9qr: use the respective major-version fixes.
   'ws@>=7 <7.5.14': '7.5.14'
   'ws@>=8 <8.23.0': '8.23.0'
