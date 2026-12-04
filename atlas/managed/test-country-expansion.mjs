@@ -111,3 +111,17 @@ for (const row of ledger.latin_america) {
 assert.deepEqual(ledger.latin_america.filter((r) => r.legislative_comparison_href).map((r) => r.code).sort(), ['BLZ', 'GUY', 'SUR']);
 assert.deepEqual(ledger.latin_america.filter((r) => !r.party_seat_tables).map((r) => r.code).sort(), ['CUB', 'HTI']);
 console.log('All 25 country comparisons or explicit gaps, timelines, seat coverage and Iberian peer routes passed.');
+
+const guyanaRdc = '/countries/guy/regional-councils';
+const [guyanaProfile, guyanaPage, guyanaData, guyanaCsv] = await Promise.all([
+  html('/countries/guy'), html(guyanaRdc), data(guyanaRdc + '.json'), html(guyanaRdc + '.csv'),
+]);
+assert.ok(guyanaProfile.includes('href="' + guyanaRdc + '"'));
+assert.match(guyanaPage, /Regional Democratic Councils/);
+assert.equal(guyanaData.regions.length, 10);
+for (const [cycle, valid] of [[0, 459155], [1, 437260]]) {
+  const results = guyanaData.regions.map(region => region.results[cycle]);
+  assert.equal(results.reduce((n, result) => n + result.valid, 0), valid);
+  assert.equal(results.flatMap(result => result.lists).reduce((n, row) => n + row[2], 0), 205);
+}
+assert.match(guyanaCsv, /Demerara-Mahaica,2025-09-01,PPP\/C,87028,17,180808/);

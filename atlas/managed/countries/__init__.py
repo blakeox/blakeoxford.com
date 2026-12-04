@@ -284,6 +284,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
         ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
+    if code == 'GUY':
+        views.append(('regional-councils', 'Regional councils', '/countries/guy/regional-councils', ''))
     items = []
     for key, label, href, accessible_label in views:
         current = ' aria-current="page"' if key == active else ''

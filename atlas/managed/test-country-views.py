@@ -18,16 +18,35 @@ with sync_playwright() as p:
     for country in countries:
         assert page.goto(base + country).ok
         nav = page.locator('.ct-views')
-        assert nav.locator('li').count() == 4
+        extra = ['Regional'] if country == '/countries/guy' else []
+        assert nav.locator('li').count() == 4 + len(extra)
         assert [s.split()[0] for s in nav.locator('li').all_text_contents()] == [
             'Results', 'Timeline', 'Congress', 'Compare',
-        ]
+        ] + extra
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')
             assert page.request.get(base + path).ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), country
     page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/guy').ok
+        page.get_by_role('link', name='Regional councils', exact=True).click()
+        expect(page.get_by_role('heading', name='Regional Democratic Councils')).to_be_visible()
+        expect(page.locator('.ct-views [aria-current=page]')).to_have_text('Regional councils')
+        region = page.locator('#region-4 summary')
+        region.focus()
+        region.press('Enter')
+        expect(page.locator('#region-4')).to_have_attribute('open', '')
+        expect(page.locator('table[aria-label="2025 party list results"]').nth(3)).to_contain_text('87,028')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'regional-councils.' + extension
+        page.close()
 
     for width in (320, 390, 1280):
         page = browser.new_page(viewport={'width': width, 'height': 844})
