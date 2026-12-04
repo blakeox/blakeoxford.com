@@ -8,7 +8,7 @@ from recent import content as election_index
 from home import content as atlas_home
 from countries import build_country_pages, map_country_list
 from comparison.build import build_comparison
-from history import build_chile_history, build_history
+from history import build_brazil_history, build_chile_history, build_history
 from history.timelines import build_timelines
 
 here = Path(__file__).resolve().parent
@@ -102,6 +102,7 @@ build_country_pages(target, overlay, page_shell)
 build_comparison(target, overlay, page_shell)
 build_history(target, page_shell)
 build_chile_history(target, page_shell)
+build_brazil_history(target, page_shell)
 build_timelines(target, overlay, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
