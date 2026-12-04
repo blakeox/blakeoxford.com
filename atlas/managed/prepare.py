@@ -8,14 +8,19 @@ from recent import content as election_index
 from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from countries.salvador import build_salvador_municipal
+from countries.guyana import build_guyana_regional
 from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.chamber_fallback import build_chamber_fallbacks
+from subnational.uruguay import build_uruguay_departments
 from history import build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
 from coverage_matrix import build_coverage
 from upcoming import build_upcoming
+from subnational.nicaragua import build_nicaragua_councils
+from subnational.participation import build_cuba_municipal
+from governors import build_governors
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -105,6 +110,11 @@ for source in sorted(base.rglob('*')):
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, overlay, page_shell)
+build_nicaragua_councils(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
+shutil.copy2(here / 'subnational' / 'nicaragua-councils-v1.css', target)
+build_uruguay_departments(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
+shutil.copy2(Path(__file__).parent / 'subnational' / 'uruguay-departments-v1.css', target)
+
 comparison_votes = json.loads((overlay / 'regional-votes.json').read_text())
 
 
@@ -113,6 +123,7 @@ def comparison_country_views(code, name, active):
 
 
 build_salvador_municipal(target, page_shell, comparison_country_views("SLV", "El Salvador", "municipal"), COUNTRY_VIEW_ASSETS)
+build_guyana_regional(target, page_shell, comparison_country_views("GUY", "Guyana", "regional-councils"), COUNTRY_VIEW_ASSETS)
 build_comparison(target, overlay, page_shell)
 chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
 build_regional_comparisons(target, overlay, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
@@ -122,6 +133,9 @@ build_timelines(target, overlay, page_shell)
 build_iberia(target, page_shell)
 build_coverage(target, overlay, page_shell)
 build_upcoming(target, page_shell)
+build_cuba_municipal(target, page_shell, country_views("CUB", "Cuba", "local", map_view=None), COUNTRY_VIEW_ASSETS)
+build_governors(target, page_shell, lambda code, name, active: country_views(code, name, active, map_view=None), COUNTRY_VIEW_ASSETS)
+shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')

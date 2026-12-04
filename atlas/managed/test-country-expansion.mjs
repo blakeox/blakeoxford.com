@@ -127,3 +127,16 @@ const centro = slvExport.contests.filter(c => c.department_id === 1 && c['2024_m
 assert.equal(centro.length, 6);
 assert.equal(centro.filter(c => c.election_date === '2021-02-28').reduce((sum, c) => sum + c.valid_votes, 0), 342515);
 assert.match(slvCsv, /2024-03-03,1,San Salvador,4,San Salvador Centro,4,192389,N,96750,1,1,5,2/);
+const guyanaRdc = '/countries/guy/regional-councils';
+const [guyanaProfile, guyanaPage, guyanaData, guyanaCsv] = await Promise.all([
+  html('/countries/guy'), html(guyanaRdc), data(guyanaRdc + '.json'), html(guyanaRdc + '.csv'),
+]);
+assert.ok(guyanaProfile.includes('href="' + guyanaRdc + '"'));
+assert.match(guyanaPage, /Regional Democratic Councils/);
+assert.equal(guyanaData.regions.length, 10);
+for (const [cycle, valid] of [[0, 459155], [1, 437260]]) {
+  const results = guyanaData.regions.map(region => region.results[cycle]);
+  assert.equal(results.reduce((n, result) => n + result.valid, 0), valid);
+  assert.equal(results.flatMap(result => result.lists).reduce((n, row) => n + row[2], 0), 205);
+}
+assert.match(guyanaCsv, /Demerara-Mahaica,2025-09-01,PPP\/C,87028,17,180808/);
