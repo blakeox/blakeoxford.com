@@ -284,6 +284,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
         ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
+    if code == 'CUB':
+        views.append(('local', 'Local elections', '/countries/cub/municipal', ''))
     if code == 'BRA':
         views.insert(3, ('governors', 'State elections', '/countries/bra/governors', 'Brazil state governor elections'))
     items = []
