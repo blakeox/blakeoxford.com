@@ -42,3 +42,7 @@ To run the optional browser check, install Python Playwright and Chromium and st
 ## Rollback
 
 Use Workers & Pages → blakeoxford-voting-atlas → Deployments to roll back to the immediately previous verified version. Production URLs stay the same. The prior R2 release is version `db5e7b26-c8ae-4c94-94de-6c8b11e513f7` and remains deployable without DNS changes.
+
+### Brazil state executive results
+
+Governor results use the two [TSE 2022 archives](https://dadosabertos.tse.jus.br/dataset/resultados-2022) cited by name, URL and SHA-256 in `governors-bra-2022.json`. Download the candidate and ballot-total ZIPs and save them as `votacao_candidato_munzona.zip` and `detalhe_votacao_munzona.zip` in a scratch directory. Run `python3 managed/extract-governors.py <scratch-dir> > managed/governors-bra-2022.json` from `atlas/`, then `npm test`. TSE periodically regenerates the archives; after a changed hash, review the vote and turnout differences before promoting. The extractor matches the regular statewide election dates and excludes supplemental elections. Read the ballot flags before assuming a candidate vote is valid.

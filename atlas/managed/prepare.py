@@ -15,6 +15,7 @@ from history.timelines import build_timelines
 from iberia.pages import build_iberia
 from coverage_matrix import build_coverage
 from upcoming import build_upcoming
+from governors import build_governors
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -120,6 +121,8 @@ build_timelines(target, overlay, page_shell)
 build_iberia(target, page_shell)
 build_coverage(target, overlay, page_shell)
 build_upcoming(target, page_shell)
+build_governors(target, page_shell, lambda code, name, active: country_views(code, name, active, map_view=None), COUNTRY_VIEW_ASSETS)
+shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
