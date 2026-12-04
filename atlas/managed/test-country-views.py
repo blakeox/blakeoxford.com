@@ -21,6 +21,12 @@ with sync_playwright() as p:
         expected = ['Results', 'Timeline', 'Congress', 'Compare']
         if country == '/countries/nic':
             expected.insert(3, 'Regional councils')
+        if country == '/countries/ury':
+            expected.insert(3, 'Departments')
+        if country == '/countries/bra':
+            expected.insert(3, 'State elections')
+        if country == '/countries/cub':
+            expected.append('Local elections')
         assert nav.locator('li').all_text_contents() == expected
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):

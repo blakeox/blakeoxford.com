@@ -1,0 +1,9 @@
+.ur-dept .ct-table-wrap { margin-block: .75rem 1rem; }
+.ur-dept table { width: 100%; border-collapse: collapse; }
+.ur-dept th, .ur-dept td { padding: .5rem .6rem; text-align: start; border-block-end: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.ur-dept thead th { vertical-align: bottom; }
+.ur-dept-caption { text-align: start; padding-block: .45rem; font-weight: 600; }
+.ur-dept-cycles { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); padding: .75rem; }
+.ur-dept-cycles > section { min-width: 0; }
+.ur-dept details summary { cursor: pointer; }
+.ur-dept a:focus-visible, .ur-dept summary:focus-visible, .ur-dept .ct-table-wrap:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }

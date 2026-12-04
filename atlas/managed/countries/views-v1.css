@@ -12,3 +12,5 @@
 
 .ct-views ul:has([data-country-view=caribbean-councils]){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:34rem}
 @media(max-width:480px){.ct-views ul:has([data-country-view=caribbean-councils]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ct-views ul:has([data-country-view=departments]){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:34rem}
+@media(max-width:480px){.ct-views ul:has([data-country-view=departments]){grid-template-columns:repeat(3,minmax(0,1fr))}}
