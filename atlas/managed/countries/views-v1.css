@@ -9,5 +9,8 @@
 .ct-view-unavailable{background:var(--runtime-surface-subtle);color:var(--runtime-muted-foreground)}
 .ct-view-unavailable small{margin-top:.15rem;font-size:.65rem;font-weight:500;white-space:nowrap}
 .ct-view-map{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700}
+
+.ct-views ul:has([data-country-view=caribbean-councils]){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:34rem}
+@media(max-width:480px){.ct-views ul:has([data-country-view=caribbean-councils]){grid-template-columns:repeat(3,minmax(0,1fr))}}
 .ct-views ul:has([data-country-view=departments]){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:34rem}
 @media(max-width:480px){.ct-views ul:has([data-country-view=departments]){grid-template-columns:repeat(3,minmax(0,1fr))}}

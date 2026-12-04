@@ -16,6 +16,7 @@ from history.timelines import build_timelines
 from iberia.pages import build_iberia
 from coverage_matrix import build_coverage
 from upcoming import build_upcoming
+from subnational.nicaragua import build_nicaragua_councils
 from subnational.participation import build_cuba_municipal
 from governors import build_governors
 
@@ -107,6 +108,8 @@ for source in sorted(base.rglob('*')):
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, overlay, page_shell)
+build_nicaragua_councils(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
+shutil.copy2(here / 'subnational' / 'nicaragua-councils-v1.css', target)
 build_uruguay_departments(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
 shutil.copy2(Path(__file__).parent / 'subnational' / 'uruguay-departments-v1.css', target)
 
