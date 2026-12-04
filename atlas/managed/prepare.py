@@ -10,6 +10,7 @@ from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defa
 from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.chamber_fallback import build_chamber_fallbacks
+from subnational.uruguay import build_uruguay_departments
 from history import build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
@@ -104,6 +105,9 @@ for source in sorted(base.rglob('*')):
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, overlay, page_shell)
+build_uruguay_departments(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
+shutil.copy2(Path(__file__).parent / 'subnational' / 'uruguay-departments-v1.css', target)
+
 comparison_votes = json.loads((overlay / 'regional-votes.json').read_text())
 
 

@@ -1,0 +1,759 @@
+{
+  "country": "Uruguay",
+  "dates": [
+    "2020-09-27",
+    "2025-05-11"
+  ],
+  "sources": [
+    [
+      "2020 party votes (INE)",
+      "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/anuario-estadistico-nacional-2023-volumen-n-100/38-eleccion-6"
+    ],
+    [
+      "2020 turnout (INE)",
+      "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/anuario-estadistico-nacional-2023-volumen-n-100/38-eleccion-0"
+    ],
+    [
+      "2020 board roster (Corte Electoral)",
+      "https://www.gub.uy/corte-electoral/comunicacion/publicaciones/integrantes-electos-juntas-departamentales-2020-2025"
+    ],
+    [
+      "2025 party votes (INE)",
+      "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/anuario-estadistico-nacional-2025-vol-102/38-eleccion-autoridades/386"
+    ],
+    [
+      "2025 turnout (INE)",
+      "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/anuario-estadistico-nacional-2025-vol-102/38-eleccion-autoridades/387"
+    ],
+    [
+      "2025 signed proclamations (Corte Electoral)",
+      "https://www.gub.uy/corte-electoral/comunicacion/comunicados/proclamaciones-elecciones-departamentales-municipales-2025"
+    ],
+    [
+      "2025 signed Soriano proclamation (Corte Electoral)",
+      "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2025-06/Soriano%20-%20Actas%20de%20proclamaci%C3%B3n_1.pdf#page=1"
+    ],
+    [
+      "Constitution: executive (Article 271)",
+      "https://www.impo.com.uy/bases/constitucion/1967-1967/271"
+    ],
+    [
+      "Constitution: board (Article 272)",
+      "https://www.impo.com.uy/bases/constitucion/1967-1967/272"
+    ]
+  ],
+  "departments": [
+    {
+      "name": "Montevideo",
+      "cycles": [
+        {
+          "valid": 815196,
+          "cast": 884490,
+          "eligible": 1048638,
+          "executiveVotes": {
+            "Frente Amplio": 456695,
+            "Partido Independiente": 351207,
+            "Asamblea Popular": 3765,
+            "Partido de los Verde Animalista": 3529
+          },
+          "boardSeats": {
+            "Frente Amplio": 18,
+            "Partido Independiente": 13
+          }
+        },
+        {
+          "valid": 779404,
+          "cast": 870838,
+          "eligible": 1023853,
+          "executiveVotes": {
+            "Frente Amplio": 426386,
+            "Asamblea Popular": 4428,
+            "Coalición Republicana": 348590
+          },
+          "boardSeats": {
+            "Frente Amplio": 17,
+            "Coalición Republicana": 14
+          }
+        }
+      ]
+    },
+    {
+      "name": "Artigas",
+      "cycles": [
+        {
+          "valid": 49042,
+          "cast": 56024,
+          "eligible": 64875,
+          "executiveVotes": {
+            "Frente Amplio": 10905,
+            "Partido Nacional": 34906,
+            "Partido Colorado": 3168,
+            "Asamblea Popular": 63
+          },
+          "boardSeats": {
+            "Frente Amplio": 7,
+            "Partido Nacional": 22,
+            "Partido Colorado": 2
+          }
+        },
+        {
+          "valid": 48887,
+          "cast": 54224,
+          "eligible": 63147,
+          "executiveVotes": {
+            "Frente Amplio": 14954,
+            "Partido Nacional": 25673,
+            "Partido Colorado": 3345,
+            "Cabildo Abierto": 4915
+          },
+          "boardSeats": {
+            "Frente Amplio": 9,
+            "Partido Nacional": 17,
+            "Partido Colorado": 2,
+            "Cabildo Abierto": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Canelones",
+      "cycles": [
+        {
+          "valid": 296514,
+          "cast": 352594,
+          "eligible": 410954,
+          "executiveVotes": {
+            "Frente Amplio": 180200,
+            "Partido Nacional": 90098,
+            "Partido Colorado": 14846,
+            "Asamblea Popular": 1203,
+            "Cabildo Abierto": 8937,
+            "Partido de los Verde Animalista": 1230
+          },
+          "boardSeats": {
+            "Frente Amplio": 20,
+            "Partido Nacional": 10,
+            "Partido Colorado": 1
+          }
+        },
+        {
+          "valid": 307009,
+          "cast": 376943,
+          "eligible": 431823,
+          "executiveVotes": {
+            "Frente Amplio": 177100,
+            "Asamblea Popular": 1147,
+            "Coalición Republicana": 128762
+          },
+          "boardSeats": {
+            "Frente Amplio": 18,
+            "Coalición Republicana": 13
+          }
+        }
+      ]
+    },
+    {
+      "name": "Cerro Largo",
+      "cycles": [
+        {
+          "valid": 62254,
+          "cast": 67152,
+          "eligible": 74892,
+          "executiveVotes": {
+            "Frente Amplio": 8118,
+            "Partido Nacional": 53484,
+            "Partido Colorado": 652
+          },
+          "boardSeats": {
+            "Frente Amplio": 4,
+            "Partido Nacional": 27
+          }
+        },
+        {
+          "valid": 62537,
+          "cast": 66215,
+          "eligible": 74201,
+          "executiveVotes": {
+            "Frente Amplio": 6466,
+            "Partido Nacional": 55318,
+            "Partido Colorado": 753
+          },
+          "boardSeats": {
+            "Frente Amplio": 3,
+            "Partido Nacional": 28
+          }
+        }
+      ]
+    },
+    {
+      "name": "Colonia",
+      "cycles": [
+        {
+          "valid": 79626,
+          "cast": 94293,
+          "eligible": 107871,
+          "executiveVotes": {
+            "Frente Amplio": 29851,
+            "Partido Nacional": 43376,
+            "Partido Colorado": 6066,
+            "Asamblea Popular": 333
+          },
+          "boardSeats": {
+            "Frente Amplio": 12,
+            "Partido Nacional": 17,
+            "Partido Colorado": 2
+          }
+        },
+        {
+          "valid": 81083,
+          "cast": 95459,
+          "eligible": 107862,
+          "executiveVotes": {
+            "Frente Amplio": 27914,
+            "Partido Nacional": 50322,
+            "Partido Colorado": 2642,
+            "Asamblea Popular": 205
+          },
+          "boardSeats": {
+            "Frente Amplio": 11,
+            "Partido Nacional": 19,
+            "Partido Colorado": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Durazno",
+      "cycles": [
+        {
+          "valid": 39851,
+          "cast": 46360,
+          "eligible": 51905,
+          "executiveVotes": {
+            "Frente Amplio": 9652,
+            "Partido Nacional": 22024,
+            "Partido Colorado": 4912,
+            "Partido Independiente": 375,
+            "Asamblea Popular": 343,
+            "Cabildo Abierto": 2545
+          },
+          "boardSeats": {
+            "Frente Amplio": 7,
+            "Partido Nacional": 18,
+            "Partido Colorado": 4,
+            "Cabildo Abierto": 2
+          }
+        },
+        {
+          "valid": 43055,
+          "cast": 46013,
+          "eligible": 51296,
+          "executiveVotes": {
+            "Frente Amplio": 14928,
+            "Partido Nacional": 24778,
+            "Partido Colorado": 2985,
+            "Asamblea Popular": 121,
+            "Cabildo Abierto": 243
+          },
+          "boardSeats": {
+            "Frente Amplio": 11,
+            "Partido Nacional": 18,
+            "Partido Colorado": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Flores",
+      "cycles": [
+        {
+          "valid": 18794,
+          "cast": 20355,
+          "eligible": 22860,
+          "executiveVotes": {
+            "Frente Amplio": 4186,
+            "Partido Nacional": 10033,
+            "Partido Colorado": 3632,
+            "Asamblea Popular": 54,
+            "Cabildo Abierto": 889
+          },
+          "boardSeats": {
+            "Frente Amplio": 7,
+            "Partido Nacional": 17,
+            "Partido Colorado": 6,
+            "Cabildo Abierto": 1
+          }
+        },
+        {
+          "valid": 19253,
+          "cast": 20216,
+          "eligible": 22682,
+          "executiveVotes": {
+            "Frente Amplio": 3398,
+            "Partido Nacional": 14489,
+            "Partido Colorado": 1178,
+            "Cabildo Abierto": 188
+          },
+          "boardSeats": {
+            "Frente Amplio": 5,
+            "Partido Nacional": 24,
+            "Partido Colorado": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Florida",
+      "cycles": [
+        {
+          "valid": 46765,
+          "cast": 53406,
+          "eligible": 59696,
+          "executiveVotes": {
+            "Frente Amplio": 16360,
+            "Partido Nacional": 25118,
+            "Partido Colorado": 4197,
+            "Cabildo Abierto": 1090
+          },
+          "boardSeats": {
+            "Frente Amplio": 11,
+            "Partido Nacional": 17,
+            "Partido Colorado": 3
+          }
+        },
+        {
+          "valid": 48635,
+          "cast": 52336,
+          "eligible": 58077,
+          "executiveVotes": {
+            "Frente Amplio": 18996,
+            "Partido Nacional": 26244,
+            "Partido Colorado": 3318,
+            "Asamblea Popular": 77
+          },
+          "boardSeats": {
+            "Frente Amplio": 12,
+            "Partido Nacional": 17,
+            "Partido Colorado": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Lavalleja",
+      "cycles": [
+        {
+          "valid": 40772,
+          "cast": 46263,
+          "eligible": 52389,
+          "executiveVotes": {
+            "Frente Amplio": 9318,
+            "Partido Nacional": 24430,
+            "Partido Colorado": 4745,
+            "Partido Independiente": 183,
+            "Asamblea Popular": 121,
+            "Cabildo Abierto": 1975
+          },
+          "boardSeats": {
+            "Frente Amplio": 7,
+            "Partido Nacional": 20,
+            "Partido Colorado": 3,
+            "Cabildo Abierto": 1
+          }
+        },
+        {
+          "valid": 40226,
+          "cast": 45449,
+          "eligible": 50703,
+          "executiveVotes": {
+            "Frente Amplio": 17535,
+            "Partido Nacional": 17440,
+            "Partido Colorado": 5147,
+            "Asamblea Popular": 104
+          },
+          "boardSeats": {
+            "Frente Amplio": 16,
+            "Partido Nacional": 12,
+            "Partido Colorado": 3
+          }
+        }
+      ]
+    },
+    {
+      "name": "Maldonado",
+      "cycles": [
+        {
+          "valid": 109798,
+          "cast": 125599,
+          "eligible": 142703,
+          "executiveVotes": {
+            "Frente Amplio": 31681,
+            "Partido Nacional": 69117,
+            "Partido Colorado": 5660,
+            "Asamblea Popular": 565,
+            "Cabildo Abierto": 2221,
+            "Partido de los Verde Animalista": 554
+          },
+          "boardSeats": {
+            "Frente Amplio": 9,
+            "Partido Nacional": 21,
+            "Partido Colorado": 1
+          }
+        },
+        {
+          "valid": 117380,
+          "cast": 134835,
+          "eligible": 153520,
+          "executiveVotes": {
+            "Frente Amplio": 32641,
+            "Partido Nacional": 79614,
+            "Partido Colorado": 4798,
+            "Asamblea Popular": 327
+          },
+          "boardSeats": {
+            "Frente Amplio": 9,
+            "Partido Nacional": 21,
+            "Partido Colorado": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Paysandú",
+      "cycles": [
+        {
+          "valid": 77547,
+          "cast": 85938,
+          "eligible": 98276,
+          "executiveVotes": {
+            "Frente Amplio": 33211,
+            "Partido Nacional": 40249,
+            "Partido Colorado": 3207,
+            "Asamblea Popular": 365,
+            "Partido Ecologista Radical Intransigente": 515
+          },
+          "boardSeats": {
+            "Frente Amplio": 14,
+            "Partido Nacional": 16,
+            "Partido Colorado": 1
+          }
+        },
+        {
+          "valid": 78464,
+          "cast": 84690,
+          "eligible": 96512,
+          "executiveVotes": {
+            "Frente Amplio": 26202,
+            "Partido Nacional": 49095,
+            "Partido Colorado": 2675,
+            "Asamblea Popular": 312,
+            "Cabildo Abierto": 180
+          },
+          "boardSeats": {
+            "Frente Amplio": 10,
+            "Partido Nacional": 20,
+            "Partido Colorado": 1
+          }
+        }
+      ]
+    },
+    {
+      "name": "Río Negro",
+      "cycles": [
+        {
+          "valid": 37627,
+          "cast": 40920,
+          "eligible": 47226,
+          "executiveVotes": {
+            "Frente Amplio": 16280,
+            "Partido Nacional": 18057,
+            "Partido Colorado": 2492,
+            "Cabildo Abierto": 798
+          },
+          "boardSeats": {
+            "Frente Amplio": 13,
+            "Partido Nacional": 16,
+            "Partido Colorado": 2
+          }
+        },
+        {
+          "valid": 36651,
+          "cast": 40637,
+          "eligible": 46471,
+          "executiveVotes": {
+            "Frente Amplio": 17841,
+            "Partido Nacional": 11948,
+            "Partido Colorado": 6448,
+            "Cabildo Abierto": 414
+          },
+          "boardSeats": {
+            "Frente Amplio": 16,
+            "Partido Nacional": 10,
+            "Partido Colorado": 5
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rivera",
+      "cycles": [
+        {
+          "valid": 69909,
+          "cast": 77156,
+          "eligible": 91161,
+          "executiveVotes": {
+            "Frente Amplio": 6643,
+            "Partido Nacional": 17652,
+            "Partido Colorado": 42085,
+            "Asamblea Popular": 91,
+            "Cabildo Abierto": 3438
+          },
+          "boardSeats": {
+            "Frente Amplio": 3,
+            "Partido Nacional": 8,
+            "Partido Colorado": 19,
+            "Cabildo Abierto": 1
+          }
+        },
+        {
+          "valid": 70641,
+          "cast": 76751,
+          "eligible": 89152,
+          "executiveVotes": {
+            "Frente Amplio": 10363,
+            "Partido Nacional": 16542,
+            "Partido Colorado": 43606,
+            "Asamblea Popular": 130
+          },
+          "boardSeats": {
+            "Frente Amplio": 4,
+            "Partido Nacional": 7,
+            "Partido Colorado": 20
+          }
+        }
+      ]
+    },
+    {
+      "name": "Rocha",
+      "cycles": [
+        {
+          "valid": 48950,
+          "cast": 56025,
+          "eligible": 63749,
+          "executiveVotes": {
+            "Frente Amplio": 22873,
+            "Partido Nacional": 24169,
+            "Partido Colorado": 1595,
+            "Asamblea Popular": 109,
+            "Partido de los Verde Animalista": 204
+          },
+          "boardSeats": {
+            "Frente Amplio": 14,
+            "Partido Nacional": 16,
+            "Partido Colorado": 1
+          }
+        },
+        {
+          "valid": 50247,
+          "cast": 58028,
+          "eligible": 66185,
+          "executiveVotes": {
+            "Frente Amplio": 19861,
+            "Partido Nacional": 29361,
+            "Partido Colorado": 937,
+            "Asamblea Popular": 88
+          },
+          "boardSeats": {
+            "Frente Amplio": 12,
+            "Partido Nacional": 19
+          }
+        }
+      ]
+    },
+    {
+      "name": "Salto",
+      "cycles": [
+        {
+          "valid": 87798,
+          "cast": 93460,
+          "eligible": 105570,
+          "executiveVotes": {
+            "Frente Amplio": 37153,
+            "Partido Nacional": 32408,
+            "Partido Colorado": 18006,
+            "Asamblea Popular": 231
+          },
+          "boardSeats": {
+            "Frente Amplio": 16,
+            "Partido Nacional": 10,
+            "Partido Colorado": 5
+          }
+        },
+        {
+          "valid": 88406,
+          "cast": 93156,
+          "eligible": 104781,
+          "executiveVotes": {
+            "Frente Amplio": 37249,
+            "Coalición Republicana": 51157
+          },
+          "boardSeats": {
+            "Frente Amplio": 13,
+            "Coalición Republicana": 18
+          }
+        }
+      ]
+    },
+    {
+      "name": "San José",
+      "cycles": [
+        {
+          "valid": 64526,
+          "cast": 76294,
+          "eligible": 85858,
+          "executiveVotes": {
+            "Frente Amplio": 23997,
+            "Partido Nacional": 36172,
+            "Partido Colorado": 2190,
+            "Partido Independiente": 426,
+            "Asamblea Popular": 301,
+            "Cabildo Abierto": 1440
+          },
+          "boardSeats": {
+            "Frente Amplio": 12,
+            "Partido Nacional": 18,
+            "Partido Colorado": 1
+          }
+        },
+        {
+          "valid": 68228,
+          "cast": 77793,
+          "eligible": 86346,
+          "executiveVotes": {
+            "Frente Amplio": 27206,
+            "Partido Nacional": 38940,
+            "Partido Colorado": 1948,
+            "Asamblea Popular": 134
+          },
+          "boardSeats": {
+            "Frente Amplio": 13,
+            "Partido Nacional": 18
+          }
+        }
+      ]
+    },
+    {
+      "name": "Soriano",
+      "cycles": [
+        {
+          "valid": 58694,
+          "cast": 66371,
+          "eligible": 76036,
+          "executiveVotes": {
+            "Frente Amplio": 15262,
+            "Partido Nacional": 34921,
+            "Partido Colorado": 6272,
+            "Asamblea Popular": 150,
+            "Cabildo Abierto": 1207,
+            "Partido Ecologista Radical Intransigente": 882
+          },
+          "boardSeats": {
+            "Frente Amplio": 8,
+            "Partido Nacional": 20,
+            "Partido Colorado": 3
+          }
+        },
+        {
+          "valid": 57748,
+          "cast": 65119,
+          "eligible": 75438,
+          "executiveVotes": {
+            "Frente Amplio": 20026,
+            "Partido Nacional": 29135,
+            "Partido Colorado": 6946,
+            "Asamblea Popular": 75,
+            "Cabildo Abierto": 564,
+            "Partido Ecologista Radical Intransigente": 1002
+          },
+          "boardSeats": {
+            "Frente Amplio": 11,
+            "Partido Nacional": 16,
+            "Partido Colorado": 4
+          }
+        }
+      ]
+    },
+    {
+      "name": "Tacuarembó",
+      "cycles": [
+        {
+          "valid": 63918,
+          "cast": 71661,
+          "eligible": 81105,
+          "executiveVotes": {
+            "Frente Amplio": 12024,
+            "Partido Nacional": 39707,
+            "Partido Colorado": 5235,
+            "Asamblea Popular": 196,
+            "Cabildo Abierto": 6756
+          },
+          "boardSeats": {
+            "Frente Amplio": 6,
+            "Partido Nacional": 20,
+            "Partido Colorado": 2,
+            "Cabildo Abierto": 3
+          }
+        },
+        {
+          "valid": 64623,
+          "cast": 70656,
+          "eligible": 79549,
+          "executiveVotes": {
+            "Frente Amplio": 14572,
+            "Partido Nacional": 44988,
+            "Partido Colorado": 5063
+          },
+          "boardSeats": {
+            "Frente Amplio": 7,
+            "Partido Nacional": 22,
+            "Partido Colorado": 2
+          }
+        }
+      ]
+    },
+    {
+      "name": "Treinta y Tres",
+      "cycles": [
+        {
+          "valid": 34849,
+          "cast": 39081,
+          "eligible": 44073,
+          "executiveVotes": {
+            "Frente Amplio": 7216,
+            "Partido Nacional": 26498,
+            "Partido Colorado": 998,
+            "Asamblea Popular": 137
+          },
+          "boardSeats": {
+            "Frente Amplio": 6,
+            "Partido Nacional": 25
+          }
+        },
+        {
+          "valid": 34710,
+          "cast": 37516,
+          "eligible": 42586,
+          "executiveVotes": {
+            "Frente Amplio": 7053,
+            "Partido Nacional": 26672,
+            "Partido Colorado": 985
+          },
+          "boardSeats": {
+            "Frente Amplio": 6,
+            "Partido Nacional": 25
+          }
+        }
+      ]
+    }
+  ]
+}

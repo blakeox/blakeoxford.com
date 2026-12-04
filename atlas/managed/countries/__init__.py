@@ -284,6 +284,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
         ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
+    if code == 'URY':
+        views.insert(3, ('departments', 'Departments', '/countries/ury/departments', 'Uruguay departmental elections'))
     items = []
     for key, label, href, accessible_label in views:
         current = ' aria-current="page"' if key == active else ''
@@ -309,7 +311,7 @@ def profile(code,country,context,shapes):
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
     map_defaults = country_map_defaults(country)
     scopes=[('presidential','Presidential results',country['pres']),
-            ('districts','Local results',country['leg']),
+            ('districts','Congressional districts',country['leg']),
             ('blocs','Voting trends',country['blocs']),
             ('country-context','Population & economy',[context] if has_context else [])]
     scope_cards=''.join(
