@@ -111,3 +111,19 @@ for (const row of ledger.latin_america) {
 assert.deepEqual(ledger.latin_america.filter((r) => r.legislative_comparison_href).map((r) => r.code).sort(), ['BLZ', 'GUY', 'SUR']);
 assert.deepEqual(ledger.latin_america.filter((r) => !r.party_seat_tables).map((r) => r.code).sort(), ['CUB', 'HTI']);
 console.log('All 25 country comparisons or explicit gaps, timelines, seat coverage and Iberian peer routes passed.');
+
+const slvMunicipal = '/countries/slv/municipal';
+const [slvProfile, slvPage, slvExport, slvCsv] = await Promise.all([
+  html('/countries/slv'), html(slvMunicipal), data(slvMunicipal + '.json'), html(slvMunicipal + '.csv'),
+]);
+assert.ok(slvProfile.includes('href="' + slvMunicipal + '"'));
+assert.match(slvPage, /Same place, different councils/);
+for (const [date, count, valid] of [['2021-02-28', 262, 2644902], ['2024-03-03', 44, 1616216]]) {
+  const contests = slvExport.contests.filter(c => c.election_date === date);
+  assert.equal(contests.length, count);
+  assert.equal(contests.reduce((sum, c) => sum + c.valid_votes, 0), valid);
+}
+const centro = slvExport.contests.filter(c => c.department_id === 1 && c['2024_municipality_id'] === 4);
+assert.equal(centro.length, 6);
+assert.equal(centro.filter(c => c.election_date === '2021-02-28').reduce((sum, c) => sum + c.valid_votes, 0), 342515);
+assert.match(slvCsv, /2024-03-03,1,San Salvador,4,San Salvador Centro,4,192389,N,96750,1,1,5,2/);

@@ -9,3 +9,12 @@
 .ct-view-unavailable{background:var(--runtime-surface-subtle);color:var(--runtime-muted-foreground)}
 .ct-view-unavailable small{margin-top:.15rem;font-size:.65rem;font-weight:500;white-space:nowrap}
 .ct-view-map{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700}
+
+.slv-municipal details{border-bottom:1px solid var(--runtime-border)}
+.slv-municipal details details{margin-inline-start:.75rem}
+.slv-municipal summary{cursor:pointer;min-height:44px;padding:.7rem .25rem;font-weight:700}
+.slv-municipal h3{margin:.9rem 0 .3rem}
+.slv-municipal .slv-table{overflow:auto;margin:0 0 1rem}
+.slv-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.slv-table th,.slv-table td{padding:.45rem;border-bottom:1px solid var(--runtime-border);text-align:left}
+.slv-table:focus-visible{outline:2px solid var(--runtime-accent);outline-offset:2px}
