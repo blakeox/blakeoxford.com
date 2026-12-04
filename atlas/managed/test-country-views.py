@@ -18,16 +18,37 @@ with sync_playwright() as p:
     for country in countries:
         assert page.goto(base + country).ok
         nav = page.locator('.ct-views')
-        assert nav.locator('li').count() == 4
+        extra = ['Municipal'] if country == '/countries/blz' else []
+        assert nav.locator('li').count() == 4 + len(extra)
         assert [s.split()[0] for s in nav.locator('li').all_text_contents()] == [
             'Results', 'Timeline', 'Congress', 'Compare',
-        ]
+        ] + extra
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')
             assert page.request.get(base + path).ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), country
     page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/blz').ok
+        page.get_by_role('link', name='Municipal elections', exact=True).click()
+        page.get_by_role('link', name='San Ignacio/Santa Elena', exact=True).click()
+        target = page.locator('.blz-split:visible')
+        expect(target).to_contain_text('4,259')
+        expect(target).to_contain_text('55.7%')
+        details = target.locator('summary').last
+        details.focus()
+        details.press('Enter')
+        expect(details.locator('..')).to_have_attribute('open', '')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        with page.expect_download() as pending:
+            page.get_by_role('link', name='Download JSON').click()
+        assert pending.value.suggested_filename == 'municipal.json'
+        page.get_by_role('link', name='2027 date').click()
+        expect(page.locator('#blz-municipal')).to_contain_text('Authority-announced date')
+        page.close()
 
     for width in (320, 390, 1280):
         page = browser.new_page(viewport={'width': width, 'height': 844})

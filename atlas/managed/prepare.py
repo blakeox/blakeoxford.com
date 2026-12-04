@@ -7,6 +7,7 @@ from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
 from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
+from countries.belize import build_belize
 from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.chamber_fallback import build_chamber_fallbacks
@@ -111,6 +112,7 @@ def comparison_country_views(code, name, active):
     return country_views(code, name, active, **country_map_defaults(comparison_votes[code]))
 
 
+build_belize(target, page_shell, comparison_country_views("BLZ", "Belize", "municipal"), COUNTRY_VIEW_ASSETS)
 build_comparison(target, overlay, page_shell)
 chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
 build_regional_comparisons(target, overlay, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)

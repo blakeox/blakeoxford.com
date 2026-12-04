@@ -111,3 +111,18 @@ for (const row of ledger.latin_america) {
 assert.deepEqual(ledger.latin_america.filter((r) => r.legislative_comparison_href).map((r) => r.code).sort(), ['BLZ', 'GUY', 'SUR']);
 assert.deepEqual(ledger.latin_america.filter((r) => !r.party_seat_tables).map((r) => r.code).sort(), ['CUB', 'HTI']);
 console.log('All 25 country comparisons or explicit gaps, timelines, seat coverage and Iberian peer routes passed.');
+
+const blzMunicipal = '/countries/blz/municipal';
+const [blzProfile, blzPage, blzExport, blzCalendar] = await Promise.all([
+  html('/countries/blz'), html(blzMunicipal), data(blzMunicipal + '.json'), data('/upcoming.json'),
+]);
+assert.ok(blzProfile.includes('href="' + blzMunicipal + '"'));
+assert.match(blzPage, /multiple councillors/);
+assert.equal(blzExport.contests.length, 18);
+const blzSi = blzExport.contests.filter(r => r.municipality === 'San Ignacio/Santa Elena');
+assert.deepEqual(blzSi.map(r => r.udp_councillors), [1, 5]);
+assert.equal(blzSi[1].mayor_marks, 7649);
+assert.equal(blzSi[1].candidates.find(c => c.office === 'mayor' && c.elected).marks, 4259);
+const blzEvent = blzCalendar.events.find(r => r.id === 'blz-municipal');
+assert.equal(blzEvent.date, '2027-03-03');
+assert.equal(blzEvent.confidence, 'announced');
