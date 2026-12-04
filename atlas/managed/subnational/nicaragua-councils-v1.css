@@ -1,0 +1,5 @@
+.ni-councils .ct-table-wrap{margin-block:1rem}
+.ni-councils table{width:100%;border-collapse:collapse}
+.ni-councils caption{text-align:start;font-weight:600;padding-block:.45rem}
+.ni-councils th,.ni-councils td{padding:.5rem .6rem;text-align:start;border-block-end:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.ni-councils .ct-table-wrap:focus-visible,.ni-councils summary:focus-visible{outline:2px solid currentColor;outline-offset:3px}
