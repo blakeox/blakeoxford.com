@@ -286,6 +286,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
     ]
     if code == 'CUB':
         views.append(('local', 'Local elections', '/countries/cub/municipal', ''))
+    if code == 'BRA':
+        views.insert(3, ('governors', 'State elections', '/countries/bra/governors', 'Brazil state governor elections'))
     items = []
     for key, label, href, accessible_label in views:
         current = ' aria-current="page"' if key == active else ''

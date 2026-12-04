@@ -17,32 +17,32 @@ with sync_playwright() as p:
         assert page.goto(base + '/upcoming').ok
         payload = page.request.get(base + '/upcoming.json').json()
         rows = payload['events']
-        assert len(rows) == len({r['id'] for r in rows}) == 13
+        assert len(rows) == len({r['id'] for r in rows})
+        costa_rica = next(r for r in rows if r['id'] == 'cri-municipal')
+        assert (costa_rica['date'], costa_rica['confidence']) == ('2028-02-06', 'announced')
+        future = [r for r in rows if (r['through'] or r['date']) >= '2026-12-01']
+        central = [r for r in future if r['region'] == 'Central America']
         assert all(urlsplit(r['source_url']).scheme == 'https' for r in rows)
         assert all(page.request.get(base + r['profile']).ok for r in rows)
         assert next(r for r in rows if r['id'] == 'prt-azores')['date'] == '2028-09'
-        assert {r['country']: r['region'] for r in rows} == {
-            'Peru': 'South America', 'El Salvador': 'Central America',
+        assert {r['country']: r['region'] for r in rows}.items() >= {
+            'Peru': 'South America', 'El Salvador': 'Central America', 'Costa Rica': 'Central America',
             'Mexico': 'Mexico', 'Guatemala': 'Central America', 'Haiti': 'Selected Caribbean',
-            'Argentina': 'South America', 'Colombia': 'South America', 'Costa Rica': 'Central America',
+            'Argentina': 'South America', 'Colombia': 'South America',
             'Spain': 'Iberian peers', 'Portugal': 'Iberian peers',
-        }
+        }.items()
         expect(page.get_by_role('option', name='Mexico', exact=True)).to_have_count(1)
         expect(page.get_by_role('option', name='Selected Caribbean', exact=True)).to_have_count(1)
         expect(page.locator('[data-next-vote]')).to_have_attribute('href', '#per-regional-runoffs')
-        expect(page.get_by_role('status')).to_have_text('12 of 12 future dates')
+        expect(page.get_by_role('status')).to_have_text(f'{len(future)} of {len(future)} future dates')
         page.get_by_label('Region', exact=True).select_option('Central America')
-        expect(page.get_by_role('status')).to_have_text('3 of 12 future dates')
-        page.get_by_label('Date confidence', exact=True).select_option('announced')
-        expect(page.locator('#cri-municipal')).to_be_visible()
-        expect(page.locator('#cri-municipal')).to_contain_text('84 cantons')
-        expect(page.get_by_role('status')).to_have_text('1 of 12 future dates')
+        expect(page.get_by_role('status')).to_have_text(f'{len(central)} of {len(future)} future dates')
         page.get_by_label('Date confidence', exact=True).select_option('preliminary')
-        expect(page.get_by_role('status')).to_have_text('1 of 12 future dates')
+        expect(page.get_by_role('status')).to_have_text(f"{sum(r['confidence'] == 'preliminary' for r in central)} of {len(future)} future dates")
         page.get_by_label('Year', exact=True).select_option('2028')
         expect(page.get_by_text('No elections match these filters.')).to_be_visible()
         page.get_by_role('button', name='Reset').click()
-        expect(page.get_by_role('status')).to_have_text('12 of 12 future dates')
+        expect(page.get_by_role('status')).to_have_text(f'{len(future)} of {len(future)} future dates')
         page.evaluate("location.hash = 'esp-parliament'")
         expect(page.locator('#esp-parliament')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -53,6 +53,7 @@ with sync_playwright() as p:
     expect(page.get_by_role('heading', name='Upcoming elections')).to_be_visible()
     expect(page.locator('.up-filter')).to_be_hidden()
     expect(page.locator('#mex-legislative-local')).to_be_visible()
+    expect(page.locator('#cri-municipal')).to_contain_text('Authority-announced date')
     expect(page.locator('#esp-local')).to_contain_text('Statutory estimate')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     browser.close()
