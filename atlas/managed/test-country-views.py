@@ -27,6 +27,8 @@ with sync_playwright() as p:
             expected.insert(3, 'State elections')
         if country == '/countries/cub':
             expected.append('Local elections')
+        if country == '/countries/guy':
+            expected.append('Regional councils')
         assert nav.locator('li').all_text_contents() == expected
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
@@ -34,6 +36,24 @@ with sync_playwright() as p:
             assert page.request.get(base + path).ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), country
     page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/guy').ok
+        page.get_by_role('link', name='Regional councils', exact=True).click()
+        expect(page.get_by_role('heading', name='Regional Democratic Councils')).to_be_visible()
+        expect(page.locator('.ct-views [aria-current=page]')).to_have_text('Regional councils')
+        region = page.locator('#region-4 summary')
+        region.focus()
+        region.press('Enter')
+        expect(page.locator('#region-4')).to_have_attribute('open', '')
+        expect(page.locator('table[aria-label="2025 party list results"]').nth(3)).to_contain_text('87,028')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'regional-councils.' + extension
+        page.close()
 
     for width in (320, 390, 1280):
         page = browser.new_page(viewport={'width': width, 'height': 844})
