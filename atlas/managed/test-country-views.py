@@ -19,6 +19,8 @@ with sync_playwright() as p:
         assert page.goto(base + country).ok
         nav = page.locator('.ct-views')
         expected = ['Results', 'Timeline', 'Congress', 'Compare']
+        if country == '/countries/chl':
+            expected.insert(3, 'Runoffs')
         if country == '/countries/nic':
             expected.insert(3, 'Regional councils')
         if country in ('/countries/ury', '/countries/pry'):
