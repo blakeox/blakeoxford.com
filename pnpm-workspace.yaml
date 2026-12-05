@@ -18,7 +18,7 @@ overrides:
   '@emnapi/runtime': '1.11.3'
   nanoid: '3.3.18'
   # GHSA-c859-jr93-m5j4 and GHSA-cf2h-pxjq-68xw: patched matcher.
-  minimatch: '11.0.8'
+  minimatch: '11.0.10'
   # GHSA-qxr8-q827-836c: keep modern glob consumers on patched traversal.
   'glob@>=9 <14.0.6': '14.0.6'
   brace-expansion: '^5.0.12'
