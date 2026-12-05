@@ -7,6 +7,7 @@ import json
 LABELS = {'scheduled': 'Official schedule', 'preliminary': 'Preliminary date',
           'statutory': 'Statutory estimate', 'announced': 'Authority-announced date'}
 COUNTRIES = {
+    'BLZ': ('Belize', 'Central America'),
     'PER': ('Peru', 'South America'), 'SLV': ('El Salvador', 'Central America'),
     'CRI': ('Costa Rica', 'Central America'), 'MEX': ('Mexico', 'Mexico'), 'GTM': ('Guatemala', 'Central America'),
     'HTI': ('Haiti', 'Selected Caribbean'), 'ARG': ('Argentina', 'South America'),
@@ -21,6 +22,9 @@ EVENTS = (
      'JNE confirms 15 regions; the runoff is held where no ticket reached 30% of valid votes.'),
     ('slv-general', 'SLV', 'Presidential, legislative and municipal elections', '2027-02-28', None, 'scheduled',
      'TSE official call', 'https://tse.gob.sv/publico/prensa/388', 'Domestic polling day; remote voting opens earlier.'),
+    ('blz-municipal', 'BLZ', 'Municipal elections', '2027-03-03', None, 'announced',
+     'Elections and Boundaries Department', 'https://elections.gov.bz/',
+     'The election authority lists this date. The writ and nomination notice have not been verified here.'),
     ('mex-legislative-local', 'MEX', 'Federal Chamber and concurrent local elections', '2027-06-06', None, 'scheduled',
      'INE federal election calendar', 'https://ine.mx/elecciones-2027/', 'All 500 federal Chamber seats are up. This is not a presidential election.'),
     ('gtm-general', 'GTM', 'General election and Central American Parliament', '2027-06-27', None, 'preliminary',
