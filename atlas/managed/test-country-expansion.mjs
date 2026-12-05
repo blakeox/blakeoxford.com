@@ -154,3 +154,26 @@ assert.equal(blzSi[1].candidates.find(c => c.office === 'mayor' && c.elected).ma
 const blzEvent = blzCalendar.events.find(r => r.id === 'blz-municipal');
 assert.equal(blzEvent.date, '2027-03-03');
 assert.equal(blzEvent.confidence, 'announced');
+
+const pryDepartments = '/countries/pry/departments';
+const [pryProfile, pryPage, pryExport, pryCsv] = await Promise.all([
+  html('/countries/pry'), html(pryDepartments), data(pryDepartments + '.json'), html(pryDepartments + '.csv'),
+]);
+assert.ok(pryProfile.includes('href="' + pryDepartments + '"'));
+assert.match(pryPage, /all 17 departments/);
+assert.match(pryPage, /2018 detailed counts are labeled mirror-derived/);
+assert.match(pryPage, /id="pry-department-11" open/);
+assert.equal(pryExport.contests.length, 68);
+for (const r of pryExport.contests) {
+  assert.equal(r.lists.reduce((n, v) => n + v.votes, 0), r.valid);
+  assert.equal(r.valid + r.blank + r.invalid, r.cast);
+}
+for (const [year, awards] of [['2018', 246], ['2023', 257]]) {
+  const rows = pryExport.contests.filter(r => r.date.startsWith(year) && r.office === 'board');
+  assert.equal(rows.length, 17);
+  assert.equal(rows.flatMap(r => r.lists).reduce((n, r) => n + r.seats, 0), awards);
+}
+const pryCentral = pryExport.contests.filter(r => r.department_id === 11);
+assert.deepEqual(pryCentral.filter(r => r.office === 'governor').map(r => r.lists[0].votes), [314026, 343049]);
+assert.deepEqual(pryCentral.filter(r => r.office === 'board').map(r => r.lists.find(v => v.id === 'ANR').seats), [10, 11]);
+assert.match(pryCsv, /2023-04-30,11,Central,governor,[^\n]+,CN2023,3,[^\n]+,343049,1/);
