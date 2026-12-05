@@ -27,6 +27,11 @@ assert lookup[2024,12]['candidates'][0]['votes'] == 39170
 assert lookup[2024,13]['candidates'][0]['votes'] == 2519371
 with (page / 'governors.csv').open(encoding='utf-8', newline='') as f:
     rows = list(csv.DictReader(f))
+for region, name in [(3, 'Miguel Vargas Correa'), (7, 'Francisco Pulgar Castillo'),
+                     (8, 'Rodrigo Diaz Worner')]:
+    candidate = next(c for c in lookup[2021,region]['candidates'] if c['name'] == name)
+    assert candidate['pact'] == 'Independent'
+    assert any(row['candidate'] == name and row['pact'] == 'Independent' for row in rows)
 assert len(rows) == sum(len(r['candidates']) for r in races)
 assert sum(row['elected'] == 'True' for row in rows) == 32
 assert '/countries/chl/governors' in (public / 'countries/chl.html').read_text(encoding='utf-8')

@@ -41,6 +41,8 @@ for index, region in enumerate(ids21,1):
         if re.match(r'^\d+\.',label) and type(votes)==int:
             cand.append({'name':label.split('.',1)[1].strip().title(),'votes':votes,'pact':pact})
             if status=='ELECTO': winner=cand[-1]
+        elif label.strip() == 'CANDIDATURA INDEPENDIENTE':
+            pact = 'Independent'
         elif re.match(r'^[A-Z]{1,3}\.',label):pact=label.split('.',1)[1].strip().title()
         elif type(votes)==int:nums[label.strip().lower()]=votes
     assert winner is not None and winner['votes']==max(c['votes'] for c in cand),(key,cand,nums)
