@@ -21,7 +21,7 @@ with sync_playwright() as p:
         expected = ['Results', 'Timeline', 'Congress', 'Compare']
         if country == '/countries/nic':
             expected.insert(3, 'Regional councils')
-        if country == '/countries/ury':
+        if country in ('/countries/ury', '/countries/pry'):
             expected.insert(3, 'Departments')
         if country == '/countries/bra':
             expected.insert(3, 'State elections')
@@ -95,6 +95,26 @@ with sync_playwright() as p:
         assert pending.value.suggested_filename == 'municipal.json'
         page.get_by_role('link', name='2027 date').click()
         expect(page.locator('#blz-municipal')).to_contain_text('Authority-announced date')
+        page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/pry').ok
+        page.get_by_role('link', name='Paraguay departmental elections', exact=True).click()
+        expect(page.get_by_role('heading', name='Departmental elections')).to_be_visible()
+        expect(page.locator('.ct-views [aria-current=page]')).to_have_text('Departments')
+        central = page.locator('#pry-department-11')
+        expect(central).to_have_attribute('open', '')
+        for summary in central.locator('details summary').all():
+            summary.focus()
+            summary.press('Enter')
+        expect(central).to_contain_text('343,049')
+        expect(central).to_contain_text('314,026')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'departments.' + extension
         page.close()
 
     for width in (320, 390, 1280):

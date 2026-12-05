@@ -288,6 +288,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.append(('municipal', 'Municipal', '/countries/slv/municipal', 'Municipal elections'))
     if code == 'NIC':
         views.insert(3, ('caribbean-councils', 'Regional councils', '/countries/nic/caribbean-councils', 'Caribbean regional councils'))
+    if code == 'PRY':
+        views.insert(3, ('departments', 'Departments', '/countries/pry/departments', 'Paraguay departmental elections'))
     if code == 'URY':
         views.insert(3, ('departments', 'Departments', '/countries/ury/departments', 'Uruguay departmental elections'))
     if code == 'CUB':
