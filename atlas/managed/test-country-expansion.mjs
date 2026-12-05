@@ -140,3 +140,17 @@ for (const [cycle, valid] of [[0, 459155], [1, 437260]]) {
   assert.equal(results.flatMap(result => result.lists).reduce((n, row) => n + row[2], 0), 205);
 }
 assert.match(guyanaCsv, /Demerara-Mahaica,2025-09-01,PPP\/C,87028,17,180808/);
+const blzMunicipal = '/countries/blz/municipal';
+const [blzProfile, blzPage, blzExport, blzCalendar] = await Promise.all([
+  html('/countries/blz'), html(blzMunicipal), data(blzMunicipal + '.json'), data('/upcoming.json'),
+]);
+assert.ok(blzProfile.includes('href="' + blzMunicipal + '"'));
+assert.match(blzPage, /multiple councillors/);
+assert.equal(blzExport.contests.length, 18);
+const blzSi = blzExport.contests.filter(r => r.municipality === 'San Ignacio/Santa Elena');
+assert.deepEqual(blzSi.map(r => r.udp_councillors), [1, 5]);
+assert.equal(blzSi[1].mayor_marks, 7649);
+assert.equal(blzSi[1].candidates.find(c => c.office === 'mayor' && c.elected).marks, 4259);
+const blzEvent = blzCalendar.events.find(r => r.id === 'blz-municipal');
+assert.equal(blzEvent.date, '2027-03-03');
+assert.equal(blzEvent.confidence, 'announced');

@@ -20,13 +20,15 @@ with sync_playwright() as p:
         assert len(rows) == len({r['id'] for r in rows})
         costa_rica = next(r for r in rows if r['id'] == 'cri-municipal')
         assert (costa_rica['date'], costa_rica['confidence']) == ('2028-02-06', 'announced')
+        belize = next(r for r in rows if r['id'] == 'blz-municipal')
+        assert (belize['date'], belize['confidence']) == ('2027-03-03', 'announced')
         future = [r for r in rows if (r['through'] or r['date']) >= '2026-12-01']
         central = [r for r in future if r['region'] == 'Central America']
         assert all(urlsplit(r['source_url']).scheme == 'https' for r in rows)
         assert all(page.request.get(base + r['profile']).ok for r in rows)
         assert next(r for r in rows if r['id'] == 'prt-azores')['date'] == '2028-09'
         assert {r['country']: r['region'] for r in rows}.items() >= {
-            'Peru': 'South America', 'El Salvador': 'Central America', 'Costa Rica': 'Central America',
+            'Peru': 'South America', 'El Salvador': 'Central America', 'Costa Rica': 'Central America', 'Belize': 'Central America',
             'Mexico': 'Mexico', 'Guatemala': 'Central America', 'Haiti': 'Selected Caribbean',
             'Argentina': 'South America', 'Colombia': 'South America',
             'Spain': 'Iberian peers', 'Portugal': 'Iberian peers',
@@ -54,6 +56,7 @@ with sync_playwright() as p:
     expect(page.locator('.up-filter')).to_be_hidden()
     expect(page.locator('#mex-legislative-local')).to_be_visible()
     expect(page.locator('#cri-municipal')).to_contain_text('Authority-announced date')
+    expect(page.locator('#blz-municipal')).to_contain_text('Authority-announced date')
     expect(page.locator('#esp-local')).to_contain_text('Statutory estimate')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     browser.close()
