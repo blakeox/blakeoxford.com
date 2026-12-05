@@ -24,6 +24,7 @@ from subnational.nicaragua import build_nicaragua_councils
 from subnational.participation import build_cuba_municipal
 from governors import build_governors
 from chile_runoffs import build_chile_runoffs
+from chile_governors import build_chile_governors
 
 here = Path(__file__).resolve().parent
 root = here.parent
@@ -140,6 +141,7 @@ build_coverage(target, overlay, page_shell)
 build_upcoming(target, page_shell)
 build_cuba_municipal(target, page_shell, country_views("CUB", "Cuba", "local", map_view=None), COUNTRY_VIEW_ASSETS)
 build_governors(target, page_shell, lambda code, name, active: country_views(code, name, active, map_view=None), COUNTRY_VIEW_ASSETS)
+build_chile_governors(target, page_shell, country_views("CHL", "Chile", "regional-governors", map_view=None), COUNTRY_VIEW_ASSETS)
 build_chile_runoffs(target, page_shell, country_views("CHL", "Chile", "runoffs", map_view=None), COUNTRY_VIEW_ASSETS)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
 for suffix in ('css', 'js'):
