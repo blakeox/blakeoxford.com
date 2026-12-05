@@ -11,13 +11,14 @@ UF = dict(AC="Acre", AL="Alagoas", AP="Amapá", AM="Amazonas", BA="Bahia", CE="C
           SC="Santa Catarina", SP="São Paulo", SE="Sergipe", TO="Tocantins")
 ARCHIVE = "https://cdn.tse.jus.br/estatistica/sead/odsele"
 VALID_WIN = {"ELEITO"}
+CYCLES = {2018: ("07/10/2018", "28/10/2018", 41), 2022: ("02/10/2022", "30/10/2022", 39)}
 NUMFIELDS = {"eligible":"QT_APTOS", "cast":"QT_COMPARECIMENTO", "valid":"QT_TOTAL_VOTOS_VALIDOS",
              "blank":"QT_VOTOS_BRANCOS", "null":"QT_TOTAL_VOTOS_NULOS"}
 FILES = {"candidate":"votacao_candidato_munzona","totals":"detalhe_votacao_munzona"}
 
 def only_regular(row, uf, year):
     return (row["SG_UF"] == uf and row["CD_CARGO"] == "3" and row["CD_TIPO_ELEICAO"] == "2" and row["ANO_ELEICAO"] == str(year)
-            and row["DT_ELEICAO"] in {"02/10/2022", "30/10/2022"} and year == 2022
+            and row["DT_ELEICAO"] in CYCLES[year][:2]
             and row["NR_TURNO"] in ("1","2"))
 
 def rows(zipf, stem, uf, year):
@@ -31,12 +32,13 @@ def sha(path):
     with open(path,"rb") as f:
         return hashlib.file_digest(f,"sha256").hexdigest()
 
-def main(folder):
-    year=2022
+def main(folder, year=2022):
+    first, runoff, round_count = CYCLES[year]
+    iso = lambda day: "-".join(reversed(day.split("/")))
     sources={kind: {"url":f"{ARCHIVE}/{stem}/{stem}_{year}.zip",
                     "sha256":sha(folder / f"{stem}.zip")} for kind,stem in FILES.items()}
-    out={"country":"BRA","office":"governor","year":year,"firstRoundDate":"2022-10-02",
-         "runoffDate":"2022-10-30","sourcePage":"https://dadosabertos.tse.jus.br/dataset/resultados-2022",
+    out={"country":"BRA","office":"governor","year":year,"firstRoundDate":iso(first),
+         "runoffDate":iso(runoff),"sourcePage":f"https://dadosabertos.tse.jus.br/dataset/resultados-{year}",
          "sources":sources,"states":[]}
     with zipfile.ZipFile(folder / f'{FILES["candidate"]}.zip') as votes, zipfile.ZipFile(folder / f'{FILES["totals"]}.zip') as totals:
         for uf,name in sorted(UF.items(),key=lambda x:x[1]):
@@ -76,12 +78,14 @@ def main(folder):
                 assert residual>=0 and facts["cast"]<=facts["eligible"],(uf,nr,facts)
                 facts["annulled"]=facts.pop("QT_TOTAL_VOTOS_ANULADOS")
                 facts["annulledUnderReview"]=facts.pop("QT_TOTAL_VOTOS_ANUL_SUBJUD")
-                assert residual==facts["annulled"]+facts["annulledUnderReview"], (uf,nr)
+                separate = facts.pop("QT_VOTOS_ANULADOS_APU_SEP")
+                assert residual==facts["annulled"]+facts["annulledUnderReview"]+separate, (uf,nr)
+                if separate:
+                    facts["annulledSeparatelyTallied"] = separate
                 assert facts.pop("QT_VOTOS")==facts["cast"]
                 facts["abstentions"]=facts.pop("QT_ABSTENCOES")
                 facts["eligibleUninstalledSections"]=facts.pop("QT_ELEITORES_SECOES_NAO_INSTALADAS")
                 assert facts["cast"]+facts["abstentions"]+facts["eligibleUninstalledSections"]==facts["eligible"],(uf,nr,facts)
-                assert facts.pop("QT_VOTOS_ANULADOS_APU_SEP")==0
                 facts["technicalNull"]=facts.pop("QT_VOTOS_NULOS_TECNICOS")
                 assert facts["technicalNull"]<=facts["null"]
                 winners=[i for i,c in enumerate(candidates) if c["result"] in VALID_WIN]
@@ -89,13 +93,14 @@ def main(folder):
                 rounds.append({"round":nr,**facts,"candidates":candidates})
             out["states"].append({"code":uf,"name":name,"rounds":rounds})
     assert len(out["states"])==27
-    assert sum(len(s["rounds"]) for s in out["states"])==39
+    assert sum(len(s["rounds"]) for s in out["states"])==round_count
     return out
 if __name__=="__main__":
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("folder",type=Path)
+    ap.add_argument("--year", type=int, choices=CYCLES, default=2022)
     args=ap.parse_args()
-    result=main(args.folder)
+    result=main(args.folder,args.year)
     states=result.pop("states")
     compact=lambda data: json.dumps(data,ensure_ascii=False,separators=(",",":"))
     print(compact(result)[:-1]+',\n"states":[\n'+',\n'.join(map(compact,states))+'\n]}')
