@@ -29,6 +29,8 @@ with sync_playwright() as p:
             expected.append('Local elections')
         if country == '/countries/guy':
             expected.append('Regional councils')
+        if country == '/countries/slv':
+            expected.append('Municipal')
         assert nav.locator('li').all_text_contents() == expected
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
@@ -36,6 +38,26 @@ with sync_playwright() as p:
             assert page.request.get(base + path).ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), country
     page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/slv').ok
+        page.get_by_role('link', name='Municipal elections', exact=True).click()
+        expect(page.get_by_role('heading', name='Municipal elections')).to_be_visible()
+        page.get_by_role('link', name='San Salvador Centro', exact=True).click()
+        current = page.locator('#municipality-1-4')
+        expect(current).to_be_visible()
+        expect(current).to_contain_text('96,750')
+        predecessor = current.get_by_text('Mejicanos', exact=True)
+        predecessor.focus()
+        predecessor.press('Enter')
+        expect(current.get_by_role('region', name='Mejicanos 2021 results')).to_contain_text('33,032')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'municipal.' + extension
+        page.close()
 
     for width in (320, 390, 1280):
         page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
