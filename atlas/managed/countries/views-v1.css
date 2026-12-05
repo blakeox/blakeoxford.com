@@ -10,6 +10,26 @@
 .ct-view-unavailable small{margin-top:.15rem;font-size:.65rem;font-weight:500;white-space:nowrap}
 .ct-view-map{display:inline-flex;align-items:center;min-height:44px;font-size:.88rem;font-weight:700}
 
+.slv-municipal details{border-bottom:1px solid var(--runtime-border)}
+.slv-municipal details details{margin-inline-start:.75rem}
+.slv-municipal summary{cursor:pointer;min-height:44px;padding:.7rem .25rem;font-weight:700}
+.slv-municipal h3{margin:.9rem 0 .3rem}
+.slv-municipal .slv-table{overflow:auto;margin:0 0 1rem}
+.slv-table table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.slv-table th,.slv-table td{padding:.45rem;border-bottom:1px solid var(--runtime-border);text-align:left}
+.slv-table:focus-visible{outline:2px solid var(--runtime-accent);outline-offset:2px}
+.ct-views ul:has([data-country-view=caribbean-councils]){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:34rem}
+@media(max-width:480px){.ct-views ul:has([data-country-view=caribbean-councils]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ct-views ul:has([data-country-view=departments]){grid-template-columns:repeat(5,minmax(0,1fr));flex-basis:34rem}
+@media(max-width:480px){.ct-views ul:has([data-country-view=departments]){grid-template-columns:repeat(3,minmax(0,1fr))}}
+.ct-rdc .ct-results-table{width:100%;min-width:0;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.ct-rdc caption{text-align:left;margin:.5rem 0;font-size:.9rem}
+.ct-rdc th,.ct-rdc td{padding:.48rem .35rem;border-bottom:1px solid var(--runtime-border);text-align:left;overflow-wrap:anywhere}
+.ct-rdc tbody th{font-weight:600}
+.ct-rdc details{border-bottom:1px solid var(--runtime-border)}
+.ct-rdc summary{cursor:pointer;min-height:44px;padding:.75rem .25rem;font-weight:700}
+.ct-rdc-split:target{outline:2px solid var(--runtime-accent);scroll-margin-top:1rem}
+.ct-rdc-split{display:grid;min-width:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem;padding:0 .25rem 1rem}
 .blz-municipal details{border-bottom:1px solid var(--runtime-border)}
 .blz-municipal summary{cursor:pointer;min-height:44px;padding:.7rem .25rem;font-weight:700}
 .blz-municipal table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}

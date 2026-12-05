@@ -284,6 +284,18 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
         ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
+    if code == 'SLV':
+        views.append(('municipal', 'Municipal', '/countries/slv/municipal', 'Municipal elections'))
+    if code == 'NIC':
+        views.insert(3, ('caribbean-councils', 'Regional councils', '/countries/nic/caribbean-councils', 'Caribbean regional councils'))
+    if code == 'URY':
+        views.insert(3, ('departments', 'Departments', '/countries/ury/departments', 'Uruguay departmental elections'))
+    if code == 'CUB':
+        views.append(('local', 'Local elections', '/countries/cub/municipal', ''))
+    if code == 'BRA':
+        views.insert(3, ('governors', 'State elections', '/countries/bra/governors', 'Brazil state governor elections'))
+    if code == 'GUY':
+        views.append(('regional-councils', 'Regional councils', '/countries/guy/regional-councils', ''))
     if code == 'BLZ':
         views.append(('municipal', 'Municipal', '/countries/blz/municipal', 'Municipal elections'))
     items = []
@@ -311,7 +323,7 @@ def profile(code,country,context,shapes):
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
     map_defaults = country_map_defaults(country)
     scopes=[('presidential','Presidential results',country['pres']),
-            ('districts','Local results',country['leg']),
+            ('districts','Congressional districts',country['leg']),
             ('blocs','Voting trends',country['blocs']),
             ('country-context','Population & economy',[context] if has_context else [])]
     scope_cards=''.join(
