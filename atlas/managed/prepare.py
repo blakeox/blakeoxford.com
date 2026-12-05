@@ -9,6 +9,7 @@ from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from countries.salvador import build_salvador_municipal
 from countries.guyana import build_guyana_regional
+from countries.belize import build_belize
 from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.chamber_fallback import build_chamber_fallbacks
@@ -124,6 +125,7 @@ def comparison_country_views(code, name, active):
 
 build_salvador_municipal(target, page_shell, comparison_country_views("SLV", "El Salvador", "municipal"), COUNTRY_VIEW_ASSETS)
 build_guyana_regional(target, page_shell, comparison_country_views("GUY", "Guyana", "regional-councils"), COUNTRY_VIEW_ASSETS)
+build_belize(target, page_shell, comparison_country_views("BLZ", "Belize", "municipal"), COUNTRY_VIEW_ASSETS)
 build_comparison(target, overlay, page_shell)
 chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
 build_regional_comparisons(target, overlay, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
