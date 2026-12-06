@@ -1,0 +1,361 @@
+{
+  "country": "CUB",
+  "office": "municipal delegate",
+  "aggregation": "15 provinces and one special municipality; reported participation only",
+  "cycles": [
+    {
+      "year": 2017,
+      "source": "https://www.cadal.org/libros/pdf/Asi_se_vota_en_Cuba.pdf#page=85",
+      "districtsReported": 16,
+      "totals": {
+        "eligible": 8548608,
+        "cast": 7610183,
+        "valid": 6985877,
+        "blank": 313958,
+        "null": 310348,
+        "delegatesAtReport": 11415
+      },
+      "territories": [
+        {
+          "name": "Pinar del Río",
+          "eligible": 448110,
+          "cast": 417085,
+          "valid": 382349,
+          "blank": 21983,
+          "null": 12753,
+          "delegatesAtReport": 843,
+          "runoffsScheduled": 54
+        },
+        {
+          "name": "Artemisa",
+          "eligible": 388349,
+          "cast": 359221,
+          "valid": 318991,
+          "blank": 17651,
+          "null": 22579,
+          "delegatesAtReport": 655,
+          "runoffsScheduled": 17
+        },
+        {
+          "name": "La Habana",
+          "eligible": 1662348,
+          "cast": 1398334,
+          "valid": 1268642,
+          "blank": 56076,
+          "null": 73616,
+          "delegatesAtReport": 1140,
+          "runoffsScheduled": 191
+        },
+        {
+          "name": "Mayabeque",
+          "eligible": 292667,
+          "cast": 272492,
+          "valid": 244377,
+          "blank": 10765,
+          "null": 17350,
+          "delegatesAtReport": 477,
+          "runoffsScheduled": 11
+        },
+        {
+          "name": "Matanzas",
+          "eligible": 555455,
+          "cast": 494245,
+          "valid": 454148,
+          "blank": 16603,
+          "null": 23494,
+          "delegatesAtReport": 729,
+          "runoffsScheduled": 40
+        },
+        {
+          "name": "Villa Clara",
+          "eligible": 607300,
+          "cast": 550849,
+          "valid": 499978,
+          "blank": 26020,
+          "null": 24851,
+          "delegatesAtReport": 905,
+          "runoffsScheduled": 82
+        },
+        {
+          "name": "Cienfuegos",
+          "eligible": 308089,
+          "cast": 280867,
+          "valid": 253739,
+          "blank": 13162,
+          "null": 13966,
+          "delegatesAtReport": 492,
+          "runoffsScheduled": 24
+        },
+        {
+          "name": "Sancti Spíritus",
+          "eligible": 364209,
+          "cast": 334402,
+          "valid": 310356,
+          "blank": 12502,
+          "null": 11544,
+          "delegatesAtReport": 607,
+          "runoffsScheduled": 39
+        },
+        {
+          "name": "Ciego de Ávila",
+          "eligible": 333100,
+          "cast": 298563,
+          "valid": 274370,
+          "blank": 11982,
+          "null": 12211,
+          "delegatesAtReport": 518,
+          "runoffsScheduled": 34
+        },
+        {
+          "name": "Camagüey",
+          "eligible": 586593,
+          "cast": 521184,
+          "valid": 482754,
+          "blank": 18575,
+          "null": 19855,
+          "delegatesAtReport": 794,
+          "runoffsScheduled": 77
+        },
+        {
+          "name": "Las Tunas",
+          "eligible": 400310,
+          "cast": 365221,
+          "valid": 339866,
+          "blank": 14032,
+          "null": 11323,
+          "delegatesAtReport": 583,
+          "runoffsScheduled": 85
+        },
+        {
+          "name": "Holguín",
+          "eligible": 780961,
+          "cast": 694337,
+          "valid": 635805,
+          "blank": 34713,
+          "null": 23819,
+          "delegatesAtReport": 1158,
+          "runoffsScheduled": 108
+        },
+        {
+          "name": "Granma",
+          "eligible": 623473,
+          "cast": 543370,
+          "valid": 504479,
+          "blank": 22955,
+          "null": 15936,
+          "delegatesAtReport": 873,
+          "runoffsScheduled": 87
+        },
+        {
+          "name": "Santiago de Cuba",
+          "eligible": 769248,
+          "cast": 696086,
+          "valid": 657277,
+          "blank": 23838,
+          "null": 14971,
+          "delegatesAtReport": 1076,
+          "runoffsScheduled": 133
+        },
+        {
+          "name": "Guantánamo",
+          "eligible": 366306,
+          "cast": 329692,
+          "valid": 308189,
+          "blank": 10836,
+          "null": 10667,
+          "delegatesAtReport": 499,
+          "runoffsScheduled": 101
+        },
+        {
+          "name": "Isla de la Juventud",
+          "eligible": 62090,
+          "cast": 54235,
+          "valid": 50557,
+          "blank": 2265,
+          "null": 1413,
+          "delegatesAtReport": 66,
+          "runoffsScheduled": 17
+        }
+      ]
+    },
+    {
+      "year": 2022,
+      "source": "https://www.granma.cu/file/pdf/2022/12/08/G_2022120809.pdf#page=3",
+      "districtsReported": 16,
+      "totals": {
+        "eligible": 8354717,
+        "cast": 5728220,
+        "valid": 5104588,
+        "blank": 299089,
+        "null": 324543,
+        "delegatesAtReport": 12422
+      },
+      "territories": [
+        {
+          "name": "Pinar del Río",
+          "eligible": 439092,
+          "cast": 336804,
+          "valid": 295942,
+          "blank": 23867,
+          "null": 16995,
+          "delegatesAtReport": 886,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Artemisa",
+          "eligible": 382284,
+          "cast": 266863,
+          "valid": 233471,
+          "blank": 13992,
+          "null": 19400,
+          "delegatesAtReport": 672,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "La Habana",
+          "eligible": 1604258,
+          "cast": 916128,
+          "valid": 806108,
+          "blank": 50422,
+          "null": 59598,
+          "delegatesAtReport": 1335,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Mayabeque",
+          "eligible": 281823,
+          "cast": 197562,
+          "valid": 169514,
+          "blank": 9124,
+          "null": 18924,
+          "delegatesAtReport": 490,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Matanzas",
+          "eligible": 539611,
+          "cast": 371570,
+          "valid": 327841,
+          "blank": 17129,
+          "null": 26600,
+          "delegatesAtReport": 762,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Villa Clara",
+          "eligible": 579205,
+          "cast": 404866,
+          "valid": 358654,
+          "blank": 21816,
+          "null": 24396,
+          "delegatesAtReport": 954,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Cienfuegos",
+          "eligible": 297257,
+          "cast": 201759,
+          "valid": 173964,
+          "blank": 12725,
+          "null": 15070,
+          "delegatesAtReport": 506,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Sancti Spíritus",
+          "eligible": 354171,
+          "cast": 259746,
+          "valid": 228311,
+          "blank": 15087,
+          "null": 16348,
+          "delegatesAtReport": 640,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Ciego de Ávila",
+          "eligible": 328506,
+          "cast": 246780,
+          "valid": 223519,
+          "blank": 10109,
+          "null": 13152,
+          "delegatesAtReport": 547,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Camagüey",
+          "eligible": 574075,
+          "cast": 407623,
+          "valid": 369399,
+          "blank": 16577,
+          "null": 21647,
+          "delegatesAtReport": 853,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Las Tunas",
+          "eligible": 398365,
+          "cast": 294849,
+          "valid": 266668,
+          "blank": 14033,
+          "null": 14148,
+          "delegatesAtReport": 667,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Holguín",
+          "eligible": 765148,
+          "cast": 525334,
+          "valid": 472128,
+          "blank": 27699,
+          "null": 25507,
+          "delegatesAtReport": 1263,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Granma",
+          "eligible": 609298,
+          "cast": 436245,
+          "valid": 392225,
+          "blank": 24214,
+          "null": 19806,
+          "delegatesAtReport": 960,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Santiago de Cuba",
+          "eligible": 776133,
+          "cast": 564592,
+          "valid": 516718,
+          "blank": 28080,
+          "null": 19794,
+          "delegatesAtReport": 1209,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Guantánamo",
+          "eligible": 363758,
+          "cast": 255290,
+          "valid": 232585,
+          "blank": 11385,
+          "null": 11320,
+          "delegatesAtReport": 595,
+          "runoffsScheduled": null
+        },
+        {
+          "name": "Isla de la Juventud",
+          "eligible": 61733,
+          "cast": 42209,
+          "valid": 37541,
+          "blank": 2830,
+          "null": 1838,
+          "delegatesAtReport": 83,
+          "runoffsScheduled": null
+        }
+      ]
+    }
+  ],
+  "turnoutLargestDecline": {
+    "territory": "La Habana",
+    "percentagePoints": -27.01
+  }
+}

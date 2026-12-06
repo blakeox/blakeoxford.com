@@ -64,7 +64,7 @@ def content(db, geo):
     <h1 id="home-title">The political geography of Latin America</h1>
     <p>Explore how countries vote and how results change over time, from regional trends to local returns where available.</p>
     <div class="home-actions"><a class="home-primary" href="/regional">Explore the map</a><a class="home-secondary" href="/countries">Browse countries</a><a class="home-tertiary" href="/elections">Recent elections</a></div>
-    <ul class="home-facts" aria-label="Atlas at a glance"><li><strong>{len(db)}</strong> countries</li><li><strong>{len(GROUPS)}</strong> geographic groups</li></ul>
+    <ul class="home-facts" aria-label="Atlas at a glance"><li><strong>{len(db)}</strong> Latin American countries</li><li><strong>{len(GROUPS)}</strong> geographic groups</li></ul>
   </div>
   <figure class="home-map">
     {coverage_map(db, geo)}
@@ -80,7 +80,7 @@ def content(db, geo):
     <h2 id="home-recent-title">Recent elections</h2>
     <p>Newest results in the Atlas, not a live election feed.</p>
     <ul>{"".join(rows)}</ul>
-    <a class="home-text-link" href="/elections">View the election archive {ARROW}</a>
+    <a class="home-text-link" href="/elections">View the election archive {ARROW}</a> <p><a href="/upcoming">See upcoming elections</a></p>
   </section>
   <section class="home-deeper" aria-labelledby="home-deeper-title">
     <h2 id="home-deeper-title">Go deeper</h2>
@@ -88,6 +88,7 @@ def content(db, geo):
     <li><a href="/argentina"><span>Argentina 2023: results by province and circuit</span>{ARROW}</a></li>
     <li><a href="/south-america"><span>South America population and economy</span>{ARROW}</a></li>
     <li><a href="/iberia"><span>Iberian peers: Spain and Portugal</span>{ARROW}</a></li>
+    <li><a href="/coverage"><span>Election coverage by country</span>{ARROW}</a></li>
     <li><a href="/regional#atlas-methodology"><span>Sources, data &amp; methodology</span>{ARROW}</a></li>
     <li><a href="/connect"><span>Connect AI to Atlas data</span>{ARROW}</a></li></ul>
   </section>

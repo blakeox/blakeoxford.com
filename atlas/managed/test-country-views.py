@@ -27,10 +27,23 @@ with sync_playwright() as p:
     for country in countries:
         assert page.goto(base + country).ok
         nav = page.locator('.ct-views')
-        assert nav.locator('li').count() == 4
-        assert [s.split()[0] for s in nav.locator('li').all_text_contents()] == [
-            'Results', 'Timeline', 'Congress', 'Compare',
-        ]
+        expected = ['Results', 'Timeline', 'Congress', 'Compare']
+        if country == '/countries/chl':
+            expected.insert(3, 'Runoffs')
+            expected.insert(4, 'Regional governors')
+        if country == '/countries/nic':
+            expected.insert(3, 'Regional councils')
+        if country in ('/countries/ury', '/countries/pry'):
+            expected.insert(3, 'Departments')
+        if country == '/countries/bra':
+            expected.insert(3, 'State elections')
+        if country == '/countries/cub':
+            expected.append('Local elections')
+        if country == '/countries/guy':
+            expected.append('Regional councils')
+        if country in ('/countries/slv', '/countries/blz'):
+            expected.append('Municipal')
+        assert nav.locator('li').all_text_contents() == expected
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')
@@ -39,12 +52,91 @@ with sync_playwright() as p:
     page.close()
 
     for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/slv').ok
+        page.get_by_role('link', name='Municipal elections', exact=True).click()
+        expect(page.get_by_role('heading', name='Municipal elections')).to_be_visible()
+        page.get_by_role('link', name='San Salvador Centro', exact=True).click()
+        current = page.locator('#municipality-1-4')
+        expect(current).to_be_visible()
+        expect(current).to_contain_text('96,750')
+        predecessor = current.get_by_text('Mejicanos', exact=True)
+        predecessor.focus()
+        predecessor.press('Enter')
+        expect(current.get_by_role('region', name='Mejicanos 2021 results')).to_contain_text('33,032')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'municipal.' + extension
+        page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/guy').ok
+        page.get_by_role('link', name='Regional councils', exact=True).click()
+        expect(page.get_by_role('heading', name='Regional Democratic Councils')).to_be_visible()
+        expect(page.locator('.ct-views [aria-current=page]')).to_have_text('Regional councils')
+        region = page.locator('#region-4 summary')
+        region.focus()
+        region.press('Enter')
+        expect(page.locator('#region-4')).to_have_attribute('open', '')
+        expect(page.locator('table[aria-label="2025 party list results"]').nth(3)).to_contain_text('87,028')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'regional-councils.' + extension
+        page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/blz').ok
+        page.get_by_role('link', name='Municipal elections', exact=True).click()
+        page.get_by_role('link', name='San Ignacio/Santa Elena', exact=True).click()
+        target = page.locator('.blz-split:visible')
+        expect(target).to_contain_text('4,259')
+        expect(target).to_contain_text('55.7%')
+        details = target.locator('summary').last
+        details.focus()
+        details.press('Enter')
+        expect(details.locator('..')).to_have_attribute('open', '')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        with page.expect_download() as pending:
+            page.get_by_role('link', name='Download JSON').click()
+        assert pending.value.suggested_filename == 'municipal.json'
+        page.get_by_role('link', name='2027 date').click()
+        expect(page.locator('#blz-municipal')).to_contain_text('Authority-announced date')
+        page.close()
+
+    for width in (320, 390, 1280):
+        page = browser.new_page(java_script_enabled=False, viewport={'width': width, 'height': 844})
+        assert page.goto(base + '/countries/pry').ok
+        page.get_by_role('link', name='Paraguay departmental elections', exact=True).click()
+        expect(page.get_by_role('heading', name='Departmental elections')).to_be_visible()
+        expect(page.locator('.ct-views [aria-current=page]')).to_have_text('Departments')
+        central = page.locator('#pry-department-11')
+        expect(central).to_have_attribute('open', '')
+        for summary in central.locator('details summary').all():
+            summary.focus()
+            summary.press('Enter')
+        expect(central).to_contain_text('343,049')
+        expect(central.get_by_role('link', name='Signed result table')).to_have_count(2)
+        expect(page.locator('#pry-department-1 > summary')).to_have_text('Concepción')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
+        for extension in ('csv', 'json'):
+            with page.expect_download() as pending:
+                page.get_by_role('link', name='Download ' + extension.upper()).click()
+            assert pending.value.suggested_filename == 'departments.' + extension
+        page.close()
+
+    for width in (320, 390, 1280):
         page = browser.new_page(viewport={'width': width, 'height': 844})
         errors = []
         page.on('pageerror', lambda err: errors.append(str(err)))
         page.goto(base + '/countries/mex')
         nav = page.get_by_role('navigation', name='Mexico election views')
-        expect(nav.locator('.ct-view-unavailable')).to_contain_text('Not available')
+        expect(nav.locator('[data-country-view=compare]')).to_have_attribute('href', '/compare/mex')
         pres = page.locator('[data-country-control=pres]')
         pres.select_option('2018-07-01')
         expect(nav.locator('[data-country-view=timeline]')).to_have_attribute(
