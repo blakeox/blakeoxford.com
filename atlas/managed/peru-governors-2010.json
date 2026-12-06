@@ -1,0 +1,102 @@
+{
+  "election_date": "2010-12-05",
+  "office": "Regional president",
+  "sources": {
+    "results": "https://cdn.www.gob.pe/uploads/document/file/2158130/L-0062.pdf#page=9",
+    "results_mirror": "https://www.onpe.gob.pe/modEducacion/Publicaciones/tomo-1.pdf",
+    "register": "https://www.web.onpe.gob.pe/modTransparencia/downloads/Memoria_Institucional_2010.pdf#page=22",
+    "jne_closeout": "https://portal.jne.gob.pe/portal/Pagina/Ver/614/page/Actividades-electorales-2010",
+    "law": "https://busquedas.elperuano.pe/dispositivo/NL/434822-1"
+  },
+  "totals": {
+    "valid": 2864976,
+    "blank": 33448,
+    "null_votes": 228329,
+    "cast": 3126753,
+    "registered": 4058821,
+    "male_registered": 2037216,
+    "female_registered": 2021605
+  },
+  "results": [
+    {
+      "code": "ama", "name": "Amazonas", "winner": "José Berley Arista Arbildo",
+      "winning_organization": "Alianza Regional Juntos por Amazonas", "opposing_organization": "Movimiento Independiente Surge Amazonas", "winner_votes": 76084,
+      "runner_up_votes": 65906, "blank": 1190, "null_votes": 8185,
+      "valid": 141990, "cast": 151365, "registered": 225853,
+      "winner_first_round_votes": 41910, "runner_up_first_round_votes": 27938, "male_registered": 121983,
+      "female_registered": 103870, "source_page": 13
+    },
+    {
+      "code": "aya", "name": "Ayacucho", "winner": "Wilfredo Oscorima Núñez",
+      "winning_organization": "Alianza para el Progreso", "opposing_organization": "Movimiento Independiente Regional Todos con Ayacucho", "winner_votes": 128964,
+      "runner_up_votes": 104276, "blank": 3480, "null_votes": 20073,
+      "valid": 233240, "cast": 256793, "registered": 362985,
+      "winner_first_round_votes": 62466, "runner_up_first_round_votes": 71268, "male_registered": 176371,
+      "female_registered": 186614, "source_page": 21
+    },
+    {
+      "code": "huc", "name": "Huánuco", "winner": "Luis Raúl Picón Quedo",
+      "winning_organization": "Partido Democrático Somos Perú", "opposing_organization": "Movimiento Político Hechos y No Palabras", "winner_votes": 139279,
+      "runner_up_votes": 136613, "blank": 3463, "null_votes": 17504,
+      "valid": 275892, "cast": 296859, "registered": 437387,
+      "winner_first_round_votes": 81072, "runner_up_first_round_votes": 70975, "male_registered": 221262,
+      "female_registered": 216125, "source_page": 31
+    },
+    {
+      "code": "ica", "name": "Ica", "winner": "Alonso Alberto Navarro Cabanillas",
+      "winning_organization": "Frente Regional Progresista Iqueño", "opposing_organization": "Fuerza 2011", "winner_votes": 201751,
+      "runner_up_votes": 197047, "blank": 4575, "null_votes": 22814,
+      "valid": 398798, "cast": 426187, "registered": 510139,
+      "winner_first_round_votes": 78312, "runner_up_first_round_votes": 77366, "male_registered": 252377,
+      "female_registered": 257762, "source_page": 33
+    },
+    {
+      "code": "lam", "name": "Lambayeque", "winner": "Humberto Acuña Peralta",
+      "winning_organization": "Alianza para el Progreso", "opposing_organization": "Partido Aprista Peruano", "winner_votes": 399578,
+      "runner_up_votes": 162557, "blank": 5756, "null_votes": 44016,
+      "valid": 562135, "cast": 611907, "registered": 771685,
+      "winner_first_round_votes": 151147, "runner_up_first_round_votes": 100775, "male_registered": 374821,
+      "female_registered": 396864, "source_page": 39
+    },
+    {
+      "code": "lim", "name": "Lima Provincias", "winner": "Javier Jesús Alvarado Gonzales del Valle",
+      "winning_organization": "Patria Joven", "opposing_organization": "Concertación para el Desarrollo Regional - Lima", "winner_votes": 239948,
+      "runner_up_votes": 212012, "blank": 4679, "null_votes": 27049,
+      "valid": 451960, "cast": 483688, "registered": 609332,
+      "winner_first_round_votes": 51857, "runner_up_first_round_votes": 97212, "male_registered": 308960,
+      "female_registered": 300372, "source_page": 41
+    },
+    {
+      "code": "mdd", "name": "Madre de Dios", "winner": "José Luis Aguirre Pastor",
+      "winning_organization": "Bloque Popular Madre de Dios", "opposing_organization": "Movimiento Independiente Amor por Madre de Dios", "winner_votes": 27149,
+      "runner_up_votes": 22489, "blank": 523, "null_votes": 2748,
+      "valid": 49638, "cast": 52909, "registered": 69555,
+      "winner_first_round_votes": 11170, "runner_up_first_round_votes": 9667, "male_registered": 39657,
+      "female_registered": 29898, "source_page": 45
+    },
+    {
+      "code": "pas", "name": "Pasco", "winner": "Klever Uribe Meléndez Gamarra",
+      "winning_organization": "Alianza Regional Todos por Pasco", "opposing_organization": "Partido Democrático Somos Perú", "winner_votes": 64041,
+      "runner_up_votes": 44223, "blank": 1110, "null_votes": 7573,
+      "valid": 108264, "cast": 116947, "registered": 164147,
+      "winner_first_round_votes": 31740, "runner_up_first_round_votes": 32249, "male_registered": 85918,
+      "female_registered": 78229, "source_page": 49
+    },
+    {
+      "code": "pun", "name": "Puno", "winner": "Mauricio Rodríguez Rodríguez",
+      "winning_organization": "Proyecto Político Aquí", "opposing_organization": "Reforma Regional Andina Integración, Participación Económica y Social Puno", "winner_votes": 286600,
+      "runner_up_votes": 256330, "blank": 7463, "null_votes": 68731,
+      "valid": 542930, "cast": 619124, "registered": 772075,
+      "winner_first_round_votes": 74850, "runner_up_first_round_votes": 114912, "male_registered": 384516,
+      "female_registered": 387559, "source_page": 53
+    },
+    {
+      "code": "tum", "name": "Tumbes", "winner": "Gerardo Fidel Viñas Dioses",
+      "winning_organization": "Luchemos por Tumbes", "opposing_organization": "Movimiento Independiente Regional Faena", "winner_votes": 52515,
+      "runner_up_votes": 47614, "blank": 1209, "null_votes": 9636,
+      "valid": 100129, "cast": 110974, "registered": 135663,
+      "winner_first_round_votes": 15326, "runner_up_first_round_votes": 17674, "male_registered": 71351,
+      "female_registered": 64312, "source_page": 59
+    }
+  ]
+}

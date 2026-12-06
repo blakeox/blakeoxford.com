@@ -179,6 +179,38 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('/countries/per/governors-turnout.json', html)
 
 
+    def test_2010_regional_runoffs_result_register_trend_and_downloads(self):
+        archive = PUBLIC / 'countries/per/governors-2010'
+        data = json.loads(archive.with_suffix('.json').read_text(encoding='utf-8'))
+        self.assertEqual((data['election_date'], data['office']), ('2010-12-05', 'Regional president'))
+        results = {r['code']: r for r in data['results']}
+        self.assertEqual(set(results), {'ama', 'aya', 'huc', 'ica', 'lam', 'lim', 'mdd', 'pas', 'pun', 'tum'})
+        totals = data['totals']
+        self.assertEqual(totals, dict(valid=2864976, blank=33448, null_votes=228329, cast=3126753,
+                                     registered=4058821, male_registered=2037216,
+                                     female_registered=2021605, turnout_pct=77.04))
+        self.assertEqual({r['code'] for r in results.values() if r['first_round_lead_reversed']},
+                         {'aya', 'lim', 'pas', 'pun', 'tum'})
+        self.assertEqual(results['lim']['cast'], 483688)
+        self.assertEqual(results['pas']['cast'], 116947)
+        matched = data['matched_history']
+        self.assertEqual(matched['codes'], ['lim', 'pas'])
+        self.assertEqual(list(matched['by_year']), ['2010', '2014', '2018', '2022'])
+        self.assertEqual([v['turnout_pct'] for v in matched['by_year'].values()], [77.65, 75.53, 75.62, 68.14])
+        with archive.with_suffix('.csv').open(newline='', encoding='utf-8') as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 10)
+        for row in rows:
+            exact = results[row['code']]
+            self.assertEqual(int(row['winner_votes']) + int(row['runner_up_votes']), exact['valid'])
+            self.assertEqual(int(row['male_registered']) + int(row['female_registered']), exact['registered'])
+            self.assertEqual(row['results_source'], exact['results_source'])
+        html = (PUBLIC / 'countries/per/governors.html').read_text(encoding='utf-8')
+        self.assertIn('href="#results-2010"', html)
+        self.assertIn('aria-label="2010 regional runoff results" tabindex="0"', html)
+        self.assertIn('69,244 more ballots', html)
+        self.assertIn('Male and Female describe registration, not voters or votes.', html)
+
     def test_2014_certified_runoff_manifest_and_matched_turnout(self):
         archive = PUBLIC / 'countries/per/governors-2014'
         data = json.loads(archive.with_suffix('.json').read_text())
