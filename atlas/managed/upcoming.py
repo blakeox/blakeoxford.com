@@ -2,6 +2,7 @@
 from calendar import monthrange
 from datetime import date
 from html import escape
+from peru_governors import ROUTE as PER_GOVERNORS_ROUTE
 import json
 
 LABELS = {'scheduled': 'Official schedule', 'preliminary': 'Preliminary date',
@@ -18,7 +19,7 @@ CEP = 'https://cephaiti.ht/wp-content/uploads/2026/11/NOTE-83-word.pdf'
 CNE = 'https://www.cne.pt/content/calendario'
 EVENTS = (
     ('per-regional-runoffs', 'PER', 'Regional runoffs', '2026-12-06', None, 'scheduled',
-     'JNE plenary agreement', 'https://portal.jne.gob.pe/portal_documentos/files/16ea50c8-e4b9-4a5d-97ff-0dd56209687e.pdf#page=3',
+     'JNE Resolution 4844-2026-JNE', 'https://busquedas.elperuano.pe/dispositivo/NL/2579707-1',
      'JNE confirms 15 regions; the runoff is held where no ticket reached 30% of valid votes.'),
     ('slv-general', 'SLV', 'Presidential, legislative and municipal elections', '2027-02-28', None, 'scheduled',
      'TSE official call', 'https://tse.gob.sv/publico/prensa/388', 'Domestic polling day; remote voting opens earlier.'),
@@ -66,6 +67,8 @@ def entries():
         code = row['country_code']
         row['country'], row['region'] = COUNTRIES[code]
         row['profile'] = ('/iberia/' if row['region'] == 'Iberian peers' else '/countries/') + code.lower()
+        if row['id'] == 'per-regional-runoffs':
+            row['detail_url'] = PER_GOVERNORS_ROUTE
         row['precision'] = 'month' if row['through'] else 'day'
         rows.append(row)
     return sorted(rows, key=lambda row: (row['date'], row['id']))
@@ -80,12 +83,13 @@ def format_date(row):
 
 def card(row):
     day = escape(row['date'])
+    detail = f' · <a href="{row["detail_url"]}">Runoff roster</a>' if row.get('detail_url') else ''
     return f'''<article id="{escape(row['id'])}" class="panel up-card" data-event
  data-region="{escape(row['region'])}" data-year="{day[:4]}" data-confidence="{row['confidence']}" data-until="{escape(row['through'] or day)}">
  <p class="up-meta"><time datetime="{day}">{format_date(row)}</time> · <span class="up-confidence">{LABELS[row['confidence']]}</span></p>
  <h3>{escape(row['country'])}: {escape(row['title'])}</h3><p>{escape(row['note'])}</p>
  <p class="up-links"><a href="{escape(row['source_url'], quote=True)}">{escape(row['authority'])}</a>
- <a href="{row['profile']}">{escape(row['country'])} profile</a></p></article>'''
+ <a href="{row['profile']}">{escape(row['country'])} profile</a>{detail}</p></article>'''
 
 
 def build_upcoming(target, page_shell):
