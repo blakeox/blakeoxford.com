@@ -1,0 +1,24 @@
+{
+  "election_date": "2022-12-04",
+  "proclamation_date": "2022-12-23",
+  "jurisdiction": "Cusco",
+  "province_code_system": "INEI UBIGEO",
+  "proclamation_mirror": "https://es.scribd.com/document/853766129/ACTA-PROCLAMACION-N-00001-1",
+  "certification_source": "https://busquedas.elperuano.pe/dispositivo/NL/2143120-1",
+  "regional": {"somos_peru":351792,"inka_pachakuteq":259262,"null":95877,"blank":10426,"eligible":1052147},
+  "provinces": [
+    {"code":"080100","name":"Cusco","somos_peru":103779,"inka_pachakuteq":112305,"null":44239,"blank":3326},
+    {"code":"080200","name":"Acomayo","somos_peru":8603,"inka_pachakuteq":3057,"null":1442,"blank":275},
+    {"code":"080300","name":"Anta","somos_peru":17085,"inka_pachakuteq":14309,"null":4433,"blank":649},
+    {"code":"080400","name":"Calca","somos_peru":21318,"inka_pachakuteq":12069,"null":4930,"blank":628},
+    {"code":"080500","name":"Canas","somos_peru":13916,"inka_pachakuteq":4160,"null":2533,"blank":338},
+    {"code":"080600","name":"Canchis","somos_peru":31895,"inka_pachakuteq":18463,"null":6758,"blank":843},
+    {"code":"080700","name":"Chumbivilcas","somos_peru":26265,"inka_pachakuteq":5482,"null":3380,"blank":552},
+    {"code":"080800","name":"Espinar","somos_peru":17611,"inka_pachakuteq":9678,"null":7179,"blank":1017},
+    {"code":"080900","name":"La Convención","somos_peru":34085,"inka_pachakuteq":39807,"null":6491,"blank":814},
+    {"code":"081000","name":"Paruro","somos_peru":10850,"inka_pachakuteq":3579,"null":1503,"blank":260},
+    {"code":"081100","name":"Paucartambo","somos_peru":15461,"inka_pachakuteq":6803,"null":2605,"blank":311},
+    {"code":"081200","name":"Quispicanchi","somos_peru":30788,"inka_pachakuteq":12758,"null":6190,"blank":815},
+    {"code":"081300","name":"Urubamba","somos_peru":20136,"inka_pachakuteq":16792,"null":4194,"blank":598}
+  ]
+}

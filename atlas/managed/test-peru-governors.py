@@ -66,8 +66,8 @@ class PeruGovernorsTest(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 9)
         self.assertTrue(all(r['certification_source'] == data['certification_source'] for r in rows))
-        non_callao = [r for r in rows if r['constituency_code'] != 'cal']
-        self.assertTrue(all(r['shares_source'] == data['shares_source'] for r in non_callao))
+        journal_rows = [r for r in rows if r['constituency_code'] not in ('cal', 'cus')]
+        self.assertTrue(all(r['shares_source'] == data['shares_source'] for r in journal_rows))
         callao_csv = next(r for r in rows if r['constituency_code'] == 'cal')
         self.assertEqual(callao_csv['winner_share_pct'], '67.951')
         self.assertEqual(callao_csv['shares_source'], callao['shares_source'])
@@ -108,6 +108,40 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('aria-label="Callao district vote totals" tabindex="0"', html)
         self.assertIn('/countries/per/governors-2022-callao.csv', html)
         self.assertIn('/countries/per/governors-2022-callao.json', html)
+
+
+    def test_cusco_certified_provinces_reconcile(self):
+        archive = PUBLIC / 'countries/per/governors-2022-cusco'
+        data = json.loads(archive.with_suffix('.json').read_text())
+        provinces, region = data['provinces'], data['regional']
+        self.assertEqual(data['province_code_system'], 'INEI UBIGEO')
+        self.assertEqual({p['code'] for p in provinces}, {f'08{i:02d}00' for i in range(1, 14)})
+        self.assertEqual(len(provinces), 13)
+        self.assertEqual([region[k] for k in ('somos_peru', 'inka_pachakuteq', 'null', 'blank', 'valid', 'cast')],
+                         [351792, 259262, 95877, 10426, 611054, 717357])
+        for key in ('somos_peru', 'inka_pachakuteq', 'null', 'blank', 'valid', 'cast'):
+            self.assertEqual(sum(p[key] for p in provinces), region[key])
+        self.assertEqual([p['name'] for p in provinces if p['inka_pachakuteq'] > p['somos_peru']],
+                         ['Cusco', 'La Convención'])
+        for p in [*provinces, region]:
+            self.assertEqual(p['valid'], p['somos_peru'] + p['inka_pachakuteq'])
+            self.assertEqual(p['cast'], p['valid'] + p['blank'] + p['null'])
+            self.assertAlmostEqual(p['somos_peru_share_pct'], 100 * p['somos_peru'] / p['valid'], places=3)
+        with archive.with_suffix('.csv').open(newline='', encoding='utf-8') as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([r['code'] for r in rows], [p['code'] for p in provinces])
+        self.assertTrue(all(r['proclamation_mirror'] == data['proclamation_mirror'] for r in rows))
+        historical = json.loads((PUBLIC / 'countries/per/governors-2022.json').read_text())
+        result = next(row for row in historical['results'] if row['code'] == 'cus')
+        self.assertEqual(result['winner_share_pct'], 57.571)
+        self.assertEqual(result['runner_up_share_pct'], 42.429)
+        self.assertEqual(result['shares_source'], data['proclamation_mirror'])
+        html = (PUBLIC / 'countries/per/governors.html').read_text()
+        self.assertIn('href="#cusco-2022"', html)
+        self.assertIn('id="cusco-2022"', html)
+        self.assertIn('aria-label="Cusco province vote totals" tabindex="0"', html)
+        self.assertIn('/countries/per/governors-2022-cusco.csv', html)
+        self.assertIn('/countries/per/governors-2022-cusco.json', html)
 
 
 if __name__ == '__main__':
