@@ -41,7 +41,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='Reset view',exact=True).click()
         assert page.locator('#map').get_attribute('viewBox') == visible
         if width<=560:
-            page.get_by_text('Map filters',exact=True).click()
+            page.get_by_text('More map filters',exact=True).click()
         page.locator('#country').select_option('PAN')
         expect(page.locator('#details h2')).to_have_text('Panama')
         assert 'country=PAN' in page.url
@@ -58,6 +58,9 @@ with sync_playwright() as p:
         expect(page.locator('#details h2')).to_have_text('Panama')
         page.goto(base+'/regional?country=MEX&view=pres')
         expect(page.locator('#details')).to_contain_text('Claudia Sheinbaum')
+        page.goto(base+'/regional?country=BRA&view=pres&election=2022-10-02')
+        expect(page.locator('#details .candidate').filter(has_text='Manzano, Sofia Padua')).to_contain_text('0.04%')
+        page.goto(base+'/regional?country=MEX&view=pres')
         page.get_by_role('button',name='Explore constituencies').click()
         expect(page.locator('#district-picker option')).to_have_count(302)
         expect(page.locator('#districts')).to_contain_text('Boundaries are not matched')

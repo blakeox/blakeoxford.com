@@ -10,6 +10,15 @@ base = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8797'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'), args=['--no-sandbox'])
     page = browser.new_page(java_script_enabled=False, viewport={'width': 320, 'height': 844})
+    page.goto(base + '/countries/bra')
+    results = page.get_by_role('region', name='First round candidate results').first
+    results.scroll_into_view_if_needed()
+    results.focus()
+    expect(results).to_be_focused()
+    assert results.evaluate('(el) => el.scrollWidth > el.clientWidth')
+    page.keyboard.press('ArrowRight')
+    page.wait_for_timeout(500)  # Allow native smooth scrolling with JavaScript disabled.
+    assert results.evaluate('(el) => el.scrollLeft > 0')
     assert page.goto(base + '/countries').ok
     countries = page.locator('.ct-directory-region li a').evaluate_all(
         '(links) => links.map(link => link.getAttribute("href"))'

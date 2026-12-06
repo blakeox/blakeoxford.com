@@ -153,14 +153,14 @@ def presidential(country, code):
             for c in candidates:
                 who,party,share,votes=c[:4]
                 rows.append(f'<tr><th scope="row">{esc(who)}</th><td>{esc(party or "—")}</td><td>{number(share,2)}%</td><td>{number(votes,0) if isinstance(votes,(float,int)) else "—"}</td></tr>')
-            return f'<div class="ct-round"><h4>{esc(label)} · {esc(date_label(iso,year))}</h4><div class="ct-table-wrap"><table><thead><tr><th scope="col">Candidate</th><th scope="col">Party or coalition</th><th scope="col">Share</th><th scope="col">Votes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+            return f'<div class="ct-round"><h4>{esc(label)} · {esc(date_label(iso,year))}</h4><div class="ct-table-wrap" tabindex="0" role="region" aria-label="{esc(label)} candidate results"><table><thead><tr><th scope="col">Candidate</th><th scope="col">Party or coalition</th><th scope="col">Share</th><th scope="col">Votes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
         note=f'<p class="ct-note">{esc(e["note"])}</p>' if e.get('note') else ''
         details.append(f'<details class="ct-result" data-contest="{pkey}"{" open" if i==0 else ""}><summary>Candidate results · {esc(date_label(e.get("date"),year))}</summary>{round_details("First round",first,e.get("date"))}{round_details("Runoff",run,e.get("runDate"))}{note}<p class="ct-note">Source: {source_link(e.get("src"),e.get("url"))}. <a href="{href_map(code,"pres",pres_key(e),"#details")}">Open this election on the regional map</a>.</p></details>')
     plot=chart([list(reversed(line)) for line in series],'Share won by the leading candidate in each archived contest, not a continuous party trend. Runoffs are shown only where recorded.',['First-round leader','Runoff leader'])
     return f'''{section_open("presidential", f"{len(records)} contests · {span(records)}")}
 <div class="ct-specific"><label class="ct-control" hidden>Choose a presidential election<select name="pres" data-country-control="pres">{date_options(records,True)}</select></label><div id="ct-contest-results">{"".join(details)}</div></div>
 <details class="ct-data"><summary>Compare presidential elections over time</summary>{plot}</details>
-<details class="ct-data"><summary>Election history table</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">First-round date</th><th scope="col">First-round leader</th><th scope="col">Runoff leader</th></tr></thead><tbody>{"".join(history)}</tbody></table></div></details>
+<details class="ct-data"><summary>Election history table</summary><div class="ct-table-wrap" tabindex="0" role="region" aria-label="Election history table"><table><thead><tr><th scope="col">First-round date</th><th scope="col">First-round leader</th><th scope="col">Runoff leader</th></tr></thead><tbody>{"".join(history)}</tbody></table></div></details>
 </section>'''
 
 def bloc_section(records):
@@ -170,7 +170,7 @@ def bloc_section(records):
     plot=chart([[(e['year'],e['shares'][i]) for e in records] for i in range(len(BLOCS))],'Historical first-round presidential vote shares by coded bloc. Recent candidates are not assigned an ideology without source data.',BLOCS)
     rows=''.join(f'<tr><th scope="row">{e["year"]}</th>'+''.join(f'<td>{number(v)}%</td>' for v in e['shares'])+'</tr>' for e in reversed(records))
     headings=''.join(f'<th scope="col">{b}</th>' for b in BLOCS)
-    return f'{section_open("blocs", span(records))}{plot}<details class="ct-data"><summary>Bloc vote-share table</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">Year</th>{headings}</tr></thead><tbody>{rows}</tbody></table></div></details><p class="ct-note">Source: {source_link("Baker & Greene")}. “Uncoded” is shown separately, not assigned to a bloc.</p></section>'
+    return f'{section_open("blocs", span(records))}{plot}<details class="ct-data"><summary>Bloc vote-share table</summary><div class="ct-table-wrap" tabindex="0" role="region" aria-label="Bloc vote-share table"><table><thead><tr><th scope="col">Year</th>{headings}</tr></thead><tbody>{rows}</tbody></table></div></details><p class="ct-note">Source: {source_link("Baker & Greene")}. “Uncoded” is shown separately, not assigned to a bloc.</p></section>'
 
 def constituency_margin(pairs):
     if len(pairs)<2:
@@ -231,8 +231,8 @@ def district_section(code, country, shapes):
 <p>Explore lower-house results by constituency, not seat counts or presidential district totals. Mapped records are only those that match the reference boundaries.</p>{special}
 <div class="ct-district-controls"><label class="ct-control" hidden>Choose a legislative election<select name="leg" data-country-control="leg">{date_options(records)}</select></label><a id="ct-district-link" href="{href_map(code,"leg",latest["id"],"#districts")}">See {latest['year']} constituency results</a></div>
 <p id="ct-district-status" class="ct-note"><span>{len(current['points']):,} mapped of {current['count']:,} archived constituencies.</span> The archive links below include unmapped constituencies.</p>
-{geo}<details id="ct-mapped-data" class="ct-data" hidden><summary>Mapped districts table</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">Constituency</th><th scope="col">Local leader</th><th scope="col">Top-two margin</th></tr></thead><tbody id="ct-mapped-rows"></tbody></table></div></details>
-{historical}<details class="ct-data"><summary>All legislative archive years</summary><div class="ct-table-wrap"><table><thead><tr><th scope="col">Year</th><th scope="col">Archived districts</th><th scope="col">Matched boundaries</th><th scope="col">Median margin</th><th scope="col">Results</th></tr></thead><tbody>{table_rows}</tbody></table></div></details>
+{geo}<details id="ct-mapped-data" class="ct-data" hidden><summary>Mapped districts table</summary><div class="ct-table-wrap" tabindex="0" role="region" aria-label="Mapped districts table"><table><thead><tr><th scope="col">Constituency</th><th scope="col">Local leader</th><th scope="col">Top-two margin</th></tr></thead><tbody id="ct-mapped-rows"></tbody></table></div></details>
+{historical}<details class="ct-data"><summary>All legislative archive years</summary><div class="ct-table-wrap" tabindex="0" role="region" aria-label="Legislative archive years"><table><thead><tr><th scope="col">Year</th><th scope="col">Archived districts</th><th scope="col">Matched boundaries</th><th scope="col">Median margin</th><th scope="col">Results</th></tr></thead><tbody>{table_rows}</tbody></table></div></details>
 <p class="ct-note">Source: {source_link("CLEA")}. Each margin uses reported party/list tallies in the selected constituency. It is not a national vote share or a seat result.</p><script type="application/json" id="ct-district-json">{raw}</script></section>'''
 
 def country_context(data):
@@ -380,7 +380,7 @@ def build_country_pages(target, overlay, page_shell):
     geography=json.loads((overlay/'regional-geography.json').read_text())['districts']
     folder=target/'countries'
     folder.mkdir(exist_ok=True)
-    assets='<link rel="stylesheet" href="/countries/profile-v2.css"><script defer src="/countries/profile-v1.js"></script>' + COUNTRY_VIEW_ASSETS
+    assets='<link rel="stylesheet" href="/countries/profile-v3.css"><script defer src="/countries/profile-v1.js"></script>' + COUNTRY_VIEW_ASSETS
     (target/'countries.html').write_text(page_shell('Country profiles','Explore election history and voting trends across the countries in the Atlas.','/countries',directory(votes),assets+'<link rel="stylesheet" href="/countries/directory-v1.css"><script defer src="/countries/directory-v1.js"></script>'))
     for code,row in votes.items():
         if not re.fullmatch('[A-Z]{3}',code):
@@ -389,5 +389,5 @@ def build_country_pages(target, overlay, page_shell):
         (folder/f'{slug}.html').write_text(page_shell(f'{row["name"]} election history',f'Explore {row["name"]} election results, voting trends, constituency coverage and national context.',f'/countries/{slug}',profile(code,row,contexts.get(code,{}),geography.get(code,[])),assets))
         if row['pres']:
             (folder/f'{slug}-presidential.csv').write_text(national_csv(row))
-    for file in ('profile-v1.css','profile-v2.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
+    for file in ('profile-v1.css','profile-v2.css','profile-v3.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
         shutil.copyfile(Path(__file__).parent/file, folder/file)
