@@ -297,6 +297,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
     if code == 'CHL':
         views.insert(3, ('runoffs', 'Runoffs', '/countries/chl/runoffs', 'Chile presidential runoff results by commune'))
         views.insert(4, ('regional-governors', 'Regional governors', '/countries/chl/governors', 'Chile regional governor elections'))
+    if code == 'PER':
+        views.insert(3, ('regional-governors', 'Regional governors', '/countries/per/governors', 'Peru regional governor elections'))
     if code == 'BRA':
         views.insert(3, ('governors', 'State elections', '/countries/bra/governors', 'Brazil state governor elections'))
     if code == 'GUY':
