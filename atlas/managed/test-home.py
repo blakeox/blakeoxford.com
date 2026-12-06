@@ -41,6 +41,19 @@ with sync_playwright() as p:
         expect(page.locator('.home-intro')).to_be_visible()
         assert not errors, errors
         page.close()
+    page=browser.new_page(viewport={'width':320,'height':844})
+    page.goto(base+'/')
+    page.add_style_tag(content='html { font-size: 200% !important; }')
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    brand=page.locator('.bo-brand-name').bounding_box()
+    menu=page.locator('#atlas-menu-toggle').bounding_box()
+    assert (brand['x'] + brand['width'] <= menu['x'] + 1 or
+            brand['y'] + brand['height'] <= menu['y'] + 1)
+    links=page.locator('.atlas-quicknav a').all()
+    boxes=[link.bounding_box() for link in links]
+    for left,right in zip(boxes,boxes[1:]):
+        assert left['y'] + left['height'] <= right['y'] + 1 or left['x'] + left['width'] <= right['x'] + 1
+    page.close()
     page=browser.new_page(java_script_enabled=False)
     page.goto(base+'/')
     expect(page.locator('.home-intro')).to_be_visible()
