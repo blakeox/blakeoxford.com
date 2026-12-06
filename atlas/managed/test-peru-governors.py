@@ -56,10 +56,9 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertEqual(records['caj']['winner_share_pct'], 69.4)
         self.assertEqual(records['moq']['runner_up_share_pct'], 47.8)
         callao = records.pop('cal')
-        self.assertIsNone(callao['winner_share_pct'])
-        self.assertIsNone(callao['runner_up_share_pct'])
-        self.assertIn('68.0%', callao['share_note'])
-        self.assertIn('67.9%', callao['share_note'])
+        self.assertEqual(callao['winner_share_pct'], 67.951)
+        self.assertEqual(callao['runner_up_share_pct'], 32.049)
+        self.assertIn('certified', callao['share_note'])
         for row in records.values():
             self.assertGreater(row['winner_share_pct'], 50)
             self.assertAlmostEqual(row['winner_share_pct'] + row['runner_up_share_pct'], 100)
@@ -67,8 +66,12 @@ class PeruGovernorsTest(unittest.TestCase):
             rows = list(csv.DictReader(f))
         self.assertEqual(len(rows), 9)
         self.assertTrue(all(r['certification_source'] == data['certification_source'] for r in rows))
-        self.assertTrue(all(r['shares_source'] == data['shares_source'] for r in rows))
-        self.assertEqual(next(r['winner_share_pct'] for r in rows if r['constituency_code'] == 'cal'), '')
+        non_callao = [r for r in rows if r['constituency_code'] != 'cal']
+        self.assertTrue(all(r['shares_source'] == data['shares_source'] for r in non_callao))
+        callao_csv = next(r for r in rows if r['constituency_code'] == 'cal')
+        self.assertEqual(callao_csv['winner_share_pct'], '67.951')
+        self.assertEqual(callao_csv['shares_source'], callao['shares_source'])
+        self.assertIn('certified', callao_csv['share_precision'])
         html = route.with_suffix('.html').read_text()
         self.assertIn('id="results-2022"', html)
         self.assertIn('aria-label="2022 certified runoff results" tabindex="0"', html)
@@ -76,6 +79,35 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('/countries/per/governors-2022.json', html)
         self.assertIn(data['certification_source'], html)
         self.assertIn(data['shares_source'], html)
+
+
+    def test_callao_certified_districts_reconcile(self):
+        archive = PUBLIC / 'countries/per/governors-2022-callao'
+        data = json.loads(archive.with_suffix('.json').read_text())
+        districts, region = data['districts'], data['regional']
+        self.assertEqual(data['district_code_system'], 'INEI UBIGEO')
+        self.assertEqual({row['code'] for row in districts}, {f'07010{i}' for i in range(1, 8)})
+        self.assertEqual(len(districts), 7)
+        self.assertEqual([region[k] for k in ('mas_callao', 'contigo_callao', 'null', 'blank', 'valid', 'cast')],
+                         [370783, 174879, 40645, 4216, 545662, 590523])
+        for k in ('mas_callao', 'contigo_callao', 'null', 'blank', 'valid', 'cast'):
+            self.assertEqual(sum(row[k] for row in districts), region[k])
+        self.assertEqual([r['name'] for r in districts if r['contigo_callao'] > r['mas_callao']], ['La Punta'])
+        for r in [*districts, region]:
+            self.assertEqual(r['valid'], r['mas_callao'] + r['contigo_callao'])
+            self.assertEqual(r['cast'], r['valid'] + r['blank'] + r['null'])
+            self.assertAlmostEqual(r['contigo_callao_share_pct'], 100 * r['contigo_callao'] / r['valid'], places=3)
+        with archive.with_suffix('.csv').open(newline='', encoding='utf-8') as f:
+            rows = list(csv.DictReader(f))
+        self.assertEqual([r['code'] for r in rows], [r['code'] for r in districts])
+        self.assertTrue(all(r['proclamation_mirror'] == data['proclamation_mirror'] for r in rows))
+        html = (PUBLIC / 'countries/per/governors.html').read_text()
+        self.assertIn('href="#callao-2022"', html)
+        self.assertIn('id="callao-2022"', html)
+        self.assertIn('60.86%', html)
+        self.assertIn('aria-label="Callao district vote totals" tabindex="0"', html)
+        self.assertIn('/countries/per/governors-2022-callao.csv', html)
+        self.assertIn('/countries/per/governors-2022-callao.json', html)
 
 
 if __name__ == '__main__':
