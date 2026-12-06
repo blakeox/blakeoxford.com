@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 
 from peru_cusco import export_cusco, render_cusco
+from peru_turnout import render_turnout
+from peru_history_2018 import render_2018
 
 DATA = Path(__file__).with_name('peru-governors.json')
 HISTORY = Path(__file__).with_name('peru-governors-2022.json')
@@ -142,6 +144,8 @@ def build_peru_governors(target, shell, nav, assets):
             writer.writerow((code, name, code in data['historical_2022']['runoff_codes'],
                              bool(parties), *(parties or ['', '']), data['roster_source']))
     history = render_history(archive, data['constituencies'])
+    turnout = render_turnout(archive, data['constituencies'], ROUTE)
+    history_2018 = render_2018(archive, data['constituencies'], ROUTE)
     rows = []
     old = data['historical_2022']
     runoffs = [r for r in data['constituencies'] if r[2]]
@@ -152,8 +156,8 @@ def build_peru_governors(target, shell, nav, assets):
     first_round = ', '.join(escape(name) for _, name, parties in data['constituencies'] if not parties)
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Peru · Regional elections</p>
 <h1>Regional governor elections</h1>
-<p class="sub">Compare the official 2026 runoff roster with certified 2022 runoff results.</p>{nav}
-<p><a href="#per-runoff">2026 runoff roster</a> · <a href="#results-2022">2022 runoff results</a></p></header>
+<p class="sub">Compare the official 2026 runoff roster with certified results from 2022 and 2018.</p>{nav}
+<p><a href="#per-runoff">2026 runoff roster</a> · <a href="#results-2022">2022 runoff results</a> · <a href="#results-2018">2018 runoff results</a> · <a href="#runoff-turnout">Turnout and registration</a></p></header>
 <section class="ct-section" aria-labelledby="per-runoff"><h2 id="per-runoff">December 6, 2026 · Official runoff roster</h2>
 <p>{len(runoffs)} of 25 constituencies went to a runoff because no ticket reached 30% of valid votes on October 4. The other {25-len(runoffs)} did not go to a runoff.</p>
 <p>This is the official roster, <strong>not a results table</strong>. Organizations are in the order published by JNE, not ranked by votes. ONPE reporting and JEE/JNE proclamations are separate steps.</p>
@@ -170,7 +174,7 @@ def build_peru_governors(target, shell, nav, assets):
 <p>In 2022, nine constituencies went to the December 4 runoff and 16 did not. The 2026 roster overlaps the 2022 runoff roster in {sum(code in old['runoff_codes'] for code, _, _ in runoffs)} constituencies. This comparison measures where another round was required, not changes in party vote share.</p>
 <p><a href="{escape(old['onpe_confirmation'], quote=True)}">ONPE 2022 runoff count announcement</a> ·
 <a href="{escape(old['first_round_data'], quote=True)}">2022 first-round data</a> ·
-<a href="{escape(old['runoff_data'], quote=True)}">2022 runoff data</a>.</p></section>{history}</div>'''
+<a href="{escape(old['runoff_data'], quote=True)}">2022 runoff data</a>.</p></section>{turnout}{history}{history_2018}</div>'''
     archive.with_suffix('.html').write_text(shell(
-        'Peru regional governor elections', 'Official runoff roster and 2022 comparison for Peru.',
+        'Peru regional governor elections', 'Official runoff roster and certified 2022 and 2018 results for Peru.',
         ROUTE, body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/governors-v1.css">'), encoding='utf-8')

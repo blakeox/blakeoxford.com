@@ -1,0 +1,34 @@
+{
+  "election_date_2022": "2022-12-04",
+  "election_date_2026": "2026-12-06",
+  "source_2022": "https://www.onpe.gob.pe/modTransparencia/downloads/2022/Eva-POE-SER2022.pdf#page=16",
+  "source_2026": "https://identidad.reniec.gob.pe/b/segunda-eleccion-regional-2026-reniec-informa-cuantos-electores-votaran-el-6-de-diciembre-en-15-regiones",
+  "historical_registered_and_ballots_cast": {
+    "ama": [319326, 180874],
+    "caj": [1131382, 652386],
+    "cal": [830749, 590523],
+    "cus": [1052147, 717357],
+    "lam": [992094, 684547],
+    "lim": [772470, 543859],
+    "moq": [152007, 113237],
+    "pas": [210556, 126020],
+    "piu": [1432214, 968091]
+  },
+  "registered_2026": {
+    "ama": 348858,
+    "anc": 969556,
+    "are": 1234579,
+    "caj": 1209992,
+    "jun": 1070524,
+    "lal": 1565919,
+    "lam": 1059824,
+    "lim": 838087,
+    "lor": 783270,
+    "moq": 166170,
+    "pas": 223677,
+    "piu": 1548155,
+    "pun": 968095,
+    "tac": 304648,
+    "tum": 182753
+  }
+}

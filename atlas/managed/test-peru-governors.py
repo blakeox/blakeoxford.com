@@ -144,5 +144,69 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('/countries/per/governors-2022-cusco.json', html)
 
 
+    def test_turnout_and_registration_remain_distinct(self):
+        public = PUBLIC / 'countries/per/governors'
+        archive = public.with_name('governors-turnout')
+        data = json.loads(archive.with_suffix('.json').read_text())
+        all_runs, matched = data['all_runoffs'], data['matched_runoffs']
+        self.assertEqual(list(all_runs.values()), [9, 6892945, 4576894, 66.4, 15, 12474107])
+        self.assertEqual(list(matched.values()), [7, 5010049, 3269014, 65.25, 7, 5394763])
+        self.assertEqual(data['matched_constituency_codes'], ['ama', 'caj', 'lam', 'lim', 'moq', 'pas', 'piu'])
+        rows = {r['constituency_code']: r for r in data['constituencies']}
+        self.assertEqual(len(rows), 17)
+        for code, rounded in {'ama': 56.6, 'caj': 57.7, 'cal': 71.1, 'moq': 74.5, 'pas': 59.9}.items():
+            self.assertLess(abs(rows[code]['turnout_pct_2022'] - rounded), 0.10)
+        for code, region in [('cal', 'callao'), ('cus', 'cusco')]:
+            certified = json.loads(public.with_name(f'governors-2022-{region}').with_suffix('.json').read_text())
+            self.assertEqual(rows[code]['ballots_cast_2022'], certified['regional']['cast'])
+            self.assertIsNone(rows[code]['registered_2026'])
+        self.assertIsNone(rows['lal']['turnout_pct_2022'])
+        self.assertEqual(rows['lal']['registered_2026'], 1565919)
+        self.assertFalse(any('turnout_pct_2026' in row or 'ballots_cast_2026' in row for row in rows.values()))
+        with archive.with_suffix('.csv').open(newline='', encoding='utf-8') as f:
+            exported = list(csv.DictReader(f))
+        self.assertEqual(len(exported), 17)
+        for row in exported:
+            self.assertEqual(row, {k: '' if v is None else str(v)
+                                   for k, v in rows[row['constituency_code']].items()})
+        html = public.with_suffix('.html').read_text()
+        self.assertIn('href="#runoff-turnout"', html)
+        self.assertIn('id="runoff-turnout"', html)
+        self.assertIn('aria-label="Peru runoff turnout and registration" tabindex="0"', html)
+        self.assertIn('12,474,107', html)
+        self.assertIn('not the number who voted', html)
+        self.assertIn('/countries/per/governors-turnout.csv', html)
+        self.assertIn('/countries/per/governors-turnout.json', html)
+
+
+    def test_2018_runoff_turnout_and_first_round_context(self):
+        archive = PUBLIC / 'countries/per/governors-2018'
+        data = json.loads(archive.with_suffix('.json').read_text())
+        self.assertEqual(data['election_date'], '2018-12-09')
+        self.assertEqual(data['first_round_date'], '2018-10-07')
+        self.assertEqual(data['all_runoffs'], dict(registered=9054894, ballots_cast=6453719, turnout_pct=71.27))
+        rows = {r['constituency_code']: r for r in data['results']}
+        self.assertEqual(set(rows), {'ama', 'anc', 'apu', 'are', 'aya', 'caj', 'cus', 'huc',
+                                    'lim', 'mdd', 'pas', 'piu', 'sam', 'tac', 'tum'})
+        self.assertEqual({c for c, r in rows.items() if r['first_round_leader_lost']},
+                         {'ama', 'anc', 'caj', 'huc', 'lim', 'piu', 'sam'})
+        self.assertEqual(rows['lim']['winner']['name'], 'Ricardo Chavarría Oria')
+        self.assertEqual(rows['lim']['winner']['first_round_valid_share_pct'], 15.23)
+        self.assertEqual(rows['pas']['ballots_cast'], 129055)
+        self.assertEqual(data['matched_2022']['codes'], ['ama', 'caj', 'cus', 'lim', 'pas', 'piu'])
+        self.assertEqual(data['matched_2022']['turnout_pct_2018'], 70.65)
+        self.assertEqual(data['matched_2022']['turnout_pct_2022'], 64.83)
+        with archive.with_suffix('.csv').open(encoding='utf-8', newline='') as f:
+            exported = {r['constituency_code']: r for r in csv.DictReader(f)}
+        self.assertEqual(set(exported), set(rows))
+        self.assertEqual(exported['lim']['winner_october_first_round_valid_share_pct'], '15.23')
+        self.assertNotIn('winner_share_pct', exported['lim'])
+        self.assertEqual(exported['lim']['certification_source'], data['sources']['certification'])
+        html = archive.with_name('governors').with_suffix('.html').read_text()
+        self.assertIn('href="#results-2018"', html)
+        self.assertIn('aria-label="2018 certified runoff winners" tabindex="0"', html)
+        self.assertIn('October first-round shares', html)
+
+
 if __name__ == '__main__':
     unittest.main()
