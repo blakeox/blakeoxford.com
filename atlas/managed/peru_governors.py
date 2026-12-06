@@ -4,6 +4,8 @@ from html import escape
 import json
 from pathlib import Path
 
+from peru_cusco import export_cusco, render_cusco
+
 DATA = Path(__file__).with_name('peru-governors.json')
 HISTORY = Path(__file__).with_name('peru-governors-2022.json')
 CALLAO = Path(__file__).with_name('peru-callao-2022.json')
@@ -11,11 +13,10 @@ ROUTE = '/countries/per/governors'
 CALLAO_EXPORT = ROUTE + '-2022-callao'
 
 
-def summarize_ballots(record):
-    valid = record['mas_callao'] + record['contigo_callao']
-    return dict(record, valid=valid, cast=valid + record['null'] + record['blank'],
-                mas_callao_share_pct=round(100 * record['mas_callao'] / valid, 3),
-                contigo_callao_share_pct=round(100 * record['contigo_callao'] / valid, 3))
+def summarize_ballots(record, winner='mas_callao', runner_up='contigo_callao'):
+    valid = record[winner] + record[runner_up]
+    shares = {key + '_share_pct': round(100 * record[key] / valid, 3) for key in (winner, runner_up)}
+    return dict(record, valid=valid, cast=valid + record['null'] + record['blank'], **shares)
 
 
 def export_callao(archive):
@@ -65,12 +66,19 @@ def render_history(archive, constituencies):
     history = json.loads(HISTORY.read_text(encoding='utf-8'))
     historic_archive = archive.with_name(archive.name + '-2022')
     callao = export_callao(archive)
+    cusco = export_cusco(archive, summarize_ballots)
     exact = next(result for result in history['results'] if result['code'] == 'cal')
     exact.update(winner_share_pct=callao['regional']['mas_callao_share_pct'],
                  runner_up_share_pct=callao['regional']['contigo_callao_share_pct'],
                  share_note='Calculated from the electoral jury’s certified total, resolving the discrepancy in ONPE’s analysis.',
                  share_precision='Calculated from certified votes, rounded to three decimal places.',
                  shares_source=callao['proclamation_mirror'])
+    cusco_result = next(result for result in history['results'] if result['code'] == 'cus')
+    cusco_result.update(winner_share_pct=cusco['regional']['somos_peru_share_pct'],
+                        runner_up_share_pct=cusco['regional']['inka_pachakuteq_share_pct'],
+                        share_note='Calculated from the electoral jury’s certified total.',
+                        share_precision='Calculated from certified votes, rounded to three decimal places.',
+                        shares_source=cusco['proclamation_mirror'])
     historic_archive.with_suffix('.json').write_text(
         json.dumps(history, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     names = {code: name for code, name, _ in constituencies}
@@ -89,10 +97,14 @@ def render_history(archive, constituencies):
                              result['first_round_leader_lost'], result.get('share_precision', history['share_precision']),
                              result['share_note'], history['certification_source'],
                              result.get('shares_source', history['shares_source'])))
-            is_callao = result['code'] == 'cal'
-            precision = 2 if is_callao else 1
+            code = result['code']
+            precision = 2 if code in ('cal', 'cus') else 1
             shares = [f'{result[key]:.{precision}f}%' for key in ('winner_share_pct', 'runner_up_share_pct')]
-            label = f'<a href="#callao-2022">{escape(name)} districts</a>' if is_callao else escape(name)
+            label = escape(name)
+            if code == 'cal':
+                label = f'<a href="#callao-2022">{label} districts</a>'
+            elif code == 'cus':
+                label = f'<a href="#cusco-2022">{label} provinces</a>'
             change = 'Yes' if result['first_round_leader_lost'] else 'No'
             rows.append(f'<tr><th scope="row">{label}</th><td>{escape(result["winner"])}</td>'
                         f'<td>{escape(result["winning_organization"])}</td><td>{shares[0]}</td>'
@@ -103,7 +115,7 @@ def render_history(archive, constituencies):
     return f'''<section class="ct-section" aria-labelledby="results-2022">
 <h2 id="results-2022">December 4, 2022 · Certified runoff winners</h2>
 <p>The first-round leader lost in {changed} of the {len(rows)} runoffs. Somos Perú won all five runoffs it contested. Those are results for the party label, not necessarily the same candidates or coalitions across elections.</p>
-<p>Winners are certified by JNE. Percentages are shares of valid votes, rounded to one decimal as published by ONPE except Callao, where shares are calculated from the certified count.</p>
+<p>Winners are certified by JNE. Percentages are shares of valid votes, rounded to one decimal as published by ONPE except Callao and Cusco, where shares are calculated from certified counts.</p>
 <div class="ct-table-wrap ct-table" role="region" aria-label="2022 certified runoff results" tabindex="0"><table>
 <caption>Certified 2022 winners and published finalist vote shares</caption><thead><tr>
 <th scope="col">Constituency</th><th scope="col">Elected governor</th><th scope="col">Winning organization</th>
@@ -113,7 +125,7 @@ def render_history(archive, constituencies):
 <p><a href="{escape(history['certification_source'], quote=True)}">JNE Resolution 0005-2023-JNE</a> ·
 <a href="{escape(history['shares_source'], quote=True)}">ONPE analysis (Table 3)</a> ·
 <a href="{ROUTE}-2022.csv" download>Download 2022 results CSV</a> ·
-<a href="{ROUTE}-2022.json">View 2022 data and sources (JSON)</a></p></section>{render_callao(callao)}'''
+<a href="{ROUTE}-2022.json">View 2022 data and sources (JSON)</a></p></section>{render_callao(callao)}{render_cusco(cusco, ROUTE)}'''
 
 
 
