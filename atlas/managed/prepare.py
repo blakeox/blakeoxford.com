@@ -30,7 +30,7 @@ def public_path(f):
         return bool(re.fullmatch(r'(?:index|[1-9]|1[0-9]|2[0-4])\.json', f.name))
     return len(rel.parts) == 2 and rel.parts[0] == 'brand' and f.suffix in {'.woff2', '.avif', '.svg', '.txt'}
 
-NAV_ASSETS = '<link rel="stylesheet" href="/atlas-menu-v4.css"><script defer src="/atlas-menu-v3.js"></script>'
+NAV_ASSETS = '<link rel="stylesheet" href="/atlas-menu-v5.css"><script defer src="/atlas-menu-v3.js"></script>'
 PAGES = {'regional.html': '/regional', 'index.html': '/argentina', 'local.html': '/local', 'context.html': '/context', 'south-america.html': '/south-america'}
 
 def page_shell(title, description, route, body, assets=''):
@@ -45,10 +45,10 @@ def homepage():
     return page_shell(
         'Latin America Election Atlas · Elections and voting history',
         'Explore elections, voting history, and political geography across Latin America, with regional maps, recent results, and country profiles.',
-        '/', atlas_home(db, geo), '<script src="/atlas-home-compat-v1.js"></script><link rel="stylesheet" href="/atlas-home-v1.css">')
+        '/', atlas_home(db, geo), '<script src="/atlas-home-compat-v1.js"></script><link rel="stylesheet" href="/atlas-home-v2.css">')
 
 def recent_page():
-    head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore presidential and lower-house elections recorded across Latin America since 2020."><title>Recent elections · Latin America Election Atlas</title><link rel="icon" href="/brand/favicon.svg"><script src="/atlas-theme-v1.js"></script><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/atlas-design-v1.css"><link rel="stylesheet" href="/recent-v1.css"><script defer src="/recent-v1.js"></script>'
+    head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore presidential and lower-house elections recorded across Latin America since 2020."><title>Recent elections · Latin America Election Atlas</title><link rel="icon" href="/brand/favicon.svg"><script src="/atlas-theme-v1.js"></script><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/atlas-design-v1.css"><link rel="stylesheet" href="/recent-v2.css"><script defer src="/recent-v2.js"></script>'
     footer = f'</main><div class="bo-site-footer">{PORTFOLIO_FOOTER}</div></body></html>'
     return head + NAV_ASSETS + '</head><body>' + header('/elections') + '<main id="main-content" tabindex="-1">' + election_index(json.loads((overlay / 'regional-votes.json').read_text())) + footer
 
@@ -108,7 +108,9 @@ build_iberia(target, page_shell)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
-for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'recent-v1.css', 'recent-v1.js', 'atlas-home-v1.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js'):
+shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-explorer-v3.js')
+shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / 'regional-explorer-v2.js')
+for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js'):
     shutil.copyfile(here / asset, target / asset)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')

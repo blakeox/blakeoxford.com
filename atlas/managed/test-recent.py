@@ -42,6 +42,13 @@ with sync_playwright() as p:
         expect(all_cards).to_have_count(count)
         page.locator('[name=country]').select_option('CUB')
         expect(page.locator('#recent-empty')).to_be_visible()
+        expect(page.locator('#recent-summary')).to_contain_text('Filtered by: Cuba')
+        page.get_by_role('button',name='Show all elections').click()
+        expect(page.locator('#recent-empty')).to_be_hidden()
+        expect(page.locator('[name=region]')).to_be_focused()
+        expect(all_cards).to_have_count(count)
+        page.go_back()
+        expect(page.locator('#recent-empty')).to_be_visible()
         page.get_by_text('Coverage by country',exact=True).click()
         expect(page.locator('.recent-coverage li')).to_have_count(23)
         assert not errors,errors

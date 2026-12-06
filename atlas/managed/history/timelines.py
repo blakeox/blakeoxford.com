@@ -237,7 +237,7 @@ def build_timelines(target, overlay, page_shell):
 <p class="sub">Recorded elections and institutional events, newest first.</p>
 <p><a href="#timeline-records">Jump to dated records</a></p></header>
 {country_views(code, country['name'], 'timeline', **map_defaults)}
-<section class="hist-method panel"><h2>Archive coverage</h2><p>{len(events)} dated entries · {period(events)}</p>
+<section class="hist-method panel"><h2>Archive coverage</h2><p>{len(events)} election {'entry' if len(events) == 1 else 'entries'} · {period(events)}{f' · {len(contextual)} historical context {"entry" if len(contextual) == 1 else "entries"}' if contextual else ''}</p>
 <p>This is a selected archive, not a list of every election held. A missing year is not evidence that voting stopped. A first-round leader is not necessarily the eventual winner.</p>
 <ul class="hist-coverage-key">
 <li><strong>Regular election not held:</strong> a sourced interruption for specific offices; other ballots may have occurred.</li>

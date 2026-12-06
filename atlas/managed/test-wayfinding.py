@@ -1,6 +1,7 @@
 """Country wayfinding end-to-end against the Cloudflare development runtime."""
 import os
 import sys
+from urllib.parse import parse_qs, urlsplit
 from playwright.sync_api import sync_playwright, expect
 base=sys.argv[1] if len(sys.argv)>1 else 'http://127.0.0.1:8291'
 with sync_playwright() as p:
@@ -21,7 +22,10 @@ with sync_playwright() as p:
         expect(q.locator('#map-selection')).to_contain_text('Highlighted: Brazil')
         expect(q.locator('#map [data-country=BRA]')).to_have_attribute('aria-current','true')
         q.get_by_role('link',name='Open Brazil profile').first.click()
-        assert q.url.endswith('/countries/bra')
+        returned = urlsplit(q.url)
+        assert returned.path == '/countries/bra'
+        assert parse_qs(returned.query) == {'pres': ['2022-10-02'], 'map': ['pres']}
+        assert returned.fragment == 'presidential'
         q.get_by_role('navigation',name='Breadcrumb').get_by_role('link',name='All countries').click()
         box=q.get_by_role('searchbox',name='Find a country')
         box.fill('Brasil')

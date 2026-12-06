@@ -11,6 +11,9 @@ with sync_playwright() as p:
         page.goto(base + '/timelines/arg')
         category = page.get_by_label('Show records')
         all_count = page.locator('[data-group]').count()
+        context_count = page.locator('[data-group="context"]').count()
+        expect(page.locator('.hist-method').first).to_contain_text(f'{all_count - context_count} election entries')
+        expect(page.locator('.hist-method').first).to_contain_text(f'{context_count} historical context entries')
         expect(page.get_by_role('status')).to_have_text(f'Showing {all_count} of {all_count} records.')
         for group in ('presidential', 'congressional', 'context'):
             category.select_option(group)
