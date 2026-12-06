@@ -179,6 +179,34 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('/countries/per/governors-turnout.json', html)
 
 
+    def test_2014_certified_runoff_manifest_and_matched_turnout(self):
+        archive = PUBLIC / 'countries/per/governors-2014'
+        data = json.loads(archive.with_suffix('.json').read_text())
+        self.assertEqual(data['election_date'], '2014-12-07')
+        self.assertEqual(data['office'], 'Regional president')
+        results = {r['code']: r for r in data['results']}
+        self.assertEqual(set(results), {'anc', 'apu', 'are', 'cus', 'huc', 'ica', 'jun',
+                                        'lim', 'mdd', 'pas', 'pun', 'sam', 'tac', 'tum'})
+        self.assertEqual({r['code'] for r in results.values() if r['credentials_reserved_at_certification']}, {'anc'})
+        self.assertEqual({r['code'] for r in results.values() if r['winner_organization_type'] == 'National party'},
+                         {'ica', 'mdd', 'pas', 'sam'})
+        self.assertEqual((results['pas']['margin_pp'], results['are']['margin_pp']), (0.92, 1.13))
+        self.assertEqual(data['totals']['turnout_pct'], 75.88)
+        matched = data['matched_history']
+        self.assertEqual(matched['codes'], ['lim', 'pas'])
+        self.assertEqual([v['turnout_pct'] for v in matched['by_year'].values()], [75.53, 75.62, 68.14])
+        with archive.with_suffix('.csv').open(newline='', encoding='utf-8') as handle:
+            rows = list(csv.DictReader(handle))
+        self.assertEqual(len(rows), 14)
+        for row in rows:
+            exact = results[row['code']]
+            self.assertEqual(int(row['winner_votes']), exact['winner_votes'])
+            self.assertEqual(int(row['cast']), exact['cast'])
+            self.assertEqual(row['certification_source'], data['sources']['certification'])
+        html = (PUBLIC / 'countries/per/governors.html').read_text()
+        self.assertIn('href="#results-2014"', html)
+        self.assertIn('aria-label="2014 certified runoff results" tabindex="0"', html)
+
     def test_2018_runoff_turnout_and_first_round_context(self):
         archive = PUBLIC / 'countries/per/governors-2018'
         data = json.loads(archive.with_suffix('.json').read_text())
