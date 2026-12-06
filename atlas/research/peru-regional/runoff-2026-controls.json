@@ -1,0 +1,142 @@
+{
+  "electionDate": "2026-12-06",
+  "pollCloseUtc": "2026-12-06T22:00:00Z",
+  "office": "regional governor and vice governor",
+  "round": 2,
+  "status": "pre_election_reference_not_results",
+  "registered": 12474107,
+  "sources": {
+    "ballot": "https://busquedas.elperuano.pe/dispositivo/NL/2579707-1",
+    "register": "https://identidad.reniec.gob.pe/b/segunda-eleccion-regional-2026-reniec-informa-cuantos-electores-votaran-el-6-de-diciembre-en-15-regiones",
+    "proclamationPiuraFirstRound": "https://portal.jne.gob.pe/portal_documentos/files/proclamaciones%2Fb9096afc-b144-4524-a929-c49158872b80.pdf#page=44",
+    "officialRunoffPortal": "https://ser2026.onpe.gob.pe/",
+    "observedReturnsAndHearings": "https://portal.jne.gob.pe/portal_documentos/files/0a4eab90-fa5a-46a4-9eba-f7eb039f1428.pdf#page=4"
+  },
+  "notes": [
+    "Short organization labels are in official candidate-pairing order, not projected rank.",
+    "Lima (Región) is the Lima Provincias constituency, not Lima Metropolitana or Callao.",
+    "Reniec used the first-round approved register. This fixture contains no runoff votes or winners."
+  ],
+  "rows": [
+    {
+      "region": "Amazonas",
+      "registered": 348858,
+      "organizations": [
+        "Somos Perú",
+        "Movimiento Regional Amazonense Unidos al Campo"
+      ]
+    },
+    {
+      "region": "Áncash",
+      "registered": 969556,
+      "organizations": [
+        "Alianza para el Progreso",
+        "Podemos Perú"
+      ]
+    },
+    {
+      "region": "Arequipa",
+      "registered": 1234579,
+      "organizations": [
+        "Fuerza Arequipeña",
+        "Ahora Nación - AN"
+      ]
+    },
+    {
+      "region": "Cajamarca",
+      "registered": 1209992,
+      "organizations": [
+        "Somos Perú",
+        "Alianza para el Progreso"
+      ]
+    },
+    {
+      "region": "Junín",
+      "registered": 1070524,
+      "organizations": [
+        "Podemos Perú",
+        "Alianza para el Progreso"
+      ]
+    },
+    {
+      "region": "La Libertad",
+      "registered": 1565919,
+      "organizations": [
+        "Somos Perú",
+        "Podemos Perú"
+      ]
+    },
+    {
+      "region": "Lambayeque",
+      "registered": 1059824,
+      "organizations": [
+        "Somos Perú",
+        "Fuerza Popular"
+      ]
+    },
+    {
+      "region": "Lima (Región)",
+      "registered": 838087,
+      "organizations": [
+        "Somos Perú",
+        "Alianza Renovación Popular y Toro"
+      ]
+    },
+    {
+      "region": "Loreto",
+      "registered": 783270,
+      "organizations": [
+        "Somos Perú",
+        "Alianza para el Progreso"
+      ]
+    },
+    {
+      "region": "Moquegua",
+      "registered": 166170,
+      "organizations": [
+        "Acción Popular",
+        "Somos Perú"
+      ]
+    },
+    {
+      "region": "Pasco",
+      "registered": 223677,
+      "organizations": [
+        "Partido Frente de la Esperanza 2021",
+        "Podemos Perú"
+      ]
+    },
+    {
+      "region": "Piura",
+      "registered": 1548155,
+      "organizations": [
+        "Alianza para el Progreso",
+        "Podemos Perú"
+      ]
+    },
+    {
+      "region": "Puno",
+      "registered": 968095,
+      "organizations": [
+        "ASI - Juntos por el Perú",
+        "Ahora Nación - AN"
+      ]
+    },
+    {
+      "region": "Tacna",
+      "registered": 304648,
+      "organizations": [
+        "Alianza para el Progreso",
+        "Ahora Nación - AN"
+      ]
+    },
+    {
+      "region": "Tumbes",
+      "registered": 182753,
+      "organizations": [
+        "Fe en el Perú",
+        "Somos Perú"
+      ]
+    }
+  ]
+}
