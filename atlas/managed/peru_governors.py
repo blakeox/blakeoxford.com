@@ -37,7 +37,7 @@ def build_peru_governors(target, shell, nav, assets):
 <p><a href="{escape(data['roster_source'], quote=True)}">JNE Resolution 4844-2026-JNE</a> ·
 <a href="{escape(data['onpe_election'], quote=True)}">ONPE election information</a> ·
 <a href="{ROUTE}.csv" download>Download constituency CSV</a> · <a href="{ROUTE}.json">View data and sources (JSON)</a></p>
-<div class="ct-table" role="region" aria-label="Official runoff roster" tabindex="0"><table>
+<div class="ct-table-wrap ct-table" role="region" aria-label="Official runoff roster" tabindex="0"><table>
 <caption>Regional governor and vice-governor tickets by organization</caption><thead><tr>
 <th scope="col">Constituency</th><th scope="col">Organization 1</th><th scope="col">Organization 2</th>
 <th scope="col">Also a runoff in 2022?</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
@@ -50,4 +50,4 @@ def build_peru_governors(target, shell, nav, assets):
 <a href="{escape(old['runoff_data'], quote=True)}">2022 runoff data</a>. Historical vote totals have not yet been transcribed in Atlas.</p></section></div>'''
     archive.with_suffix('.html').write_text(shell(
         'Peru regional governor elections', 'Official runoff roster and 2022 comparison for Peru.',
-        ROUTE, body, assets + '<link rel="stylesheet" href="/governors-v1.css">'), encoding='utf-8')
+        ROUTE, body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/governors-v1.css">'), encoding='utf-8')

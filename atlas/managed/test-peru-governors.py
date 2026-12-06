@@ -33,6 +33,8 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('not a results table', html)
         self.assertIn('not metropolitan Lima', html)
         self.assertIn('aria-current="page"', html)
+        self.assertIn('class="ct-table-wrap ct-table"', html)
+        self.assertIn('/countries/profile-v2.css', html)
         self.assertIn('/countries/per/governors.csv', html)
         self.assertIn('/countries/per/governors', (PUBLIC / 'countries/per.html').read_text())
         self.assertIn('/countries/per/governors', (PUBLIC / 'upcoming.html').read_text())
