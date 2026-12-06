@@ -179,5 +179,34 @@ class PeruGovernorsTest(unittest.TestCase):
         self.assertIn('/countries/per/governors-turnout.json', html)
 
 
+    def test_2018_runoff_turnout_and_first_round_context(self):
+        archive = PUBLIC / 'countries/per/governors-2018'
+        data = json.loads(archive.with_suffix('.json').read_text())
+        self.assertEqual(data['election_date'], '2018-12-09')
+        self.assertEqual(data['first_round_date'], '2018-10-07')
+        self.assertEqual(data['all_runoffs'], dict(registered=9054894, ballots_cast=6453719, turnout_pct=71.27))
+        rows = {r['constituency_code']: r for r in data['results']}
+        self.assertEqual(set(rows), {'ama', 'anc', 'apu', 'are', 'aya', 'caj', 'cus', 'huc',
+                                    'lim', 'mdd', 'pas', 'piu', 'sam', 'tac', 'tum'})
+        self.assertEqual({c for c, r in rows.items() if r['first_round_leader_lost']},
+                         {'ama', 'anc', 'caj', 'huc', 'lim', 'piu', 'sam'})
+        self.assertEqual(rows['lim']['winner']['name'], 'Ricardo Chavarría Oria')
+        self.assertEqual(rows['lim']['winner']['first_round_valid_share_pct'], 15.23)
+        self.assertEqual(rows['pas']['ballots_cast'], 129055)
+        self.assertEqual(data['matched_2022']['codes'], ['ama', 'caj', 'cus', 'lim', 'pas', 'piu'])
+        self.assertEqual(data['matched_2022']['turnout_pct_2018'], 70.65)
+        self.assertEqual(data['matched_2022']['turnout_pct_2022'], 64.83)
+        with archive.with_suffix('.csv').open(encoding='utf-8', newline='') as f:
+            exported = {r['constituency_code']: r for r in csv.DictReader(f)}
+        self.assertEqual(set(exported), set(rows))
+        self.assertEqual(exported['lim']['winner_october_first_round_valid_share_pct'], '15.23')
+        self.assertNotIn('winner_share_pct', exported['lim'])
+        self.assertEqual(exported['lim']['certification_source'], data['sources']['certification'])
+        html = archive.with_name('governors').with_suffix('.html').read_text()
+        self.assertIn('href="#results-2018"', html)
+        self.assertIn('aria-label="2018 certified runoff winners" tabindex="0"', html)
+        self.assertIn('October first-round shares', html)
+
+
 if __name__ == '__main__':
     unittest.main()

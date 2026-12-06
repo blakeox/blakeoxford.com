@@ -1,0 +1,32 @@
+{
+  "election_date": "2018-12-09",
+  "first_round_date": "2018-10-07",
+  "sources": {
+    "scope": "https://busquedas.elperuano.pe/dispositivo/NL/1710175-1",
+    "certification": "https://busquedas.elperuano.pe/dispositivo/NL/1726389-2",
+    "first_round": "https://www.onpe.gob.pe/modElecciones/elecciones/elecciones2018/SER2018/docs/guia-informativa-SER.pdf#page=7",
+    "turnout": "https://www.onpe.gob.pe/modTransparencia/downloads/2020/EVA_POE_SER_REF_2018.pdf#page=16"
+  },
+  "aggregate_ballot_categories": {
+    "valid": 5254575,
+    "blank": 214741,
+    "null": 984403
+  },
+  "regions": {
+    "ama": [291920,178991,1,[["Diógenes Celis Jiménez","Sentimiento Amazonense Regional",24.91],["Oscar Ramiro Altamirano Quispe","Movimiento Regional Fuerza Amazonense",24.43]]],
+    "anc": [870629,612421,1,[["Juan Santos Rebaza Carpio","Movimiento Regional El Maicito",15.91],["Juan Carlos Morillo Ulloa","Partido Democrático Somos Perú",13.57]]],
+    "apu": [303697,205547,0,[["Baltazar Lantarón Núñez","Movimiento Regional Llankasun Kuska",20.59],["Michael Martínez Gonzáles","Movimiento Popular Kallpa",19.07]]],
+    "are": [1100447,887970,0,[["Elmer Cáceres Llica","Arequipa - Unidos por el Gran Cambio",18.51],["Javier Enrique Ismodes Talavera","Arequipa Transformación",13.16]]],
+    "aya": [454455,295476,0,[["Carlos Alberto Rúa Carbajal","Musuq Ñan",28.08],["Richard Prado Ramos","Qatun Tarpuy",23.6]]],
+    "caj": [1069604,693401,1,[["Walter Benavides Gavidia","Alianza para el Progreso",23.46],["Mesías Antonio Guevara Amasifuén","Acción Popular",21.33]]],
+    "cus": [981493,700423,0,[["Jean Paul Benavente García","Acción Popular",14.89],["Luis Daniel Wilson Ugarte","Restauración Nacional",14.76]]],
+    "huc": [564096,354409,1,[["Luis Raúl Picón Quedo","Avanzada Regional Independiente Unidos por Huánuco",17.59],["Juan Manuel Alvarado Cornelio","Acción Popular",15.69]]],
+    "lim": [735932,573811,1,[["Javier Jesús Alvarado Gonzáles del Valle","Patria Joven",17.47],["Ricardo Chavarría Oria","Fuerza Regional",15.23]]],
+    "mdd": [103724,75701,0,[["Luis Guillermo Hidalgo Okimura","Alianza para el Progreso",24.48],["Juan Imura Cjuno","Fuerza por Madre de Dios",22.06]]],
+    "pas": [193519,129055,0,[["Pedro Ubaldo Polinar","Alianza por el Progreso",23.49],["Rudy Edwin Callupe Gora","Podemos por el Progreso del Perú",17.89]]],
+    "piu": [1341718,984293,1,[["Santiago Enrique Paz López","Región para todos",22.35],["Servando García Correa","Movimiento Independiente Fuerza Regional",19.64]]],
+    "sam": [610097,417244,1,[["Walter Grundel Jiménez","Alianza para el Progreso",28.57],["Pedro Bogarín Vargas","Acción Regional",21.04]]],
+    "tac": [269714,217857,0,[["Juan Tonconi Quispe","Acción por la Unidad Tacna",16.91],["Luis Ramón Torres Robledo","Movimiento Independiente Regional Fuerza Tacna",16.42]]],
+    "tum": [163849,127120,0,[["Wilmer Florentino Dios Benites","Movimiento Independiente Regional FAENA",23.97],["Segismundo Cruces Ordinola","Democracia Directa",16.91]]]
+  }
+}
