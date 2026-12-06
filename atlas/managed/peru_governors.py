@@ -6,13 +6,73 @@ from pathlib import Path
 
 DATA = Path(__file__).with_name('peru-governors.json')
 HISTORY = Path(__file__).with_name('peru-governors-2022.json')
+CALLAO = Path(__file__).with_name('peru-callao-2022.json')
 ROUTE = '/countries/per/governors'
+CALLAO_EXPORT = ROUTE + '-2022-callao'
+
+
+def summarize_ballots(record):
+    valid = record['mas_callao'] + record['contigo_callao']
+    return dict(record, valid=valid, cast=valid + record['null'] + record['blank'],
+                mas_callao_share_pct=round(100 * record['mas_callao'] / valid, 3),
+                contigo_callao_share_pct=round(100 * record['contigo_callao'] / valid, 3))
+
+
+def export_callao(archive):
+    data = json.loads(CALLAO.read_text(encoding='utf-8'))
+    data['regional'] = summarize_ballots(data['regional'])
+    data['districts'] = [summarize_ballots(row) for row in data['districts']]
+    out = archive.with_name(archive.name + '-2022-callao')
+    out.with_suffix('.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    with out.with_suffix('.csv').open('w', encoding='utf-8', newline='') as f:
+        writer = csv.DictWriter(f, fieldnames=['election_date', 'district_code_system', 'code', 'name',
+            'mas_callao', 'contigo_callao', 'null', 'blank', 'valid', 'cast',
+            'mas_callao_share_pct', 'contigo_callao_share_pct', 'proclamation_mirror'])
+        writer.writeheader()
+        for row in data['districts']:
+            writer.writerow(dict(row, election_date=data['election_date'], district_code_system=data['district_code_system'],
+                                 proclamation_mirror=data['proclamation_mirror']))
+    return data
+
+
+def render_callao(data):
+    region = data['regional']
+    districts = []
+    for row in data['districts']:
+        districts.append(f'<tr><th scope="row">{escape(row["name"])}</th>'
+                         f'<td>{row["mas_callao"]:,} ({row["mas_callao_share_pct"]:.2f}%)</td>'
+                         f'<td>{row["contigo_callao"]:,} ({row["contigo_callao_share_pct"]:.2f}%)</td>'
+                         f'<td>{row["valid"]:,}</td><td>{row["blank"]:,}</td><td>{row["null"]:,}</td>'
+                         f'<td>{row["cast"]:,}</td></tr>')
+    punta = next(row for row in data['districts'] if row['code'] == '070105')
+    return f'''<section class="ct-section" aria-labelledby="callao-2022">
+<h2 id="callao-2022">Callao’s 2022 runoff by district</h2>
+<p>Más Callao won {region["mas_callao"]:,} votes ({region["mas_callao_share_pct"]:.2f}%) regionwide. La Punta was the only district won by Contigo Callao ({punta["contigo_callao_share_pct"]:.2f}%). The district named Callao is one of seven districts, not the regional total.</p>
+<div class="ct-table-wrap ct-table" role="region" aria-label="Callao district vote totals" tabindex="0"><table>
+<caption>Certified votes, December 4, 2022. Percentages use valid votes, excluding blanks and nulls.</caption>
+<thead><tr><th scope="col">District</th><th scope="col">Más Callao</th><th scope="col">Contigo Callao</th>
+<th scope="col">Valid</th><th scope="col">Blank</th><th scope="col">Null</th><th scope="col">Cast</th></tr></thead>
+<tbody>{''.join(districts)}</tbody>
+<tfoot><tr><th scope="row">Region total</th><td>{region["mas_callao"]:,}</td><td>{region["contigo_callao"]:,}</td>
+<td>{region["valid"]:,}</td><td>{region["blank"]:,}</td><td>{region["null"]:,}</td><td>{region["cast"]:,}</td></tr></tfoot>
+</table></div>
+<p><a href="{escape(data['proclamation_mirror'], quote=True)}">Callao electoral jury proclamation, §§6.1–6.2 (mirrored copy)</a> ·
+<a href="{CALLAO_EXPORT}.csv" download>Download district results CSV</a> ·
+<a href="{CALLAO_EXPORT}.json">View district data and sources (JSON)</a></p></section>'''
 
 
 def render_history(archive, constituencies):
     history = json.loads(HISTORY.read_text(encoding='utf-8'))
     historic_archive = archive.with_name(archive.name + '-2022')
-    historic_archive.with_suffix('.json').write_bytes(HISTORY.read_bytes())
+    callao = export_callao(archive)
+    exact = next(result for result in history['results'] if result['code'] == 'cal')
+    exact.update(winner_share_pct=callao['regional']['mas_callao_share_pct'],
+                 runner_up_share_pct=callao['regional']['contigo_callao_share_pct'],
+                 share_note='Calculated from the electoral jury’s certified total, resolving the discrepancy in ONPE’s analysis.',
+                 share_precision='Calculated from certified votes, rounded to three decimal places.',
+                 shares_source=callao['proclamation_mirror'])
+    historic_archive.with_suffix('.json').write_text(
+        json.dumps(history, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     names = {code: name for code, name, _ in constituencies}
     rows = []
     with historic_archive.with_suffix('.csv').open('w', encoding='utf-8', newline='') as out:
@@ -26,12 +86,15 @@ def render_history(archive, constituencies):
             writer.writerow((result['code'], name, history['election_date'], result['winner'],
                              result['winning_organization'], result['winner_share_pct'],
                              result['runner_up_organization'], result['runner_up_share_pct'],
-                             result['first_round_leader_lost'], history['share_precision'],
-                             result['share_note'], history['certification_source'], history['shares_source']))
-            shares = [f'{result[key]:.1f}%' if result[key] is not None else 'See Callao note'
-                      for key in ('winner_share_pct', 'runner_up_share_pct')]
+                             result['first_round_leader_lost'], result.get('share_precision', history['share_precision']),
+                             result['share_note'], history['certification_source'],
+                             result.get('shares_source', history['shares_source'])))
+            is_callao = result['code'] == 'cal'
+            precision = 2 if is_callao else 1
+            shares = [f'{result[key]:.{precision}f}%' for key in ('winner_share_pct', 'runner_up_share_pct')]
+            label = f'<a href="#callao-2022">{escape(name)} districts</a>' if is_callao else escape(name)
             change = 'Yes' if result['first_round_leader_lost'] else 'No'
-            rows.append(f'<tr><th scope="row">{escape(name)}</th><td>{escape(result["winner"])}</td>'
+            rows.append(f'<tr><th scope="row">{label}</th><td>{escape(result["winner"])}</td>'
                         f'<td>{escape(result["winning_organization"])}</td><td>{shares[0]}</td>'
                         f'<td>{escape(result["runner_up_organization"])}</td><td>{shares[1]}</td>'
                         f'<td>{change}</td></tr>')
@@ -40,7 +103,7 @@ def render_history(archive, constituencies):
     return f'''<section class="ct-section" aria-labelledby="results-2022">
 <h2 id="results-2022">December 4, 2022 · Certified runoff winners</h2>
 <p>The first-round leader lost in {changed} of the {len(rows)} runoffs. Somos Perú won all five runoffs it contested. Those are results for the party label, not necessarily the same candidates or coalitions across elections.</p>
-<p>Winners are certified by JNE. Percentages are shares of valid votes, rounded to one decimal as published by ONPE; exact vote counts are not included.</p>
+<p>Winners are certified by JNE. Percentages are shares of valid votes, rounded to one decimal as published by ONPE except Callao, where shares are calculated from the certified count.</p>
 <div class="ct-table-wrap ct-table" role="region" aria-label="2022 certified runoff results" tabindex="0"><table>
 <caption>Certified 2022 winners and published finalist vote shares</caption><thead><tr>
 <th scope="col">Constituency</th><th scope="col">Elected governor</th><th scope="col">Winning organization</th>
@@ -50,7 +113,7 @@ def render_history(archive, constituencies):
 <p><a href="{escape(history['certification_source'], quote=True)}">JNE Resolution 0005-2023-JNE</a> ·
 <a href="{escape(history['shares_source'], quote=True)}">ONPE analysis (Table 3)</a> ·
 <a href="{ROUTE}-2022.csv" download>Download 2022 results CSV</a> ·
-<a href="{ROUTE}-2022.json">View 2022 data and sources (JSON)</a></p></section>'''
+<a href="{ROUTE}-2022.json">View 2022 data and sources (JSON)</a></p></section>{render_callao(callao)}'''
 
 
 

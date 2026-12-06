@@ -1,0 +1,18 @@
+{
+  "election_date": "2022-12-04",
+  "proclamation_date": "2022-12-15",
+  "jurisdiction": "Provincia Constitucional del Callao",
+  "district_code_system": "INEI UBIGEO",
+  "proclamation_mirror": "https://es.scribd.com/document/1004067723/ACTA-PROCLAMACION-N-00001",
+  "certification_source": "https://busquedas.elperuano.pe/dispositivo/NL/2143120-1",
+  "regional": {"mas_callao":370783,"contigo_callao":174879,"null":40645,"blank":4216,"eligible":830749},
+  "districts": [
+    {"code":"070101","name":"Callao","mas_callao":177865,"contigo_callao":77827,"null":18345,"blank":1869},
+    {"code":"070102","name":"Bellavista","mas_callao":28587,"contigo_callao":17391,"null":3462,"blank":257},
+    {"code":"070103","name":"Carmen de la Legua Reynoso","mas_callao":19013,"contigo_callao":11026,"null":1799,"blank":201},
+    {"code":"070104","name":"La Perla","mas_callao":22124,"contigo_callao":14074,"null":3109,"blank":251},
+    {"code":"070105","name":"La Punta","mas_callao":1501,"contigo_callao":2334,"null":231,"blank":30},
+    {"code":"070106","name":"Ventanilla","mas_callao":105409,"contigo_callao":46734,"null":12332,"blank":1418},
+    {"code":"070107","name":"Mi Perú","mas_callao":16284,"contigo_callao":5493,"null":1367,"blank":190}
+  ]
+}
