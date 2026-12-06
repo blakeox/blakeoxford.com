@@ -1,7 +1,7 @@
 'use strict';
 (async()=>{
 const $=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:1}), num=new Intl.NumberFormat('en-US'), pct=v=>Number.isFinite(v)?fmt.format(v)+'%':'Not available';
+const fmt=new Intl.NumberFormat('en-US',{maximumFractionDigits:1}), precisePct=new Intl.NumberFormat('en-US',{maximumFractionDigits:2}), num=new Intl.NumberFormat('en-US'), pct=v=>!Number.isFinite(v)?'Not available':v>0&&v<0.01?'less than 0.01%':(v>0&&v<0.05?precisePct:fmt).format(v)+'%';
 const date=v=>v?.date?(v.date.length===4?v.date:new Intl.DateTimeFormat('en-US',{dateStyle:'medium',timeZone:'UTC'}).format(new Date(v.date+'T12:00Z'))):v?new Date(Date.UTC(v.year,Math.max(0,v.month-1),1)).toLocaleString('en-US',{month:'short',year:'numeric',timeZone:'UTC'}):'—';
 const labels=['Left','Center','Right','Uncoded'], inks=['#076a77','#88721e','#713592','#687282'], pale=['#b5dfe4','#e3cd80','#d9b9ed','#bac2ce'];
 const specs={
