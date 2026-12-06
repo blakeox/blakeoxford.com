@@ -1,0 +1,99 @@
+{
+  "country": "PER",
+  "election_date": "2022-12-04",
+  "certification_source": "https://busquedas.elperuano.pe/dispositivo/NL/2143120-1",
+  "shares_source": "https://revistas.onpe.gob.pe/index.php/elecciones/article/download/296/825?inline=1",
+  "share_precision": "Rounded to one decimal by ONPE (Table 3); not exact vote counts.",
+  "results": [
+    {
+      "code": "ama",
+      "winner": "Gilmer Wilson Horna Corrales",
+      "winning_organization": "Sentimiento Amazonense Regional",
+      "winner_share_pct": 51.6,
+      "runner_up_organization": "Movimiento Regional Victoria Amazonense",
+      "runner_up_share_pct": 48.4,
+      "first_round_leader_lost": false,
+      "share_note": ""
+    },
+    {
+      "code": "caj",
+      "winner": "Roger Guevara Rodríguez",
+      "winning_organization": "Partido Democrático Somos Perú",
+      "winner_share_pct": 69.4,
+      "runner_up_organization": "Frente Regional de Cajamarca",
+      "runner_up_share_pct": 30.6,
+      "first_round_leader_lost": false,
+      "share_note": ""
+    },
+    {
+      "code": "cal",
+      "winner": "Ciro Ronald Castillo Rojo Salas",
+      "winning_organization": "Movimiento Regional Más Callao",
+      "winner_share_pct": null,
+      "runner_up_organization": "Contigo Callao",
+      "runner_up_share_pct": null,
+      "first_round_leader_lost": true,
+      "share_note": "ONPE gives 68.0% for the winner in Table 3 and 67.9% in the text; both finalist shares are withheld pending verification."
+    },
+    {
+      "code": "cus",
+      "winner": "Werner Máximo Salcedo Álvarez",
+      "winning_organization": "Partido Democrático Somos Perú",
+      "winner_share_pct": 57.6,
+      "runner_up_organization": "Movimiento Regional Inka Pachakuteq",
+      "runner_up_share_pct": 42.4,
+      "first_round_leader_lost": true,
+      "share_note": ""
+    },
+    {
+      "code": "lam",
+      "winner": "Jorge Luis Pérez Flores",
+      "winning_organization": "Partido Democrático Somos Perú",
+      "winner_share_pct": 55.2,
+      "runner_up_organization": "Alianza para el Progreso",
+      "runner_up_share_pct": 44.8,
+      "first_round_leader_lost": true,
+      "share_note": ""
+    },
+    {
+      "code": "lim",
+      "winner": "Rosa Gloria Vásquez Cuadrado",
+      "winning_organization": "Movimiento Regional Unidad Cívica Lima",
+      "winner_share_pct": 59.8,
+      "runner_up_organization": "Patria Joven",
+      "runner_up_share_pct": 40.2,
+      "first_round_leader_lost": false,
+      "share_note": ""
+    },
+    {
+      "code": "moq",
+      "winner": "Gilia Ninfa Gutiérrez Ayala",
+      "winning_organization": "Partido Democrático Somos Perú",
+      "winner_share_pct": 52.2,
+      "runner_up_organization": "Kausachun",
+      "runner_up_share_pct": 47.8,
+      "first_round_leader_lost": true,
+      "share_note": ""
+    },
+    {
+      "code": "pas",
+      "winner": "Juan Luis Chombo Heredia",
+      "winning_organization": "Partido Democrático Somos Perú",
+      "winner_share_pct": 54.4,
+      "runner_up_organization": "Pasco Verde",
+      "runner_up_share_pct": 45.6,
+      "first_round_leader_lost": true,
+      "share_note": ""
+    },
+    {
+      "code": "piu",
+      "winner": "Luis Ernesto Neyra León",
+      "winning_organization": "Contigo Región",
+      "winner_share_pct": 58.5,
+      "runner_up_organization": "Organización Política Unidad Regional",
+      "runner_up_share_pct": 41.5,
+      "first_round_leader_lost": true,
+      "share_note": ""
+    }
+  ]
+}
