@@ -1,0 +1,2164 @@
+{
+  "date": "2023-06-04",
+  "gazette": "https://web.archive.org/web/20230729155337id_/http://www.cne.gw/images/docs/BOLETIM_OFICIAL_2023.pdf",
+  "presentation": "https://web.archive.org/web/20230825113400id_/http://www.cne.gw/images/docs/APRESENTAO_DE_RESULTADO_2023.pdf",
+  "transcription": "https://election.org/country/guinea-bissau/elections/2023/national-assembly",
+  "registered": 893618,
+  "voters": 711058,
+  "total_seats": 102,
+  "parties": [
+    {
+      "name": "PAI-TERRA RANKA",
+      "votes": 264240,
+      "printed_share": 39.38,
+      "seats": 54
+    },
+    {
+      "name": "MADEM G-15",
+      "votes": 163509,
+      "printed_share": 24.37,
+      "seats": 29
+    },
+    {
+      "name": "PRS",
+      "votes": 100429,
+      "printed_share": 14.97,
+      "seats": 12
+    },
+    {
+      "name": "PTG",
+      "votes": 54784,
+      "printed_share": 8.16,
+      "seats": 6
+    },
+    {
+      "name": "APU-PDGB",
+      "votes": 29787,
+      "printed_share": 4.44,
+      "seats": 1
+    }
+  ],
+  "constituencies": [
+    {
+      "number": 1,
+      "name": "Catió / Komo",
+      "source_page": 4,
+      "registered": 18515,
+      "voters": 14891,
+      "blank": 479,
+      "invalid": 405,
+      "protested": 0,
+      "valid": 14007,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 1503,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 134,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 398,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 4606,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 1616,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 649,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 59,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 142,
+          "seats": 0
+        },
+        {
+          "name": "PALDG",
+          "votes": 315,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 30,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 53,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 381,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 4121,
+          "seats": 1
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Bedanda / Cacine / Quebo",
+      "source_page": 5,
+      "registered": 29599,
+      "voters": 24795,
+      "blank": 1078,
+      "invalid": 675,
+      "protested": 0,
+      "valid": 23042,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 805,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 96,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 710,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 5820,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 4079,
+          "seats": 1
+        },
+        {
+          "name": "PUN",
+          "votes": 553,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 2454,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 201,
+          "seats": 0
+        },
+        {
+          "name": "PND",
+          "votes": 290,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 1073,
+          "seats": 0
+        },
+        {
+          "name": "PALDG",
+          "votes": 486,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 246,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 64,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 5623,
+          "seats": 1
+        },
+        {
+          "name": "CNA",
+          "votes": 389,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 153,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Buba / Empada",
+      "source_page": 6,
+      "registered": 22899,
+      "voters": 18739,
+      "blank": 505,
+      "invalid": 550,
+      "protested": 0,
+      "valid": 17684,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 887,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 102,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 227,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 7330,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5333,
+          "seats": 1
+        },
+        {
+          "name": "PTG",
+          "votes": 1058,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 95,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 72,
+          "seats": 0
+        },
+        {
+          "name": "CD",
+          "votes": 46,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 22,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2367,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 145,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Fulacunda / Tite",
+      "source_page": 7,
+      "registered": 13933,
+      "voters": 12114,
+      "blank": 443,
+      "invalid": 609,
+      "protested": 0,
+      "valid": 11062,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 1060,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 127,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 3476,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 2848,
+          "seats": 1
+        },
+        {
+          "name": "PTG",
+          "votes": 503,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 72,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 244,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 101,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 35,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2596,
+          "seats": 1
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Bissorã",
+      "source_page": 8,
+      "registered": 31982,
+      "voters": 25636,
+      "blank": 983,
+      "invalid": 776,
+      "protested": 0,
+      "valid": 23877,
+      "seats": 5,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 4854,
+          "seats": 1
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 412,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 6986,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 3340,
+          "seats": 1
+        },
+        {
+          "name": "PTG",
+          "votes": 684,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 124,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 143,
+          "seats": 0
+        },
+        {
+          "name": "PMP",
+          "votes": 242,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 341,
+          "seats": 0
+        },
+        {
+          "name": "MSD",
+          "votes": 545,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 5979,
+          "seats": 1
+        },
+        {
+          "name": "PLGB",
+          "votes": 227,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Farim",
+      "source_page": 9,
+      "registered": 26702,
+      "voters": 21444,
+      "blank": 964,
+      "invalid": 604,
+      "protested": 0,
+      "valid": 19876,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 1349,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 470,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 9012,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5125,
+          "seats": 1
+        },
+        {
+          "name": "PTG",
+          "votes": 2197,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 169,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 95,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 142,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 1317,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Mansaba",
+      "source_page": 10,
+      "registered": 23172,
+      "voters": 20411,
+      "blank": 642,
+      "invalid": 454,
+      "protested": 0,
+      "valid": 19315,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 407,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 165,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 666,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 6641,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 6711,
+          "seats": 2
+        },
+        {
+          "name": "PTG",
+          "votes": 1055,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 206,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 712,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 527,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 1943,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 282,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Mansoa / Nhacra",
+      "source_page": 11,
+      "registered": 38891,
+      "voters": 30938,
+      "blank": 1151,
+      "invalid": 1020,
+      "protested": 0,
+      "valid": 28767,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 2816,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 450,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 7811,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 3191,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 1076,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 201,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 327,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 177,
+          "seats": 0
+        },
+        {
+          "name": "MSD",
+          "votes": 1142,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 11576,
+          "seats": 2
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Quinhamel",
+      "source_page": 12,
+      "registered": 19727,
+      "voters": 15804,
+      "blank": 537,
+      "invalid": 517,
+      "protested": 0,
+      "valid": 14750,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 359,
+          "seats": 0
+        },
+        {
+          "name": "PUSD",
+          "votes": 120,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 166,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 4861,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 1564,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 185,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 96,
+          "seats": 0
+        },
+        {
+          "name": "PND",
+          "votes": 305,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 11,
+          "seats": 0
+        },
+        {
+          "name": "PALDG",
+          "votes": 76,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 32,
+          "seats": 0
+        },
+        {
+          "name": "CD",
+          "votes": 60,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 153,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 6633,
+          "seats": 2
+        },
+        {
+          "name": "PLGB",
+          "votes": 129,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Safim / Prábis",
+      "source_page": 13,
+      "registered": 46207,
+      "voters": 38053,
+      "blank": 658,
+      "invalid": 743,
+      "protested": 0,
+      "valid": 36652,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 1521,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 1009,
+          "seats": 0
+        },
+        {
+          "name": "PUSD",
+          "votes": 111,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 451,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 21412,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5814,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 1095,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 73,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 98,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 59,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 124,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 4692,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 193,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Bolama / Bubaque / Caravela / Uno",
+      "source_page": 14,
+      "registered": 18684,
+      "voters": 15651,
+      "blank": 245,
+      "invalid": 356,
+      "protested": 0,
+      "valid": 15049,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 115,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 237,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 9483,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 2628,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 428,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 52,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2106,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Bafatá / Galomaro",
+      "source_page": 15,
+      "registered": 45890,
+      "voters": 37441,
+      "blank": 1439,
+      "invalid": 930,
+      "protested": 0,
+      "valid": 35072,
+      "seats": 6,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 636,
+          "seats": 0
+        },
+        {
+          "name": "APR",
+          "votes": 155,
+          "seats": 0
+        },
+        {
+          "name": "PUSD",
+          "votes": 349,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 731,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 9949,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 11020,
+          "seats": 3
+        },
+        {
+          "name": "PTG",
+          "votes": 6640,
+          "seats": 1
+        },
+        {
+          "name": "PND",
+          "votes": 1716,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 341,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 148,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 117,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 1118,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2152,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Bambadinca / Xitole",
+      "source_page": 16,
+      "registered": 31064,
+      "voters": 24993,
+      "blank": 963,
+      "invalid": 765,
+      "protested": 0,
+      "valid": 23265,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 946,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 369,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 6749,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 7053,
+          "seats": 1
+        },
+        {
+          "name": "PTG",
+          "votes": 2337,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 349,
+          "seats": 0
+        },
+        {
+          "name": "PND",
+          "votes": 192,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 510,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 220,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 101,
+          "seats": 0
+        },
+        {
+          "name": "MSD",
+          "votes": 728,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 3711,
+          "seats": 1
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Contuboel / Ganadú",
+      "source_page": 17,
+      "registered": 36240,
+      "voters": 29905,
+      "blank": 1656,
+      "invalid": 973,
+      "protested": 0,
+      "valid": 27276,
+      "seats": 5,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 533,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 333,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 4359,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 10052,
+          "seats": 3
+        },
+        {
+          "name": "PTG",
+          "votes": 5909,
+          "seats": 1
+        },
+        {
+          "name": "PND",
+          "votes": 720,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 342,
+          "seats": 0
+        },
+        {
+          "name": "PALDG",
+          "votes": 290,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 232,
+          "seats": 0
+        },
+        {
+          "name": "CD",
+          "votes": 197,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 1120,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 3189,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 15,
+      "name": "Boé / Pitche",
+      "source_page": 18,
+      "registered": 31168,
+      "voters": 25394,
+      "blank": 1084,
+      "invalid": 1014,
+      "protested": 0,
+      "valid": 23296,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 358,
+          "seats": 0
+        },
+        {
+          "name": "APR",
+          "votes": 120,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 4700,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 7020,
+          "seats": 2
+        },
+        {
+          "name": "PUN",
+          "votes": 309,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 3348,
+          "seats": 1
+        },
+        {
+          "name": "PND",
+          "votes": 2456,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 477,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 588,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 74,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2195,
+          "seats": 0
+        },
+        {
+          "name": "CNA",
+          "votes": 1651,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 16,
+      "name": "Gabú",
+      "source_page": 19,
+      "registered": 44935,
+      "voters": 34629,
+      "blank": 1590,
+      "invalid": 1113,
+      "protested": 0,
+      "valid": 31926,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 965,
+          "seats": 0
+        },
+        {
+          "name": "APR",
+          "votes": 314,
+          "seats": 0
+        },
+        {
+          "name": "PUSD",
+          "votes": 323,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 7837,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 10227,
+          "seats": 2
+        },
+        {
+          "name": "PUN",
+          "votes": 309,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 6565,
+          "seats": 1
+        },
+        {
+          "name": "PND",
+          "votes": 1186,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 345,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 149,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 88,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2060,
+          "seats": 0
+        },
+        {
+          "name": "CNA",
+          "votes": 1658,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 17,
+      "name": "Pirada",
+      "source_page": 20,
+      "registered": 15226,
+      "voters": 12437,
+      "blank": 547,
+      "invalid": 290,
+      "protested": 0,
+      "valid": 11600,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 108,
+          "seats": 0
+        },
+        {
+          "name": "APR",
+          "votes": 89,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 643,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 1921,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 3015,
+          "seats": 1
+        },
+        {
+          "name": "PUN",
+          "votes": 134,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 3121,
+          "seats": 1
+        },
+        {
+          "name": "PND",
+          "votes": 246,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 133,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 48,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 16,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 1611,
+          "seats": 0
+        },
+        {
+          "name": "CNA",
+          "votes": 515,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 18,
+      "name": "Sonaco",
+      "source_page": 21,
+      "registered": 19626,
+      "voters": 16651,
+      "blank": 695,
+      "invalid": 572,
+      "protested": 0,
+      "valid": 15384,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 213,
+          "seats": 0
+        },
+        {
+          "name": "APR",
+          "votes": 92,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 1652,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 2148,
+          "seats": 0
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5865,
+          "seats": 2
+        },
+        {
+          "name": "PTG",
+          "votes": 3548,
+          "seats": 1
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 397,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 78,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 1078,
+          "seats": 0
+        },
+        {
+          "name": "CNA",
+          "votes": 313,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 19,
+      "name": "Bigene / Bula",
+      "source_page": 22,
+      "registered": 44702,
+      "voters": 34997,
+      "blank": 1635,
+      "invalid": 895,
+      "protested": 0,
+      "valid": 32467,
+      "seats": 5,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 3482,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 597,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 12451,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5249,
+          "seats": 1
+        },
+        {
+          "name": "PUN",
+          "votes": 318,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 1067,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 272,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 240,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 565,
+          "seats": 0
+        },
+        {
+          "name": "PMP",
+          "votes": 111,
+          "seats": 0
+        },
+        {
+          "name": "MSD",
+          "votes": 605,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 7213,
+          "seats": 1
+        },
+        {
+          "name": "PLGB",
+          "votes": 297,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 20,
+      "name": "Caió / Canchungo",
+      "source_page": 23,
+      "registered": 28905,
+      "voters": 21204,
+      "blank": 1004,
+      "invalid": 524,
+      "protested": 0,
+      "valid": 19676,
+      "seats": 5,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 1085,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 939,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 6172,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 6133,
+          "seats": 2
+        },
+        {
+          "name": "PUN",
+          "votes": 293,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 1663,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 421,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 262,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 293,
+          "seats": 0
+        },
+        {
+          "name": "PMP",
+          "votes": 208,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 79,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 1856,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 272,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 21,
+      "name": "Cacheu / São Domingos",
+      "source_page": 24,
+      "registered": 26159,
+      "voters": 19984,
+      "blank": 846,
+      "invalid": 661,
+      "protested": 0,
+      "valid": 18477,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 806,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 1025,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 6055,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 4428,
+          "seats": 1
+        },
+        {
+          "name": "PALDG",
+          "votes": 490,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 1648,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 189,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 158,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 367,
+          "seats": 0
+        },
+        {
+          "name": "PMP",
+          "votes": 122,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 119,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 255,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2370,
+          "seats": 1
+        },
+        {
+          "name": "PLGB",
+          "votes": 445,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "name": "África",
+      "source_page": 25,
+      "registered": 17922,
+      "voters": 7512,
+      "blank": 277,
+      "invalid": 342,
+      "protested": 0,
+      "valid": 6893,
+      "seats": 1,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 177,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 85,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 2527,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 2201,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 776,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 56,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 166,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 876,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 29,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "name": "Europa",
+      "source_page": 26,
+      "registered": 17894,
+      "voters": 13293,
+      "blank": 116,
+      "invalid": 301,
+      "protested": 0,
+      "valid": 12876,
+      "seats": 1,
+      "lists": [
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 7857,
+          "seats": 1
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 3476,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 710,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 62,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 122,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 531,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 118,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "name": "Bissau",
+      "source_page": 27,
+      "registered": 21197,
+      "voters": 17184,
+      "blank": 143,
+      "invalid": 258,
+      "protested": 0,
+      "valid": 16783,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 148,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 38,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 9868,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5080,
+          "seats": 1
+        },
+        {
+          "name": "PTG",
+          "votes": 424,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 27,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 79,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 1086,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 33,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 25,
+      "name": "Bissau",
+      "source_page": 28,
+      "registered": 52763,
+      "voters": 42553,
+      "blank": 479,
+      "invalid": 709,
+      "protested": 0,
+      "valid": 41365,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 2063,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 113,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 188,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 21305,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 6656,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 886,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 56,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 180,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 180,
+          "seats": 0
+        },
+        {
+          "name": "PMP",
+          "votes": 34,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 55,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 189,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 9346,
+          "seats": 1
+        },
+        {
+          "name": "PLGB",
+          "votes": 114,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 26,
+      "name": "Bissau",
+      "source_page": 29,
+      "registered": 26739,
+      "voters": 21588,
+      "blank": 213,
+      "invalid": 330,
+      "protested": 0,
+      "valid": 21045,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 205,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 14295,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 3513,
+          "seats": 0
+        },
+        {
+          "name": "PUN",
+          "votes": 107,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 550,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 34,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 111,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2178,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 52,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 27,
+      "name": "Bissau",
+      "source_page": 30,
+      "registered": 28374,
+      "voters": 23106,
+      "blank": 167,
+      "invalid": 278,
+      "protested": 0,
+      "valid": 22661,
+      "seats": 4,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 687,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 288,
+          "seats": 0
+        },
+        {
+          "name": "PUSD",
+          "votes": 37,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 83,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 12967,
+          "seats": 3
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 5212,
+          "seats": 1
+        },
+        {
+          "name": "PUN",
+          "votes": 62,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 693,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 31,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 21,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 63,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2464,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 53,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "name": "Bissau",
+      "source_page": 31,
+      "registered": 42996,
+      "voters": 33778,
+      "blank": 424,
+      "invalid": 581,
+      "protested": 0,
+      "valid": 32773,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 317,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 57,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 251,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 18226,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 9586,
+          "seats": 1
+        },
+        {
+          "name": "PUN",
+          "votes": 120,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 1124,
+          "seats": 0
+        },
+        {
+          "name": "PRID",
+          "votes": 105,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 118,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 71,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 43,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 130,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 2325,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 300,
+          "seats": 0
+        }
+      ]
+    },
+    {
+      "number": 29,
+      "name": "Bissau",
+      "source_page": 32,
+      "registered": 71507,
+      "voters": 55108,
+      "blank": 773,
+      "invalid": 1054,
+      "protested": 0,
+      "valid": 53281,
+      "seats": 3,
+      "lists": [
+        {
+          "name": "APU-PDGB",
+          "votes": 1322,
+          "seats": 0
+        },
+        {
+          "name": "PDD-MP",
+          "votes": 186,
+          "seats": 0
+        },
+        {
+          "name": "APR",
+          "votes": 87,
+          "seats": 0
+        },
+        {
+          "name": "PUSD",
+          "votes": 130,
+          "seats": 0
+        },
+        {
+          "name": "RGB",
+          "votes": 191,
+          "seats": 0
+        },
+        {
+          "name": "PAI-TERRA RANKA",
+          "votes": 27416,
+          "seats": 2
+        },
+        {
+          "name": "MADEM G-15",
+          "votes": 15474,
+          "seats": 1
+        },
+        {
+          "name": "PUN",
+          "votes": 163,
+          "seats": 0
+        },
+        {
+          "name": "PTG",
+          "votes": 2391,
+          "seats": 0
+        },
+        {
+          "name": "FREPASNA",
+          "votes": 125,
+          "seats": 0
+        },
+        {
+          "name": "COLIDE-GB",
+          "votes": 121,
+          "seats": 0
+        },
+        {
+          "name": "PNP",
+          "votes": 53,
+          "seats": 0
+        },
+        {
+          "name": "PAPES",
+          "votes": 208,
+          "seats": 0
+        },
+        {
+          "name": "PRS",
+          "votes": 5235,
+          "seats": 0
+        },
+        {
+          "name": "PLGB",
+          "votes": 179,
+          "seats": 0
+        }
+      ]
+    }
+  ]
+}
