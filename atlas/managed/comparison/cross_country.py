@@ -79,7 +79,16 @@ def build_cross_country(target, page_shell):
     target = Path(target)
     votes = json.loads((target / 'regional-votes.json').read_text(encoding='utf-8'))
     rows = comparison_rows(votes)
+    moz = json.loads((target / 'world' / 'moz-2024.json').read_text(encoding='utf-8'))
+    moz_ballot = ballot('MOZ', moz['date'], 'first',
+                        [[c['name'], '', c['reported_share'], c['votes']] for c in moz['candidates']],
+                        'Constitutional Council', moz['source'], 'election_authority', '/world/moz#results')
+    if not moz_ballot:
+        raise ValueError('Mozambique presidential comparison does not reconcile')
     rows += [
+        {'code': 'MOZ', 'name': 'Mozambique', 'region': 'Africa', 'profile': '/world/moz',
+         'comparison': '/world/moz#constituencies', 'comparison_label': 'Explore Mozambique’s constituency seats',
+         'ballot': moz_ballot, 'note': 'Court-validated result was contested; see the profile for election observation context.', 'reason': None},
         {'code': 'AGO', 'name': 'Angola', 'region': 'Africa', 'profile': '/world/ago',
          'comparison': '/world/ago#results', 'comparison_label': 'Explore Angola’s 2022 result',
          'ballot': None, 'note': None,

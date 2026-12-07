@@ -101,6 +101,7 @@ def build_cabo_verde(target, page_shell):
     (folder / 'cpv.html').write_text(page_shell('Cabo Verde · Election Atlas', 'Cabo Verde’s 2026 legislative election and constituency seats.', '/world/cpv', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'cpv-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     build_timor_leste(target, page_shell)
+    build_mozambique(target, page_shell)
 
 
 def build_timor_leste(target, page_shell):
@@ -142,3 +143,44 @@ def build_timor_leste(target, page_shell):
     folder.mkdir(exist_ok=True)
     (folder / 'tls.html').write_text(page_shell('Timor-Leste · Election Atlas', 'Timor-Leste’s 2023 parliamentary election.', '/world/tls', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'tls-2023.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def build_mozambique(target, page_shell):
+    result = json.loads((HERE / 'world' / 'mozambique-2024.json').read_text(encoding='utf-8'))
+    candidates = result['candidates']
+    districts = result['constituencies']
+    parties = result['parties']
+    if (len(candidates) != 4 or len(districts) != 13 or len(parties) != 4 or
+            len({d['name'] for d in districts}) != 13 or
+            any(type(result[k]) is not int or result[k] < 0 for k in
+                ('registered', 'presidential_voters', 'legislative_voters', 'valid', 'blank', 'invalid')) or
+            result['valid'] <= 0 or result['presidential_voters'] > result['registered'] or
+            result['legislative_voters'] > result['registered'] or
+            result['valid'] + result['blank'] + result['invalid'] != result['presidential_voters'] or
+            any(type(c['votes']) is not int or c['votes'] < 0 or
+                abs(c['reported_share'] - 100*c['votes']/result['valid']) > .01 for c in candidates) or
+            sum(c['votes'] for c in candidates) != result['valid'] or
+            any(len(d['seats']) != len(parties) or any(type(s) is not int or s < 0 for s in d['seats']) for d in districts) or
+            [sum(d['seats']) for d in districts] != [13, 21, 48, 42, 23, 16, 19, 15, 18, 23, 10, 1, 1] or
+            [sum(d['seats'][i] for d in districts) for i in range(4)] != [171, 43, 28, 8]):
+        raise ValueError('Mozambique election totals do not reconcile')
+    for key in ('source', 'observation'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Mozambique source URL')
+    rows = ''.join(f'<tr><th scope="row">{escape(c["name"])}</th><td>{c["votes"]:,}</td><td>{c["reported_share"]:.2f}%</td></tr>' for c in candidates)
+    seat_rows = ''.join(f'<tr><th scope="row">{escape(d["name"])}</th>' + ''.join(f'<td>{n}</td>' for n in d['seats']) + f'<td>{sum(d["seats"])}</td></tr>' for d in districts)
+    headers = ''.join(f'<th scope="col">{escape(p)}</th>' for p in parties)
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Mozambique</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>Mozambique</h1><p class="sub">Explore the court-validated 2024 presidential result and Assembly seats by electoral constituency. Other years and local vote totals are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>Presidential election · 9 October 2024</h2>
+<p>The Constitutional Council revised the electoral commission’s earlier results and declared Daniel Chapo elected. Opposition parties rejected the final result; the EU election observation mission documented serious irregularities. These are the court-validated figures, not an independent verification of each vote.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Mozambique presidential results"><table><caption>Final presidential votes and reported shares</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>The court reported {result['presidential_voters']:,} presidential voters, including {result['valid']:,} valid, {result['blank']:,} blank and {result['invalid']:,} invalid votes, from {result['registered']:,} registered electors. Percentages are those reported by the court.</p>
+<p><a href="{escape(result['source'], quote=True)}#page=32">Constitutional Council ruling, pages 32–34</a> · <a href="{escape(result['observation'], quote=True)}">EU election observation report</a> · <a href="/world/moz-2024.json">Download result JSON</a></p></section>
+<section class="panel world-panel" id="constituencies"><h2>Assembly seats by constituency</h2><p>The simultaneous legislative election had {result['legislative_voters']:,} voters and allocated 250 seats. Africa abroad and Rest of world abroad represent overseas constituencies. The court’s table reports seats, not party vote totals; zero means no seat was allocated to that party in the published table.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Mozambique constituency seat allocations"><table><caption>Court-validated seats by constituency and party</caption><thead><tr><th scope="col">Constituency</th>{headers}<th scope="col">Total</th></tr></thead><tbody>{seat_rows}</tbody></table></div></section>'''
+    folder = Path(target) / 'world'
+    folder.mkdir(exist_ok=True)
+    (folder / 'moz.html').write_text(page_shell('Mozambique · Election Atlas', 'Mozambique’s 2024 presidential results and Assembly constituency seats.', '/world/moz', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
+    (folder / 'moz-2024.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
