@@ -22,7 +22,7 @@ This is a living plan for a comparative election atlas across Latin America and 
 ## Open PR triage (2026-12-07)
 
 - #1267: Paraguay draft; 2018 source discrepancy and merge conflicts must be resolved before publication.
-- #1250 and #1244: Peru and Dominican Republic research staging; verify the artifacts and their stated non-publication scope before integration.
+- #1250: Peru runoff reference counts and participating organizations checked against RENIEC and JNE; #1322 stages them without publishing results. #1244: both Dominican municipal source PDFs and extractor outputs reproduced; #1326 stages the research. Jínova adjudication and election-era geography remain gates for publication.
 - #1172: Brazil historical timeline is stacked on a merged feature branch; branch-flow check fails. Review and transplant only the validated incremental history onto the current integration branch.
 - #1159 and #1160: Costa Rica changes were separately released to main in #1316 and #1317; inspect overlap and integration-branch divergence before closing or promoting anything.
 - #1247 and #1158: Dependabot updates require current-base compatibility and validation. Avoid unrelated dependency upgrades in product changes.
