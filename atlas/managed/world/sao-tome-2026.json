@@ -1,0 +1,36 @@
+{
+  "date": "2026-09-27",
+  "source": "https://tribunalconstitucional.st/img/noticias/1791300727_WhatsApp_Image_2026-10-06_at_17.29.55.jpeg",
+  "source_context": "https://electionindex.org/election/sao-tome-legislative-2026/assembly",
+  "alternate_transcription": "https://electiomap.com/pt/sao-tome-principe/parliamentary/2026",
+  "seat_source": "https://vitrinaonline.net/post/tribunal-constitucional-confirma-resultados-divulgados-pela-comiss%C3%A3o-eleitoral-nacional",
+  "seat_confirmation": "https://cipstp.st/radar/formacao-do-governo-e-sustentabilidade-parlamentar/",
+  "observation": "https://www.eeas.europa.eu/sites/default/files/2026/documents/EU%20EOM%20STP%2026%20-%20Second%20Preliminary%20Statement%20-%20Legislative%20elections%20-%2027%20September%202026.pdf",
+  "registered": 146918,
+  "voters": 54741,
+  "abstention": 92177,
+  "blank": 742,
+  "invalid": 4222,
+  "valid": 49777,
+  "parties": [
+    {"name": "MLSTP", "votes": 18639, "seats": 24},
+    {"name": "ADI", "votes": 18168, "seats": 23},
+    {"name": "BASTA!", "votes": 4626, "seats": 2},
+    {"name": "MCI/PS-PUN", "votes": 4224, "seats": 6},
+    {"name": "Nossa Terra", "votes": 1826, "seats": 0},
+    {"name": "PCD", "votes": 1449, "seats": 0},
+    {"name": "MDFM/UL", "votes": 845, "seats": 0}
+  ],
+  "seat_parties": ["MLSTP", "ADI", "MCI/PS-PUN", "BASTA!"],
+  "constituencies": [
+    {"name": "Água Grande", "seats": [4, 6, 2, 1]},
+    {"name": "Mé-Zóchi", "seats": [5, 5, 0, 0]},
+    {"name": "Cantagalo", "seats": [4, 3, 0, 0]},
+    {"name": "Caué", "seats": [1, 1, 3, 0]},
+    {"name": "Lembá", "seats": [4, 2, 0, 0]},
+    {"name": "Lobata", "seats": [3, 3, 0, 1]},
+    {"name": "Príncipe", "seats": [2, 2, 1, 0]},
+    {"name": "Europe (overseas)", "seats": [1, 0, 0, 0]},
+    {"name": "Africa (overseas)", "seats": [0, 1, 0, 0]}
+  ]
+}
