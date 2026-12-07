@@ -29,12 +29,28 @@ SIGNED_CHECKS = {
     (3, 'board'): (19, 9879, 438, 155399,
                     {1: 72210, 2: 62819, 5: 1442, 7: 1591, 8: 2091, 10: 1078,
                      15: 801, 30: 1059, 33: 510, 40: 1481}),
+    (4, 'governor'): (22, 3578, 494, 102425, {1: 64335, 3: 25878, 10: 1776, 30: 1347, 33: 391, 45: 381, 911: 4245}),
+    (4, 'board'): (23, 3906, 494, 102425, {1: 58883, 2: 28044, 7: 812, 8: 929, 10: 600, 15: 804, 30: 948, 33: 519, 40: 1252, 45: 222, 911: 5012}),
+    (5, 'governor'): (26, 15916, 869, 217784, {1: 112789, 3: 72383, 7: 4869, 10: 2811, 21: 1769, 33: 1051, 45: 1512, 300: 1697, 777: 2118}),
+    (5, 'board'): (27, 17121, 869, 217566, {1: 109259, 2: 71372, 7: 2709, 8: 2077, 10: 2046, 21: 1569, 33: 1057, 40: 4276, 45: 999, 123: 2474, 300: 707, 777: 1031}),
+    (6, 'governor'): (30, 4085, 611, 72708, {1: 45418, 3: 19384, 10: 859, 33: 718, 45: 504, 300: 1129}),
+    (6, 'board'): (31, 2750, 612, 72708, {1: 46289, 2: 14846, 5: 780, 7: 1017, 8: 610, 10: 720, 30: 270, 33: 403, 300: 265, 911: 4146}),
+    (7, 'governor'): (35, 8805, 1315, 223884, {1: 88401, 3: 100521, 7: 3297, 15: 2303, 30: 2637, 33: 1296, 45: 788, 911: 14521}),
+    (7, 'board'): (35, 12728, 1316, 223884, {1: 101560, 2: 58663, 4: 11862, 7: 3851, 8: 6734, 10: 2422, 15: 2589, 33: 1295, 45: 648, 300: 803, 911: 19413}),
+    (8, 'governor'): (39, 2551, 408, 68790, {1: 40316, 3: 23565, 10: 1451, 33: 499}),
+    (8, 'board'): (40, 2761, 408, 68790, {1: 38831, 2: 21178, 4: 2452, 7: 588, 8: 707, 10: 1064, 15: 281, 30: 262, 33: 258}),
+    (9, 'governor'): (44, 7680, 630, 121020, {1: 71870, 3: 31989, 7: 1560, 10: 4536, 30: 1235, 33: 799, 45: 721}),
+    (9, 'board'): (44, 7448, 630, 121020, {1: 70364, 2: 33808, 7: 1440, 8: 1319, 10: 2539, 30: 1209, 33: 418, 40: 1845}),
+    (10, 'governor'): (49, 15284, 969, 326159, {1: 131027, 3: 27925, 7: 5516, 10: 1755, 21: 4893, 30: 2072, 33: 1610, 123: 98611, 300: 1291, 911: 35206}),
+    (10, 'board'): (49, 20202, 973, 326170, {1: 117571, 2: 49394, 7: 4381, 8: 9241, 10: 2350, 14: 1427, 15: 1731, 21: 2598, 30: 993, 33: 1918, 40: 2540, 123: 67401, 300: 940, 911: 42510}),
     (11, 'governor'): (54, 81802, 3487, 859842,
                         {1: 322215, 3: 343049, 7: 31660, 10: 17438, 15: 13624, 21: 15642,
                          30: 10104, 33: 6209, 45: 14612}),
     (11, 'board'): (54, 110933, 3489, 859841,
                      {1: 321841, 2: 247063, 7: 20681, 8: 30048, 9: 45907, 10: 8999, 15: 8648,
                       21: 12912, 23: 4885, 30: 8729, 33: 3017, 40: 15886, 45: 5665, 300: 11138}),
+    (12, 'governor'): (58, 2329, 432, 48204, {1: 27033, 3: 16563, 7: 644, 10: 860, 33: 343}),
+    (12, 'board'): (59, 1987, 434, 48204, {1: 28414, 2: 14987, 7: 627, 10: 678, 21: 388, 30: 277, 33: 117, 40: 295}),
 }
 
 
@@ -122,7 +138,7 @@ board figures count elected regular seats, not alternates. Capital and overseas 
 departmental contests. Registered turnout is not shown here.</p>
 <p>Detailed counts come from a pinned mirror derived from the <a href="{DATASET}">TSJE district data</a>.
 We reconciled all 17 boards to the elected roster and recalculated seat allocations. We independently
-matched every list vote and ballot total for Central, Concepción, San Pedro and Cordillera to the signed TSJE return.
+matched every list vote and ballot total for 12 departments to the signed TSJE return; five departments still await this independent check.
 For 2018, list votes and ballot categories match the signed TSJE tables for all 17 departments, except that the San Pedro board list 1 row is absent from the scan and is confirmed by the TSJE yearbook. The yearbook's valid-vote figure includes blank ballots; this page reports list votes separately from blanks.</p>
 <ul><li><a href="{MIRROR}">Pinned district results and elected rosters</a></li>
 <li><a href="{SIGNED_RETURN}">TSJE’s signed 2023 decision and tallies</a></li><li><a href="{SIGNED_2018['source']}">Archived TSJE 2018 signed decision and tallies</a></li><li><a href="{SIGNED_2018['supplemental_source']['url']}#page=88">TSJE 2018 yearbook: San Pedro</a></li></ul></section></div>'''
