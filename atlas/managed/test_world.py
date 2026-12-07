@@ -38,8 +38,10 @@ class AngolaTest(unittest.TestCase):
             self.assertIn('193,329', page)
             self.assertIn('follows the published bulletin', page)
             self.assertEqual(sum(row['ballots'] for row in data['constituencies']), 193329)
-            self.assertEqual([sum(row['votes'][i] for row in data['constituencies']) for i in range(5)], [90660, 84458, 9812, 3268, 529])
+            self.assertEqual([sum(row['votes'][i] for row in data['constituencies'] if row['votes'][i] is not None) for i in range(5)], [90660, 84458, 9812, 3268, 529])
             self.assertIn('Santiago Sul: votes by party', page)
+            self.assertIn('Blank source cells are shown as not reported', page)
+            self.assertIsNone(data['constituencies'][0]['votes'][3])
 
 
 if __name__ == '__main__':

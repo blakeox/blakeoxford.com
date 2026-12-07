@@ -57,11 +57,11 @@ def build_cabo_verde(target, page_shell):
             any(len(row['seats']) != 3 or any(type(n) is not int or n < 0 for n in row['seats']) for row in districts) or
             any(type(row['valid']) is not int or row['valid'] <= 0 or
                 any(type(row[k]) is not int or row[k] < 0 for k in ('registered', 'ballots', 'blank', 'invalid')) or
-                len(row['votes']) != 5 or any(type(n) is not int or n < 0 for n in row['votes']) or
-                sum(row['votes']) != row['valid'] or row['valid'] + row['blank'] + row['invalid'] != row['ballots']
+                len(row['votes']) != 5 or any(n is not None and (type(n) is not int or n < 0) for n in row['votes']) or
+                sum(n for n in row['votes'] if n is not None) != row['valid'] or row['valid'] + row['blank'] + row['invalid'] != row['ballots']
                 or row['ballots'] > row['registered'] for row in districts) or
             any(sum(row[key] for row in districts) != result[key] for key in ('registered', 'ballots', 'blank', 'invalid')) or
-            [sum(row['votes'][i] for row in districts) for i in range(5)] != [row['votes'] for row in parties] or
+            [sum(row['votes'][i] for row in districts if row['votes'][i] is not None) for i in range(5)] != [row['votes'] for row in parties] or
             [sum(row['seats'][i] for row in districts) for i in range(3)] != [row['seats'] for row in parties[:3]] or
             any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0
                 or type(p['reported_share']) not in (int, float) or not math.isfinite(p['reported_share'])
@@ -77,8 +77,9 @@ def build_cabo_verde(target, page_shell):
                     + ''.join(f'<td>{n}</td>' for n in row['seats']) + '</tr>' for row in districts)
     details = []
     for row in districts:
-        breakdown = ''.join(f'<tr><th scope="row">{escape(party["name"])}</th><td>{votes:,}</td>'
-                            f'<td>{100 * votes / row["valid"]:.2f}%</td></tr>'
+        breakdown = ''.join(f'<tr><th scope="row">{escape(party["name"])}</th>'
+                            + (f'<td>{votes:,}</td><td>{100 * votes / row["valid"]:.2f}%</td>' if votes is not None
+                               else '<td>Not reported</td><td>Not reported</td>') + '</tr>'
                             for party, votes in zip(parties, row['votes']))
         details.append(f'''<details class="world-district"><summary>{escape(row['name'])}</summary>
 <p>{row['registered']:,} registered · {row['ballots']:,} ballots · {row['valid']:,} valid votes</p>
@@ -93,7 +94,7 @@ def build_cabo_verde(target, page_shell):
 <p><a href="{escape(result['source'], quote=True)}">Official bulletin: final results</a> · <a href="{escape(result['context'], quote=True)}">Election commission announcement</a> · <a href="/world/cpv-2026.json">Download result JSON</a></p></section>
 <section class="panel world-panel" id="constituencies"><h2>Seats by constituency</h2><p>These are seats won, not vote shares. The final three constituencies represent voters abroad. PTS and PP did not win seats in the national result.</p>
 <div class="world-table" tabindex="0" role="region" aria-label="Cabo Verde constituency seat allocations"><table><caption>Seats won by constituency and party</caption><thead><tr><th scope="col">Constituency</th><th scope="col">PAICV</th><th scope="col">MpD</th><th scope="col">UCID</th></tr></thead><tbody>{seats}</tbody></table></div></section>
-<section class="panel world-panel" id="local-votes"><h2>Votes by constituency</h2><p>Open a constituency to compare party votes. Percentages use valid votes within that constituency, not all ballots cast.</p>{''.join(details)}</section>'''
+<section class="panel world-panel" id="local-votes"><h2>Votes by constituency</h2><p>Open a constituency to compare party votes. Percentages use valid votes within that constituency, not all ballots cast. Blank source cells are shown as not reported.</p>{''.join(details)}</section>'''
     folder = target / 'world'
     (folder / 'cpv.html').write_text(page_shell('Cabo Verde · Election Atlas', 'Cabo Verde’s 2026 legislative election and constituency seats.', '/world/cpv', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'cpv-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
