@@ -103,6 +103,7 @@ def build_cabo_verde(target, page_shell):
     build_timor_leste(target, page_shell)
     build_mozambique(target, page_shell)
     build_guinea_bissau(target, page_shell)
+    build_sao_tome(target, page_shell)
 
 
 def build_timor_leste(target, page_shell):
@@ -248,3 +249,40 @@ def build_guinea_bissau(target, page_shell):
     folder.mkdir(exist_ok=True)
     (folder / 'gnb.html').write_text(page_shell('Guinea-Bissau · Election Atlas', 'Guinea-Bissau’s 2023 national and constituency legislative election results.', '/world/gnb', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'gnb-2023.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def build_sao_tome(target, page_shell):
+    result = json.loads((HERE / 'world' / 'sao-tome-2026.json').read_text(encoding='utf-8'))
+    parties, districts, seat_parties = result['parties'], result['constituencies'], result['seat_parties']
+    if (result['date'] != '2026-09-27' or len(parties) != 7 or len(districts) != 9 or
+            len({p['name'] for p in parties}) != 7 or len({d['name'] for d in districts}) != 9 or
+            any(type(result[k]) is not int or result[k] < 0 for k in ('registered', 'voters', 'abstention', 'blank', 'invalid', 'valid')) or
+            result['voters'] + result['abstention'] != result['registered'] or
+            result['valid'] + result['blank'] + result['invalid'] != result['voters'] or
+            any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0 for p in parties) or
+            sum(p['votes'] for p in parties) != result['valid'] or sum(p['seats'] for p in parties) != 55 or
+            len(seat_parties) != 4 or any(len(d['seats']) != 4 or any(type(n) is not int or n < 0 for n in d['seats']) for d in districts) or
+            [sum(d['seats']) for d in districts] != [13, 10, 7, 5, 6, 7, 5, 1, 1] or
+            any(sum(d['seats'][i] for d in districts) != next(p['seats'] for p in parties if p['name'] == name) for i, name in enumerate(seat_parties))):
+        raise ValueError('São Tomé and Príncipe election totals do not reconcile')
+    for key in ('source', 'source_context', 'alternate_transcription', 'seat_source', 'seat_confirmation', 'observation'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid São Tomé and Príncipe source URL')
+    national = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td><td>{100*p["votes"]/result["valid"]:.2f}%</td><td>{p["seats"]}</td></tr>' for p in parties)
+    headers = ''.join(f'<th scope="col">{escape(name)}</th>' for name in seat_parties)
+    seat_rows = ''.join(f'<tr><th scope="row">{escape(d["name"])}</th>' + ''.join(f'<td>{n}</td>' for n in d['seats']) + f'<td>{sum(d["seats"])}</td></tr>' for d in districts)
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">São Tomé and Príncipe</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>São Tomé and Príncipe</h1><p class="sub">Explore the 2026 legislative vote and reported constituency seats. Local vote totals and other years are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>National Assembly · 27 September 2026</h2>
+<p>This was a legislative election, not a direct presidential ballot. No list won the 28 seats needed for an outright majority. Seats describe the election allocation, not necessarily current membership.</p>
+<p>Scroll the table sideways to see all columns.</p><div class="world-table" tabindex="0" role="region" aria-label="São Tomé and Príncipe national results"><table><caption>Court vote counts and seats reported by local press</caption><thead><tr><th scope="col">List</th><th scope="col">Votes</th><th scope="col">Calculated share</th><th scope="col">Seats</th></tr></thead><tbody>{national}</tbody></table></div>
+<p>The court reports {result['registered']:,} registered electors, {result['voters']:,} voters, {result['blank']:,} blank and {result['invalid']:,} invalid votes. The seven lists sum to {result['valid']:,} valid votes. Shares above are calculated from those votes: the handwritten percentages on the court notice do not reconcile with its counts.</p>
+<p>The notice records 4,224 votes for MCI/PS-PUN; <a href="{escape(result['alternate_transcription'], quote=True)}">another published transcription</a> reports 4,222. We follow the court image, whose seven list counts reconcile exactly with its ballot categories. The notice does not list seats; the seat figures come from local reporting of the court announcement and reconcile to 55.</p>
+<p><a href="{escape(result['source'], quote=True)}">Court’s signed national notice</a> · <a href="{escape(result['source_context'], quote=True)}">Global Election Index source notes</a> · <a href="{escape(result['seat_source'], quote=True)}">Vitrina: reported seat allocation</a> · <a href="{escape(result['observation'], quote=True)}">EU observation statement</a> · <a href="/world/stp-2026.json">Download result JSON</a></p></section>
+<section class="panel world-panel" id="constituencies"><h2>Reported seats by constituency</h2><p>These are seats, not local vote totals. Vitrina reports the court announcement by constituency; the court image linked above contains only national votes. Europe and Africa are overseas constituencies. A party representative sought a recount in Mé-Zóchi; see the reporting for context.</p>
+<p>Scroll the table sideways to see all columns.</p><div class="world-table" tabindex="0" role="region" aria-label="São Tomé and Príncipe constituency seat allocations"><table><caption>Seats by constituency and list, as reported by Vitrina</caption><thead><tr><th scope="col">Constituency</th>{headers}<th scope="col">Total</th></tr></thead><tbody>{seat_rows}</tbody></table></div></section>'''
+    folder = Path(target) / 'world'
+    folder.mkdir(exist_ok=True)
+    (folder / 'stp.html').write_text(page_shell('São Tomé and Príncipe · Election Atlas', 'São Tomé and Príncipe’s 2026 national legislative votes and reported constituency seats.', '/world/stp', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
+    (folder / 'stp-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

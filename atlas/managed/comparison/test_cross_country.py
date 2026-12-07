@@ -61,6 +61,8 @@ class CrossCountryTest(unittest.TestCase):
         self.assertIn('href="/world/ago#results"', page)
         self.assertIn('data-country="TLS"', page)
         self.assertIn('href="/world/tls#results"', page)
+        self.assertIn('data-country="STP"', page)
+        self.assertIn('href="/world/stp#constituencies"', page)
         self.assertIn('data-country="GNB"', page)
         self.assertIn('href="/world/gnb#constituencies"', page)
         self.assertIn('data-country="MOZ"', page)
