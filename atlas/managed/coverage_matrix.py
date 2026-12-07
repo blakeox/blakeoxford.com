@@ -13,7 +13,7 @@ OTHER_CPLP = (
     ('CPV', 'Cabo Verde', 'cpv', 'cpv-2026.json', 'National votes and seats; constituency seats and reported votes'),
     ('GNQ', 'Equatorial Guinea', None, None, None),
     ('GNB', 'Guinea-Bissau', None, None, None),
-    ('MOZ', 'Mozambique', None, None, None),
+    ('MOZ', 'Mozambique', 'moz', 'moz-2024.json', 'National presidential votes; Assembly constituency seats'),
     ('STP', 'São Tomé and Príncipe', None, None, None),
     ('TLS', 'Timor-Leste', 'tls', 'tls-2023.json', 'National votes and seats; local returns not indexed'),
 )
