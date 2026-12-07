@@ -149,6 +149,8 @@ shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
+shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-explorer-v3.js')
+shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / 'regional-explorer-v2.js')
 for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
     shutil.copyfile(here / asset, target / asset)
 if (here / 'public').exists():
