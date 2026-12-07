@@ -4,9 +4,10 @@ from html import escape
 from pathlib import Path
 
 from comparison.regional import PPEG, UNAVAILABLE, ballot, iso_day, structure_comparison
-from countries import href_map, pres_key, valid_url
+from countries import SOURCES, href_map, pres_key, valid_url
 
-OFFICIAL_SOURCES = {'Mexico INE', 'Dominican Republic JCE', 'Costa Rica TSE, definitive scrutiny'}
+OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
+                    'Dominican Republic JCE', 'Costa Rica TSE, definitive scrutiny'}
 
 
 def comparison_rows(votes):
@@ -25,7 +26,9 @@ def comparison_rows(votes):
         latest = None
         if record:
             label = record.get('src')
-            url = PPEG if label == 'PPEG' else valid_url(record.get('url')) if label in OFFICIAL_SOURCES else None
+            url = (PPEG if label == 'PPEG' else
+                   (valid_url(record.get('url')) or valid_url(SOURCES.get(label)))
+                   if label in OFFICIAL_SOURCES else None)
             if url:
                 latest = ballot(code, record['date'], 'first', record['first'], label, url,
                                 'research_archive' if label == 'PPEG' else 'election_authority',
