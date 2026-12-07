@@ -30,3 +30,7 @@ This is a living plan for a comparative election atlas across Latin America and 
 ## Release controls
 
 Work in isolated branches; keep unrelated local changes untouched. Validate the specific changes and required CI before merging. A deployment requires the intended Cloudflare account and a verified build; rollback uses the previous verified Worker deployment, not a tool uninstall. When a dependency, source or authentication check fails, stop the affected release and record the failure and next action.
+
+## Comparison review
+
+Legislative seat summaries are under review for indexed Latin American and wider-world elections; the cards distinguish partial renewals, preliminary and secondary-source allocations, and presidential ballots.
