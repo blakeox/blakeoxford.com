@@ -1,0 +1,217 @@
+{
+  "status": "research_only_not_published",
+  "census": {
+    "year": 2022,
+    "source": "https://www.one.gob.do/media/xpeh0atc/municipio-en-cifras-santo-domingo-norte.pdf#page=1",
+    "historicalParent": "Santo Domingo Norte",
+    "counts": {
+      "municipality": {
+        "male": 331288,
+        "female": 342986,
+        "total": 674274
+      },
+      "cabecera": {
+        "male": 285281,
+        "female": 302980,
+        "total": 588261
+      },
+      "laVictoriaDistrict": {
+        "male": 46007,
+        "female": 40006,
+        "total": 86013
+      }
+    },
+    "crosswalk": {
+      "district": "La Victoria",
+      "jceMunicipalDistrict": "230",
+      "oneDistrict": "320302",
+      "lmdFiscalEntity": "7250",
+      "oneCodeSource": "https://anda.one.gob.do/index.php/catalog/76/datafile/F1/V4",
+      "lmdSource": "https://municipalidadentusmanos.gob.do/junta-municipal/junta-de-distrito-municipal-de-la-victoria-d-m/",
+      "municipalityEffective": "2026-01-01",
+      "firstMunicipalElectionYear": 2028,
+      "successorLaw": "https://www.consultoria.gov.do/api/document/3402442",
+      "municipalElectionLaw": "https://www.consultoria.gov.do/Consulta/Home/FileManagement?documentId=3402185&managementType=1#page=4"
+    },
+    "rule": "The parent municipality total already includes La Victoria district. Do not use present-day municipal status for the 2022 census or 2020 and 2024 elections."
+  },
+  "house2028": {
+    "constitution": {
+      "chamberSeats": 170,
+      "territorialSeats": 158,
+      "nationalSeats": 5,
+      "overseasSeats": 7,
+      "source": "https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?Command=Core_Download&EntryId=31453&PortalId=1&TabId=190&language=es-ES"
+    },
+    "territorialProposal": {
+      "status": "unsigned_draft",
+      "source": "https://jce.gob.do/DesktopModules/Bring2mind/DMX/Download.aspx?Command=Core_Download&EntryId=36197&PortalId=1&TabId=192&language=es-ES#page=8",
+      "registerDate": "2024-05",
+      "territorialElectors": 7281763,
+      "proposedSeats": 158,
+      "warning": "Do not replace 2024 results or treat these rows as a final allocation. Santiago's province row is 785,287, while its three draft child rows sum to 785,288. Use the province row only in the top-level checksum.",
+      "rows": [
+        {
+          "province": "Azua",
+          "register": 172801,
+          "proposedSeats": 3
+        },
+        {
+          "province": "Bahoruco",
+          "register": 76436,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Barahona",
+          "register": 135743,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Dajabón",
+          "register": 52824,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Distrito Nacional",
+          "register": 794080,
+          "proposedSeats": 17
+        },
+        {
+          "province": "Duarte",
+          "register": 234553,
+          "proposedSeats": 5
+        },
+        {
+          "province": "El Seibo",
+          "register": 63596,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Elías Piña",
+          "register": 45337,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Espaillat",
+          "register": 191403,
+          "proposedSeats": 4
+        },
+        {
+          "province": "Hato Mayor",
+          "register": 73367,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Hermanas Mirabal",
+          "register": 84835,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Independencia",
+          "register": 38238,
+          "proposedSeats": 2
+        },
+        {
+          "province": "La Altagracia",
+          "register": 186886,
+          "proposedSeats": 4
+        },
+        {
+          "province": "La Romana",
+          "register": 189231,
+          "proposedSeats": 4
+        },
+        {
+          "province": "La Vega",
+          "register": 318532,
+          "proposedSeats": 6
+        },
+        {
+          "province": "María Trinidad Sánchez",
+          "register": 113091,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Monseñor Nouel",
+          "register": 144045,
+          "proposedSeats": 3
+        },
+        {
+          "province": "Monte Cristi",
+          "register": 82552,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Monte Plata",
+          "register": 142460,
+          "proposedSeats": 3
+        },
+        {
+          "province": "Pedernales",
+          "register": 19720,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Peravia",
+          "register": 140956,
+          "proposedSeats": 3
+        },
+        {
+          "province": "Puerto Plata",
+          "register": 258042,
+          "proposedSeats": 5
+        },
+        {
+          "province": "Samaná",
+          "register": 81061,
+          "proposedSeats": 2
+        },
+        {
+          "province": "San Cristóbal",
+          "register": 441258,
+          "proposedSeats": 9
+        },
+        {
+          "province": "San José de Ocoa",
+          "register": 52519,
+          "proposedSeats": 2
+        },
+        {
+          "province": "San Juan",
+          "register": 192039,
+          "proposedSeats": 4
+        },
+        {
+          "province": "San Pedro de Macorís",
+          "register": 229372,
+          "proposedSeats": 4
+        },
+        {
+          "province": "Sánchez Ramírez",
+          "register": 126090,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Santiago",
+          "register": 785287,
+          "proposedSeats": 17
+        },
+        {
+          "province": "Santiago Rodríguez",
+          "register": 49639,
+          "proposedSeats": 2
+        },
+        {
+          "province": "Santo Domingo",
+          "register": 1649032,
+          "proposedSeats": 35
+        },
+        {
+          "province": "Valverde",
+          "register": 116738,
+          "proposedSeats": 2
+        }
+      ]
+    }
+  }
+}

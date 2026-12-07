@@ -53,9 +53,10 @@ def content(db, geo):
         legend.append(f'<li><i class="{cls}"></i>{label} ({n})</li>')
     rows=[]
     for row in collect(db)[:3]:
-        stamp = ('Runoff · '+display(row['runoff']) if row['runoff'] else
-                 'First round · '+display(row['first']) if row['first'] else
-                 'Presidential archive' if row['kind']=='pres' else 'Lower-house archive')
+        office = 'Presidential' if row['kind'] == 'pres' else 'Lower house'
+        stamp = (office + ' · Runoff · ' + display(row['runoff']) if row['runoff'] else
+                 office + ' · ' + ('First round · ' if row['kind'] == 'pres' else '') + display(row['first']) if row['first'] else
+                 office + ' archive')
         anchor='details' if row['kind']=='pres' else 'districts'
         rows.append(f'<li><a href="{row["href"]}#{anchor}"><strong>{escape(row["country"])} {row["year"]}</strong><span>{escape(stamp)}</span>{ARROW}</a></li>')
     return f'''<div class="atlas-home">
@@ -85,7 +86,7 @@ def content(db, geo):
   <section class="home-deeper" aria-labelledby="home-deeper-title">
     <h2 id="home-deeper-title">Go deeper</h2>
     <ul><li><a href="/countries"><span>Country profiles &amp; voting history</span>{ARROW}</a></li>
-    <li><a href="/argentina"><span>Argentina 2023: results by province and circuit</span>{ARROW}</a></li>
+    <li><a href="/compare-countries"><span>Compare countries and election results</span>{ARROW}</a></li>
     <li><a href="/south-america"><span>South America population and economy</span>{ARROW}</a></li>
     <li><a href="/iberia"><span>Iberian peers: Spain and Portugal</span>{ARROW}</a></li>
     <li><a href="/coverage"><span>Election coverage by country</span>{ARROW}</a></li>
