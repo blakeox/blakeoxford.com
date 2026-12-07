@@ -59,7 +59,10 @@ def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_so
     total = sum(row[3] for row in rows)
     if not total or abs(sum(row[2] for row in rows) - 100) > .1:
         return None
-    if any(abs(row[2] - 100 * row[3] / total) > .06 for row in rows):
+    # Reported shares may be rounded to two decimal places. A larger
+    # discrepancy indicates that the listed candidates are not a safe
+    # denominator, even if their reported shares nearly add up to 100%.
+    if any(abs(row[2] - 100 * row[3] / total) > .0051 for row in rows):
         return None
     candidates = [{'candidate': name.strip(), 'party': party.strip() if isinstance(party, str) else '',
                    'votes': votes, 'share_pct': round(100 * votes / total, 6)}
