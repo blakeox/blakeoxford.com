@@ -8,6 +8,7 @@ This is a living plan for a comparative election atlas across Latin America and 
 - Spain and Portugal have selected parliamentary profiles and comparisons, outside Latin American totals. This does not yet cover the wider Spanish- and Portuguese-speaking world or provide equivalent drilldowns.
 - The homepage foregrounds the map and an Argentina-specific tool; it does not offer a direct path to comparative work across countries. The coverage ledger lists available country-level comparison routes, but the table requires horizontal scrolling on a narrow screen.
 - Source quality, election stage, electoral system, dates, denominator and geographic boundaries constrain valid comparisons. Preserve primary-source links and clear gaps; do not imply that a first-round leader is necessarily the winner, that parliamentary votes are direct presidential votes, or that administrative boundaries are stable across time.
+- The existing national-comparison reconciler accepts partial candidate lists within a 0.1 percentage-point tolerance. Brazil 2022 and Uruguay 2024 have missing small candidates, and recomputing shares from the partial totals changes their published percentages. Correct the underlying reconciliation and audit all affected comparison outputs before using these results as cross-country metrics.
 
 ## Execution order
 

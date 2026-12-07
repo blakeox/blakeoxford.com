@@ -1,0 +1,15 @@
+.cc-method { margin-block: 1.25rem; padding: clamp(1rem, 2vw, 1.5rem); }
+.cc-method summary { min-height: 44px; cursor: pointer; font-weight: 700; }
+.cc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 1fr)); gap: 1rem; list-style: none; padding: 0; }
+.cc-card { min-width: 0; padding: 1.15rem; overflow-wrap: anywhere; }
+.cc-card h2 { margin: 0; }
+.cc-card p { margin-block: .65rem; }
+.cc-card time { font-variant-numeric: tabular-nums; }
+.cc-region { color: var(--runtime-muted-foreground); }
+.cc-card a, .cc-method a { text-underline-offset: .16em; }
+.cc-filter:not([hidden]) { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem 1rem; padding: 1rem; margin-block: 1rem; }
+.cc-filter div { display: grid; gap: .3rem; flex: 1 1 12rem; min-width: 0; }
+.cc-filter label { font-weight: 700; }
+.cc-filter select, .cc-filter button { min-height: 44px; max-width: 100%; font: inherit; }
+.cc-filter button { cursor: pointer; padding-inline: .8rem; }
+.cc-filter p { flex-basis: 100%; margin: 0; }

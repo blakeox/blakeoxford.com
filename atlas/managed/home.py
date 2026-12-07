@@ -86,7 +86,7 @@ def content(db, geo):
   <section class="home-deeper" aria-labelledby="home-deeper-title">
     <h2 id="home-deeper-title">Go deeper</h2>
     <ul><li><a href="/countries"><span>Country profiles &amp; voting history</span>{ARROW}</a></li>
-    <li><a href="/argentina"><span>Argentina 2023: results by province and circuit</span>{ARROW}</a></li>
+    <li><a href="/compare-countries"><span>Compare countries and election results</span>{ARROW}</a></li>
     <li><a href="/south-america"><span>South America population and economy</span>{ARROW}</a></li>
     <li><a href="/iberia"><span>Iberian peers: Spain and Portugal</span>{ARROW}</a></li>
     <li><a href="/coverage"><span>Election coverage by country</span>{ARROW}</a></li>

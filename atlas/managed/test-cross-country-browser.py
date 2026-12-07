@@ -1,0 +1,29 @@
+"""Exercise comparison selection, shared URLs, reflow, and the no-JS fallback."""
+import os
+import sys
+from playwright.sync_api import expect, sync_playwright
+
+base = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8278'
+with sync_playwright() as p:
+    browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'), args=['--no-sandbox'])
+    for width in (320, 390, 1280):
+        page = browser.new_page(viewport={'width': width, 'height': 844})
+        page.goto(base + '/compare-countries')
+        page.get_by_label('First country').select_option('MEX')
+        page.get_by_label('Second country').select_option('ESP')
+        expect(page.locator('#cc-status')).to_have_text('Showing 2 countries.')
+        expect(page.locator('.cc-card:visible')).to_have_count(2)
+        assert 'first=MEX' in page.url and 'second=ESP' in page.url
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.reload()
+        expect(page.get_by_label('First country')).to_have_value('MEX')
+        expect(page.get_by_label('Second country')).to_have_value('ESP')
+        page.get_by_role('button', name='Show all countries').click()
+        expect(page.locator('.cc-card:visible')).to_have_count(25)
+        page.close()
+    page = browser.new_page(java_script_enabled=False, viewport={'width': 390, 'height': 844})
+    page.goto(base + '/compare-countries')
+    expect(page.locator('#cc-filter')).to_be_hidden()
+    expect(page.locator('.cc-card:visible')).to_have_count(25)
+    browser.close()
+print('Cross-country selection, shared links, reflow and no-JS fallback passed.')
