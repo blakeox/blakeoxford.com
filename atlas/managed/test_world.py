@@ -76,6 +76,22 @@ class AngolaTest(unittest.TestCase):
             self.assertIn('23 · Europa · Overseas', page)
             self.assertIn('2025 election process was interrupted', page)
 
+    def test_sao_tome_votes_and_seat_geography(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/stp-2026.json').read_text())
+            self.assertEqual([p['votes'] for p in data['parties']], [18639, 18168, 4626, 4224, 1826, 1449, 845])
+            self.assertEqual(sum(p['votes'] for p in data['parties']), 49777)
+            self.assertEqual([sum(d['seats'][i] for d in data['constituencies']) for i in range(4)], [24, 23, 6, 2])
+            page = (target / 'world/stp.html').read_text()
+            self.assertIn('handwritten percentages', page)
+            self.assertIn('4,224 votes for MCI/PS-PUN', page)
+            self.assertIn('reports 4,222', page)
+            self.assertIn('court image linked above contains only national votes', page)
+            self.assertIn('Europe (overseas)', page)
+            self.assertIn('Africa (overseas)', page)
+
     def test_timor_leste_official_national_result(self):
         with TemporaryDirectory() as tmp:
             target = Path(tmp)
