@@ -1,0 +1,78 @@
+{
+  "country": "BRA",
+  "date": "2022-10-02",
+  "stage": "first",
+  "valid_votes": 118229719,
+  "source": "https://dadosabertos.tse.jus.br/dataset/resultados-2022",
+  "archive": "https://cdn.tse.jus.br/estatistica/sead/odsele/votacao_candidato_munzona/votacao_candidato_munzona_2022.zip",
+  "archive_sha256": "1f10ad6b01ca5aca7402440340b195c33114964f431386c3aad87c62058a11a7",
+  "archive_member": "votacao_candidato_munzona_2022_BR.csv",
+  "candidates": [
+    {
+      "number": "13",
+      "name": "LULA",
+      "party": "PT",
+      "votes": 57259504
+    },
+    {
+      "number": "22",
+      "name": "JAIR BOLSONARO",
+      "party": "PL",
+      "votes": 51072345
+    },
+    {
+      "number": "15",
+      "name": "SIMONE TEBET",
+      "party": "MDB",
+      "votes": 4915423
+    },
+    {
+      "number": "12",
+      "name": "CIRO GOMES",
+      "party": "PDT",
+      "votes": 3599287
+    },
+    {
+      "number": "44",
+      "name": "SORAYA THRONICKE",
+      "party": "UNIÃO",
+      "votes": 600955
+    },
+    {
+      "number": "30",
+      "name": "FELIPE D AVILA",
+      "party": "NOVO",
+      "votes": 559708
+    },
+    {
+      "number": "14",
+      "name": "PADRE KELMON",
+      "party": "PTB",
+      "votes": 81129
+    },
+    {
+      "number": "80",
+      "name": "LÉO PÉRICLES",
+      "party": "UP",
+      "votes": 53519
+    },
+    {
+      "number": "21",
+      "name": "SOFIA MANZANO",
+      "party": "PCB",
+      "votes": 45620
+    },
+    {
+      "number": "16",
+      "name": "VERA",
+      "party": "PSTU",
+      "votes": 25625
+    },
+    {
+      "number": "27",
+      "name": "CONSTITUINTE EYMAEL",
+      "party": "DC",
+      "votes": 16604
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from comparison.regional import PPEG, UNAVAILABLE, ballot, iso_day, structure_comparison
+from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, iso_day, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
@@ -24,7 +24,11 @@ def comparison_rows(votes):
         if record and code == 'BOL' and record['date'] == '2019-10-20':
             record = None  # Annulled under Law 1266, as in the national series.
         latest = None
-        if record:
+        if record and code == 'BRA' and record['date'] == '2022-10-02':
+            latest = brazil_2022_ballot()
+        elif record and code == 'URY' and record['date'] == '2024-10-27':
+            latest = uruguay_2024_ballot()
+        elif record:
             label = record.get('src')
             url = (PPEG if label == 'PPEG' else
                    (valid_url(record.get('url')) or valid_url(SOURCES.get(label)))
@@ -84,6 +88,10 @@ def build_cross_country(target, page_shell):
          'comparison': '/world/cpv#constituencies', 'comparison_label': 'Explore Cabo Verde’s constituency seats',
          'ballot': None, 'note': None,
          'reason': 'Cabo Verde’s 2026 legislative election was not a presidential ballot.'},
+        {'code': 'TLS', 'name': 'Timor-Leste', 'region': 'Southeast Asia', 'profile': '/world/tls',
+         'comparison': '/world/tls#results', 'comparison_label': 'Explore Timor-Leste’s 2023 result',
+         'ballot': None, 'note': None,
+         'reason': 'Timor-Leste’s 2023 parliamentary election was not a presidential ballot.'},
         {'code': 'ESP', 'name': 'Spain', 'region': 'Iberia', 'profile': '/iberia/esp',
          'comparison': '/iberia/esp/compare', 'ballot': None, 'note': None,
          'reason': 'Spain elects a parliament; its legislative results are not a direct presidential ballot.'},
@@ -94,7 +102,7 @@ def build_cross_country(target, page_shell):
     rows.sort(key=lambda row: row['name'])
     cards = ''.join(render_card(row) for row in rows)
     options = ''.join(f'<option value="{escape(row["code"], quote=True)}">{escape(row["name"])}</option>' for row in rows)
-    body = f'''<header><p class="eyebrow">Latin America · National presidential returns</p>
+    body = f'''<header><p class="eyebrow">Latin America and beyond · Election records</p>
 <h1>Compare countries</h1>
 <p class="sub">Place recorded first-round results side by side, then explore each country's history and available local detail.</p></header>
 <p>Dates, sources and electoral systems differ. First-round leaders may not win the election.</p>
@@ -110,7 +118,7 @@ def build_cross_country(target, page_shell):
 <ul class="cc-grid">{cards}</ul>
 <section class="panel cc-method"><h2>Beyond presidential ballots</h2><p>Countries without a directly elected president and Iberian parliamentary elections require different measures. Explore their profiles and coverage rather than treating those results as presidential votes.</p><p><a href="/iberia/esp">Spain</a> · <a href="/iberia/prt">Portugal</a> · <a href="/coverage">Full coverage ledger</a></p></section>'''
     (target / 'compare-countries.html').write_text(page_shell(
-        'Compare countries · Election Atlas', 'Compare sourced national election records across Latin America.',
+        'Compare countries · Election Atlas', 'Explore sourced election records across Latin America and the wider Spanish- and Portuguese-speaking world.',
         '/compare-countries', body, '<link rel="stylesheet" href="/cross-country-v1.css"><script defer src="/cross-country-v1.js"></script>'), encoding='utf-8')
     for asset in ('cross-country-v1.css', 'cross-country-v1.js'):
         (target / asset).write_text((Path(__file__).parent / asset).read_text(), encoding='utf-8')
