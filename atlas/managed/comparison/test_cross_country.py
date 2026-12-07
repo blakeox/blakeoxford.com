@@ -61,6 +61,9 @@ class CrossCountryTest(unittest.TestCase):
         self.assertIn('href="/world/ago#results"', page)
         self.assertIn('data-country="TLS"', page)
         self.assertIn('href="/world/tls#results"', page)
+        self.assertIn('data-country="MOZ"', page)
+        self.assertIn('6,777,113', page)
+        self.assertIn('Court-validated result was contested', page)
         self.assertIn('data-country="CPV"', page)
         self.assertIn('href="/world/cpv#constituencies"', page)
 
