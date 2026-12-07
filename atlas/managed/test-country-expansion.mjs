@@ -174,8 +174,8 @@ assert.equal(pryExport.contests.filter(r => r.date === '2023-04-30').length, 34)
 const pryBoards = pryExport.contests.filter(r => r.office === 'board' && r.date === '2023-04-30');
 assert.equal(pryBoards.length, 17);
 assert.equal(pryBoards.flatMap(r => r.lists).reduce((n, r) => n + r.seats, 0), 257);
-assert.equal(pryExport.contests.filter(r => r.signed_control_url).length, 58);
-assert.deepEqual(pryExport.contests.filter(r => r.date === '2023-04-30' && r.signed_control_url).map(r => r.department_id).sort((a, b) => a - b), Array.from({ length: 12 }, (_, i) => [i + 1, i + 1]).flat());
+assert.equal(pryExport.contests.filter(r => r.signed_control_url).length, 68);
+assert.deepEqual(pryExport.contests.filter(r => r.date === '2023-04-30' && r.signed_control_url).map(r => r.department_id).sort((a, b) => a - b), Array.from({ length: 17 }, (_, i) => [i + 1, i + 1]).flat());
 assert.deepEqual(pryExport.contests.filter(r => r.date === '2023-04-30' && r.department_id === 7).map(r => Number(new URL(r.signed_control_url).hash.slice(6))), [35, 35]);
 const pySanPedro18 = pryExport.contests.find(r => r.date === '2018-04-22' && r.department_id === 2 && r.office === 'board');
 assert.equal(pySanPedro18.lists.find(v => v.number === '1').votes, 50063);
