@@ -102,6 +102,7 @@ def build_cabo_verde(target, page_shell):
     (folder / 'cpv-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     build_timor_leste(target, page_shell)
     build_mozambique(target, page_shell)
+    build_guinea_bissau(target, page_shell)
 
 
 def build_timor_leste(target, page_shell):
@@ -184,3 +185,66 @@ def build_mozambique(target, page_shell):
     folder.mkdir(exist_ok=True)
     (folder / 'moz.html').write_text(page_shell('Mozambique · Election Atlas', 'Mozambique’s 2024 presidential results and Assembly constituency seats.', '/world/moz', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'moz-2024.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def build_guinea_bissau(target, page_shell):
+    result = json.loads((HERE / 'world' / 'guinea-bissau-2023.json').read_text(encoding='utf-8'))
+    districts, parties = result['constituencies'], result['parties']
+    if (result['date'] != '2023-06-04' or result['registered'] != 893618 or result['total_seats'] != 102 or
+            len(parties) != 5 or len({p['name'] for p in parties}) != 5 or
+            any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0 or
+                type(p['printed_share']) not in (int, float) or not math.isfinite(p['printed_share']) or
+                not 0 <= p['printed_share'] <= 100 for p in parties) or
+            sum(p['seats'] for p in parties) != 102 or
+            [d['number'] for d in districts] != list(range(1, 30)) or
+            sum(d['seats'] for d in districts) != 102 or
+            sum(d['registered'] for d in districts) != result['registered'] or
+            sum(d['voters'] for d in districts) != 710233 or result['voters'] != 711058):
+        raise ValueError('Guinea-Bissau national and constituency coverage does not reconcile')
+    for d in districts:
+        lists = d['lists']
+        if (d['source_page'] != d['number'] + 3 or
+                any(type(d[k]) is not int or d[k] < 0 for k in ('registered', 'voters', 'valid', 'blank', 'invalid', 'protested', 'seats')) or
+                d['voters'] > d['registered'] or len({p['name'] for p in lists}) != len(lists) or
+                any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0 for p in lists) or
+                sum(p['seats'] for p in lists) != d['seats'] or
+                sum(p['votes'] for p in lists) - d['valid'] != (100 if d['number'] == 16 else 0) or
+                d['voters'] - sum(d[k] for k in ('valid', 'blank', 'invalid', 'protested')) != (1 if d['number'] == 11 else 0)):
+            raise ValueError('Guinea-Bissau constituency figures do not reconcile with documented exceptions')
+        quotients = sorted(((Fraction(p['votes'], divisor), p['name']) for p in lists
+                            for divisor in range(1, d['seats'] + 1)), reverse=True)
+        if len(quotients) <= d['seats'] or quotients[d['seats'] - 1][0] == quotients[d['seats']][0]:
+            raise ValueError('Guinea-Bissau constituency allocation requires tie review')
+        allocated = Counter(name for _, name in quotients[:d['seats']])
+        if any(allocated[p['name']] != p['seats'] for p in lists):
+            raise ValueError('Guinea-Bissau constituency seat allocation does not reconcile')
+    if any(sum(p['seats'] for d in districts for p in d['lists'] if p['name'] == national['name']) != national['seats'] for national in parties):
+        raise ValueError('Guinea-Bissau constituency and gazette seat totals differ')
+    for key in ('gazette', 'presentation', 'transcription'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Guinea-Bissau source URL')
+    national = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td><td>{p["printed_share"]:.2f}%</td><td>{p["seats"]}</td></tr>' for p in parties)
+    details = []
+    for d in districts:
+        items = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td><td>{p["seats"]}</td></tr>' for p in d['lists'])
+        notice = ('<p>The list votes exceed the printed valid-vote total by 100.</p>' if d['number'] == 16 else
+                  '<p>The printed ballot categories add to one fewer than the reported voters.</p>' if d['number'] == 11 else '')
+        details.append(f'''<details class="world-district" id="constituency-{d['number']}"><summary>{d['number']:02d} · {escape(d['name'])}{' · Overseas' if d['number'] in (22, 23) else ''}</summary>
+<p>{d['registered']:,} registered · {d['voters']:,} voters · {d['valid']:,} printed valid votes · {d['seats']} seats</p>{notice}
+<div class="world-table" tabindex="0" role="region" aria-label="Constituency {d['number']} list results"><table><caption>Constituency {d['number']}: votes and seats</caption><thead><tr><th scope="col">List</th><th scope="col">Votes</th><th scope="col">Seats</th></tr></thead><tbody>{items}</tbody></table></div>
+<p><a href="{escape(result['presentation'], quote=True)}#page={d['source_page']}">Commission slide for constituency {d['number']}</a></p></details>''')
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Guinea-Bissau</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>Guinea-Bissau</h1><p class="sub">Explore the 2023 legislative results and 29 electoral constituencies. The 2025 election process was interrupted and official results were not released.</p></header>
+<section class="panel world-panel" id="results"><h2>National Assembly · 4 June 2023</h2>
+<p>The gazette names the five groups that elected members; the list is not a complete national vote table. The 102 seats describe the election allocation, not the current composition. This was a legislative election, not a direct presidential ballot.</p>
+<p>Scroll the table sideways to see all columns.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Guinea-Bissau elected groups"><table><caption>Gazette figures for elected groups</caption><thead><tr><th scope="col">Group</th><th scope="col">Votes</th><th scope="col">Printed share</th><th scope="col">Seats</th></tr></thead><tbody>{national}</tbody></table></div>
+<p>The gazette reports {result['registered']:,} registered electors and {result['voters']:,} voters. Percentages are printed by the gazette; the five groups do not include every list.</p>
+<p><a href="{escape(result['gazette'], quote=True)}">Archived official gazette</a> · <a href="{escape(result['transcription'], quote=True)}">Election.org transcription and source notes</a> · <a href="/world/gnb-2023.json">Download results JSON</a> · <a href="https://ang.gw/eleicoes-gerais-cne-declara-indisponibilidade-para-anunciar-resultados-eleitorais-provisorios-por-falta-de-atas-de-apuramento-regional/">2025 commission statement</a></p></section>
+<section class="panel world-panel" id="constituencies"><h2>Explore constituencies</h2><p>These are the commission’s separate slide figures, not a breakdown of the gazette’s final total: the slides sum to 710,233 voters, 825 fewer than the gazette. Africa and Europe are overseas constituencies; the six Bissau constituencies retain their official numbers. Open a constituency to see all printed list votes and seats.</p>
+<p>Constituency 11 has one unaccounted voter in its printed ballot categories; constituency 16’s list votes exceed its printed valid total by 100. Values are reproduced as reported.</p>{''.join(details)}</section>'''
+    folder = Path(target) / 'world'
+    folder.mkdir(exist_ok=True)
+    (folder / 'gnb.html').write_text(page_shell('Guinea-Bissau · Election Atlas', 'Guinea-Bissau’s 2023 national and constituency legislative election results.', '/world/gnb', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
+    (folder / 'gnb-2023.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
