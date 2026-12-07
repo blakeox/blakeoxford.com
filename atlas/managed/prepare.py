@@ -14,6 +14,7 @@ from countries.paraguay import build_paraguay
 from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.cross_country import build_cross_country
+from world import build_world
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
 from history import build_chile_history, build_history
@@ -139,6 +140,7 @@ build_history(target, page_shell)
 build_chile_history(target, page_shell)
 build_timelines(target, overlay, page_shell)
 build_iberia(target, page_shell)
+build_world(target, page_shell)
 build_coverage(target, overlay, page_shell)
 build_cross_country(target, page_shell)
 build_upcoming(target, page_shell)
