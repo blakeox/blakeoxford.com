@@ -22,6 +22,7 @@ from coverage_matrix import build_coverage
 from upcoming import build_upcoming
 from subnational.nicaragua import build_nicaragua_councils
 from subnational.participation import build_cuba_municipal
+from official import apply_official_presidential
 from governors import build_governors
 from peru_governors import build_peru_governors
 from chile_runoffs import build_chile_runoffs
@@ -55,7 +56,7 @@ def page_shell(title, description, route, body, assets=''):
     return head + NAV_ASSETS + assets + '</head><body>' + header(route) + '<main id="main-content" tabindex="-1">' + body + footer
 
 def homepage():
-    db = json.loads((overlay / 'regional-votes.json').read_text())
+    db = json.loads((target / 'regional-votes.json').read_text())
     geo = json.loads((overlay / 'regional-geography.json').read_text())
     return page_shell(
         'Latin America Election Atlas · Elections and voting history',
@@ -65,7 +66,7 @@ def homepage():
 def recent_page():
     head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Explore presidential and lower-house elections recorded across Latin America since 2020."><title>Recent elections · Latin America Election Atlas</title><link rel="icon" href="/brand/favicon.svg"><script src="/atlas-theme-v1.js"></script><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/atlas-design-v1.css"><link rel="stylesheet" href="/recent-v2.css"><script defer src="/recent-v2.js"></script>'
     footer = f'</main><div class="bo-site-footer">{PORTFOLIO_FOOTER}</div></body></html>'
-    return head + NAV_ASSETS + '</head><body>' + header('/elections') + '<main id="main-content" tabindex="-1">' + election_index(json.loads((overlay / 'regional-votes.json').read_text())) + footer
+    return head + NAV_ASSETS + '</head><body>' + header('/elections') + '<main id="main-content" tabindex="-1">' + election_index(json.loads((target / 'regional-votes.json').read_text())) + footer
 
 def docs():
     head = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="Connect your AI to the Election Atlas’s public election and context data with MCP."><title>Connect AI · Latin America Election Atlas</title><link rel="icon" href="/brand/favicon.svg"><script src="/atlas-theme-v1.js"></script><link rel="stylesheet" href="/atlas.css"><link rel="stylesheet" href="/atlas-design-v1.css">'
@@ -112,15 +113,18 @@ for source in sorted(base.rglob('*')):
             (target / 'connect.html').write_text(docs())
     else:
         shutil.copyfile(input_file, path)
+votes_file = target / 'regional-votes.json'
+votes = apply_official_presidential(json.loads(votes_file.read_text()), root / 'latam-data/official')
+votes_file.write_text(json.dumps(votes, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
-build_country_pages(target, overlay, page_shell)
+build_country_pages(target, target, page_shell)
 build_nicaragua_councils(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
 shutil.copy2(here / 'subnational' / 'nicaragua-councils-v1.css', target)
 build_uruguay_departments(target, page_shell, country_views, COUNTRY_VIEW_ASSETS)
 shutil.copy2(Path(__file__).parent / 'subnational' / 'uruguay-departments-v1.css', target)
 
-comparison_votes = json.loads((overlay / 'regional-votes.json').read_text())
+comparison_votes = votes
 
 
 def comparison_country_views(code, name, active):
@@ -131,14 +135,14 @@ build_salvador_municipal(target, page_shell, comparison_country_views("SLV", "El
 build_guyana_regional(target, page_shell, comparison_country_views("GUY", "Guyana", "regional-councils"), COUNTRY_VIEW_ASSETS)
 build_belize(target, page_shell, comparison_country_views("BLZ", "Belize", "municipal"), COUNTRY_VIEW_ASSETS)
 build_paraguay(target, page_shell, comparison_country_views("PRY", "Paraguay", "departments"), COUNTRY_VIEW_ASSETS)
-build_comparison(target, overlay, page_shell)
+build_comparison(target, target, page_shell)
 chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS)
-build_regional_comparisons(target, overlay, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
+build_regional_comparisons(target, target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
 build_history(target, page_shell)
 build_chile_history(target, page_shell)
-build_timelines(target, overlay, page_shell)
+build_timelines(target, target, page_shell)
 build_iberia(target, page_shell)
-build_coverage(target, overlay, page_shell)
+build_coverage(target, target, page_shell)
 build_upcoming(target, page_shell)
 build_cuba_municipal(target, page_shell, country_views("CUB", "Cuba", "local", map_view=None), COUNTRY_VIEW_ASSETS)
 build_governors(target, page_shell, lambda code, name, active: country_views(code, name, active, map_view=None), COUNTRY_VIEW_ASSETS)
