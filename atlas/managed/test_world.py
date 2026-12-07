@@ -1,0 +1,48 @@
+"""Verify Angola's source-backed national totals and generated public profile."""
+import json
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import unittest
+
+from world import build_world
+
+HERE = Path(__file__).resolve().parent
+
+
+class AngolaTest(unittest.TestCase):
+    def test_generated_profile_and_export(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/ago-2022.json').read_text())
+            self.assertEqual(sum(row['votes'] for row in data['parties']), 6272104)
+            self.assertEqual(sum(row['seats'] for row in data['parties']), 220)
+            self.assertEqual(data['valid'] + data['blank'] + data['invalid'], data['ballots'])
+            page = (target / 'world/ago.html').read_text()
+            self.assertIn('not a separate presidential ballot', page)
+            self.assertIn('SADC election observation report', page)
+            self.assertIn('3,209,429', page)
+            self.assertIn('commission\'s 0.42%', page)
+            self.assertIn('href="/world/ago-2022.json"', page)
+
+    def test_cabo_verde_seat_allocation(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/cpv-2026.json').read_text())
+            self.assertEqual(sum(row['votes'] for row in data['parties']), 188727)
+            self.assertEqual([sum(row['seats'][i] for row in data['constituencies']) for i in range(3)], [37, 33, 2])
+            self.assertEqual(len(data['constituencies']), 13)
+            page = (target / 'world/cpv.html').read_text()
+            self.assertIn('193,335', page)
+            self.assertIn('193,329', page)
+            self.assertIn('follows the published bulletin', page)
+            self.assertEqual(sum(row['ballots'] for row in data['constituencies']), 193329)
+            self.assertEqual([sum(row['votes'][i] for row in data['constituencies'] if row['votes'][i] is not None) for i in range(5)], [90660, 84458, 9812, 3268, 529])
+            self.assertIn('Santiago Sul: votes by party', page)
+            self.assertIn('Blank source cells are shown as not reported', page)
+            self.assertIsNone(data['constituencies'][0]['votes'][3])
+
+
+if __name__ == '__main__':
+    unittest.main()

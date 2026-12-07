@@ -16,6 +16,7 @@ FILTER_ASSET = '<script type="module" src="/timeline-filter-v1.js"></script>'
 HISTORY = {
     'ARG': ('1821–2023', '/argentina-history', 'From congressional selection and early elections through democratic interruptions and restoration.'),
     'CHL': ('1810–1990', '/chile-history', 'From the first congressional elections through military rule and the 1988 transition plebiscite.'),
+    'BRA': ('1821–1993', '/brazil-history', 'From the Portuguese Cortes through the Estado Novo, military rule and the restoration of direct presidential elections.'),
 }
 CUBA = [
     {'date': '2023-03-26', 'type': 'assembly_ballot', 'title': 'National Assembly vote',

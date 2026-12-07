@@ -195,6 +195,25 @@ def leg_summary(e, shapes):
             points.append([a[4],i,a[0],lead,gap])
     return points
 
+def certified_seats(record):
+    parties = sorted(record["nationalSeats"], key=lambda p: (-record["nationalSeats"][p], p))
+    province_names = [area[0] for area in record["areas"]]
+    headers = ''.join(f'<th scope="col">{esc(name)}</th>' for name in province_names)
+    rows = []
+    for party in parties:
+        cells = ''.join(f'<td>{province["seats"].get(party, 0)}</td>' for province in record["provinceResults"])
+        rows.append(f'<tr><th scope="row">{esc(record["parties"][party])}</th><td>{record["nationalSeats"][party]}</td>{cells}</tr>')
+    totals = ''.join(f'<td>{sum(province["seats"].values())}</td>' for province in record["provinceResults"])
+    caption = f'Certified seats by party and province · {record["year"]}'
+    return (f'<p class="ct-note">{esc(record["date"])}: {record["validVotes"]:,} valid votes across '
+            f'{len(province_names)} provinces; {record["seatTotal"]} seats. '
+            f'<a href="{esc(record["url"])}">Certified TSE results</a>.</p>'
+            f'<div class="ct-table-wrap" tabindex="0" role="region" aria-label="{caption}">'
+            f'<table><caption>{caption}</caption><thead><tr><th scope="col">Party</th>'
+            f'<th scope="col">National</th>{headers}</tr></thead><tbody>{"".join(rows)}'
+            f'<tr><th scope="row">Total</th><td>{record["seatTotal"]}</td>{totals}</tr></tbody></table></div>')
+
+
 def district_section(code, country, shapes):
     name=country['name']
     records=sorted(country['leg'],key=lambda e:(e['year'], e.get('month') or 0,e['id']),reverse=True)
@@ -227,13 +246,15 @@ def district_section(code, country, shapes):
     table_rows=''.join(f'<tr><th scope="row">{e["year"]}</th><td>{len(e["areas"]):,}</td><td>{len(summaries[str(e["id"])]["points"]):,}</td><td>{median_label(e)}</td><td><a href="{href_map(code,"leg",e["id"],"#districts")}">Explore {e["year"]} results</a></td></tr>' for e in records)
     special='<p><a href="/argentina">Argentina 2023: presidential results by province</a> · <a href="/local">Sections and voting circuits</a></p>' if code=='ARG' else ''
     header=section_open('districts', f'{len(records)} archive records · {span(records)}', f' data-country="{esc(code)}" data-default-leg="{latest["id"]}"')
+    official_notes=''.join(certified_seats(e) for e in records if e.get('status')=='certified')
+    archive_source_label='Historical archive source' if official_notes else 'Source'
     return f'''{header}
-<p>Explore lower-house results by constituency, not seat counts or presidential district totals. Mapped records are only those that match the reference boundaries.</p>{special}
+{official_notes}<p>Explore lower-house results by constituency, not seat counts or presidential district totals. Mapped records are only those that match the reference boundaries.</p>{special}
 <div class="ct-district-controls"><label class="ct-control" hidden>Choose a legislative election<select name="leg" data-country-control="leg">{date_options(records)}</select></label><a id="ct-district-link" href="{href_map(code,"leg",latest["id"],"#districts")}">See {latest['year']} constituency results</a></div>
 <p id="ct-district-status" class="ct-note"><span>{len(current['points']):,} mapped of {current['count']:,} archived constituencies.</span> The archive links below include unmapped constituencies.</p>
 {geo}<details id="ct-mapped-data" class="ct-data" hidden><summary>Mapped districts table</summary><div class="ct-table-wrap" tabindex="0" role="region" aria-label="Mapped districts table"><table><thead><tr><th scope="col">Constituency</th><th scope="col">Local leader</th><th scope="col">Top-two margin</th></tr></thead><tbody id="ct-mapped-rows"></tbody></table></div></details>
 {historical}<details class="ct-data"><summary>All legislative archive years</summary><div class="ct-table-wrap" tabindex="0" role="region" aria-label="Legislative archive years"><table><thead><tr><th scope="col">Year</th><th scope="col">Archived districts</th><th scope="col">Matched boundaries</th><th scope="col">Median margin</th><th scope="col">Results</th></tr></thead><tbody>{table_rows}</tbody></table></div></details>
-<p class="ct-note">Source: {source_link("CLEA")}. Each margin uses reported party/list tallies in the selected constituency. It is not a national vote share or a seat result.</p><script type="application/json" id="ct-district-json">{raw}</script></section>'''
+<p class="ct-note">{archive_source_label}: {source_link("CLEA")}. Each margin uses reported party/list tallies in the selected constituency. It is not a national vote share or a seat result.</p><script type="application/json" id="ct-district-json">{raw}</script></section>'''
 
 def country_context(data):
     stats=[]
