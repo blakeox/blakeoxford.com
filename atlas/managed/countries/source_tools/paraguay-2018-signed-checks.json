@@ -2,11 +2,205 @@
   "source": "https://web.archive.org/web/20180524222200id_/http://tsje.gov.py/static/ups/docs/archivos/2018/mayo/acuerdo-sentencia-17-2018-completo.pdf",
   "original_source": "http://tsje.gov.py/static/ups/docs/archivos/2018/mayo/acuerdo-sentencia-17-2018-completo.pdf",
   "source_sha256": "8cd08c790f924a01d11b85914fe079fbc63f4d3244923bb9bdf465dca429d449",
-  "description": "Manual transcription from the signed TSJE Acuerdo y Sentencia 17/2018. These checks cover two of 17 departments; the remaining contests are not yet verified against the signed tables.",
+  "description": "Manual transcriptions from the signed TSJE Acuerdo y Sentencia 17/2018. Concepción, Cordillera and Caaguazú are fully checked; San Pedro board has one list not printed in the scan. Other departments remain unchecked.",
   "checks": [
-    {"department_id":1,"office":"governor","pages":[9],"lists":{"1":36092,"2":43704,"3":658,"7":583,"15":231,"23":2074,"45":228},"blank":2423,"invalid":2004,"cast":87997},
-    {"department_id":1,"office":"board","pages":[10],"lists":{"1":30318,"2":35106,"3":616,"7":1589,"9":1253,"12":466,"14":670,"15":337,"23":2639,"40":3613,"45":484,"50":641,"911":2006},"blank":5528,"invalid":2697,"cast":87963},
-    {"department_id":5,"office":"governor","pages":[30],"lists":{"1":85538,"5":88664,"7":1982,"15":711,"22":462,"23":854,"45":488,"999":766},"blank":7977,"invalid":4427,"cast":191869},
-    {"department_id":5,"office":"board","pages":[30],"lists":{"1":78839,"5":68941,"6":608,"7":2460,"8":2931,"9":685,"10":740,"12":854,"14":1082,"15":626,"19":272,"22":560,"23":2317,"30":179,"40":2957,"45":1151,"50":305,"100":2769,"500":751,"999":1543},"blank":15059,"invalid":6105,"cast":191734}
+    {
+      "department_id": 1,
+      "office": "governor",
+      "pages": [
+        9
+      ],
+      "lists": {
+        "1": 36092,
+        "2": 43704,
+        "3": 658,
+        "7": 583,
+        "15": 231,
+        "23": 2074,
+        "45": 228
+      },
+      "blank": 2423,
+      "invalid": 2004,
+      "cast": 87997
+    },
+    {
+      "department_id": 1,
+      "office": "board",
+      "pages": [
+        10
+      ],
+      "lists": {
+        "1": 30318,
+        "2": 35106,
+        "3": 616,
+        "7": 1589,
+        "9": 1253,
+        "12": 466,
+        "14": 670,
+        "15": 337,
+        "23": 2639,
+        "40": 3613,
+        "45": 484,
+        "50": 641,
+        "911": 2006
+      },
+      "blank": 5528,
+      "invalid": 2697,
+      "cast": 87963
+    },
+    {
+      "department_id": 5,
+      "office": "governor",
+      "pages": [
+        30
+      ],
+      "lists": {
+        "1": 85538,
+        "5": 88664,
+        "7": 1982,
+        "15": 711,
+        "22": 462,
+        "23": 854,
+        "45": 488,
+        "999": 766
+      },
+      "blank": 7977,
+      "invalid": 4427,
+      "cast": 191869
+    },
+    {
+      "department_id": 5,
+      "office": "board",
+      "pages": [
+        30
+      ],
+      "lists": {
+        "1": 78839,
+        "5": 68941,
+        "6": 608,
+        "7": 2460,
+        "8": 2931,
+        "9": 685,
+        "10": 740,
+        "12": 854,
+        "14": 1082,
+        "15": 626,
+        "19": 272,
+        "22": 560,
+        "23": 2317,
+        "30": 179,
+        "40": 2957,
+        "45": 1151,
+        "50": 305,
+        "100": 2769,
+        "500": 751,
+        "999": 1543
+      },
+      "blank": 15059,
+      "invalid": 6105,
+      "cast": 191734
+    },
+    {
+      "department_id": 2,
+      "office": "governor",
+      "pages": [
+        14
+      ],
+      "lists": {
+        "1": 56542,
+        "5": 48790,
+        "6": 908,
+        "7": 2473,
+        "23": 22330,
+        "999": 574
+      },
+      "blank": 8037,
+      "invalid": 3239,
+      "cast": 142893
+    },
+    {
+      "department_id": 2,
+      "office": "board",
+      "pages": [
+        15
+      ],
+      "lists": {
+        "3": 1696,
+        "5": 40863,
+        "6": 1977,
+        "7": 2261,
+        "8": 2471,
+        "10": 881,
+        "12": 266,
+        "14": 1328,
+        "21": 286,
+        "22": 273,
+        "23": 16761,
+        "30": 673,
+        "40": 3207,
+        "45": 602,
+        "50": 660,
+        "100": 1126,
+        "123": 278,
+        "911": 178,
+        "999": 446
+      },
+      "unprinted_list_numbers": [
+        "1"
+      ],
+      "blank": 11214,
+      "invalid": 5054,
+      "cast": 142564
+    },
+    {
+      "department_id": 3,
+      "office": "governor",
+      "pages": [
+        19
+      ],
+      "lists": {
+        "1": 58293,
+        "2": 58659,
+        "7": 3105,
+        "11": 451,
+        "15": 521,
+        "23": 1255,
+        "45": 592
+      },
+      "blank": 4569,
+      "invalid": 2810,
+      "cast": 130255
+    },
+    {
+      "department_id": 3,
+      "office": "board",
+      "pages": [
+        20
+      ],
+      "lists": {
+        "1": 49763,
+        "2": 49834,
+        "3": 429,
+        "4": 1829,
+        "7": 3211,
+        "9": 3197,
+        "11": 869,
+        "12": 1026,
+        "15": 620,
+        "22": 226,
+        "23": 1162,
+        "30": 386,
+        "40": 2070,
+        "45": 698,
+        "50": 123,
+        "100": 628,
+        "123": 1184,
+        "777": 229,
+        "911": 878
+      },
+      "blank": 8069,
+      "invalid": 3757,
+      "cast": 130188
+    }
   ]
 }

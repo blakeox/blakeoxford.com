@@ -1,7 +1,7 @@
 """Compare reviewed 2018 departmental returns with signed TSJE table transcriptions.
 
 This check is partial: the fixture explicitly lists its reviewed departments.
-It does not establish accuracy for the other 15 departments or the seat roster.
+It does not establish accuracy for unchecked rows or the seat roster.
 """
 import json
 from pathlib import Path
@@ -16,8 +16,11 @@ for check in fixture['checks']:
         raise ValueError(f'Missing or duplicate contest: {check["department_id"]} {check["office"]}')
     result = matches[0]
     actual = {row['number']: row['votes'] for row in result['lists']}
-    if len(actual) != len(result['lists']) or actual != check['lists']:
+    unprinted = set(check.get('unprinted_list_numbers', []))
+    if (len(actual) != len(result['lists']) or set(actual) != set(check['lists']) | unprinted
+            or {k: v for k, v in actual.items() if k not in unprinted} != check['lists']):
         raise ValueError(f'List votes differ from signed table: {check["department_id"]} {check["office"]}')
     if any(result[key] != check[key] for key in ('blank', 'invalid', 'cast')):
         raise ValueError(f'Ballot totals differ from signed table: {check["department_id"]} {check["office"]}')
-print(f'Validated {len(fixture["checks"])} contests; 15 of 17 departments remain unchecked.')
+partial = sum(bool(c.get('unprinted_list_numbers')) for c in fixture['checks'])
+print(f'Compared {len(fixture["checks"])} contests, including {partial} partial table; 13 departments remain unchecked.')
