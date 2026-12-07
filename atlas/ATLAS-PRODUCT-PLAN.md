@@ -1,0 +1,30 @@
+# Atlas product plan
+
+This is a living plan for a comparative election atlas across Latin America and the wider Spanish- and Portuguese-speaking world. Coverage must be explicit: a country can be discoverable before its returns or subnational results are available, but an absent dataset must never be presented as zero or as evidence that an election did not occur.
+
+## Current evidence and direction
+
+- The 23-country Latin American map, profiles and timelines exist. National comparison pages compare elections within one country, while Argentina and Mexico have specialized subnational comparisons. They are not yet a cross-country comparison workspace.
+- Spain and Portugal have selected parliamentary profiles and comparisons, outside Latin American totals. This does not yet cover the wider Spanish- and Portuguese-speaking world or provide equivalent drilldowns.
+- The homepage foregrounds the map and an Argentina-specific tool; it does not offer a direct path to comparative work across countries. The coverage ledger lists available country-level comparison routes, but the table requires horizontal scrolling on a narrow screen.
+- Source quality, election stage, electoral system, dates, denominator and geographic boundaries constrain valid comparisons. Preserve primary-source links and clear gaps; do not imply that a first-round leader is necessarily the winner, that parliamentary votes are direct presidential votes, or that administrative boundaries are stable across time.
+
+## Execution order
+
+1. **Foundation:** inventory existing datasets, source provenance, geographic coverage and election types; document the scope of each place and the basis for inclusion. Reconcile branch divergence without deleting newer results. Preserve the source-review gates on research PRs.
+2. **Core:** make comparison a first-class journey: select countries, inspect comparable measures with dates and denominators, then follow each result to its source and available geographic detail. Support clear empty and partial-coverage states and shareable URLs. Include Latin American countries and Iberian peers without conflating direct presidential and legislative elections. Extend the geographic inventory to the wider Spanish- and Portuguese-speaking world through sourced, reviewable increments.
+3. **Stabilization:** validate data reconciliation and links, desktop and mobile journeys, keyboard and no-JavaScript access, reflow, visual hierarchy, and actual failure states. Test with representative countries with different electoral systems and uneven coverage; check that outputs and downloads agree.
+4. **Hardening:** maintain explicit source and revision history, uncertainty and electoral-context warnings, coverage boundaries, source checks, and accessible alternatives. Contain each data release and make rollback to a prior verified Worker version possible.
+5. **Optimization:** streamline repeatable imports and checks, measure whether users reach comparisons and drilldowns, and simplify navigation based on observed friction. Do not automate unsupervised publication of unverified returns.
+
+## Open PR triage (2026-12-07)
+
+- #1267: Paraguay draft; 2018 source discrepancy and merge conflicts must be resolved before publication.
+- #1250 and #1244: Peru and Dominican Republic research staging; verify the artifacts and their stated non-publication scope before integration.
+- #1172: Brazil historical timeline is stacked on a merged feature branch; branch-flow check fails. Review and transplant only the validated incremental history onto the current integration branch.
+- #1159 and #1160: Costa Rica changes were separately released to main in #1316 and #1317; inspect overlap and integration-branch divergence before closing or promoting anything.
+- #1247 and #1158: Dependabot updates require current-base compatibility and validation. Avoid unrelated dependency upgrades in product changes.
+
+## Release controls
+
+Work in isolated branches; keep unrelated local changes untouched. Validate the specific changes and required CI before merging. A deployment requires the intended Cloudflare account and a verified build; rollback uses the previous verified Worker deployment, not a tool uninstall. When a dependency, source or authentication check fails, stop the affected release and record the failure and next action.
