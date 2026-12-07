@@ -123,7 +123,10 @@ with sync_playwright() as p:
             summary.focus()
             summary.press('Enter')
         expect(central).to_contain_text('343,049')
-        expect(central.get_by_role('link', name='Signed result table')).to_have_count(2)
+        expect(central.get_by_role('link', name='Signed result table')).to_have_count(4)
+        expect(central).to_contain_text('314,026')
+        expect(central.get_by_role('heading', name='2018')).to_be_visible()
+        expect(central.get_by_role('heading', name='2023')).to_be_visible()
         expect(page.locator('#pry-department-1 > summary')).to_have_text('Concepción')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1'), width
         for extension in ('csv', 'json'):
