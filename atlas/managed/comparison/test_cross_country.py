@@ -19,13 +19,16 @@ class CrossCountryTest(unittest.TestCase):
                 self.assertTrue(row['ballot']['date'])
                 self.assertGreater(row['ballot']['candidate_vote_denominator'], 0)
         self.assertIsNone(next(row for row in rows if row['code'] == 'CUB')['ballot'])
-        # Uruguay’s source record omits candidates; renormalizing its votes changes reported shares.
         brazil = next(row for row in rows if row['code'] == 'BRA')['ballot']
         self.assertEqual(brazil['candidate_vote_denominator'], 118229719)
         self.assertEqual(len(brazil['candidates']), 11)
         self.assertEqual(next(c for c in brazil['candidates'] if c['candidate'] == 'LÉO PÉRICLES')['votes'], 53519)
         self.assertEqual(brazil['source']['label'], 'Brazil TSE')
-        self.assertIsNone(next(row for row in rows if row['code'] == 'URY')['ballot'])
+        uruguay = next(row for row in rows if row['code'] == 'URY')['ballot']
+        self.assertEqual(uruguay['candidate_vote_denominator'], 2324147)
+        self.assertEqual(len(uruguay['candidates']), 11)
+        self.assertEqual(next(c for c in uruguay['candidates'] if c['party'] == 'Partido Avanzar Republicano')['votes'], 1909)
+        self.assertEqual(uruguay['source']['label'], 'Uruguay INE / Electoral Court')
         argentina = next(row for row in rows if row['code'] == 'ARG')['ballot']
         self.assertEqual(argentina['date'], '2023-10-22')
         self.assertEqual(argentina['source']['label'], 'Argentina CNE')

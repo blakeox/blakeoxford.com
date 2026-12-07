@@ -67,6 +67,12 @@ class RegionalComparisonTest(unittest.TestCase):
         self.assertEqual(len(result['candidates']), 11)
         self.assertNotIn('map_href', result)
         self.assertIn('omits Léo Péricles', brazil['note'])
+        uruguay = structure_comparison('URY', PROFILES['URY'])
+        result = next(r for r in uruguay['ballots']['first'] if r['date'] == '2024-10-27')
+        self.assertEqual(result['candidate_vote_denominator'], 2324147)
+        self.assertEqual(len(result['candidates']), 11)
+        self.assertNotIn('map_href', result)
+        self.assertIn('referendum-only ballots are excluded', uruguay['note'])
         for country, rows in PROFILES.items():
             if country in {'ARG', 'MEX'}:
                 continue

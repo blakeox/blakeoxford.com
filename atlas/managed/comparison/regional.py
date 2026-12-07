@@ -30,6 +30,7 @@ UNAVAILABLE = {
     'SUR': 'Suriname’s president is elected indirectly. Its National Assembly results are not a direct presidential ballot.',
 }
 NOTES = {
+    'URY': 'The 2024 first-round comparison uses official party totals, including votes cast only for a party; referendum-only ballots are excluded. The separate archive map omits Partido Avanzar Republicano.',
     'BRA': 'The 2022 first-round comparison uses the complete TSE candidate return. The separate archive map omits Léo Péricles; use the official source for complete totals.',
     'BOL': 'The October 2019 election was annulled under Law 1266 and is excluded from the comparable series.',
     'VEN': 'The comparisons reflect recorded tallies, not an assessment of electoral conditions or a substitute for disputed and unindexed later returns.',
@@ -126,6 +127,31 @@ def brazil_2022_ballot():
     return result
 
 
+
+def uruguay_2024_ballot():
+    """Use the complete official national party totals for the presidential tickets."""
+    path = Path(__file__).parent / 'sources' / 'uruguay-2024-first.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    candidates = data['candidates']
+    total = data['valid_party_votes']
+    if (data['country'] != 'URY' or data['date'] != '2024-10-27' or data['stage'] != 'first'
+            or type(total) is not int or total != 2324147 or len(candidates) != 11
+            or len({r['party'] for r in candidates}) != 11 or len({r['candidate'] for r in candidates}) != 11
+            or any(type(r['votes']) is not int or r['votes'] <= 0 for r in candidates)
+            or sum(r['votes'] for r in candidates) != total):
+        raise ValueError('Invalid Uruguay 2024 official party supplement')
+    rows = [(r['candidate'], r['party'], round(100 * r['votes'] / total, 3), r['votes']) for r in candidates]
+    extra = ({'label': 'Electoral court final party totals', 'url': data['court_return']},
+             {'label': 'Official presidential candidate record', 'url': data['candidate_source']})
+    if any(not valid_url(source['url']) for source in extra):
+        raise ValueError('Invalid Uruguay 2024 supporting source')
+    result = ballot('URY', data['date'], data['stage'], rows, 'Uruguay INE / Electoral Court', data['source'],
+                    'official_statistics', extra_sources=extra)
+    if not result:
+        raise ValueError('Uruguay 2024 official return failed comparison validation')
+    return result
+
+
 def structure_comparison(code, country):
     groups = {round_name: [] for round_name in STAGES}
     for record in country['pres']:
@@ -155,6 +181,10 @@ def structure_comparison(code, country):
         # The archive omits one candidate; use the complete TSE return for this stage.
         groups['first'] = [r for r in groups['first'] if r['date'] != '2022-10-02']
         groups['first'].append(brazil_2022_ballot())
+    if code == 'URY' and any(r.get('date') == '2024-10-27' for r in country['pres']):
+        # The archive omits one party; use complete official party totals for this stage.
+        groups['first'] = [r for r in groups['first'] if r['date'] != '2024-10-27']
+        groups['first'].append(uruguay_2024_ballot())
     if code == 'ECU':
         groups['runoff'].extend(ecuador_ballots())
     if code == 'PER':
