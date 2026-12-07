@@ -22,7 +22,7 @@ from coverage_matrix import build_coverage
 from upcoming import build_upcoming
 from subnational.nicaragua import build_nicaragua_councils
 from subnational.participation import build_cuba_municipal
-from official import apply_official_presidential
+from official import apply_official_legislative, apply_official_presidential
 from governors import build_governors
 from peru_governors import build_peru_governors
 from chile_runoffs import build_chile_runoffs
@@ -115,6 +115,8 @@ for source in sorted(base.rglob('*')):
         shutil.copyfile(input_file, path)
 votes_file = target / 'regional-votes.json'
 votes = apply_official_presidential(json.loads(votes_file.read_text()), root / 'latam-data/official')
+votes = apply_official_legislative(votes, root / "latam-data/official",
+                                  json.loads((target / "regional-geography.json").read_text()))
 votes_file.write_text(json.dumps(votes, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
