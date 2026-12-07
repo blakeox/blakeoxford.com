@@ -17,7 +17,7 @@ from comparison.cross_country import build_cross_country
 from world import build_world
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
-from history import build_chile_history, build_history
+from history import build_brazil_history, build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
 from coverage_matrix import build_coverage
@@ -144,6 +144,7 @@ chamber_peers = build_chamber_fallbacks(target, page_shell, comparison_country_v
 build_regional_comparisons(target, target, page_shell, comparison_country_views, COUNTRY_VIEW_ASSETS, chamber_peers=chamber_peers)
 build_history(target, page_shell)
 build_chile_history(target, page_shell)
+build_brazil_history(target, page_shell)
 build_timelines(target, target, page_shell)
 build_iberia(target, page_shell)
 build_world(target, page_shell)
