@@ -21,7 +21,7 @@ This is a living plan for a comparative election atlas across Latin America and 
 
 ## PR and data-source status (2026-12-07)
 
-- Paraguay 2023: the 17-department drilldown has merged to main. The mirror is independently checked against signed TSJE vote tables for Concepción, San Pedro, Cordillera and Central; the remaining departments still need signed-table checks. The 2018 layer in #1267 remains gated by discrepancies in ballot categories and needs verified signed vote tables before publication.
+- Paraguay 2023: the 17-department drilldown has merged to main. The mirror is independently checked against signed TSJE vote tables for Concepción, San Pedro, Cordillera and Central; the remaining departments still need signed-table checks. The 2018 layer is under review: all 34 contests match signed TSJE tables, except one unprinted San Pedro list verified in the TSJE yearbook. The yearbook includes blank ballots in its valid-vote total; Atlas reports list votes separately.
 - Peru 2026 runoff reference counts and Dominican municipal source extracts are staged as research; Jínova adjudication and election-era geography remain gates for Dominican publication.
 - Brazil’s sourced historical timeline, Cabo Verde, Angola and Timor-Leste profiles, cross-country comparison, Costa Rica certified results and the esbuild update have merged to main. Brazil 2022 and Uruguay 2024 complete first-round national comparisons also reached main in #1342. The Atlas Worker deployment remains a separate verification step.
 
