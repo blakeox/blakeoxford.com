@@ -92,6 +92,25 @@ class AngolaTest(unittest.TestCase):
             self.assertIn('Europe (overseas)', page)
             self.assertIn('Africa (overseas)', page)
 
+    def test_equatorial_guinea_scope_and_discrepancies(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/gnq-2022.json').read_text())
+            self.assertEqual([p['votes'] for p in data['candidates']], [405910, 9684, 2855])
+            self.assertEqual(sum(p['votes'] for p in data['candidates']), 418449)
+            self.assertEqual(data['combined']['voters'], 420531)
+            self.assertEqual(data['government_summary']['voters'], 413148)
+            self.assertEqual(sum(data['diplomatic']['candidate_votes']), 7386)
+            page = (target / 'world/gnq.html').read_text()
+            self.assertIn('94.9%', page)
+            self.assertIn('97.00%', page)
+            self.assertIn('scope unclear', page)
+            self.assertIn('exceed its diplomatic valid total by 20', page)
+            self.assertIn('alleged fraud', page)
+            self.assertIn('ruling party rejected', page)
+            self.assertIn('additional appointed members', page)
+
     def test_timor_leste_official_national_result(self):
         with TemporaryDirectory() as tmp:
             target = Path(tmp)
