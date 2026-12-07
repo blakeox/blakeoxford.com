@@ -58,6 +58,24 @@ class AngolaTest(unittest.TestCase):
             self.assertIn('4,416,306', page)
             self.assertIn('Rest of world abroad', page)
 
+    def test_guinea_bissau_constituencies_and_discrepancies(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/gnb-2023.json').read_text())
+            self.assertEqual([(p['votes'], p['seats']) for p in data['parties']], [(264240, 54), (163509, 29), (100429, 12), (54784, 6), (29787, 1)])
+            self.assertEqual(len(data['constituencies']), 29)
+            self.assertEqual(sum(d['seats'] for d in data['constituencies']), 102)
+            self.assertEqual(sum(d['voters'] for d in data['constituencies']), 710233)
+            page = (target / 'world/gnb.html').read_text()
+            self.assertIn('825 fewer', page)
+            self.assertIn('not a complete national vote table', page)
+            self.assertIn('Constituency 11 has one unaccounted', page)
+            self.assertIn('constituency 16’s list votes exceed', page)
+            self.assertIn('22 · África · Overseas', page)
+            self.assertIn('23 · Europa · Overseas', page)
+            self.assertIn('2025 election process was interrupted', page)
+
     def test_timor_leste_official_national_result(self):
         with TemporaryDirectory() as tmp:
             target = Path(tmp)
