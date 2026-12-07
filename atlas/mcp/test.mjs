@@ -60,6 +60,22 @@ assert.equal((await call('presidential_results',{country:'Haiti',year:2016})).fi
 assert.match((await call('presidential_results',{country:'Cuba'})).coverageNote,/Assembly|Asamblea/i);
 const arg=await call('presidential_results',{country:'argentina',year:2023},true);assert.equal(arg.runoff.items[0].sharePct,55.651);assert.equal(arg.firstRound.items[0].candidate,'Sergio Massa');assert.match(arg.sources[0].url,/electoral.gov.ar/);
 assert.equal((await call('presidential_results',{country:'VEN',year:2024})).status,'not_in_atlas');
+if (http) {
+ const record=await call('presidential_results',{country:'CRI',year:2026,limit:25});
+ assert.equal(record.firstRound.date,'2026-02-01');
+ assert.equal(record.firstRound.total,20);
+ assert.equal(record.firstRound.items[0].candidate,'Laura Virginia Fernández Delgado');
+ assert.equal(record.firstRound.items[0].sharePct,48.535);
+ assert.equal(record.firstRound.items.reduce((n,row)=>n+row.votes,0),2561343);
+ assert.equal(record.runoff,null);
+ assert.equal(record.sources[0].url,'https://www.tse.go.cr/juris/relevantes/1876-E11-2026.html');
+ for(const url of ['/elections','/countries/cri'])assert.match(await (await f(url)).text(),/Laura Virginia Fernández Delgado/);
+ const data=await (await f('/regional-votes.json')).json();
+ assert.equal(data.CRI.pres.at(-1).validVotes,2561343);
+ assert.equal(data.CRI.pres.at(-1).status,'certified');
+ assert.equal(data.CRI.pres.at(-1).ballotsCast,2583185);
+ assert.equal(data.CRI.pres.at(-1).date,'2026-02-01');
+}
 assert.ok((await call('voting_bloc_trend',{country:'Chile',start_year:1993,end_year:2018})).observations.length>4);
 const elec=await call('legislative_constituencies',{country:'SLV',limit:1});assert.equal(elec.items.length,1);assert.equal(elec.nextOffset,1);
 const area=await call('legislative_constituencies',{country:'SLV',election_id:elec.election.id,area_index:0,limit:1});assert.ok(area.result.parties.items[0].votes>0);
