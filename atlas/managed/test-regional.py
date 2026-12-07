@@ -41,7 +41,7 @@ with sync_playwright() as p:
         page.get_by_role('button',name='Reset view',exact=True).click()
         assert page.locator('#map').get_attribute('viewBox') == visible
         if width<=560:
-            page.get_by_text('Map filters',exact=True).click()
+            page.get_by_text('More map filters',exact=True).click()
         page.locator('#country').select_option('PAN')
         expect(page.locator('#details h2')).to_have_text('Panama')
         assert 'country=PAN' in page.url

@@ -109,6 +109,6 @@ def content(db):
 </form>
 <p id="recent-summary" role="status">{len(rows)} elections across {len(counts)} countries</p>
 {timeline}
-<p id="recent-empty" hidden>No indexed elections match these filters. Try a different country or year.</p>
+<div id="recent-empty" class="recent-empty" hidden><h2>No elections match these filters</h2><p>Try changing a selection, or show all indexed elections. Missing records do not mean an election did not take place.</p><button type="button" id="recent-show-all">Show all elections</button></div>
 <details class="recent-coverage"><summary>Coverage by country</summary><p>Zero means no records since {FROM_YEAR} in this Atlas, not that the country held no election. Open a country to find older or contextual records.</p><ul>{coverage}</ul></details>
 <p><a href="/regional#atlas-methodology">Atlas sources and methodology</a></p></div>'''
