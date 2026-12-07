@@ -34,6 +34,7 @@ def header(page):
 {link('/', 'Home')}
 {link('/regional','Map',css='atlas-core-link')}
 {link('/countries','Countries',css='atlas-core-link')}
+{link('/compare-countries','Compare')}
 {link('/elections','Recent elections',css='atlas-core-link')}
 {link('/upcoming','Upcoming elections')}
 {link('/timelines','Timelines')}
