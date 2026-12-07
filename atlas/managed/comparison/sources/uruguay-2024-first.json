@@ -1,0 +1,66 @@
+{
+  "country": "URY",
+  "date": "2024-10-27",
+  "stage": "first",
+  "valid_party_votes": 2324147,
+  "source": "https://www.gub.uy/instituto-nacional-estadistica/comunicacion/publicaciones/anuario-estadistico-nacional-2024-volumen-n-101/38-eleccion-0",
+  "court_return": "https://www.gub.uy/corte-electoral/sites/corte-electoral/files/2024-11/ACTA%2010755%20FIRMADA.pdf#page=3",
+  "candidate_source": "https://www.impo.com.uy/diariooficial/2025/06/06/avisos.pdf#page=66",
+  "candidates": [
+    {
+      "candidate": "Orsi, Yamandú",
+      "party": "Frente Amplio",
+      "votes": 1071826
+    },
+    {
+      "candidate": "Delgado, Álvaro",
+      "party": "Partido Nacional",
+      "votes": 655426
+    },
+    {
+      "candidate": "Ojeda, Andrés",
+      "party": "Partido Colorado",
+      "votes": 392592
+    },
+    {
+      "candidate": "Salle, Gustavo",
+      "party": "Identidad Soberana",
+      "votes": 65796
+    },
+    {
+      "candidate": "Ríos, Guido Manini",
+      "party": "Cabildo Abierto",
+      "votes": 60549
+    },
+    {
+      "candidate": "Mieres, Pablo",
+      "party": "Partido Independiente",
+      "votes": 41618
+    },
+    {
+      "candidate": "Lust, Eduardo",
+      "party": "Partido Constitucional Ambientalista",
+      "votes": 11865
+    },
+    {
+      "candidate": "Martínez, Gonzalo",
+      "party": "Asamblea Popular",
+      "votes": 10102
+    },
+    {
+      "candidate": "Vega, César",
+      "party": "Partido Ecologista Radical Intransigente",
+      "votes": 9281
+    },
+    {
+      "candidate": "Franchi, Guillermo",
+      "party": "Partido Por Los Cambios Necesarios",
+      "votes": 3183
+    },
+    {
+      "candidate": "Pérez Banchero, Felipe Martín",
+      "party": "Partido Avanzar Republicano",
+      "votes": 1909
+    }
+  ]
+}

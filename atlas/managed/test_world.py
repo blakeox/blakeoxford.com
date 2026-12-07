@@ -44,5 +44,22 @@ class AngolaTest(unittest.TestCase):
             self.assertIsNone(data['constituencies'][0]['votes'][3])
 
 
+    def test_timor_leste_official_national_result(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/tls-2023.json').read_text())
+            self.assertEqual(len(data['parties']), 17)
+            self.assertEqual(sum(row['votes'] for row in data['parties']), 692521)
+            self.assertEqual(sum(row['seats'] for row in data['parties']), 65)
+            self.assertEqual(sum(data[k] for k in ('valid', 'blank', 'invalid', 'rejected', 'abandoned')), data['voters'])
+            page = (target / 'world/tls.html').read_text()
+            self.assertIn('not a direct presidential ballot', page)
+            self.assertIn('Municipal and overseas returns are not yet indexed', page)
+            self.assertIn('288,289', page)
+            self.assertIn('26 abandoned', page)
+            self.assertIn('href="/world/tls-2023.json"', page)
+
+
 if __name__ == '__main__':
     unittest.main()
