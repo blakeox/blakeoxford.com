@@ -53,9 +53,10 @@ def content(db, geo):
         legend.append(f'<li><i class="{cls}"></i>{label} ({n})</li>')
     rows=[]
     for row in collect(db)[:3]:
-        stamp = ('Runoff · '+display(row['runoff']) if row['runoff'] else
-                 'First round · '+display(row['first']) if row['first'] else
-                 'Presidential archive' if row['kind']=='pres' else 'Lower-house archive')
+        office = 'Presidential' if row['kind'] == 'pres' else 'Lower house'
+        stamp = (office + ' · Runoff · ' + display(row['runoff']) if row['runoff'] else
+                 office + ' · ' + ('First round · ' if row['kind'] == 'pres' else '') + display(row['first']) if row['first'] else
+                 office + ' archive')
         anchor='details' if row['kind']=='pres' else 'districts'
         rows.append(f'<li><a href="{row["href"]}#{anchor}"><strong>{escape(row["country"])} {row["year"]}</strong><span>{escape(stamp)}</span>{ARROW}</a></li>')
     return f'''<div class="atlas-home">
