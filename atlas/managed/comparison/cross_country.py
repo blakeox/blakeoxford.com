@@ -3,7 +3,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from comparison.regional import PPEG, UNAVAILABLE, ballot, iso_day, structure_comparison
+from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, iso_day, structure_comparison
 from countries import SOURCES, href_map, pres_key, valid_url
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
@@ -24,7 +24,9 @@ def comparison_rows(votes):
         if record and code == 'BOL' and record['date'] == '2019-10-20':
             record = None  # Annulled under Law 1266, as in the national series.
         latest = None
-        if record:
+        if record and code == 'BRA' and record['date'] == '2022-10-02':
+            latest = brazil_2022_ballot()
+        elif record:
             label = record.get('src')
             url = (PPEG if label == 'PPEG' else
                    (valid_url(record.get('url')) or valid_url(SOURCES.get(label)))

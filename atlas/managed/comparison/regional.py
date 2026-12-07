@@ -30,6 +30,7 @@ UNAVAILABLE = {
     'SUR': 'Suriname’s president is elected indirectly. Its National Assembly results are not a direct presidential ballot.',
 }
 NOTES = {
+    'BRA': 'The 2022 first-round comparison uses the complete TSE candidate return. The separate archive map omits Léo Péricles; use the official source for complete totals.',
     'BOL': 'The October 2019 election was annulled under Law 1266 and is excluded from the comparable series.',
     'VEN': 'The comparisons reflect recorded tallies, not an assessment of electoral conditions or a substitute for disputed and unindexed later returns.',
     'NIC': 'The comparisons reflect recorded tallies, not an assessment of competition, participation, or whether parties were able to contest the ballot.',
@@ -105,6 +106,26 @@ def peru_ballots():
     return ballots
 
 
+
+def brazil_2022_ballot():
+    """Use TSE's complete national return; leave the incomplete archive untouched."""
+    path = Path(__file__).parent / 'sources' / 'brazil-2022-first.json'
+    data = json.loads(path.read_text(encoding='utf-8'))
+    candidates = data['candidates']
+    total = data['valid_votes']
+    if (data['country'] != 'BRA' or data['date'] != '2022-10-02' or data['stage'] != 'first'
+            or type(total) is not int or total != 118229719 or len(candidates) != 11
+            or len({r['number'] for r in candidates}) != 11
+            or any(type(r['votes']) is not int or r['votes'] <= 0 for r in candidates)
+            or sum(r['votes'] for r in candidates) != total):
+        raise ValueError('Invalid Brazil 2022 official candidate supplement')
+    rows = [(r['name'], r['party'], round(100 * r['votes'] / total, 3), r['votes']) for r in candidates]
+    result = ballot('BRA', data['date'], data['stage'], rows, 'Brazil TSE', data['source'], 'election_authority')
+    if not result:
+        raise ValueError('Brazil 2022 official return failed comparison validation')
+    return result
+
+
 def structure_comparison(code, country):
     groups = {round_name: [] for round_name in STAGES}
     for record in country['pres']:
@@ -130,6 +151,10 @@ def structure_comparison(code, country):
                           href_map(code, 'pres', pres_key(record), '#details'), extra)
             if item:
                 groups[stage].append(item)
+    if code == 'BRA' and any(r.get('date') == '2022-10-02' for r in country['pres']):
+        # The archive omits one candidate; use the complete TSE return for this stage.
+        groups['first'] = [r for r in groups['first'] if r['date'] != '2022-10-02']
+        groups['first'].append(brazil_2022_ballot())
     if code == 'ECU':
         groups['runoff'].extend(ecuador_ballots())
     if code == 'PER':
