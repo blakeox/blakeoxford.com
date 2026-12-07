@@ -61,9 +61,10 @@ def render_card(row):
             detail += f'<p>{escape(row["reason"])}</p>'
     if row['note']:
         detail += f'<p>{escape(row["note"])}</p>'
+    comparison_label = escape(row.get('comparison_label', f'Explore {row["name"]} comparisons'))
     return (f'<li class="panel cc-card" data-country="{escape(row["code"], quote=True)}"><h2><a href="{profile}">{name}</a></h2>'
             f'<p class="cc-region">{escape(row["region"])}</p>{detail}'
-            f'<p><a href="{comparison}">Explore {name} comparisons</a> · '
+            f'<p><a href="{comparison}">{comparison_label}</a> · '
             f'<a href="{profile}">Country profile and available detail</a></p></li>')
 
 
@@ -72,6 +73,10 @@ def build_cross_country(target, page_shell):
     votes = json.loads((target / 'regional-votes.json').read_text(encoding='utf-8'))
     rows = comparison_rows(votes)
     rows += [
+        {'code': 'AGO', 'name': 'Angola', 'region': 'Africa', 'profile': '/world/ago',
+         'comparison': '/world/ago#results', 'comparison_label': 'Explore Angola’s 2022 result',
+         'ballot': None, 'note': None,
+         'reason': 'Angola’s 2022 general election used party lists; it was not a separate presidential ballot.'},
         {'code': 'ESP', 'name': 'Spain', 'region': 'Iberia', 'profile': '/iberia/esp',
          'comparison': '/iberia/esp/compare', 'ballot': None, 'note': None,
          'reason': 'Spain elects a parliament; its legislative results are not a direct presidential ballot.'},
