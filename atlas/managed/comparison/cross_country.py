@@ -50,7 +50,7 @@ def render_card(row):
         detail = (f'<p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>'
                   f'<p><strong>{escape(leader["candidate"])}</strong> · {leader["share_pct"]:.2f}%</p>'
                   f'<p>Lead over second: {margin:.2f} percentage points</p>'
-                  f'<p>Candidate votes: {ballot["candidate_vote_denominator"]:,}</p>'
+                  f'<p>Votes in denominator: {ballot["candidate_vote_denominator"]:,}</p>'
                   f'<p>Source: {source_link}</p>')
     else:
         detail = '<p>No comparable first-round result is available in this view.</p>'
@@ -90,7 +90,7 @@ def build_cross_country(target, page_shell):
 <p id="cc-status" role="status" aria-live="polite"></p></form>
 <details class="panel cc-method"><summary>Understand sources and limits</summary>
 <p>These are the most recent indexed first or only rounds whose source and candidate totals meet this view's checks, not necessarily each country's most recent election. Dates and source coverage differ. A first-round leader is not necessarily the eventual winner.</p>
-<p>Shares use candidate or ticket votes in each reconciled return, not turnout or all ballots cast. Electoral rules, candidate fields, and political conditions differ; a larger lead does not by itself mean broader support or a fairer election. Missing records are not zero.</p>
+<p>Shares use the listed choices in each reconciled return, including unregistered candidates when included by the source; they are not turnout or all ballots cast. Electoral rules, candidate fields, and political conditions differ; a larger lead does not by itself mean broader support or a fairer election. Missing records are not zero.</p>
 <p><a href="/coverage">See coverage and limitations</a> · <a href="/iberia">Explore Spain and Portugal</a></p></details>
 <ul class="cc-grid">{cards}</ul>
 <section class="panel cc-method"><h2>Beyond presidential ballots</h2><p>Countries without a directly elected president and Iberian parliamentary elections require different measures. Explore their profiles and coverage rather than treating those results as presidential votes.</p><p><a href="/iberia/esp">Spain</a> · <a href="/iberia/prt">Portugal</a> · <a href="/coverage">Full coverage ledger</a></p></section>'''
