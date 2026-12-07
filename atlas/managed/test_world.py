@@ -44,6 +44,20 @@ class AngolaTest(unittest.TestCase):
             self.assertIsNone(data['constituencies'][0]['votes'][3])
 
 
+    def test_mozambique_result_and_seat_geography(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/moz-2024.json').read_text())
+            self.assertEqual(sum(c['votes'] for c in data['candidates']), 6777113)
+            self.assertEqual([sum(d['seats'][i] for d in data['constituencies']) for i in range(4)], [171, 43, 28, 8])
+            self.assertEqual(len(data['constituencies']), 13)
+            page = (target / 'world/moz.html').read_text()
+            self.assertIn('Opposition parties rejected', page)
+            self.assertIn('not party vote totals', page)
+            self.assertIn('4,416,306', page)
+            self.assertIn('Rest of world abroad', page)
+
     def test_timor_leste_official_national_result(self):
         with TemporaryDirectory() as tmp:
             target = Path(tmp)
