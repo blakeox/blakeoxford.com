@@ -101,10 +101,20 @@ def build_cross_country(target, page_shell):
                         'Constitutional Council', moz['source'], 'election_authority', '/world/moz#results')
     if not moz_ballot:
         raise ValueError('Mozambique presidential comparison does not reconcile')
+    gnq = json.loads((target / 'world' / 'gnq-2022.json').read_text(encoding='utf-8'))
+    gnq_ballot = ballot('GNQ', gnq['date'], 'first',
+                        [[c['name'], c['party'], round(100*c['votes']/gnq['combined']['valid'], 2), c['votes']] for c in gnq['candidates']],
+                        'National electoral board, via African Union', gnq['au_source'], 'official_report', '/world/gnq#results',
+                        extra_sources=({'label': 'Government publication of board announcement', 'url': gnq['government_source']},))
+    if not gnq_ballot:
+        raise ValueError('Equatorial Guinea presidential comparison does not reconcile')
     rows += [
         {'code': 'MOZ', 'name': 'Mozambique', 'region': 'Africa', 'profile': '/world/moz',
          'comparison': '/world/moz#constituencies', 'comparison_label': 'Explore Mozambique’s constituency seats',
          'ballot': moz_ballot, 'note': 'Court-validated result was contested; see the profile for election observation context.', 'reason': None},
+        {'code': 'GNQ', 'name': 'Equatorial Guinea', 'region': 'Africa', 'profile': '/world/gnq',
+         'comparison': '/world/gnq#accounting', 'comparison_label': 'Explore Equatorial Guinea’s source totals',
+         'ballot': gnq_ballot, 'note': 'The government published a conflicting percentage; the election was contested. See the profile for context.', 'reason': None},
         {'code': 'STP', 'name': 'São Tomé and Príncipe', 'region': 'Africa', 'profile': '/world/stp',
          'comparison': '/world/stp#constituencies', 'comparison_label': 'Explore São Tomé and Príncipe’s constituency seats',
          'ballot': None, 'note': None,
