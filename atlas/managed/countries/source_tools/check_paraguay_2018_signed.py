@@ -23,4 +23,4 @@ for check in fixture['checks']:
     if any(result[key] != check[key] for key in ('blank', 'invalid', 'cast')):
         raise ValueError(f'Ballot totals differ from signed table: {check["department_id"]} {check["office"]}')
 partial = sum(bool(c.get('unprinted_list_numbers')) for c in fixture['checks'])
-print(f'Compared {len(fixture["checks"])} contests, including {partial} partial table; 13 departments remain unchecked.')
+print(f'Compared {len(fixture["checks"])} contests, including {partial} partial table; 9 departments remain unchecked.')

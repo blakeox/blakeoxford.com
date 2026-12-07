@@ -2,7 +2,7 @@
   "source": "https://web.archive.org/web/20180524222200id_/http://tsje.gov.py/static/ups/docs/archivos/2018/mayo/acuerdo-sentencia-17-2018-completo.pdf",
   "original_source": "http://tsje.gov.py/static/ups/docs/archivos/2018/mayo/acuerdo-sentencia-17-2018-completo.pdf",
   "source_sha256": "8cd08c790f924a01d11b85914fe079fbc63f4d3244923bb9bdf465dca429d449",
-  "description": "Manual transcriptions from the signed TSJE Acuerdo y Sentencia 17/2018. Concepción, Cordillera and Caaguazú are fully checked; San Pedro board has one list not printed in the scan. Other departments remain unchecked.",
+  "description": "Manual transcriptions from signed TSJE Acuerdo y Sentencia 17/2018. Seven departments are fully checked; San Pedro board has one list not printed in the scan. Other departments remain unchecked.",
   "checks": [
     {
       "department_id": 1,
@@ -201,6 +201,191 @@
       "blank": 8069,
       "invalid": 3757,
       "cast": 130188
+    },
+    {
+      "department_id": 4,
+      "office": "governor",
+      "pages": [
+        24
+      ],
+      "lists": {
+        "1": 49938,
+        "2": 22851,
+        "3": 718,
+        "7": 1290,
+        "23": 277,
+        "40": 4183,
+        "60": 198,
+        "500": 143
+      },
+      "blank": 3700,
+      "invalid": 2464,
+      "cast": 85762
+    },
+    {
+      "department_id": 4,
+      "office": "board",
+      "pages": [
+        25
+      ],
+      "lists": {
+        "1": 37000,
+        "2": 21203,
+        "3": 2344,
+        "6": 533,
+        "7": 1626,
+        "9": 537,
+        "10": 618,
+        "14": 2658,
+        "23": 377,
+        "40": 5841,
+        "45": 188,
+        "50": 94,
+        "60": 230,
+        "99": 1231,
+        "100": 633,
+        "123": 336,
+        "500": 959
+      },
+      "blank": 6267,
+      "invalid": 2853,
+      "cast": 85528
+    },
+    {
+      "department_id": 6,
+      "office": "governor",
+      "pages": [
+        34
+      ],
+      "lists": {
+        "1": 31680,
+        "5": 26375,
+        "7": 275,
+        "23": 121,
+        "30": 208,
+        "40": 1077
+      },
+      "blank": 2029,
+      "invalid": 1799,
+      "cast": 63564
+    },
+    {
+      "department_id": 6,
+      "office": "board",
+      "pages": [
+        35
+      ],
+      "lists": {
+        "1": 27881,
+        "3": 697,
+        "5": 17658,
+        "7": 1286,
+        "10": 254,
+        "12": 754,
+        "14": 1381,
+        "15": 2818,
+        "23": 128,
+        "30": 594,
+        "40": 3253
+      },
+      "blank": 4392,
+      "invalid": 2329,
+      "cast": 63425
+    },
+    {
+      "department_id": 7,
+      "office": "governor",
+      "pages": [
+        39
+      ],
+      "lists": {
+        "1": 87482,
+        "5": 76114,
+        "7": 3488,
+        "23": 2345,
+        "60": 1026,
+        "90": 5048,
+        "123": 6235
+      },
+      "blank": 11259,
+      "invalid": 4075,
+      "cast": 197072
+    },
+    {
+      "department_id": 7,
+      "office": "board",
+      "pages": [
+        40
+      ],
+      "lists": {
+        "1": 77130,
+        "2": 52485,
+        "3": 7606,
+        "6": 1764,
+        "7": 2630,
+        "8": 6085,
+        "9": 3708,
+        "12": 691,
+        "19": 1551,
+        "21": 1501,
+        "23": 1084,
+        "24": 1072,
+        "40": 6183,
+        "45": 639,
+        "50": 557,
+        "60": 359,
+        "99": 2807,
+        "100": 2547,
+        "123": 4411,
+        "500": 529
+      },
+      "blank": 15131,
+      "invalid": 6129,
+      "cast": 196599
+    },
+    {
+      "department_id": 8,
+      "office": "governor",
+      "pages": [
+        44
+      ],
+      "lists": {
+        "1": 29534,
+        "5": 27051,
+        "7": 928,
+        "12": 310,
+        "21": 295,
+        "23": 174
+      },
+      "blank": 1740,
+      "invalid": 1126,
+      "cast": 61158
+    },
+    {
+      "department_id": 8,
+      "office": "board",
+      "pages": [
+        45
+      ],
+      "lists": {
+        "1": 28573,
+        "3": 630,
+        "5": 20792,
+        "7": 845,
+        "8": 1841,
+        "12": 239,
+        "14": 196,
+        "21": 437,
+        "23": 163,
+        "30": 201,
+        "40": 935,
+        "45": 64,
+        "50": 814,
+        "100": 585
+      },
+      "blank": 3159,
+      "invalid": 1702,
+      "cast": 61176
     }
   ]
 }
