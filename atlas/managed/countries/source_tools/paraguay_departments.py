@@ -11,6 +11,8 @@ MIRROR = f'https://github.com/luchobenitez/kalaguichi/tree/{PIN}/datos/generales
 DATASET = 'https://www.datos.gov.py/dataset/resultados-de-las-elecciones-municipales-y-generales-1996-2023-por-distrito'
 SIGNED_RETURN = 'https://silpy.congreso.gov.py/web/descarga/informetecnicojuridico-102394?preview='
 SOURCE = {
+    2018: ('2018-04-22', '5', '6', '1ad6f1482d375dc12285b8171b5dfc165e491c46ad5a6b13f4f9a0af1f078276',
+           '7c30c8dc7e12b2f5539f7d163da8c3ce779ce1e249ebcdc17801e72750c214c9'),
     2023: ('2023-04-30', '4', '5', 'e518cfb7294358ddf5acc04a30035091b280596a9f2da7ed385633177a649399',
            '675c0e3fa788ecc7ad379fe9099bec3b7f9a15d20b44404fcb0c4fa71c14490d'),
 }
@@ -84,8 +86,8 @@ def extract(directory):
                          for k, v in sorted(votes.items(), key=lambda item: (-item[1], item[0]))]
                 contests.append({'date': date, 'department_id': key, 'department': dep['nombre'],
                                  'office': office, 'elected_governor': winner, **counts, 'lists': lists})
-    if len(contests) != 34:
-        raise ValueError('Expected 34 contests')
+    if len(contests) != 68:
+        raise ValueError('Expected 68 contests')
     return contests
 
 

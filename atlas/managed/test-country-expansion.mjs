@@ -161,21 +161,26 @@ const [pryProfile, pryPage, pryExport, pryCsv] = await Promise.all([
 ]);
 assert.ok(pryProfile.includes('href="' + pryDepartments + '"'));
 assert.match(pryPage, /all 17 departments/);
-assert.match(pryPage, /2018 cycle is not included/);
+assert.match(pryPage, /yearbook.s valid-vote figure includes blank ballots/);
+assert.match(pryPage, /San Pedro board list 1 is absent/);
 assert.match(pryPage, /id="pry-department-11" open/);
-assert.equal(pryExport.contests.length, 34);
+assert.equal(pryExport.contests.length, 68);
 for (const r of pryExport.contests) {
   assert.equal(r.lists.reduce((n, v) => n + v.votes, 0), r.valid);
   assert.equal(r.valid + r.blank + r.invalid, r.cast);
 }
-assert.ok(pryExport.contests.every(r => r.date === '2023-04-30'));
-const pryBoards = pryExport.contests.filter(r => r.office === 'board');
+assert.equal(pryExport.contests.filter(r => r.date === '2018-04-22').length, 34);
+assert.equal(pryExport.contests.filter(r => r.date === '2023-04-30').length, 34);
+const pryBoards = pryExport.contests.filter(r => r.office === 'board' && r.date === '2023-04-30');
 assert.equal(pryBoards.length, 17);
 assert.equal(pryBoards.flatMap(r => r.lists).reduce((n, r) => n + r.seats, 0), 257);
-assert.equal(pryExport.contests.filter(r => r.signed_control_url).length, 8);
-assert.deepEqual(pryExport.contests.filter(r => r.department_id === 2).map(r => Number(new URL(r.signed_control_url).hash.slice(6))), [14, 15]);
-assert.deepEqual(pryExport.contests.filter(r => r.department_id === 3).map(r => Number(new URL(r.signed_control_url).hash.slice(6))), [18, 19]);
-const pryCentral = pryExport.contests.filter(r => r.department_id === 11);
+assert.equal(pryExport.contests.filter(r => r.signed_control_url).length, 42);
+const pySanPedro18 = pryExport.contests.find(r => r.date === '2018-04-22' && r.department_id === 2 && r.office === 'board');
+assert.equal(pySanPedro18.lists.find(v => v.number === '1').votes, 50063);
+assert.match(pySanPedro18.supplemental_source_url, /#page=88$/);
+assert.deepEqual(pryExport.contests.filter(r => r.department_id === 2 && r.date === '2023-04-30').map(r => Number(new URL(r.signed_control_url).hash.slice(6))), [14, 15]);
+assert.deepEqual(pryExport.contests.filter(r => r.department_id === 3 && r.date === '2023-04-30').map(r => Number(new URL(r.signed_control_url).hash.slice(6))), [18, 19]);
+const pryCentral = pryExport.contests.filter(r => r.department_id === 11 && r.date === '2023-04-30');
 assert.deepEqual(pryCentral.filter(r => r.office === 'governor').map(r => r.lists[0].votes), [343049]);
 assert.deepEqual(pryCentral.filter(r => r.office === 'board').map(r => r.lists.find(v => v.id === 'ANR').seats), [11]);
-assert.match(pryCsv, /2023-04-30,11,Central,governor,[^\n]+,https:[^,]+,CN2023,3,[^\n]+,343049,1/);
+assert.match(pryCsv, /2023-04-30,11,Central,governor,[^\n]+,https:[^,]+,,CN2023,3,[^\n]+,343049,1/);
