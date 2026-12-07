@@ -183,6 +183,16 @@ for (const slug of slugs) {
   assert.match(senate.note,/not all elected/);
  }
  if (slug === 'chl') assert.equal(timeline.extended_history, '/chile-history');
+ if (slug === 'bra') assert.equal(timeline.extended_history, '/brazil-history');
  if (slug === 'blz') assert.ok(timeline.events.every(e=>e.type==='legislative'||e.type==='archive_gap'));
 }
 console.log('All 23 country timeline pages, JSON exports and congressional views passed.');
+const brazilResponse = await f('/brazil-history.json');
+assert.equal(brazilResponse.status, 200);
+const brazil = await brazilResponse.json();
+assert.equal(brazil.events.length, 22);
+const brazilEvents = Object.fromEntries(brazil.events.map(e => [e.date, e]));
+assert.equal(brazilEvents['1937-11-10'].kind, 'no_vote');
+assert.equal(brazilEvents['1963-01-06'].kind, 'referendum');
+assert.equal(brazilEvents['1985-01-15'].kind, 'college');
+assert.equal(brazilEvents['1989-12-17'].kind, 'runoff');

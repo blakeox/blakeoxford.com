@@ -15,6 +15,8 @@ The adjudicated 1925 data show the two named candidates by 22 historical provinc
 
 ## Shared country timelines
 
+Brazil's extended history covers selected events from the 1821 Portuguese Cortes through the 1993 plebiscite. It distinguishes direct and indirect presidential selection, the Estado Novo suspension, voting under military rule, and the 1985 handover. It is a sourced chronology, not a complete election results dataset. The page and JSON are linked from Brazil's archive timeline.
+
 The build generates `/timelines`, a timeline for each country in the regional archive, and a JSON export next to each page. Data comes from the existing presidential and lower-house archives, plus separately sourced institutional records for Cuba. The index reflects the input dataset automatically as coverage grows. Month-only and year-only dates are kept at their original precision; the listing order within a partial date does not establish the actual order of events. Source notes and the dedicated Argentina and Chile chronologies remain separate from the comparative archive. Never infer no elections, dictatorship, or zero votes from an absent record.
 
 ### Congressional coverage
