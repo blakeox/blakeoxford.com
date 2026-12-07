@@ -43,6 +43,8 @@ class CrossCountryTest(unittest.TestCase):
         self.assertIn('data-country="PRT"', page)
         self.assertIn('data-country="AGO"', page)
         self.assertIn('href="/world/ago#results"', page)
+        self.assertIn('data-country="CPV"', page)
+        self.assertIn('href="/world/cpv#constituencies"', page)
 
 
 if __name__ == '__main__':
