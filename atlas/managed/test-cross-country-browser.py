@@ -15,6 +15,7 @@ with sync_playwright() as p:
         page.get_by_label('Second country').select_option('ESP')
         expect(page.locator('#cc-status')).to_have_text('Showing 2 countries.')
         expect(page.locator('.cc-card:visible')).to_have_count(2)
+        assert page.locator('.cc-card:visible').evaluate_all('(cards) => cards.map(card => card.dataset.country)') == ['MEX', 'ESP']
         expect(page.locator('.cc-card[data-country="MEX"] .cc-legislature')).to_contain_text('Chamber of Deputies')
         expect(page.locator('.cc-card[data-country="ESP"] .cc-legislature')).to_contain_text('awaiting certification')
         assert 'first=MEX' in page.url and 'second=ESP' in page.url
@@ -22,6 +23,13 @@ with sync_playwright() as p:
         page.reload()
         expect(page.get_by_label('First country')).to_have_value('MEX')
         expect(page.get_by_label('Second country')).to_have_value('ESP')
+        assert page.locator('.cc-card:visible').evaluate_all('(cards) => cards.map(card => card.dataset.country)') == ['MEX', 'ESP']
+        page.get_by_label('Second country').select_option('MEX')
+        expect(page.locator('#cc-status')).to_have_text('Both selections are the same. Choose a different second country to compare.')
+        expect(page.locator('.cc-card:visible')).to_have_count(1)
+        page.reload()
+        expect(page.locator('#cc-status')).to_have_text('Both selections are the same. Choose a different second country to compare.')
+        page.get_by_label('Second country').select_option('ESP')
         page.get_by_label('First country').select_option('BRA')
         brazil = page.locator('.cc-card[data-country="BRA"]')
         expect(brazil).to_contain_text('118,229,719')
