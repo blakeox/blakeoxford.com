@@ -36,7 +36,10 @@ class AngolaTest(unittest.TestCase):
             page = (target / 'world/cpv.html').read_text()
             self.assertIn('193,335', page)
             self.assertIn('193,329', page)
-            self.assertIn('does not calculate turnout', page)
+            self.assertIn('follows the published bulletin', page)
+            self.assertEqual(sum(row['ballots'] for row in data['constituencies']), 193329)
+            self.assertEqual([sum(row['votes'][i] for row in data['constituencies']) for i in range(5)], [90660, 84458, 9812, 3268, 529])
+            self.assertIn('Santiago Sul: votes by party', page)
 
 
 if __name__ == '__main__':

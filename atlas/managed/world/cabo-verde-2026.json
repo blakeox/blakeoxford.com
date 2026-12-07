@@ -7,27 +7,303 @@
   "valid_party_votes": 188727,
   "total_seats": 72,
   "parties": [
-    {"name": "PAICV", "votes": 90660, "seats": 37, "reported_share": 48.04},
-    {"name": "MpD", "votes": 84458, "seats": 33, "reported_share": 44.75},
-    {"name": "UCID", "votes": 9812, "seats": 2, "reported_share": 5.20},
-    {"name": "PTS", "votes": 3268, "seats": 0, "reported_share": 1.73},
-    {"name": "PP", "votes": 529, "seats": 0, "reported_share": 0.28}
+    {
+      "name": "PAICV",
+      "votes": 90660,
+      "seats": 37,
+      "reported_share": 48.04
+    },
+    {
+      "name": "MpD",
+      "votes": 84458,
+      "seats": 33,
+      "reported_share": 44.75
+    },
+    {
+      "name": "UCID",
+      "votes": 9812,
+      "seats": 2,
+      "reported_share": 5.2
+    },
+    {
+      "name": "PTS",
+      "votes": 3268,
+      "seats": 0,
+      "reported_share": 1.73
+    },
+    {
+      "name": "PP",
+      "votes": 529,
+      "seats": 0,
+      "reported_share": 0.28
+    }
   ],
   "constituencies": [
-    {"name": "Santo Antão", "seats": [3, 3, 0]},
-    {"name": "São Vicente", "seats": [4, 4, 2]},
-    {"name": "São Nicolau", "seats": [1, 1, 0]},
-    {"name": "Sal", "seats": [2, 2, 0]},
-    {"name": "Boa Vista", "seats": [1, 1, 0]},
-    {"name": "Maio", "seats": [1, 1, 0]},
-    {"name": "Santiago Norte", "seats": [7, 7, 0]},
-    {"name": "Santiago Sul", "seats": [10, 9, 0]},
-    {"name": "Fogo", "seats": [3, 2, 0]},
-    {"name": "Brava", "seats": [1, 1, 0]},
-    {"name": "Africa (diaspora)", "seats": [1, 1, 0]},
-    {"name": "Europe and rest of world (diaspora)", "seats": [1, 1, 0]},
-    {"name": "Americas (diaspora)", "seats": [2, 0, 0]}
+    {
+      "name": "Santo Antão",
+      "seats": [
+        3,
+        3,
+        0
+      ],
+      "registered": 31258,
+      "ballots": 18914,
+      "blank": 465,
+      "invalid": 248,
+      "valid": 18201,
+      "votes": [
+        7978,
+        9125,
+        1098,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "São Vicente",
+      "seats": [
+        4,
+        4,
+        2
+      ],
+      "registered": 54801,
+      "ballots": 28787,
+      "blank": 610,
+      "invalid": 273,
+      "valid": 27904,
+      "votes": [
+        11528,
+        10268,
+        5206,
+        902,
+        0
+      ]
+    },
+    {
+      "name": "São Nicolau",
+      "seats": [
+        1,
+        1,
+        0
+      ],
+      "registered": 9590,
+      "ballots": 4928,
+      "blank": 221,
+      "invalid": 126,
+      "valid": 4581,
+      "votes": [
+        1965,
+        1946,
+        670,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Sal",
+      "seats": [
+        2,
+        2,
+        0
+      ],
+      "registered": 20786,
+      "ballots": 10211,
+      "blank": 210,
+      "invalid": 86,
+      "valid": 9915,
+      "votes": [
+        4112,
+        4736,
+        1067,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Boa Vista",
+      "seats": [
+        1,
+        1,
+        0
+      ],
+      "registered": 8513,
+      "ballots": 4350,
+      "blank": 93,
+      "invalid": 67,
+      "valid": 4190,
+      "votes": [
+        2693,
+        1397,
+        0,
+        0,
+        100
+      ]
+    },
+    {
+      "name": "Maio",
+      "seats": [
+        1,
+        1,
+        0
+      ],
+      "registered": 4866,
+      "ballots": 2662,
+      "blank": 24,
+      "invalid": 20,
+      "valid": 2618,
+      "votes": [
+        1240,
+        1378,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Santiago Norte",
+      "seats": [
+        7,
+        7,
+        0
+      ],
+      "registered": 75168,
+      "ballots": 33397,
+      "blank": 329,
+      "invalid": 490,
+      "valid": 32578,
+      "votes": [
+        15774,
+        16045,
+        285,
+        351,
+        123
+      ]
+    },
+    {
+      "name": "Santiago Sul",
+      "seats": [
+        10,
+        9,
+        0
+      ],
+      "registered": 108407,
+      "ballots": 55242,
+      "blank": 549,
+      "invalid": 406,
+      "valid": 54287,
+      "votes": [
+        26178,
+        25327,
+        810,
+        1725,
+        247
+      ]
+    },
+    {
+      "name": "Fogo",
+      "seats": [
+        3,
+        2,
+        0
+      ],
+      "registered": 26277,
+      "ballots": 12612,
+      "blank": 69,
+      "invalid": 67,
+      "valid": 12476,
+      "votes": [
+        6379,
+        5917,
+        180,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Brava",
+      "seats": [
+        1,
+        1,
+        0
+      ],
+      "registered": 4450,
+      "ballots": 2157,
+      "blank": 22,
+      "invalid": 17,
+      "valid": 2118,
+      "votes": [
+        1124,
+        994,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "Africa (diaspora)",
+      "seats": [
+        1,
+        1,
+        0
+      ],
+      "registered": 9048,
+      "ballots": 3148,
+      "blank": 10,
+      "invalid": 16,
+      "valid": 3122,
+      "votes": [
+        1493,
+        1516,
+        56,
+        42,
+        15
+      ]
+    },
+    {
+      "name": "Europe and rest of world (diaspora)",
+      "seats": [
+        1,
+        1,
+        0
+      ],
+      "registered": 48285,
+      "ballots": 10807,
+      "blank": 78,
+      "invalid": 49,
+      "valid": 10680,
+      "votes": [
+        6190,
+        3926,
+        332,
+        195,
+        37
+      ]
+    },
+    {
+      "name": "Americas (diaspora)",
+      "seats": [
+        2,
+        0,
+        0
+      ],
+      "registered": 14647,
+      "ballots": 6114,
+      "blank": 29,
+      "invalid": 28,
+      "valid": 6057,
+      "votes": [
+        4006,
+        1883,
+        108,
+        53,
+        7
+      ]
+    }
   ],
-  "source": "https://cne.cv/sala_de_imprensa_/cne-declara-paicv-vencedor-das-legislativas-de-2026-com-eleicao-de-37-dos-72-deputados/",
-  "context": "https://inforpress.cv/pt/legislativas2026-cne-divulga-resultados-eleitorais-definitivos-e-confirma-vitoria-do-paicv"
+  "source": "https://boe.incv.cv/Bulletins/DownloadAct?id=101625",
+  "context": "https://cne.cv/sala_de_imprensa_/cne-declara-paicv-vencedor-das-legislativas-de-2026-com-eleicao-de-37-dos-72-deputados/",
+  "registered": 416096,
+  "ballots": 193329,
+  "blank": 2709,
+  "invalid": 1893
 }
