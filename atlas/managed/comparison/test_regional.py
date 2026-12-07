@@ -53,6 +53,14 @@ class RegionalComparisonTest(unittest.TestCase):
     def test_no_reconstructed_missing_votes(self):
         bad = [('A', '', 40, 4), ('B', '', 50, 5)]
         self.assertIsNone(ballot('XX', '2020-06-06', 'first', bad, 'Official', 'https://example.com', 'archive'))
+        # Near-complete published shares can still conceal omitted candidates;
+        # re-normalizing those partial votes must not change reported shares.
+        partial = [('A', '', 48.431, 57259504), ('B', '', 43.198, 51072345),
+                   ('C', '', 4.158, 4915423), ('D', '', 3.044, 3599287),
+                   ('E', '', .508, 600955), ('F', '', .473, 559708),
+                   ('G', '', .069, 81129), ('H', '', .039, 45620),
+                   ('I', '', .022, 25625), ('J', '', .014, 16604)]
+        self.assertIsNone(ballot('BRA', '2022-10-02', 'first', partial, 'Archive', 'https://example.com', 'archive'))
         for country, rows in PROFILES.items():
             if country in {'ARG', 'MEX'}:
                 continue
