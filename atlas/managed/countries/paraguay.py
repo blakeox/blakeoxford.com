@@ -15,6 +15,16 @@ SIGNED_CHECKS = {
                        {1: 44265, 3: 44223, 7: 1270, 30: 533, 33: 248, 45: 542, 99: 2095}),
     (1, 'board'): (11, 5127, 348, 96764,
                     {1: 43726, 2: 38755, 5: 929, 7: 1013, 8: 1105, 10: 1899, 30: 403, 33: 324, 99: 3135}),
+    (2, 'governor'): (14, 11935, 1101, 162704,
+                       {1: 83854, 3: 53989, 10: 4079, 15: 2102, 21: 1632, 30: 1893, 33: 598, 45: 1521}),
+    (2, 'board'): (15, 11337, 1101, 162704,
+                    {1: 82534, 2: 49066, 5: 1873, 7: 2135, 8: 2002, 10: 3126,
+                     30: 1107, 33: 878, 40: 5781, 45: 835, 300: 929}),
+    (3, 'governor'): (18, 10043, 438, 155399,
+                       {1: 71560, 3: 66016, 10: 2181, 30: 3344, 33: 1817}),
+    (3, 'board'): (19, 9879, 438, 155399,
+                    {1: 72210, 2: 62819, 5: 1442, 7: 1591, 8: 2091, 10: 1078,
+                     15: 801, 30: 1059, 33: 510, 40: 1481}),
     (11, 'governor'): (54, 81802, 3487, 859842,
                         {1: 322215, 3: 343049, 7: 31660, 10: 17438, 15: 13624, 21: 15642,
                          30: 10104, 33: 6209, 45: 14612}),
@@ -92,7 +102,7 @@ board figures count elected regular seats, not alternates. Capital and overseas 
 departmental contests. Registered turnout is not shown here.</p>
 <p>Detailed counts come from a pinned mirror derived from the <a href="{DATASET}">TSJE district data</a>.
 We reconciled all 17 boards to the elected roster and recalculated seat allocations. We independently
-matched every list vote and ballot total for Central and Concepción to the signed TSJE return.
+matched every list vote and ballot total for Central, Concepción, San Pedro and Cordillera to the signed TSJE return.
 The 2018 cycle is not included while we check discrepancies between sources.</p>
 <ul><li><a href="{MIRROR}">Pinned district results and elected rosters</a></li>
 <li><a href="{SIGNED_RETURN}">TSJE’s signed 2023 decision and tallies</a></li></ul></section></div>'''

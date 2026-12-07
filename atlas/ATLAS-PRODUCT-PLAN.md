@@ -4,12 +4,12 @@ This is a living plan for a comparative election atlas across Latin America and 
 
 ## Current evidence and direction
 
-- The 23-country Latin American map, profiles and timelines exist. National comparison pages compare elections within one country, while Argentina and Mexico have specialized subnational comparisons. They are not yet a cross-country comparison workspace.
+- The 23-country Latin American map, profiles and timelines exist. A cross-country workspace compares sourced presidential and parliamentary measures across Latin America, Iberia and selected Portuguese-speaking countries, with explicit gaps. Specialized subnational comparisons remain uneven across countries.
 - Spain and Portugal have selected parliamentary profiles and comparisons, outside Latin American totals. This does not yet cover the wider Spanish- and Portuguese-speaking world or provide equivalent drilldowns.
-- Geographic expansion must explicitly account for the nine [CPLP member states](https://www.cplp.org/estados-membros/): Angola, Brazil, Cabo Verde, Equatorial Guinea, Guinea-Bissau, Mozambique, Portugal, São Tomé and Príncipe, and Timor-Leste. Angola's 2022 national profile and Cabo Verde's 2026 national and constituency-seat profile are in progress; the other unindexed cases need sourced national records, electoral-system context, comparable historical series, and local data before being represented as covered. Equatorial Guinea is also Spanish-speaking; do not double-count it or treat language as the only criterion for inclusion.
-- The homepage foregrounds the map and an Argentina-specific tool; it does not offer a direct path to comparative work across countries. The coverage ledger lists available country-level comparison routes, but the table requires horizontal scrolling on a narrow screen.
+- Geographic expansion must explicitly account for the nine [CPLP member states](https://www.cplp.org/estados-membros/): Angola, Brazil, Cabo Verde, Equatorial Guinea, Guinea-Bissau, Mozambique, Portugal, São Tomé and Príncipe, and Timor-Leste. Angola's 2022 national profile and Cabo Verde's 2026 national and constituency-seat profile are in development; the other unindexed cases need sourced national records, electoral-system context, comparable historical series, and local data before being represented as covered. Equatorial Guinea is also Spanish-speaking; do not double-count it or treat language as the only criterion for inclusion.
+- The homepage and main navigation link to the cross-country comparison workspace. The coverage ledger lists available country-level comparison routes; review its narrow-screen table and continue improving discovery of geographic drilldowns.
 - Source quality, election stage, electoral system, dates, denominator and geographic boundaries constrain valid comparisons. Preserve primary-source links and clear gaps; do not imply that a first-round leader is necessarily the winner, that parliamentary votes are direct presidential votes, or that administrative boundaries are stable across time.
-- The existing national-comparison reconciler accepts partial candidate lists within a 0.1 percentage-point tolerance. Brazil 2022 and Uruguay 2024 have missing small candidates, and recomputing shares from the partial totals changes their published percentages. Correct the underlying reconciliation and audit all affected comparison outputs before using these results as cross-country metrics.
+- The national-comparison reconciler excludes partial candidate lists whose recomputed shares differ materially from published shares; retain explicit gaps for incomplete Brazil 2022 and Uruguay 2024 candidate lists until complete sources are available.
 
 ## Execution order
 
@@ -19,13 +19,11 @@ This is a living plan for a comparative election atlas across Latin America and 
 4. **Hardening:** maintain explicit source and revision history, uncertainty and electoral-context warnings, coverage boundaries, source checks, and accessible alternatives. Contain each data release and make rollback to a prior verified Worker version possible.
 5. **Optimization:** streamline repeatable imports and checks, measure whether users reach comparisons and drilldowns, and simplify navigation based on observed friction. Do not automate unsupervised publication of unverified returns.
 
-## Open PR triage (2026-12-07)
+## PR and data-source status (2026-12-07)
 
-- #1267: Paraguay draft; 2018 source discrepancy and merge conflicts must be resolved before publication.
-- #1250: Peru runoff reference counts and participating organizations checked against RENIEC and JNE; #1322 stages them without publishing results. #1244: both Dominican municipal source PDFs and extractor outputs reproduced; #1326 stages the research. Jínova adjudication and election-era geography remain gates for publication.
-- #1172: Brazil historical timeline is stacked on a merged feature branch; branch-flow check fails. Review and transplant only the validated incremental history onto the current integration branch.
-- #1159 and #1160: Costa Rica changes were separately released to main in #1316 and #1317; inspect overlap and integration-branch divergence before closing or promoting anything.
-- #1247 and #1158: Dependabot updates require current-base compatibility and validation. Avoid unrelated dependency upgrades in product changes.
+- Paraguay 2023: the 17-department drilldown is in development. The mirror is independently checked against signed TSJE vote tables for Concepción, San Pedro, Cordillera and Central; the remaining departments still need signed-table checks. The 2018 layer in #1267 remains gated by discrepancies in ballot categories and needs verified signed vote tables before publication.
+- Peru 2026 runoff reference counts and Dominican municipal source extracts are staged as research; Jínova adjudication and election-era geography remain gates for Dominican publication.
+- Brazil's sourced historical timeline, Cabo Verde and Angola profiles, cross-country comparison, and Costa Rica certified results have merged to development. The esbuild update is consolidated in #1328. Promotion through testing and main remains separate from these integration merges.
 
 ## Release controls
 
