@@ -9,6 +9,10 @@ from .source_tools.paraguay_departments import DATASET, MIRROR, SIGNED_RETURN
 
 ROUTE = '/countries/pry/departments'
 OFFICE = {'governor': 'Governor', 'board': 'Departmental board'}
+SIGNED_2018 = json.loads((Path(__file__).parent / 'source_tools' / 'paraguay-2018-signed-checks.json').read_text(encoding='utf-8'))
+CHECKS_2018 = {(c['department_id'], c['office']): c for c in SIGNED_2018['checks']}
+if len(CHECKS_2018) != 34:
+    raise ValueError('Expected signed controls for all 2018 contests')
 # Independent controls checked against the signed T.S.J.E. vote tables.
 SIGNED_CHECKS = {
     (1, 'governor'): (10, 3799, 350, 97325,
@@ -36,10 +40,10 @@ SIGNED_CHECKS = {
 
 def load():
     rows = json.loads(Path(__file__).with_name('paraguay-departments.json').read_text(encoding='utf-8'))
-    expected = {(date, d, office) for date in ['2023-04-30']
+    expected = {(date, d, office) for date in ['2018-04-22', '2023-04-30']
                 for d in range(1, 18) for office in OFFICE}
-    if len(rows) != 34 or {(r['date'], r['department_id'], r['office']) for r in rows} != expected:
-        raise ValueError('Expected both offices in all 17 departments in 2023')
+    if len(rows) != 68 or {(r['date'], r['department_id'], r['office']) for r in rows} != expected:
+        raise ValueError('Expected both offices in all 17 departments in both years')
     awards = Counter()
     for r in rows:
         lists = r['lists']
@@ -50,7 +54,21 @@ def load():
                 or len({x['id'] for x in lists}) != len(lists)
                 or (r['office'] == 'governor' and (seats != 1 or not r['elected_governor']))):
             raise ValueError('Paraguay contest failed totals check')
+        if r['date'] == '2018-04-22':
+            control_2018 = CHECKS_2018[r['department_id'], r['office']]
+            signed = control_2018['lists']
+            supplemental = control_2018.get('supplemental_lists', {})
+            if (set(signed) & set(supplemental) or
+                    len({x['number'] for x in lists}) != len(lists) or
+                    {x['number']: x['votes'] for x in lists} != {**signed, **supplemental} or
+                    any(r[k] != control_2018[k] for k in ('blank', 'invalid', 'cast'))):
+                raise ValueError('Paraguay 2018 signed control does not reconcile')
+            r['signed_control_url'] = f"{SIGNED_2018['source']}#page={control_2018['pages'][0]}"
+            r['supplemental_source_url'] = SIGNED_2018['supplemental_source']['url'] + '#page=88' if supplemental else None
+            awards[r['date'][:4], r['office']] += seats
+            continue
         control = SIGNED_CHECKS.get((r['department_id'], r['office']))
+        r['supplemental_source_url'] = None
         if control:
             _, blank, invalid, cast, signed_votes = control
             if ((r['blank'], r['invalid'], r['cast']) != (blank, invalid, cast) or
@@ -58,7 +76,7 @@ def load():
                 raise ValueError('Paraguay signed control does not reconcile')
         r['signed_control_url'] = f'{SIGNED_RETURN}#page={control[0]}' if control else None
         awards[r['date'][:4], r['office']] += seats
-    if awards != {('2023', 'governor'): 17, ('2023', 'board'): 257}:
+    if awards != {('2018', 'governor'): 17, ('2018', 'board'): 246, ('2023', 'governor'): 17, ('2023', 'board'): 257}:
         raise ValueError('Paraguay awards do not reconcile')
     return rows
 
@@ -70,7 +88,9 @@ def office_view(row):
     elected = f'<p>Elected: {escape(row["elected_governor"])}</p>' if row['elected_governor'] else ''
     source = row['signed_control_url']
     check = f'<p><a href="{escape(source, quote=True)}">Signed result table</a></p>' if source else ''
-    return (f'<div><h3>{OFFICE[row["office"]]}</h3>{elected}<p>{row["cast"]:,} ballots cast: '
+    if row['supplemental_source_url']:
+        check += f'<p>San Pedro board list 1 is absent from the signed scan; its vote count is from the <a href="{escape(row["supplemental_source_url"], quote=True)}">TSJE yearbook</a>.</p>'
+    return (f'<div><h4>{OFFICE[row["office"]]}</h4>{elected}<p>{row["cast"]:,} ballots cast: '
             f'{row["valid"]:,} valid list votes, {row["blank"]:,} blank, {row["invalid"]:,} invalid.</p>'
             '<details><summary>All lists, votes and seats</summary><table><thead><tr>'
             '<th scope="col">Ballot list</th><th scope="col">Votes</th>'
@@ -82,14 +102,14 @@ def page(rows, views):
     panels = []
     for i in range(1, 18):
         results = [r for r in rows if r['department_id'] == i]
-        offices = ''.join(office_view(r) for r in results)
+        offices = ''.join(f'<div><h3>{year}</h3>' + ''.join(office_view(r) for r in results if r['date'].startswith(year)) + '</div>' for year in ('2018', '2023'))
         panels.append(f'<details id="pry-department-{i}"' + (' open' if i == 11 else '') +
                       f'><summary>{escape(results[0]["department"])}</summary><div class="pry-split">{offices}</div></details>')
     return f'''<div class="ct-page pry-departments"><nav class="ct-breadcrumb" aria-label="Breadcrumb">
 <a href="/countries">All countries</a><span aria-hidden="true"> › </span><a href="/countries/pry">Paraguay</a>
 <span aria-hidden="true"> › </span><span aria-current="page">Departments</span></nav>
 <header class="ct-hero"><p class="eyebrow">Paraguay · Subnational elections</p><h1>Departmental elections</h1>
-<p class="sub">Explore the April 30, 2023 governor and departmental board elections in all 17 departments.</p>
+<p class="sub">Compare 2018 and 2023 governor and departmental board elections in all 17 departments.</p>
 {views}<div class="ct-actions"><a class="ct-primary" href="{ROUTE}.csv" download>Download CSV</a>
 <a href="{ROUTE}.json" download>Download JSON</a></div></header>
 <section class="ct-section"><h2>In Central, different lists won the two offices</h2>
@@ -103,9 +123,9 @@ departmental contests. Registered turnout is not shown here.</p>
 <p>Detailed counts come from a pinned mirror derived from the <a href="{DATASET}">TSJE district data</a>.
 We reconciled all 17 boards to the elected roster and recalculated seat allocations. We independently
 matched every list vote and ballot total for Central, Concepción, San Pedro and Cordillera to the signed TSJE return.
-The 2018 cycle is not included while we check discrepancies between sources.</p>
+For 2018, list votes and ballot categories match the signed TSJE tables for all 17 departments, except that the San Pedro board list 1 row is absent from the scan and is confirmed by the TSJE yearbook. The yearbook's valid-vote figure includes blank ballots; this page reports list votes separately from blanks.</p>
 <ul><li><a href="{MIRROR}">Pinned district results and elected rosters</a></li>
-<li><a href="{SIGNED_RETURN}">TSJE’s signed 2023 decision and tallies</a></li></ul></section></div>'''
+<li><a href="{SIGNED_RETURN}">TSJE’s signed 2023 decision and tallies</a></li><li><a href="{SIGNED_2018['source']}">Archived TSJE 2018 signed decision and tallies</a></li><li><a href="{SIGNED_2018['supplemental_source']['url']}#page=88">TSJE 2018 yearbook: San Pedro</a></li></ul></section></div>'''
 
 
 def build_paraguay(target, page_shell, views, assets):
@@ -113,11 +133,11 @@ def build_paraguay(target, page_shell, views, assets):
     base = target / ROUTE.lstrip('/')
     base.parent.mkdir(exist_ok=True)
     base.with_suffix('.html').write_text(page_shell('Paraguay departmental elections',
-        'Compare governors and departmental boards throughout Paraguay in 2023.', ROUTE,
+        'Compare governors and departmental boards throughout Paraguay in 2018 and 2023.', ROUTE,
         page(rows, views), '<link rel="stylesheet" href="/countries/profile-v2.css">' + assets), encoding='utf-8')
     base.with_suffix('.json').write_text(json.dumps({'source_type': 'TSJE-derived pinned district mirror',
-        'source': MIRROR, 'signed_reference': SIGNED_RETURN, 'contests': rows}, ensure_ascii=False) + '\n', encoding='utf-8')
-    cols = ('date', 'department_id', 'department', 'office', 'elected_governor', 'valid', 'blank', 'invalid', 'cast', 'signed_control_url')
+        'source': MIRROR, 'signed_reference': SIGNED_RETURN, 'signed_reference_2018': SIGNED_2018['source'], 'supplemental_reference_2018': SIGNED_2018['supplemental_source']['url'], 'contests': rows}, ensure_ascii=False) + '\n', encoding='utf-8')
+    cols = ('date', 'department_id', 'department', 'office', 'elected_governor', 'valid', 'blank', 'invalid', 'cast', 'signed_control_url', 'supplemental_source_url')
     with base.with_suffix('.csv').open('w', newline='', encoding='utf-8') as out:
         writer = csv.writer(out)
         writer.writerow([*cols, 'list_id', 'list_number', 'list_name', 'list_votes', 'seats'])
