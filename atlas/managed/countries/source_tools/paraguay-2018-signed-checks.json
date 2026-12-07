@@ -2,7 +2,7 @@
   "source": "https://web.archive.org/web/20180524222200id_/http://tsje.gov.py/static/ups/docs/archivos/2018/mayo/acuerdo-sentencia-17-2018-completo.pdf",
   "original_source": "http://tsje.gov.py/static/ups/docs/archivos/2018/mayo/acuerdo-sentencia-17-2018-completo.pdf",
   "source_sha256": "8cd08c790f924a01d11b85914fe079fbc63f4d3244923bb9bdf465dca429d449",
-  "description": "Manual transcriptions from signed TSJE Acuerdo y Sentencia 17/2018. Sixteen departments are fully checked; San Pedro board has one list not printed in the scan.",
+  "description": "Manual transcriptions from signed TSJE Acuerdo y Sentencia 17/2018. All lists and ballot categories are checked; San Pedro board list 1 is absent from the signed scan and checked against the TSJE yearbook instead.",
   "checks": [
     {
       "department_id": 1,
@@ -145,12 +145,12 @@
         "911": 178,
         "999": 446
       },
-      "unprinted_list_numbers": [
-        "1"
-      ],
       "blank": 11214,
       "invalid": 5054,
-      "cast": 142564
+      "cast": 142564,
+      "supplemental_lists": {
+        "1": 50063
+      }
     },
     {
       "department_id": 3,
@@ -820,5 +820,12 @@
       "invalid": 683,
       "cast": 20039
     }
-  ]
+  ],
+  "supplemental_source": {
+    "url": "https://web.archive.org/web/20220628072734id_/https://tsje.gov.py/static/ups/libros/pdf/Memoria_y_Estadistica_Electoral_Elecciones_Generales_2018.pdf",
+    "sha256": "f0574576657a7236f5acbc08f23646e59797bb8ac8f35ab81b1f38c1eda6fed3",
+    "pdf_page": 88,
+    "printed_page": 176,
+    "note": "The 2018 yearbook prints San Pedro board list 1 as 50,063. Its valid-vote figure includes blank ballots; the signed table separately lists blanks and nulls."
+  }
 }

@@ -16,11 +16,13 @@ for check in fixture['checks']:
         raise ValueError(f'Missing or duplicate contest: {check["department_id"]} {check["office"]}')
     result = matches[0]
     actual = {row['number']: row['votes'] for row in result['lists']}
-    unprinted = set(check.get('unprinted_list_numbers', []))
-    if (len(actual) != len(result['lists']) or set(actual) != set(check['lists']) | unprinted
-            or {k: v for k, v in actual.items() if k not in unprinted} != check['lists']):
+    supplemental = check.get('supplemental_lists', {})
+    if set(check['lists']) & set(supplemental):
+        raise ValueError('A list cannot be both signed and supplemental')
+    expected = {**check['lists'], **supplemental}
+    if len(actual) != len(result['lists']) or actual != expected:
         raise ValueError(f'List votes differ from signed table: {check["department_id"]} {check["office"]}')
     if any(result[key] != check[key] for key in ('blank', 'invalid', 'cast')):
         raise ValueError(f'Ballot totals differ from signed table: {check["department_id"]} {check["office"]}')
-partial = sum(bool(c.get('unprinted_list_numbers')) for c in fixture['checks'])
-print(f'Compared {len(fixture["checks"])} contests, including {partial} partial table; no departments remain entirely unchecked.')
+supplemental = sum(bool(c.get('supplemental_lists')) for c in fixture['checks'])
+print(f'Compared {len(fixture["checks"])} contests; {supplemental} uses a separately identified yearbook row.')
