@@ -41,6 +41,8 @@ class CrossCountryTest(unittest.TestCase):
         self.assertIn('No comparable first-round result', page)
         self.assertIn('data-country="ESP"', page)
         self.assertIn('data-country="PRT"', page)
+        self.assertIn('data-country="AGO"', page)
+        self.assertIn('href="/world/ago#results"', page)
 
 
 if __name__ == '__main__':
