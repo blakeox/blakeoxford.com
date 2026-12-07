@@ -1,0 +1,12 @@
+.world-panel { margin-block: 1.25rem; padding: clamp(1rem, 2vw, 1.5rem); }
+.world-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); gap: .8rem; }
+.world-stats div { min-width: 0; }
+.world-stats dt { color: var(--runtime-muted-foreground); }
+.world-stats dd { margin: .2rem 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.world-table { max-width: 100%; overflow-x: auto; }
+.world-table table { border-collapse: collapse; width: 100%; min-width: 31rem; }
+.world-table caption, .world-table th, .world-table td { text-align: start; padding: .55rem; }
+.world-table th, .world-table td { border-bottom: 1px solid var(--runtime-border); }
+.world-table:focus-visible { outline: 2px solid var(--runtime-accent); outline-offset: 2px; }
+.world-district { border-top: 1px solid var(--runtime-border); padding-block: .5rem; }
+.world-district summary { min-height: 44px; padding-block: .6rem; cursor: pointer; font-weight: 700; }

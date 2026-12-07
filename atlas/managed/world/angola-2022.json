@@ -1,0 +1,25 @@
+{
+  "country": "Angola",
+  "code": "AGO",
+  "date": "2022-08-24",
+  "office": "National Assembly",
+  "status": "official_final",
+  "registered": 14399391,
+  "ballots": 6454109,
+  "blank": 107746,
+  "invalid": 74259,
+  "valid": 6272104,
+  "total_seats": 220,
+  "parties": [
+    {"name": "MPLA", "votes": 3209429, "seats": 124, "reported_share": 51.17},
+    {"name": "UNITA", "votes": 2756786, "seats": 90, "reported_share": 43.95},
+    {"name": "PRS", "votes": 71351, "seats": 2, "reported_share": 1.14},
+    {"name": "FNLA", "votes": 66337, "seats": 2, "reported_share": 1.06},
+    {"name": "PHA", "votes": 63749, "seats": 2, "reported_share": 1.02},
+    {"name": "CASA-CE", "votes": 47446, "seats": 0, "reported_share": 0.76},
+    {"name": "APN", "votes": 30139, "seats": 0, "reported_share": 0.48},
+    {"name": "P-NJANGO", "votes": 26867, "seats": 0, "reported_share": 0.42}
+  ],
+  "source": "https://www.cne.ao/storage/arquivos/Plen%C3%A1rio%20da%20Comiss%C3%A3o%20Nacional%20Eleitoral%2C%20aprova%20Acta%20de%20Apuramento%20Nacional.pdf",
+  "observation": "https://www.sadc.int/sites/default/files/2026-12/SEOM%20Report%20-%202022%20-%20Angola.pdf"
+}

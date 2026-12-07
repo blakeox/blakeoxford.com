@@ -16,6 +16,8 @@ with sync_playwright() as p:
         expect(page.get_by_role('img',name='Atlas geographic coverage')).to_be_visible()
         expect(page.locator('.home-regions li')).to_have_count(4)
         expect(page.locator('.home-election-list li')).to_have_count(3)
+        for election in page.locator('.home-election-list li').all():
+            assert any(office in election.inner_text() for office in ('Presidential', 'Lower house'))
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         if w in (390,1440):
             page.screenshot(path=f'/tmp/atlas-home-after-{w}.png',full_page=True)
