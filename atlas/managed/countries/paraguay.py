@@ -51,19 +51,7 @@ SIGNED_CHECKS = {
                       21: 12912, 23: 4885, 30: 8729, 33: 3017, 40: 15886, 45: 5665, 300: 11138}),
     (12, 'governor'): (58, 2329, 432, 48204, {1: 27033, 3: 16563, 7: 644, 10: 860, 33: 343}),
     (12, 'board'): (59, 1987, 434, 48204, {1: 28414, 2: 14987, 7: 627, 10: 678, 21: 388, 30: 277, 33: 117, 40: 295}),
-    (13, 'governor'): (62, 4376, 316, 72881, {1: 34268, 3: 31060, 10: 1081, 21: 934, 30: 407, 33: 439}),
-    (13, 'board'): (63, 6293, 316, 72881, {1: 31315, 2: 27376, 7: 965, 8: 744, 9: 1152, 10: 1580, 21: 694, 30: 326, 33: 275, 40: 785, 99: 568, 300: 492}),
-    (14, 'governor'): (66, 7286, 474, 80210, {1: 46246, 3: 20436, 23: 1524, 30: 1996, 33: 755, 45: 812, 777: 681}),
-    (14, 'board'): (67, 6084, 474, 80210, {1: 45111, 2: 18894, 7: 1312, 8: 1573, 10: 832, 21: 909, 30: 792, 33: 777, 40: 2887, 45: 565}),
-    (15, 'governor'): (70, 3751, 334, 51128, {1: 29529, 3: 14033, 10: 1809, 21: 919, 33: 753}),
-    (15, 'board'): (71, 3967, 334, 51128, {1: 27980, 2: 9530, 5: 2987, 7: 2338, 10: 875, 14: 370, 30: 491, 33: 421, 40: 872, 45: 353, 300: 610}),
-    (16, 'governor'): (74, 265, 37, 10000, {1: 7301, 3: 444, 7: 1867, 10: 86}),
-    (16, 'board'): (75, 213, 37, 10000, {1: 7071, 2: 1408, 7: 199, 8: 294, 10: 75, 40: 568, 300: 135}),
-    (17, 'governor'): (78, 817, 179, 27216, {1: 10603, 7: 7682, 8: 7475, 10: 209, 40: 121, 45: 130}),
-    (17, 'board'): (79, 1128, 179, 27216, {1: 11290, 7: 7413, 8: 6461, 10: 368, 40: 137, 45: 103, 300: 137}),
 }
-if len(SIGNED_CHECKS) != 34:
-    raise ValueError('Expected signed controls for all 2023 contests')
 
 
 def load():
@@ -95,7 +83,7 @@ def load():
             r['supplemental_source_url'] = SIGNED_2018['supplemental_source']['url'] + '#page=88' if supplemental else None
             awards[r['date'][:4], r['office']] += seats
             continue
-        control = SIGNED_CHECKS[r['department_id'], r['office']]
+        control = SIGNED_CHECKS.get((r['department_id'], r['office']))
         r['supplemental_source_url'] = None
         if control:
             _, blank, invalid, cast, signed_votes = control
@@ -150,7 +138,7 @@ board figures count elected regular seats, not alternates. Capital and overseas 
 departmental contests. Registered turnout is not shown here.</p>
 <p>Detailed counts come from a pinned mirror derived from the <a href="{DATASET}">TSJE district data</a>.
 We reconciled all 17 boards to the elected roster and recalculated seat allocations. We independently
-matched every list vote and ballot total for all 17 departments to the signed TSJE return.
+matched every list vote and ballot total for 12 departments to the signed TSJE return; five departments still await this independent check.
 For 2018, list votes and ballot categories match the signed TSJE tables for all 17 departments, except that the San Pedro board list 1 row is absent from the scan and is confirmed by the TSJE yearbook. The yearbook's valid-vote figure includes blank ballots; this page reports list votes separately from blanks.</p>
 <ul><li><a href="{MIRROR}">Pinned district results and elected rosters</a></li>
 <li><a href="{SIGNED_RETURN}">TSJE’s signed 2023 decision and tallies</a></li><li><a href="{SIGNED_2018['source']}">Archived TSJE 2018 signed decision and tallies</a></li><li><a href="{SIGNED_2018['supplemental_source']['url']}#page=88">TSJE 2018 yearbook: San Pedro</a></li></ul></section></div>'''
