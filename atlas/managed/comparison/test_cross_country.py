@@ -22,6 +22,15 @@ class CrossCountryTest(unittest.TestCase):
         # These source records omit candidates; renormalizing their votes changes reported shares.
         self.assertIsNone(next(row for row in rows if row['code'] == 'BRA')['ballot'])
         self.assertIsNone(next(row for row in rows if row['code'] == 'URY')['ballot'])
+        argentina = next(row for row in rows if row['code'] == 'ARG')['ballot']
+        self.assertEqual(argentina['date'], '2023-10-22')
+        self.assertEqual(argentina['source']['label'], 'Argentina CNE')
+        self.assertEqual(argentina['source']['url'], 'https://www.electoral.gov.ar/nuevo/paginas/btn/elecc2023.php')
+        haiti = next(row for row in rows if row['code'] == 'HTI')['ballot']
+        self.assertEqual(haiti['date'], '2016-11-20')
+        self.assertEqual(haiti['source']['label'], 'Haiti CEP, final tally')
+        self.assertEqual(haiti['candidate_vote_denominator'], 1062839)
+        self.assertEqual(haiti['candidates'][0]['votes'], 590927)
         mexico = next(row for row in rows if row['code'] == 'MEX')
         self.assertEqual(mexico['ballot']['date'], '2024-06-02')
         self.assertEqual(mexico['ballot']['source']['label'], 'Mexico INE')
