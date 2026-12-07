@@ -74,6 +74,9 @@ def article(row):
     else:
         result = f'<p class="recent-result"><span>Archive coverage</span><strong>{len(record.get("areas", [])):,} constituencies</strong></p>'
         stamp = f'{row["year"]} · constituency archive'
+        if record.get('status') == 'certified':
+            stamp = display(row['first']) + ' · certified'
+            result = f'<p class="recent-result"><span>Official results</span><strong>{len(record["areas"])} provinces</strong><b>{record["seatTotal"]} seats</b></p>'
         href = row['href'] + '#districts'
     title = escape(row['country'])
     kind_label = 'Presidential' if kind=='pres' else 'Lower house'
