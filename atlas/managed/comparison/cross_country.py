@@ -1,0 +1,104 @@
+"""Build a source-linked cross-country view from the reconciled comparison data."""
+import json
+from html import escape
+from pathlib import Path
+
+from comparison.regional import PPEG, UNAVAILABLE, ballot, iso_day, structure_comparison
+from countries import href_map, pres_key, valid_url
+
+OFFICIAL_SOURCES = {'Mexico INE', 'Dominican Republic JCE', 'Costa Rica TSE, definitive scrutiny'}
+
+
+def comparison_rows(votes):
+    rows = []
+    for code, country in votes.items():
+        data = structure_comparison(code, country)
+        # A cross-country comparison needs one election, not a historical
+        # pair. Use the latest indexed first round only when its source and
+        # denominator pass the same validation as the national series.
+        records = [item for item in country['pres'] if item.get('first') and iso_day(item.get('date'))]
+        record = max(records, key=lambda item: item['date'], default=None)
+        if record and sum(item['date'] == record['date'] for item in records) != 1:
+            record = None
+        if record and code == 'BOL' and record['date'] == '2019-10-20':
+            record = None  # Annulled under Law 1266, as in the national series.
+        latest = None
+        if record:
+            label = record.get('src')
+            url = PPEG if label == 'PPEG' else valid_url(record.get('url')) if label in OFFICIAL_SOURCES else None
+            if url:
+                latest = ballot(code, record['date'], 'first', record['first'], label, url,
+                                'research_archive' if label == 'PPEG' else 'election_authority',
+                                href_map(code, 'pres', pres_key(record), '#details'))
+        rows.append({'code': code, 'name': country['name'], 'region': country['region'],
+                     'profile': f'/countries/{code.lower()}',
+                     'comparison': '/compare' if code == 'ARG' else f'/compare/{code.lower()}',
+                     'ballot': latest,
+                     'note': ' '.join(dict.fromkeys(filter(None, (
+                         data['note'], record.get('note') if latest else None)))),
+                     'reason': UNAVAILABLE.get(code) if code != 'HTI' else None})
+    return sorted(rows, key=lambda row: row['name'])
+
+
+def render_card(row):
+    name = escape(row['name'])
+    profile = escape(row['profile'], quote=True)
+    comparison = escape(row['comparison'], quote=True)
+    ballot = row['ballot']
+    if ballot:
+        leader, second = ballot['candidates'][:2]
+        margin = leader['share_pct'] - second['share_pct']
+        source = ballot['source']
+        source_link = f'<a href="{escape(source["url"], quote=True)}">{escape(source["label"])}</a>'
+        detail = (f'<p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>'
+                  f'<p><strong>{escape(leader["candidate"])}</strong> · {leader["share_pct"]:.2f}%</p>'
+                  f'<p>Lead over second: {margin:.2f} percentage points</p>'
+                  f'<p>Votes in denominator: {ballot["candidate_vote_denominator"]:,}</p>'
+                  f'<p>Source: {source_link}</p>')
+    else:
+        detail = '<p>No comparable first-round result is available in this view.</p>'
+        if row['reason']:
+            detail += f'<p>{escape(row["reason"])}</p>'
+    if row['note']:
+        detail += f'<p>{escape(row["note"])}</p>'
+    return (f'<li class="panel cc-card" data-country="{escape(row["code"], quote=True)}"><h2><a href="{profile}">{name}</a></h2>'
+            f'<p class="cc-region">{escape(row["region"])}</p>{detail}'
+            f'<p><a href="{comparison}">Explore {name} comparisons</a> · '
+            f'<a href="{profile}">Country profile and available detail</a></p></li>')
+
+
+def build_cross_country(target, page_shell):
+    target = Path(target)
+    votes = json.loads((target / 'regional-votes.json').read_text(encoding='utf-8'))
+    rows = comparison_rows(votes)
+    rows += [
+        {'code': 'ESP', 'name': 'Spain', 'region': 'Iberia', 'profile': '/iberia/esp',
+         'comparison': '/iberia/esp/compare', 'ballot': None, 'note': None,
+         'reason': 'Spain elects a parliament; its legislative results are not a direct presidential ballot.'},
+        {'code': 'PRT', 'name': 'Portugal', 'region': 'Iberia', 'profile': '/iberia/prt',
+         'comparison': '/iberia/prt/compare', 'ballot': None, 'note': None,
+         'reason': 'The available Iberian dataset covers parliamentary, not presidential, results.'},
+    ]
+    rows.sort(key=lambda row: row['name'])
+    cards = ''.join(render_card(row) for row in rows)
+    options = ''.join(f'<option value="{escape(row["code"], quote=True)}">{escape(row["name"])}</option>' for row in rows)
+    body = f'''<header><p class="eyebrow">Latin America · National presidential returns</p>
+<h1>Compare countries</h1>
+<p class="sub">Place recorded first-round results side by side, then explore each country's history and available local detail.</p></header>
+<p>Dates, sources and electoral systems differ. First-round leaders may not win the election.</p>
+<form class="cc-filter panel" id="cc-filter" hidden aria-label="Choose countries to compare">
+<div><label for="cc-first">First country</label><select id="cc-first"><option value="">All countries</option>{options}</select></div>
+<div><label for="cc-second">Second country</label><select id="cc-second"><option value="">None selected</option>{options}</select></div>
+<button type="reset">Show all countries</button>
+<p id="cc-status" role="status" aria-live="polite"></p></form>
+<details class="panel cc-method"><summary>Understand sources and limits</summary>
+<p>These are the most recent indexed first or only rounds whose source and candidate totals meet this view's checks, not necessarily each country's most recent election. Dates and source coverage differ. A first-round leader is not necessarily the eventual winner.</p>
+<p>Shares use the listed choices in each reconciled return, including unregistered candidates when included by the source; they are not turnout or all ballots cast. Electoral rules, candidate fields, and political conditions differ; a larger lead does not by itself mean broader support or a fairer election. Missing records are not zero.</p>
+<p><a href="/coverage">See coverage and limitations</a> · <a href="/iberia">Explore Spain and Portugal</a></p></details>
+<ul class="cc-grid">{cards}</ul>
+<section class="panel cc-method"><h2>Beyond presidential ballots</h2><p>Countries without a directly elected president and Iberian parliamentary elections require different measures. Explore their profiles and coverage rather than treating those results as presidential votes.</p><p><a href="/iberia/esp">Spain</a> · <a href="/iberia/prt">Portugal</a> · <a href="/coverage">Full coverage ledger</a></p></section>'''
+    (target / 'compare-countries.html').write_text(page_shell(
+        'Compare countries · Election Atlas', 'Compare sourced national election records across Latin America.',
+        '/compare-countries', body, '<link rel="stylesheet" href="/cross-country-v1.css"><script defer src="/cross-country-v1.js"></script>'), encoding='utf-8')
+    for asset in ('cross-country-v1.css', 'cross-country-v1.js'):
+        (target / asset).write_text((Path(__file__).parent / asset).read_text(), encoding='utf-8')
