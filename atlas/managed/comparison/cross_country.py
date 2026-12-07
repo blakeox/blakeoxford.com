@@ -3,7 +3,7 @@ import json
 from html import escape
 from pathlib import Path
 
-from comparison.regional import PPEG, ballot, iso_day, structure_comparison
+from comparison.regional import PPEG, UNAVAILABLE, ballot, iso_day, structure_comparison
 from countries import href_map, pres_key, valid_url
 
 OFFICIAL_SOURCES = {'Mexico INE', 'Dominican Republic JCE', 'Costa Rica TSE, definitive scrutiny'}
@@ -20,6 +20,8 @@ def comparison_rows(votes):
         record = max(records, key=lambda item: item['date'], default=None)
         if record and sum(item['date'] == record['date'] for item in records) != 1:
             record = None
+        if record and code == 'BOL' and record['date'] == '2019-10-20':
+            record = None  # Annulled under Law 1266, as in the national series.
         latest = None
         if record:
             label = record.get('src')
@@ -32,8 +34,9 @@ def comparison_rows(votes):
                      'profile': f'/countries/{code.lower()}',
                      'comparison': '/compare' if code == 'ARG' else f'/compare/{code.lower()}',
                      'ballot': latest,
-                     'note': (record.get('note') if latest and record.get('note') else data['note']),
-                     'reason': data['reason']})
+                     'note': ' '.join(dict.fromkeys(filter(None, (
+                         data['note'], record.get('note') if latest else None)))),
+                     'reason': UNAVAILABLE.get(code) if code != 'HTI' else None})
     return sorted(rows, key=lambda row: row['name'])
 
 

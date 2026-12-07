@@ -25,6 +25,8 @@ class CrossCountryTest(unittest.TestCase):
         mexico = next(row for row in rows if row['code'] == 'MEX')
         self.assertEqual(mexico['ballot']['date'], '2024-06-02')
         self.assertEqual(mexico['ballot']['source']['label'], 'Mexico INE')
+        self.assertNotIn('two methodologically compatible', next(row for row in rows if row['code'] == 'ARG')['reason'] or '')
+        self.assertIn('competition', next(row for row in rows if row['code'] == 'NIC')['note'])
         costa_rica = next(row for row in rows if row['code'] == 'CRI')
         if any(item.get('src') == 'Costa Rica TSE, definitive scrutiny' for item in votes['CRI']['pres']):
             self.assertEqual(costa_rica['ballot']['date'], '2026-02-01')
