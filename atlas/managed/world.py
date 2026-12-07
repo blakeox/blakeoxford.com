@@ -1,0 +1,100 @@
+"""Source-backed election profiles outside the existing Latin American datasets."""
+from html import escape
+import json
+import math
+from pathlib import Path
+from urllib.parse import urlsplit
+
+HERE = Path(__file__).resolve().parent
+
+
+def build_world(target, page_shell):
+    target = Path(target)
+    result = json.loads((HERE / 'world' / 'angola-2022.json').read_text(encoding='utf-8'))
+    parties = result['parties']
+    if (type(result['valid']) is not int or result['valid'] <= 0 or
+            sum(p['votes'] for p in parties) != result['valid'] or
+            sum(p['seats'] for p in parties) != result['total_seats'] or
+            result['valid'] + result['blank'] + result['invalid'] != result['ballots'] or
+            any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0
+                or type(p['reported_share']) not in (int, float) or not math.isfinite(p['reported_share'])
+                or abs(p['reported_share'] - 100 * p['votes'] / result['valid']) > .01 for p in parties)):
+        raise ValueError('Angola election totals do not reconcile')
+    for key in ('source', 'observation'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Angola source URL')
+    rows = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td>'
+                   f'<td>{p["reported_share"]:.2f}%</td><td>{p["seats"]}</td></tr>' for p in parties)
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Angola</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>Angola</h1>
+<p class="sub">Explore the 2022 national election. This initial profile contains one national result; subnational returns and other years are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>General election · 24 August 2022</h2>
+<p>Voters chose party lists for the National Assembly. The head of the most-voted national list became president; this was not a separate presidential ballot.</p>
+<dl class="world-stats"><div><dt>Registered electors</dt><dd>{result['registered']:,}</dd></div><div><dt>Ballots cast</dt><dd>{result['ballots']:,}</dd></div><div><dt>Valid votes</dt><dd>{result['valid']:,}</dd></div><div><dt>Assembly seats</dt><dd>{result['total_seats']}</dd></div></dl>
+<div class="world-table" tabindex="0" role="region" aria-label="Angola national party results"><table><caption>Official final national party votes and seats</caption><thead><tr><th scope="col">Party or coalition</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th><th scope="col">Seats</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>Shares are as published by the electoral commission and use the {result['valid']:,} valid votes. Calculating shares from the published counts with conventional rounding gives P-NJANGO 0.43%, rather than the commission's 0.42%. The {result['blank']:,} blank and {result['invalid']:,} invalid ballots are excluded. Seats are the election allocation, not current party composition.</p>
+<p>Opposition parties challenged the announced results; the Constitutional Court later dismissed an appeal brought by UNITA. The observation report describes the complaints and process; the result table does not assess those claims.</p>
+<p><a href="{escape(result['source'], quote=True)}">National Electoral Commission: final tabulation</a> · <a href="{escape(result['observation'], quote=True)}">SADC election observation report</a> · <a href="/world/ago-2022.json">Download result JSON</a></p></section>'''
+    folder = target / 'world'
+    folder.mkdir(exist_ok=True)
+    (folder / 'ago.html').write_text(page_shell('Angola · Election Atlas', 'Angola’s 2022 national election, official votes and seats.', '/world/ago', body, '<link rel="stylesheet" href="/world-v1.css">'), encoding='utf-8')
+    (folder / 'ago-2022.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    for asset in ('world-v1.css', 'world-v2.css'):
+        (target / asset).write_text((HERE / 'world' / asset).read_text(), encoding='utf-8')
+    build_cabo_verde(target, page_shell)
+
+
+def build_cabo_verde(target, page_shell):
+    result = json.loads((HERE / 'world' / 'cabo-verde-2026.json').read_text(encoding='utf-8'))
+    parties = result['parties']
+    districts = result['constituencies']
+    valid = result['valid_party_votes']
+    if (type(valid) is not int or valid <= 0 or len(districts) != 13 or
+            len({row['name'] for row in districts}) != 13 or
+            sum(row['votes'] for row in parties) != valid or
+            sum(row['seats'] for row in parties) != result['total_seats'] or
+            any(len(row['seats']) != 3 or any(type(n) is not int or n < 0 for n in row['seats']) for row in districts) or
+            any(type(row['valid']) is not int or row['valid'] <= 0 or
+                any(type(row[k]) is not int or row[k] < 0 for k in ('registered', 'ballots', 'blank', 'invalid')) or
+                len(row['votes']) != 5 or any(n is not None and (type(n) is not int or n < 0) for n in row['votes']) or
+                sum(n for n in row['votes'] if n is not None) != row['valid'] or row['valid'] + row['blank'] + row['invalid'] != row['ballots']
+                or row['ballots'] > row['registered'] for row in districts) or
+            any(sum(row[key] for row in districts) != result[key] for key in ('registered', 'ballots', 'blank', 'invalid')) or
+            [sum(row['votes'][i] for row in districts if row['votes'][i] is not None) for i in range(5)] != [row['votes'] for row in parties] or
+            [sum(row['seats'][i] for row in districts) for i in range(3)] != [row['seats'] for row in parties[:3]] or
+            any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0
+                or type(p['reported_share']) not in (int, float) or not math.isfinite(p['reported_share'])
+                or abs(p['reported_share'] - 100 * p['votes'] / valid) > .01 for p in parties)):
+        raise ValueError('Cabo Verde election totals do not reconcile')
+    for key in ('source', 'context'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Cabo Verde source URL')
+    rows = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td>'
+                   f'<td>{p["reported_share"]:.2f}%</td><td>{p["seats"]}</td></tr>' for p in parties)
+    seats = ''.join(f'<tr><th scope="row">{escape(row["name"])}</th>'
+                    + ''.join(f'<td>{n}</td>' for n in row['seats']) + '</tr>' for row in districts)
+    details = []
+    for row in districts:
+        breakdown = ''.join(f'<tr><th scope="row">{escape(party["name"])}</th>'
+                            + (f'<td>{votes:,}</td><td>{100 * votes / row["valid"]:.2f}%</td>' if votes is not None
+                               else '<td>Not reported</td><td>Not reported</td>') + '</tr>'
+                            for party, votes in zip(parties, row['votes']))
+        details.append(f'''<details class="world-district"><summary>{escape(row['name'])}</summary>
+<p>{row['registered']:,} registered · {row['ballots']:,} ballots · {row['valid']:,} valid votes</p>
+<div class="world-table" tabindex="0" role="region" aria-label="{escape(row['name'], quote=True)} party votes"><table><caption>{escape(row['name'])}: votes by party</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{breakdown}</tbody></table></div></details>''')
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Cabo Verde</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>Cabo Verde</h1>
+<p class="sub">Explore the 2026 national legislative results and vote and seat allocations across the 13 electoral constituencies. Other years are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>Legislative election · 17 May 2026</h2>
+<p>Voters elected the National Assembly; this was not a direct presidential election. Party shares below use the {valid:,} votes in the five published national party totals.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Cabo Verde national party results"><table><caption>Official final national party votes and seats</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Reported share</th><th scope="col">Seats</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>The official bulletin records {result['ballots']:,} ballots from {result['registered']:,} registered electors, with {result['blank']:,} blank and {result['invalid']:,} invalid ballots. A separate commission web announcement says 193,335 voters; this profile follows the published bulletin, whose constituency and ballot totals reconcile.</p>
+<p><a href="{escape(result['source'], quote=True)}">Official bulletin: final results</a> · <a href="{escape(result['context'], quote=True)}">Election commission announcement</a> · <a href="/world/cpv-2026.json">Download result JSON</a></p></section>
+<section class="panel world-panel" id="constituencies"><h2>Seats by constituency</h2><p>These are seats won, not vote shares. The final three constituencies represent voters abroad. PTS and PP did not win seats in the national result.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Cabo Verde constituency seat allocations"><table><caption>Seats won by constituency and party</caption><thead><tr><th scope="col">Constituency</th><th scope="col">PAICV</th><th scope="col">MpD</th><th scope="col">UCID</th></tr></thead><tbody>{seats}</tbody></table></div></section>
+<section class="panel world-panel" id="local-votes"><h2>Votes by constituency</h2><p>Open a constituency to compare party votes. Percentages use valid votes within that constituency, not all ballots cast. Blank source cells are shown as not reported.</p>{''.join(details)}</section>'''
+    folder = target / 'world'
+    (folder / 'cpv.html').write_text(page_shell('Cabo Verde · Election Atlas', 'Cabo Verde’s 2026 legislative election and constituency seats.', '/world/cpv', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
+    (folder / 'cpv-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

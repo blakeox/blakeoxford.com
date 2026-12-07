@@ -31,6 +31,8 @@ with sync_playwright() as p:
         if country == '/countries/chl':
             expected.insert(3, 'Runoffs')
             expected.insert(4, 'Regional governors')
+        if country == '/countries/per':
+            expected.insert(3, 'Regional governors')
         if country == '/countries/nic':
             expected.insert(3, 'Regional councils')
         if country in ('/countries/ury', '/countries/pry'):
