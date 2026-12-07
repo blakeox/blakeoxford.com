@@ -61,6 +61,18 @@ class RegionalComparisonTest(unittest.TestCase):
                    ('G', '', .069, 81129), ('H', '', .039, 45620),
                    ('I', '', .022, 25625), ('J', '', .014, 16604)]
         self.assertIsNone(ballot('BRA', '2022-10-02', 'first', partial, 'Archive', 'https://example.com', 'archive'))
+        brazil = structure_comparison('BRA', PROFILES['BRA'])
+        result = next(r for r in brazil['ballots']['first'] if r['date'] == '2022-10-02')
+        self.assertEqual(result['candidate_vote_denominator'], 118229719)
+        self.assertEqual(len(result['candidates']), 11)
+        self.assertNotIn('map_href', result)
+        self.assertIn('omits Léo Péricles', brazil['note'])
+        uruguay = structure_comparison('URY', PROFILES['URY'])
+        result = next(r for r in uruguay['ballots']['first'] if r['date'] == '2024-10-27')
+        self.assertEqual(result['candidate_vote_denominator'], 2324147)
+        self.assertEqual(len(result['candidates']), 11)
+        self.assertNotIn('map_href', result)
+        self.assertIn('referendum-only ballots are excluded', uruguay['note'])
         for country, rows in PROFILES.items():
             if country in {'ARG', 'MEX'}:
                 continue
