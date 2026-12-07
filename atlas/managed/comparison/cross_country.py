@@ -3,6 +3,8 @@ import json
 from html import escape
 from pathlib import Path
 
+from comparison.legislative_cards import legislative_summaries
+from history.seat_results import SEAT_GAPS
 from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, iso_day, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 
@@ -57,17 +59,31 @@ def render_card(row):
         margin = leader['share_pct'] - second['share_pct']
         source = ballot['source']
         source_link = f'<a href="{escape(source["url"], quote=True)}">{escape(source["label"])}</a>'
-        detail = (f'<p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>'
+        detail = (f'<h3>Presidential election</h3><p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>'
                   f'<p><strong>{escape(leader["candidate"])}</strong> · {leader["share_pct"]:.2f}%</p>'
                   f'<p>Lead over second: {margin:.2f} percentage points</p>'
                   f'<p>Votes in denominator: {ballot["candidate_vote_denominator"]:,}</p>'
                   f'<p>Source: {source_link}</p>')
     else:
-        detail = '<p>No comparable first-round result is available in this view.</p>'
+        detail = '<p>No comparable presidential first-round result is available in this view.</p>'
         if row['reason']:
             detail += f'<p>{escape(row["reason"])}</p>'
     if row['note']:
         detail += f'<p>{escape(row["note"])}</p>'
+    legislature = row.get('legislature')
+    if legislature:
+        leaders = ' / '.join(escape(name) for name in legislature['leaders'])
+        partial = (f' ({legislature["chamber_size"]:,} seats in full chamber)' if legislature['contested'] != legislature['chamber_size'] else '')
+        source_url = escape(legislature['source_url'], quote=True)
+        detail += (f'<section class="cc-legislature" aria-label="Legislative election">'
+                   f'<h3>Legislative election</h3><p>{escape(legislature["chamber"])} · '
+                   f'<time datetime="{escape(legislature["date"], quote=True)}">{escape(legislature["date"])}</time></p>'
+                   f'<p>{"Largest groups (tied)" if len(legislature["leaders"]) > 1 else "Largest group"}: {leaders} · <strong>{legislature["leader_seats"]:,} of {legislature["contested"]:,} seats contested</strong>{partial}</p>'
+                   f'<p>{escape(legislature["status"])} · <a href="{source_url}">{escape(legislature["source"])}</a></p>'
+                   + (f'<p>{escape(legislature["note"])}</p>' if legislature['note'] else '') + '</section>')
+    else:
+        gap = escape(SEAT_GAPS.get(row['code'], 'A complete legislative seat allocation is not indexed.'))
+        detail += f'<section class="cc-legislature" aria-label="Legislative election"><h3>Legislative election</h3><p>{gap}</p></section>'
     comparison_label = escape(row.get('comparison_label', f'Explore {row["name"]} comparisons'))
     return (f'<li class="panel cc-card" data-country="{escape(row["code"], quote=True)}"><h2><a href="{profile}">{name}</a></h2>'
             f'<p class="cc-region">{escape(row["region"])}</p>{detail}'
@@ -85,10 +101,20 @@ def build_cross_country(target, page_shell):
                         'Constitutional Council', moz['source'], 'election_authority', '/world/moz#results')
     if not moz_ballot:
         raise ValueError('Mozambique presidential comparison does not reconcile')
+    gnq = json.loads((target / 'world' / 'gnq-2022.json').read_text(encoding='utf-8'))
+    gnq_ballot = ballot('GNQ', gnq['date'], 'first',
+                        [[c['name'], c['party'], round(100*c['votes']/gnq['combined']['valid'], 2), c['votes']] for c in gnq['candidates']],
+                        'National electoral board, via African Union', gnq['au_source'], 'official_report', '/world/gnq#results',
+                        extra_sources=({'label': 'Government publication of board announcement', 'url': gnq['government_source']},))
+    if not gnq_ballot:
+        raise ValueError('Equatorial Guinea presidential comparison does not reconcile')
     rows += [
         {'code': 'MOZ', 'name': 'Mozambique', 'region': 'Africa', 'profile': '/world/moz',
          'comparison': '/world/moz#constituencies', 'comparison_label': 'Explore Mozambique’s constituency seats',
          'ballot': moz_ballot, 'note': 'Court-validated result was contested; see the profile for election observation context.', 'reason': None},
+        {'code': 'GNQ', 'name': 'Equatorial Guinea', 'region': 'Africa', 'profile': '/world/gnq',
+         'comparison': '/world/gnq#accounting', 'comparison_label': 'Explore Equatorial Guinea’s source totals',
+         'ballot': gnq_ballot, 'note': 'The government published a conflicting percentage; the election was contested. See the profile for context.', 'reason': None},
         {'code': 'STP', 'name': 'São Tomé and Príncipe', 'region': 'Africa', 'profile': '/world/stp',
          'comparison': '/world/stp#constituencies', 'comparison_label': 'Explore São Tomé and Príncipe’s constituency seats',
          'ballot': None, 'note': None,
@@ -116,20 +142,24 @@ def build_cross_country(target, page_shell):
          'comparison': '/iberia/prt/compare', 'ballot': None, 'note': None,
          'reason': 'The available Iberian dataset covers parliamentary, not presidential, results.'},
     ]
+    legislatures = legislative_summaries(target)
+    for row in rows:
+        row['legislature'] = legislatures.get(row['code'])
     rows.sort(key=lambda row: row['name'])
     cards = ''.join(render_card(row) for row in rows)
     options = ''.join(f'<option value="{escape(row["code"], quote=True)}">{escape(row["name"])}</option>' for row in rows)
     body = f'''<header><p class="eyebrow">Latin America and beyond · Election records</p>
 <h1>Compare countries</h1>
-<p class="sub">Place recorded first-round results side by side, then explore each country's history and available local detail.</p></header>
-<p>Dates, sources and electoral systems differ. First-round leaders may not win the election.</p>
+<p class="sub">Place recorded presidential and legislative election results side by side, then explore each country's history and available local detail.</p></header>
+<p>Presidential votes and legislative seats are separate measures. Dates, sources and electoral systems differ; first-round leaders may not win the election.</p>
 <form class="cc-filter panel" id="cc-filter" hidden aria-label="Choose countries to compare">
 <div><label for="cc-first">First country</label><select id="cc-first"><option value="">All countries</option>{options}</select></div>
 <div><label for="cc-second">Second country</label><select id="cc-second"><option value="">None selected</option>{options}</select></div>
 <button type="reset">Show all countries</button>
 <p id="cc-status" role="status" aria-live="polite"></p></form>
 <details class="panel cc-method"><summary>Understand sources and limits</summary>
-<p>These are the most recent indexed first or only rounds whose source and candidate totals meet this view's checks, not necessarily each country's most recent election. Dates and source coverage differ. A first-round leader is not necessarily the eventual winner.</p>
+<p>Legislative cards show the largest reported group by seats won in the indexed election, not current chamber control. Partial renewals show both the seats contested and full chamber size; coalitions and electoral rules vary.</p>
+<p>Presidential figures are the most recent indexed first or only rounds whose source and candidate totals meet this view's checks, not necessarily each country's most recent election. Dates and source coverage differ. A first-round leader is not necessarily the eventual winner.</p>
 <p>Shares use the listed choices in each reconciled return, including unregistered candidates when included by the source; they are not turnout or all ballots cast. Electoral rules, candidate fields, and political conditions differ; a larger lead does not by itself mean broader support or a fairer election. Missing records are not zero.</p>
 <p><a href="/coverage">See coverage and limitations</a> · <a href="/iberia">Explore Spain and Portugal</a></p></details>
 <ul class="cc-grid">{cards}</ul>
