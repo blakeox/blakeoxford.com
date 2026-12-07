@@ -1,4 +1,6 @@
 """Source-backed election profiles outside the existing Latin American datasets."""
+from collections import Counter
+from fractions import Fraction
 from html import escape
 import json
 import math
@@ -98,3 +100,45 @@ def build_cabo_verde(target, page_shell):
     folder = target / 'world'
     (folder / 'cpv.html').write_text(page_shell('Cabo Verde · Election Atlas', 'Cabo Verde’s 2026 legislative election and constituency seats.', '/world/cpv', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'cpv-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    build_timor_leste(target, page_shell)
+
+
+def build_timor_leste(target, page_shell):
+    result = json.loads((HERE / 'world' / 'timor-leste-2023.json').read_text(encoding='utf-8'))
+    parties = result['parties']
+    valid = result['valid']
+    categories = ('valid', 'blank', 'invalid', 'rejected', 'abandoned')
+    if (len(parties) != 17 or len({p['name'] for p in parties}) != 17 or
+            any(type(result[k]) is not int or result[k] < 0 for k in (*categories, 'voters', 'registered')) or
+            valid <= 0 or sum(result[k] for k in categories) != result['voters'] or
+            result['voters'] > result['registered'] or
+            any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0 for p in parties) or
+            sum(p['votes'] for p in parties) != valid or sum(p['seats'] for p in parties) != result['total_seats']):
+        raise ValueError('Timor-Leste election totals do not reconcile')
+    for key in ('source', 'observation'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Timor-Leste source URL')
+    eligible = [p for p in parties if p['votes'] * 100 >= result['threshold_pct'] * valid]
+    quotients = sorted(((Fraction(p['votes'], divisor), p['name']) for p in eligible
+                        for divisor in range(1, result['total_seats'] + 1)), reverse=True)
+    if len(quotients) <= result['total_seats'] or quotients[result['total_seats'] - 1][0] == quotients[result['total_seats']][0]:
+        raise ValueError('Timor-Leste seat allocation requires tie review')
+    awards = Counter(name for _, name in quotients[:result['total_seats']])
+    if any(awards[p['name']] != p['seats'] for p in parties):
+        raise ValueError('Timor-Leste seat allocation does not reconcile')
+    rows = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td>'
+                   f'<td>{100 * p["votes"] / valid:.2f}%</td><td>{p["seats"]}</td></tr>'
+                   for p in sorted(parties, key=lambda p: -p['votes']))
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Timor-Leste</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Southeast Asia</p><h1>Timor-Leste</h1>
+<p class="sub">Explore the 2023 national parliamentary result. Municipal and overseas returns are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>National Parliament · 21 May 2023</h2>
+<p>This party-list election filled 65 parliamentary seats; it was not a direct presidential ballot. Parties needed at least 4% of valid votes to qualify for seats, which were allocated using D’Hondt.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Timor-Leste national party results"><table><caption>Final national party votes and seats</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th><th scope="col">Seats</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>Shares are calculated from {valid:,} valid votes and rounded to two decimals; the gazette prints one decimal. The court records {result['voters']:,} voters and {result['registered']:,} registered electors, including {result['blank']:,} blank, {result['invalid']:,} invalid, {result['rejected']:,} rejected and {result['abandoned']:,} abandoned ballots.</p>
+<p><a href="{escape(result['source'], quote=True)}#page=2">Court of Appeal decision in the official gazette</a> · <a href="{escape(result['observation'], quote=True)}">ANFREL election observation report</a> · <a href="/world/tls-2023.json">Download result JSON</a></p></section>'''
+    folder = Path(target) / 'world'
+    folder.mkdir(exist_ok=True)
+    (folder / 'tls.html').write_text(page_shell('Timor-Leste · Election Atlas', 'Timor-Leste’s 2023 parliamentary election.', '/world/tls', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
+    (folder / 'tls-2023.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
