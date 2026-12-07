@@ -6,6 +6,19 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ASSETS = '<link rel="stylesheet" href="/coverage-v1.css">'
 
+# Brazil and Portugal are already listed above; this is the rest of the CPLP.
+# A place is not marked indexed until its generated profile exists.
+OTHER_CPLP = (
+    ('AGO', 'Angola', 'ago', 'ago-2022.json', 'National votes and seats; local returns not indexed'),
+    ('CPV', 'Cabo Verde', 'cpv', 'cpv-2026.json', 'National votes and seats; constituency seats and reported votes'),
+    ('GNQ', 'Equatorial Guinea', None, None, None),
+    ('GNB', 'Guinea-Bissau', None, None, None),
+    ('MOZ', 'Mozambique', None, None, None),
+    ('STP', 'São Tomé and Príncipe', None, None, None),
+    ('TLS', 'Timor-Leste', 'tls', 'tls-2023.json', 'National votes and seats; local returns not indexed'),
+)
+
+
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -58,7 +71,21 @@ def build_coverage(target, overlay, page_shell):
         peers.append({'code': record['iso3'], 'name': record['name'], 'profile': f'/iberia/{slug}',
                       'compare': compare, 'selected_elections': len(record['elections']),
                       'included_in_latin_america_totals': False})
-    output = {'latin_america_count': len(rows), 'latin_america': rows, 'iberian_peers': peers}
+    wider = []
+    for code, name, slug, filename, detail in OTHER_CPLP:
+        profile_file = target / 'world' / f'{slug}.html' if slug else None
+        result_file = target / 'world' / filename if filename else None
+        available = bool(profile_file and profile_file.is_file() and result_file.is_file())
+        record = read(result_file) if available else None
+        wider.append({'code': code, 'name': name,
+                      'status': 'available' if available else 'not_indexed',
+                      'profile': f'/world/{slug}' if available else None,
+                      'election_date': record['date'] if record else None,
+                      'coverage': detail if available else None,
+                      'included_in_latin_america_totals': False})
+    output = {'latin_america_count': len(rows), 'latin_america': rows, 'iberian_peers': peers,
+              'other_cplp_members': wider}
+
     (target / 'coverage.json').write_text(json.dumps(output, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (target / 'coverage-v1.css').write_text((HERE / 'coverage-v1.css').read_text(), encoding='utf-8')
 
@@ -81,6 +108,11 @@ def build_coverage(target, overlay, page_shell):
     peer_links = ''.join(f'<li><a href="{p["profile"]}">{escape(p["name"])}</a>'
                          + (f' · <a href="{p["compare"]}">Compare elections</a>' if p['compare'] else '')
                          + '</li>' for p in peers)
+    wider_items = ''.join(
+        f'<li><strong><a href="{escape(row["profile"], quote=True)}">{escape(row["name"])}</a></strong>'
+        f' <span>· {escape(row["election_date"])} · {escape(row["coverage"])}</span></li>'
+        if row['profile'] else f'<li><strong>{escape(row["name"])}</strong> <span>· Not indexed</span></li>'
+        for row in wider)
     body = f'''<header><p class="eyebrow">Latin America Election Atlas</p><h1>Election coverage by country</h1>
 <p class="sub">See what can be compared, where congressional results are sourced, and which historical gaps are documented.</p></header>
 <section class="panel atlas-coverage"><h2>Latin America · {len(rows)} countries</h2>
@@ -91,6 +123,9 @@ def build_coverage(target, overlay, page_shell):
 <th scope="col">National congressional dates</th><th scope="col">Party seat tables</th><th scope="col">History</th>
 </tr></thead><tbody>{''.join(map(row_html, rows))}</tbody></table></div></section>
 <section class="panel atlas-coverage"><h2>Iberian peers</h2><p>Spain and Portugal are separate from Latin American coverage totals.</p><ul>{peer_links}</ul></section>
+<section class="panel atlas-coverage"><h2>Other Portuguese-speaking community members</h2>
+<p>The <a href="https://www.cplp.org/estados-membros/">CPLP</a> has nine member states. Brazil and Portugal appear in the sections above; Equatorial Guinea is also Spanish-speaking. An indexed profile does not imply complete historical or geographic coverage.</p>
+<ul>{wider_items}</ul></section>
 <p><a href="/coverage.json">Download the coverage ledger JSON</a></p>'''
     (target / 'coverage.html').write_text(page_shell(
         'Election coverage by country · Election Atlas',

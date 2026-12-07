@@ -63,7 +63,18 @@ with sync_playwright() as p:
     assert page.goto(base + '/coverage').ok
     expect(page.get_by_role('table')).to_be_visible()
     no_horizontal_overflow(page)
+    wider = ledger['other_cplp_members']
+    assert {row['code'] for row in wider} == {'AGO', 'CPV', 'GNQ', 'GNB', 'MOZ', 'STP', 'TLS'}
+    for row in wider:
+        if row['profile']:
+            assert page.get_by_role('link', name=row['name'], exact=True).get_attribute('href') == row['profile']
+            response = page.request.get(base + row['profile'])
+            assert response.status == 200, row['code']
+        else:
+            expect(page.get_by_text(row['name'], exact=True)).to_be_visible()
+            assert row['status'] == 'not_indexed' and row['election_date'] is None
     for row in ledger['latin_america']:
+
         assert page.goto(base + row['compare']).ok, row['code']
         expect(page.get_by_role('heading', level=1)).to_contain_text('Compare')
         no_horizontal_overflow(page)
