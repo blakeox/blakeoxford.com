@@ -25,6 +25,19 @@ class AngolaTest(unittest.TestCase):
             self.assertIn('commission\'s 0.42%', page)
             self.assertIn('href="/world/ago-2022.json"', page)
 
+    def test_cabo_verde_seat_allocation(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            build_world(target, lambda title, desc, route, body, assets: assets + body)
+            data = json.loads((target / 'world/cpv-2026.json').read_text())
+            self.assertEqual(sum(row['votes'] for row in data['parties']), 188727)
+            self.assertEqual([sum(row['seats'][i] for row in data['constituencies']) for i in range(3)], [37, 33, 2])
+            self.assertEqual(len(data['constituencies']), 13)
+            page = (target / 'world/cpv.html').read_text()
+            self.assertIn('193,335', page)
+            self.assertIn('193,329', page)
+            self.assertIn('does not calculate turnout', page)
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -1,0 +1,33 @@
+{
+  "country": "Cabo Verde",
+  "code": "CPV",
+  "date": "2026-05-17",
+  "office": "National Assembly",
+  "status": "official_final",
+  "valid_party_votes": 188727,
+  "total_seats": 72,
+  "parties": [
+    {"name": "PAICV", "votes": 90660, "seats": 37, "reported_share": 48.04},
+    {"name": "MpD", "votes": 84458, "seats": 33, "reported_share": 44.75},
+    {"name": "UCID", "votes": 9812, "seats": 2, "reported_share": 5.20},
+    {"name": "PTS", "votes": 3268, "seats": 0, "reported_share": 1.73},
+    {"name": "PP", "votes": 529, "seats": 0, "reported_share": 0.28}
+  ],
+  "constituencies": [
+    {"name": "Santo Antão", "seats": [3, 3, 0]},
+    {"name": "São Vicente", "seats": [4, 4, 2]},
+    {"name": "São Nicolau", "seats": [1, 1, 0]},
+    {"name": "Sal", "seats": [2, 2, 0]},
+    {"name": "Boa Vista", "seats": [1, 1, 0]},
+    {"name": "Maio", "seats": [1, 1, 0]},
+    {"name": "Santiago Norte", "seats": [7, 7, 0]},
+    {"name": "Santiago Sul", "seats": [10, 9, 0]},
+    {"name": "Fogo", "seats": [3, 2, 0]},
+    {"name": "Brava", "seats": [1, 1, 0]},
+    {"name": "Africa (diaspora)", "seats": [1, 1, 0]},
+    {"name": "Europe and rest of world (diaspora)", "seats": [1, 1, 0]},
+    {"name": "Americas (diaspora)", "seats": [2, 0, 0]}
+  ],
+  "source": "https://cne.cv/sala_de_imprensa_/cne-declara-paicv-vencedor-das-legislativas-de-2026-com-eleicao-de-37-dos-72-deputados/",
+  "context": "https://inforpress.cv/pt/legislativas2026-cne-divulga-resultados-eleitorais-definitivos-e-confirma-vitoria-do-paicv"
+}

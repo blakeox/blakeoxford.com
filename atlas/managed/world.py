@@ -41,3 +41,42 @@ def build_world(target, page_shell):
     (folder / 'ago.html').write_text(page_shell('Angola · Election Atlas', 'Angola’s 2022 national election, official votes and seats.', '/world/ago', body, '<link rel="stylesheet" href="/world-v1.css">'), encoding='utf-8')
     (folder / 'ago-2022.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
     (target / 'world-v1.css').write_text((HERE / 'world' / 'world-v1.css').read_text(), encoding='utf-8')
+    build_cabo_verde(target, page_shell)
+
+
+def build_cabo_verde(target, page_shell):
+    result = json.loads((HERE / 'world' / 'cabo-verde-2026.json').read_text(encoding='utf-8'))
+    parties = result['parties']
+    districts = result['constituencies']
+    valid = result['valid_party_votes']
+    if (type(valid) is not int or valid <= 0 or len(districts) != 13 or
+            len({row['name'] for row in districts}) != 13 or
+            sum(row['votes'] for row in parties) != valid or
+            sum(row['seats'] for row in parties) != result['total_seats'] or
+            any(len(row['seats']) != 3 or any(type(n) is not int or n < 0 for n in row['seats']) for row in districts) or
+            [sum(row['seats'][i] for row in districts) for i in range(3)] != [row['seats'] for row in parties[:3]] or
+            any(type(p['votes']) is not int or p['votes'] < 0 or type(p['seats']) is not int or p['seats'] < 0
+                or type(p['reported_share']) not in (int, float) or not math.isfinite(p['reported_share'])
+                or abs(p['reported_share'] - 100 * p['votes'] / valid) > .01 for p in parties)):
+        raise ValueError('Cabo Verde election totals do not reconcile')
+    for key in ('source', 'context'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Cabo Verde source URL')
+    rows = ''.join(f'<tr><th scope="row">{escape(p["name"])}</th><td>{p["votes"]:,}</td>'
+                   f'<td>{p["reported_share"]:.2f}%</td><td>{p["seats"]}</td></tr>' for p in parties)
+    seats = ''.join(f'<tr><th scope="row">{escape(row["name"])}</th>'
+                    + ''.join(f'<td>{n}</td>' for n in row['seats']) + '</tr>' for row in districts)
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Cabo Verde</span></nav>
+<header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>Cabo Verde</h1>
+<p class="sub">Explore the 2026 national legislative results and seat allocations across the 13 electoral constituencies. Other years and local vote counts are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>Legislative election · 17 May 2026</h2>
+<p>Voters elected the National Assembly; this was not a direct presidential election. Party shares below use the {valid:,} votes in the five published national party totals.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Cabo Verde national party results"><table><caption>Official final national party votes and seats</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Reported share</th><th scope="col">Seats</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>The election commission's announcement reports 193,335 voters; contemporaneous reporting of the announcement gives 193,329. The underlying difference has not been reconciled, so this profile does not calculate turnout or ballot-category totals.</p>
+<p><a href="{escape(result['source'], quote=True)}">Election commission: final results and constituency seats</a> · <a href="{escape(result['context'], quote=True)}">Inforpress: turnout figures</a> · <a href="/world/cpv-2026.json">Download result JSON</a></p></section>
+<section class="panel world-panel" id="constituencies"><h2>Seats by constituency</h2><p>These are seats won, not vote shares. The final three constituencies represent voters abroad. PTS and PP did not win seats in the national result.</p>
+<div class="world-table" tabindex="0" role="region" aria-label="Cabo Verde constituency seat allocations"><table><caption>Seats won by constituency and party</caption><thead><tr><th scope="col">Constituency</th><th scope="col">PAICV</th><th scope="col">MpD</th><th scope="col">UCID</th></tr></thead><tbody>{seats}</tbody></table></div></section>'''
+    folder = target / 'world'
+    (folder / 'cpv.html').write_text(page_shell('Cabo Verde · Election Atlas', 'Cabo Verde’s 2026 legislative election and constituency seats.', '/world/cpv', body, '<link rel="stylesheet" href="/world-v1.css">'), encoding='utf-8')
+    (folder / 'cpv-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
