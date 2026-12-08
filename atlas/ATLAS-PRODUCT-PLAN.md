@@ -33,7 +33,9 @@ This is a living plan for a comparative election atlas across Latin America and 
 
 - Portugal constituency returns: the 2024 and 2025 dataset covering all 22 constituencies is deployed in release 862d9023. The CNE notes accounting corrections and overseas register discrepancies; list identities and rejected candidacies must remain distinct. Boundary maps and additional years remain gaps.
 
-- Cross-country journey: direct geographic links and explicit local-data gaps are being connected to the coverage ledger, so comparison readers can reach indexed drilldowns without searching through country profiles.
+- Cross-country journey: direct geographic links and explicit local-data gaps are connected to the coverage ledger in release 3eab02da, so comparison readers can reach indexed drilldowns without searching through country profiles.
+
+- Comparison readability: an aligned two-country election snapshot is being added, preserving election dates, denominators, contested-seat scope, and links to detailed sources. It does not equate presidential votes with legislative seats.
 
 ## Release controls
 
