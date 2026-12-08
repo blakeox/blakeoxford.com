@@ -6,7 +6,7 @@ from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 
-from comparison.cross_country import build_cross_country, comparison_rows
+from comparison.cross_country import build_cross_country, comparison_metrics, comparison_rows
 from comparison.legislative_cards import legislative_summaries, summary
 
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
@@ -108,6 +108,16 @@ class CrossCountryTest(unittest.TestCase):
             row = legislative_summaries(target)['GNQ']
             self.assertEqual((row['leader_seats'], row['contested']), (100, 100))
             self.assertIn('contested', row['note'])
+
+    def test_snapshot_preserves_round_and_partial_chamber_scope(self):
+        votes = json.loads((PUBLIC / 'regional-votes.json').read_text())
+        row = next(row for row in comparison_rows(votes) if row['code'] == 'ARG')
+        row['legislature'] = legislative_summaries(PUBLIC)['ARG']
+        metrics = comparison_metrics(row)
+        self.assertEqual(metrics[0], '2023-10-22')
+        self.assertIn('64 of 127 seats contested; 257 in full chamber', metrics[7])
+        no_ballot = {'ballot': None, 'legislature': None}
+        self.assertEqual(comparison_metrics(no_ballot), ['Not indexed'] * 9)
 
     def test_every_card_matches_the_coverage_ledger(self):
         class LocalLinks(HTMLParser):
