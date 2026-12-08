@@ -37,7 +37,7 @@ NOTES = {
     'VEN': 'The comparisons reflect recorded tallies, not an assessment of electoral conditions or a substitute for disputed and unindexed later returns.',
     'NIC': 'The comparisons reflect recorded tallies, not an assessment of competition, participation, or whether parties were able to contest the ballot.',
     'HND': 'The comparisons reflect recorded tallies and do not resolve disputes over the conduct of elections.',
-    'ECU': 'Ecuador’s 2023 runoff was a snap election. Both these runoffs featured the same two leading candidates, but Daniel Noboa’s 2023 electoral alliance and 2025 ticket are not identical party labels.',
+    'ECU': 'The 2023 first round uses the CNE proclamation; its embedded report is labeled preliminary. The 2025 first round uses the EU mission’s complete candidate table, corroborated by the CNE’s top-two proclamation and a CNE-sourced academic table. The EU report lists a turnout total 4,078 higher than that table; these comparisons sum candidate votes and do not calculate turnout. Ecuador’s 2023 runoff was a snap election. Both runoffs featured the same two leading candidates, but Daniel Noboa’s 2023 electoral alliance and 2025 ticket are not identical party labels.',
 }
 
 
@@ -74,6 +74,36 @@ def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_so
             'source': {'label': label, 'url': url, 'type': source_type},
             'candidates': candidates, **({'map_href': href.replace('&amp;', '&')} if href else {}),
             **({'additional_sources': list(extra_sources)} if extra_sources else {})}
+
+
+def ecuador_first_rounds():
+    """Use complete first-round candidate tables with their source limitations."""
+    data = json.loads((Path(__file__).parent / 'sources' / 'ecuador-2023-2025-first.json').read_text(encoding='utf-8'))
+    elections = data['elections']
+    expected = [('2023-08-20', 8, 9864640), ('2025-02-09', 16, 10251189)]
+    if data['country'] != 'ECU' or len(elections) != len(expected):
+        raise ValueError('Invalid Ecuador first-round supplements')
+    results = []
+    for election, (date, count, total) in zip(elections, expected):
+        candidates = election['candidates']
+        if (election['date'] != date or election['candidate_votes'] != total or len(candidates) != count
+                or len({row['name'] for row in candidates}) != count
+                or any(type(row['votes']) is not int or row['votes'] <= 0 for row in candidates)
+                or sum(row['votes'] for row in candidates) != total):
+            raise ValueError('Invalid Ecuador first-round candidate totals')
+        extra = ()
+        if date == '2025-02-09':
+            extra = ({'label': 'CNE proclamation of top-two totals', 'url': election['proclamation']},
+                     {'label': 'CNE-sourced academic results table', 'url': election['corroborating_table']})
+            if any(not valid_url(source['url']) for source in extra):
+                raise ValueError('Invalid Ecuador supporting source')
+        rows = [(row['name'], '', row['reported_share'], row['votes']) for row in candidates]
+        result = ballot('ECU', date, 'first', rows, election['source_label'], election['source'],
+                        election['source_type'], extra_sources=extra)
+        if not result:
+            raise ValueError('Ecuador first-round return failed comparison validation')
+        results.append(result)
+    return results
 
 
 def ecuador_ballots():
@@ -211,6 +241,10 @@ def structure_comparison(code, country):
         groups['first'] = [r for r in groups['first'] if r['date'] != '2023-04-30']
         groups['first'].append(paraguay_2023_ballot())
     if code == 'ECU':
+        official_first = ecuador_first_rounds()
+        official_dates = {row['date'] for row in official_first}
+        groups['first'] = [row for row in groups['first'] if row['date'] not in official_dates]
+        groups['first'].extend(official_first)
         groups['runoff'].extend(ecuador_ballots())
     if code == 'PER':
         groups['runoff'].extend(peru_ballots())
