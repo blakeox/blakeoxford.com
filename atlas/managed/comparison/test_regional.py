@@ -38,6 +38,12 @@ class RegionalComparisonTest(unittest.TestCase):
                     self.assertIn('Turnout is not calculated', page)
 
     def test_source_and_exact_denominator(self):
+        paraguay = structure_comparison('PRY', PROFILES['PRY'])
+        final = next(row for row in paraguay['ballots']['first'] if row['date'] == '2023-04-30')
+        self.assertEqual(final['candidate_vote_denominator'], 2939087)
+        self.assertEqual(len(final['candidates']), 13)
+        self.assertEqual(final['candidates'][0]['votes'], 1291209)
+        self.assertEqual(final['source']['type'], 'official_proclamation')
         ecuador = structure_comparison('ECU', PROFILES['ECU'])
         old, new = ecuador['ballots']['runoff']
         self.assertEqual((old['date'], new['date']), ('2023-10-15', '2025-04-13'))
