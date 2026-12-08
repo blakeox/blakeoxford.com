@@ -46,6 +46,12 @@ with sync_playwright() as p:
         page.get_by_label('First country').select_option('AGO')
         expect(page.locator('.cc-card[data-country="AGO"] .cc-legislature')).to_contain_text('124 of 220 seats contested')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.get_by_label('First country').select_option('PRY')
+        paraguay = page.locator('.cc-card[data-country="PRY"]')
+        expect(paraguay).to_contain_text('Partido Colorado')
+        expect(paraguay).to_contain_text('2,939,087')
+        expect(paraguay).to_contain_text('Labels identify lists')
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         if page.locator('#cc-first option[value="GNQ"]').count():
             page.get_by_label('First country').select_option('GNQ')
             page.get_by_label('Second country').select_option('STP')

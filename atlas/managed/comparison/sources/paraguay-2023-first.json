@@ -1,0 +1,79 @@
+{
+  "country": "PRY",
+  "date": "2023-04-30",
+  "stage": "first",
+  "source": "https://digestolegislativo.gov.py/ups/leyes/12514.pdf#page=83",
+  "source_sha256": "e69405a5ca1fff8dcc44be7d1e80f6a22200e81cd2e9f6a4d6a4c2084243e011",
+  "valid_list_votes": 2939087,
+  "blank": 68288,
+  "invalid": 13694,
+  "ballots_cast": 3021069,
+  "registered": 4773427,
+  "lists": [
+    {
+      "number": 1,
+      "name": "Partido Colorado",
+      "votes": 1291209
+    },
+    {
+      "number": 3,
+      "name": "Concertación Nacional para un Nuevo Paraguay",
+      "votes": 830302
+    },
+    {
+      "number": 7,
+      "name": "Partido UNACE",
+      "votes": 12066
+    },
+    {
+      "number": 10,
+      "name": "Movimiento Político La Nueva República",
+      "votes": 41164
+    },
+    {
+      "number": 14,
+      "name": "Movimiento Humanista y Solidario",
+      "votes": 5869
+    },
+    {
+      "number": 15,
+      "name": "Partido Nacional Unámonos",
+      "votes": 17328
+    },
+    {
+      "number": 21,
+      "name": "Partido de la Juventud Fuerza Joven",
+      "votes": 24259
+    },
+    {
+      "number": 23,
+      "name": "Partido Verde Paraguay PVP",
+      "votes": 4847
+    },
+    {
+      "number": 30,
+      "name": "Partido Nacional de la Gente 30A",
+      "votes": 5258
+    },
+    {
+      "number": 33,
+      "name": "Movimiento Independiente Coordinadora Patriótica Ciudadana",
+      "votes": 5204
+    },
+    {
+      "number": 45,
+      "name": "Partido Socialista Democrático Herederos",
+      "votes": 5266
+    },
+    {
+      "number": 777,
+      "name": "Únete Paraguay",
+      "votes": 3886
+    },
+    {
+      "number": 911,
+      "name": "Partido Cruzada Nacional",
+      "votes": 692429
+    }
+  ]
+}
