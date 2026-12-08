@@ -1,0 +1,7 @@
+# Portugal constituency returns
+
+The 2024 and 2025 parliamentary constituency tables are transcribed from CNE's official spreadsheets, preserving each election's own list labels. The archive URLs and SHA-256 digests are pinned in `extract_portugal.py` and the exported JSON. The CNE official results PDFs and corrections are linked in the export and page. Independently inspected official PDF SHA-256 values: 2024 `3db632b14935246784dfe0cd5352983e1f952b2b7ee0fa373536f01b6037e418`; 2025 `d2657706009d77fa00889381a7887c9aacc568472c6985732d0251b22e293d6b`.
+
+The official tables note material corrections to valid votes in Aveiro (2024) and voters in Viana do Castelo (2025), and register-based figures for outside Europe. Subsequent corrigenda concern elected members' names. A source dash is retained as `not_reported`, and `c.r.` as `rejected`; neither is converted to zero. List and alliance composition changes between elections, including for AD and associated lists, so identical codes do not establish comparability.
+
+To regenerate, obtain the two pinned archives from the URLs in the extractor, install `openpyxl` in a local research environment, and run `python3 extract_portugal.py /path/to/2024.zip /path/to/2025.zip`. A digest mismatch stops regeneration and requires source review. Runtime builds use the checked-in JSON and do not require openpyxl. The build reconciles each constituency and national totals; tests include figures independently checked against the official PDFs.

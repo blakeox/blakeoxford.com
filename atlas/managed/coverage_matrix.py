@@ -100,7 +100,7 @@ def build_coverage(target, overlay, page_shell):
         record = read(target / 'iberia' / f'{slug}.json')
         compare = f'/iberia/{slug}/compare' if (target / 'iberia' / slug / 'compare.html').is_file() else None
         peers.append({'code': record['iso3'], 'name': record['name'], 'profile': f'/iberia/{slug}',
-                      'compare': compare, 'selected_elections': len(record['elections']),
+                      'compare': compare, 'local_results': '/iberia/prt/constituencies' if slug == 'prt' and (target / 'iberia' / 'prt' / 'constituencies.html').is_file() else None, 'selected_elections': len(record['elections']),
                       'included_in_latin_america_totals': False})
     wider = []
     for code, name, slug, filename, detail in OTHER_CPLP:
@@ -165,6 +165,7 @@ def build_coverage(target, overlay, page_shell):
 
     peer_links = ''.join(f'<li><a href="{p["profile"]}">{escape(p["name"])}</a>'
                          + (f' · <a href="{p["compare"]}">Compare elections</a>' if p['compare'] else '')
+                         + (f' · <a href="{p["local_results"]}">Constituency results</a>' if p['local_results'] else '')
                          + '</li>' for p in peers)
     wider_items = ''.join(
         f'<li><strong><a href="{escape(row["profile"], quote=True)}">{escape(row["name"])}</a></strong>'
