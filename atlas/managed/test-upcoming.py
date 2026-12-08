@@ -22,6 +22,17 @@ with sync_playwright() as p:
         assert (costa_rica['date'], costa_rica['confidence']) == ('2028-02-06', 'announced')
         belize = next(r for r in rows if r['id'] == 'blz-municipal')
         assert (belize['date'], belize['confidence']) == ('2027-03-03', 'announced')
+        by_id = {r['id']: r for r in rows}
+        for event_id, date in (
+            ('arg-santa-fe-paso-2027', '2027-04-18'),
+            ('arg-santa-fe-general-2027', '2027-06-13'),
+        ):
+            row = by_id[event_id]
+            assert (row['country_code'], row['profile'], row['date'], row['precision'], row['confidence']) == (
+                'ARG', '/countries/arg', date, 'day', 'scheduled')
+            assert '2759/2026' in row['authority']
+            expect(page.locator(f'#{event_id} time')).to_have_attribute('datetime', date)
+        assert (by_id['arg-general']['date'], by_id['arg-general']['confidence']) == ('2027-10-24', 'statutory')
         future = [r for r in rows if (r['through'] or r['date']) >= '2026-12-01']
         central = [r for r in future if r['region'] == 'Central America']
         assert all(urlsplit(r['source_url']).scheme == 'https' for r in rows)

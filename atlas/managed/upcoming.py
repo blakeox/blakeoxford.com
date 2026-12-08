@@ -17,6 +17,7 @@ COUNTRIES = {
 }
 CEP = 'https://cephaiti.ht/wp-content/uploads/2026/11/NOTE-83-word.pdf'
 CNE = 'https://www.cne.pt/content/calendario'
+SANTA_FE_DECREE = 'https://www.paralelo28.com.ar/wp-content/uploads/2026/12/DEC-2026-00002759-APPSF-PE.pdf#page=3'
 EVENTS = (
     ('per-regional-runoffs', 'PER', 'Regional runoffs', '2026-12-06', None, 'scheduled',
      'JNE Resolution 4844-2026-JNE', 'https://busquedas.elperuano.pe/dispositivo/NL/2579707-1',
@@ -34,6 +35,12 @@ EVENTS = (
      'CEP revised calendar briefing', CEP, 'Official revised plan, subject to subsequent calendar changes.'),
     ('hti-second', 'HTI', 'Second round and local elections', '2027-10-04', None, 'scheduled',
      'CEP revised calendar briefing', CEP, 'Runoffs where needed and elections for local authorities.'),
+    ('arg-santa-fe-paso-2027', 'ARG', 'Santa Fe provincial and selected municipal primaries (PASO)', '2027-04-18', None, 'scheduled',
+     'Santa Fe Decree 2759/2026, arts. 2–3 (facsimile)', SANTA_FE_DECREE,
+     'Open, simultaneous and compulsory primaries for governor and vice governor, 50 provincial deputies, 19 provincial senators and selected municipal offices.'),
+    ('arg-santa-fe-general-2027', 'ARG', 'Santa Fe provincial and selected municipal elections', '2027-06-13', None, 'scheduled',
+     'Santa Fe Decree 2759/2026, art. 1 (facsimile)', SANTA_FE_DECREE,
+     'Provincial general election for governor and vice governor, 50 deputies and one senator per department (19). Selected municipal contests are concurrent.'),
     ('arg-general', 'ARG', 'National elections', '2027-10-24', None, 'statutory',
      'National Electoral Code, art. 53', 'https://www.argentina.gob.ar/normativa/nacional/ley-19945-19442/actualizacion',
      'Fourth Sunday in October under the current code. This is not a formal election call.'),
