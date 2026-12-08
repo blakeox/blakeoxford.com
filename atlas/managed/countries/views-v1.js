@@ -14,13 +14,18 @@
     const selected = Object.fromEntries(['pres', 'leg'].flatMap(key =>
       isElectionKey(params.get(key)) ? [[key, params.get(key)]] : []
     ));
+    const profileOnly = selected.pres && [...document.querySelectorAll('.ct-result[data-map-unavailable]')]
+      .some(result => result.dataset.contest === selected.pres);
     const requested = params.get('map');
     // Never build a cross-origin navigation URL from user-provided query text.
     const mode = requested === 'pres' || requested === 'leg'
       ? requested : selected.pres ? 'pres' : selected.leg ? 'leg' : baseMap?.dataset.mapMode;
     for (const [i, link] of viewLinks.entries()) {
       const destination = new URL(baseLinks[i], location.origin);
-      for (const [key, election] of Object.entries(selected)) destination.searchParams.set(key, election);
+      for (const [key, election] of Object.entries(selected)) {
+        if (key === 'pres' && profileOnly && link.dataset.countryView !== 'results') continue;
+        destination.searchParams.set(key, election);
+      }
       if (requested === 'pres' || requested === 'leg') destination.searchParams.set('map', requested);
       if (link.dataset.countryView === 'results' && (selected.pres || selected.leg)) {
         destination.hash = mode === 'leg' ? 'districts' : 'presidential';
@@ -28,7 +33,7 @@
       link.href = relative(destination);
     }
     if (!baseMap || !baseHref) return;
-    if (!selected[mode]) { baseMap.href = baseHref; return; }
+    if (!selected[mode] || (mode === 'pres' && profileOnly)) { baseMap.href = baseHref; return; }
     const map = new URL(baseHref, location.origin);
     map.searchParams.set('view', mode);
     map.searchParams.set('election', selected[mode]);
