@@ -94,10 +94,17 @@ def render_card(row):
     else:
         gap = escape(SEAT_GAPS.get(row['code'], 'A complete legislative seat allocation is not indexed.'))
         detail += f'<section class="cc-legislature" aria-label="Legislative election"><h3>Legislative election</h3><p>{gap}</p></section>'
+    local = row.get('local_results', [])
+    if local:
+        links = ''.join(f'<li><a href="{escape(item["url"], quote=True)}">{escape(item["label"])}</a></li>' for item in local)
+        local_html = f'<section class="cc-local" aria-label="Local results"><h3>Local results</h3><ul>{links}</ul></section>'
+    else:
+        local_html = '<section class="cc-local" aria-label="Local results"><h3>Local results</h3><p>No local results indexed in the coverage ledger.</p></section>'
     comparison_label = escape(row.get('comparison_label', f'Explore {row["name"]} comparisons'))
+    comparison_link = '' if any(item['url'] == row['comparison'] for item in local) else f'<a href="{comparison}">{comparison_label}</a> · '
     return (f'<li class="panel cc-card" data-country="{escape(row["code"], quote=True)}"><h2><a href="{profile}">{name}</a></h2>'
-            f'<p class="cc-region">{escape(row["region"])}</p>{detail}'
-            f'<p><a href="{comparison}">{comparison_label}</a> · '
+            f'<p class="cc-region">{escape(row["region"])}</p>{detail}{local_html}'
+            f'<p>{comparison_link}'
             f'<a href="{profile}">Country profile and available detail</a></p></li>')
 
 
@@ -152,9 +159,17 @@ def build_cross_country(target, page_shell):
          'comparison': '/iberia/prt/compare', 'ballot': None, 'note': None,
          'reason': 'The available Iberian dataset covers parliamentary, not presidential, results.'},
     ]
+    coverage = json.loads((target / 'coverage.json').read_text(encoding='utf-8'))
+    local_by_country = {entry['code']: entry['local_results'] for entry in coverage['latin_america']}
+    for entry in coverage['other_cplp_members']:
+        local_by_country[entry['code']] = [entry['local_results']] if entry['local_results'] else []
+    for entry in coverage['iberian_peers']:
+        local_by_country[entry['code']] = ([{'label': '2024 and 2025 constituency results', 'url': entry['local_results']}]
+                                           if entry['local_results'] else [])
     legislatures = legislative_summaries(target)
     for row in rows:
         row['legislature'] = legislatures.get(row['code'])
+        row['local_results'] = local_by_country.get(row['code'], [])
     rows.sort(key=lambda row: row['name'])
     cards = ''.join(render_card(row) for row in rows)
     options = ''.join(f'<option value="{escape(row["code"], quote=True)}">{escape(row["name"])}</option>' for row in rows)

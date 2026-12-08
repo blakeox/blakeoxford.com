@@ -1,5 +1,6 @@
 """Cross-country comparison keeps dates, sources, and missing coverage explicit."""
 import json
+from html.parser import HTMLParser
 from shutil import copytree
 from tempfile import TemporaryDirectory
 from pathlib import Path
@@ -107,6 +108,39 @@ class CrossCountryTest(unittest.TestCase):
             row = legislative_summaries(target)['GNQ']
             self.assertEqual((row['leader_seats'], row['contested']), (100, 100))
             self.assertIn('contested', row['note'])
+
+    def test_every_card_matches_the_coverage_ledger(self):
+        class LocalLinks(HTMLParser):
+            def __init__(self):
+                super().__init__()
+                self.country = None
+                self.in_local = False
+                self.links = {}
+
+            def handle_starttag(self, tag, attrs):
+                attrs = dict(attrs)
+                if tag == 'li' and 'data-country' in attrs:
+                    self.country = attrs['data-country']
+                    self.links[self.country] = []
+                if tag == 'section' and attrs.get('class') == 'cc-local':
+                    self.in_local = True
+                if tag == 'a' and self.in_local:
+                    self.links[self.country].append(attrs['href'])
+
+            def handle_endtag(self, tag):
+                if tag == 'section' and self.in_local:
+                    self.in_local = False
+
+        parser = LocalLinks()
+        parser.feed((PUBLIC / 'compare-countries.html').read_text())
+        coverage = json.loads((PUBLIC / 'coverage.json').read_text())
+        expected = {r['code']: [item['url'] for item in r['local_results']] for r in coverage['latin_america']}
+        expected.update({r['code']: [r['local_results']['url']] if r['local_results'] else [] for r in coverage['other_cplp_members']})
+        expected.update({r['code']: [r['local_results']] if r['local_results'] else [] for r in coverage['iberian_peers']})
+        self.assertEqual(parser.links, expected)
+        self.assertIn('/iberia/prt/constituencies', parser.links['PRT'])
+        self.assertIn('/countries/pry/departments', parser.links['PRY'])
+        self.assertEqual(parser.links['AGO'], [])
 
     def test_page_explains_scope_and_links_to_country_detail(self):
         page = (PUBLIC / 'compare-countries.html').read_text()
