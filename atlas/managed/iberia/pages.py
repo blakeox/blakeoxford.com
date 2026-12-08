@@ -7,6 +7,7 @@ from shutil import copyfile
 from urllib.parse import urlsplit
 
 from .comparison import build_comparison
+from .portugal import build_portugal
 
 HERE = Path(__file__).parent
 ASSETS = '<link rel="stylesheet" href="/iberia-v1.css">'
@@ -81,6 +82,8 @@ def peer_page(slug, peer, page_shell):
     safename = escape(name)
     election_items = ''.join(election_html(item, chamber) for item in peer['elections'])
     history_items = ''.join(history_html(item) for item in peer['history'])
+    local_link = '<a href="/iberia/prt/constituencies">Constituency results</a>' if slug == 'prt' else ''
+    local_scope = 'Portugal constituency returns are available for 2024 and 2025. Presidential elections are not included.' if slug == 'prt' else 'The profile does not include subnational returns or presidential elections.'
     body = f"""
 <div class="ib-page">
 {peer_nav(slug)}
@@ -90,7 +93,7 @@ def peer_page(slug, peer, page_shell):
   <p class="sub">Selected parliamentary results and the transition to democracy.</p>
 </header>
 <nav class="ib-nav" aria-label="{safename} profile sections">
-  <a href="#results">Election results</a><a href="/iberia/{slug}/compare">Compare elections</a><a href="#chronology">Democratic transition</a><a href="#method">Sources and scope</a>
+  <a href="#results">Election results</a><a href="/iberia/{slug}/compare">Compare elections</a>{local_link}<a href="#chronology">Democratic transition</a><a href="#method">Sources and scope</a>
 </nav>
 <section id="results" aria-labelledby="ib-results">
   <h2 id="ib-results">Parliamentary elections</h2>
@@ -104,7 +107,7 @@ def peer_page(slug, peer, page_shell):
 <section class="panel ib-entry" id="method" aria-labelledby="ib-method">
   <h2 id="ib-method">Sources and scope</h2>
   <p>This is a selection of national legislative elections, not a complete archive. Seats show the allocation at the election, not later party switches, the governing coalition, or a direct vote for head of government.</p>
-  <p>All figures stay outside Latin America maps and aggregate counts. The profile does not include subnational returns or presidential elections.</p>
+  <p>All figures stay outside Latin America maps and aggregate counts. {local_scope}</p>
   <p><a href="/iberia/{slug}.json">Download the underlying profile JSON</a></p>
 </section>
 </div>"""
@@ -121,6 +124,8 @@ def build_iberia(target, page_shell):
         (folder / f'{slug}.json').write_text(json.dumps(export, ensure_ascii=False) + '\n', encoding='utf-8')
 
         build_comparison(folder, slug, peer, page_shell, source_html, date_html, peer_nav(None), ASSETS)
+
+    build_portugal(folder, page_shell, peer_nav(None), ASSETS)
 
     cards = ''.join(f'<li><a href="/iberia/{slug}"><strong>{escape(peer["name"])}</strong><span>{escape(peer["chamber"])} results and democratic transition</span></a></li>' for slug, peer in peers.items())
     body = f"""
