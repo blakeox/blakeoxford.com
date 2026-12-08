@@ -104,6 +104,7 @@ def build_cabo_verde(target, page_shell):
     build_mozambique(target, page_shell)
     build_guinea_bissau(target, page_shell)
     build_sao_tome(target, page_shell)
+    build_equatorial_guinea(target, page_shell)
 
 
 def build_timor_leste(target, page_shell):
@@ -286,3 +287,48 @@ def build_sao_tome(target, page_shell):
     folder.mkdir(exist_ok=True)
     (folder / 'stp.html').write_text(page_shell('São Tomé and Príncipe · Election Atlas', 'São Tomé and Príncipe’s 2026 national legislative votes and reported constituency seats.', '/world/stp', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
     (folder / 'stp-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+
+
+def build_equatorial_guinea(target, page_shell):
+    result = json.loads((HERE / 'world' / 'equatorial-guinea-2022.json').read_text(encoding='utf-8'))
+    combined, general, diplomatic = (result[k] for k in ('combined', 'government_summary', 'diplomatic'))
+    candidates, seats = result['candidates'], result['seat_results']
+    if (result['date'] != '2022-11-20' or len(candidates) != 3 or len({c['name'] for c in candidates}) != 3 or
+            any(type(c['votes']) is not int or c['votes'] < 0 for c in candidates) or
+            any(type(row[k]) is not int or row[k] < 0 for row in (combined, general, diplomatic) for k in ('registered', 'voters', 'valid')) or
+            any(type(row[k]) is not int or row[k] < 0 for row, keys in ((combined, ('invalid_reported',)), (general, ('invalid', 'blank')), (diplomatic, ('invalid', 'blank'))) for k in keys) or
+            len(diplomatic['candidate_votes']) != len(candidates) or
+            any(type(n) is not int or n < 0 for n in diplomatic['candidate_votes']) or
+            combined['valid'] != sum(c['votes'] for c in candidates) or
+            combined['valid'] + combined['invalid_reported'] != combined['voters'] or
+            general['valid'] + general['blank'] + general['invalid'] != general['voters'] or
+            diplomatic['valid'] + diplomatic['blank'] + diplomatic['invalid'] != diplomatic['voters'] or
+            general['registered'] + diplomatic['registered'] != combined['registered'] or
+            general['voters'] + diplomatic['voters'] != combined['voters'] - 2 or
+            general['valid'] + diplomatic['valid'] != combined['valid'] - 2 or
+            sum(diplomatic['candidate_votes']) != diplomatic['valid'] + 20 or
+            any(row['voters'] > row['registered'] for row in (combined, general, diplomatic)) or
+            [s['elected'] for s in seats] != [100, 55, 588] or
+            any(s['elected'] != s['pdge_allies'] for s in seats)):
+        raise ValueError('Equatorial Guinea figures do not reconcile with documented source differences')
+    for key in ('government_source', 'au_source', 'context_source'):
+        url = urlsplit(result[key])
+        if url.scheme != 'https' or not url.netloc:
+            raise ValueError('Invalid Equatorial Guinea source URL')
+    rows = ''.join(f'<tr><th scope="row">{escape(c["name"])}</th><td>{c["votes"]:,}</td><td>{100*c["votes"]/combined["valid"]:.2f}%</td><td>{escape(c["party"])}</td></tr>' for c in candidates)
+    accounting = ''.join(f'<tr><th scope="row">{escape(label)}</th><td>{row["registered"]:,}</td><td>{row["voters"]:,}</td><td>{row["valid"]:,}</td></tr>' for label, row in [('African Union combined', combined), ('Government general summary; scope unclear', general), ('Government diplomatic missions', diplomatic)])
+    seat_rows = ''.join(f'<tr><th scope="row">{escape(s["office"])}</th><td>{s["elected"]:,}</td><td>{s["pdge_allies"]:,}</td></tr>' for s in seats)
+    body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Equatorial Guinea</span></nav>
+<header><p class="eyebrow">Spanish- and Portuguese-speaking world · Africa</p><h1>Equatorial Guinea</h1><p class="sub">Explore the 2022 national election results and the differences between published ballot summaries. Reconciled local returns are not yet indexed.</p></header>
+<section class="panel world-panel" id="results"><h2>Presidential election · 20 November 2022</h2>
+<p>The electoral board declared Obiang elected. A UN report records that the CPDS candidate alleged fraud, irregularities and forced public voting; the ruling party rejected those allegations. Published vote totals alone do not establish election fairness.</p>
+<p>Scroll the table sideways to see all columns.</p><div class="world-table" tabindex="0" role="region" aria-label="Equatorial Guinea presidential results"><table><caption>Candidate votes as reported by the electoral board and African Union</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Calculated share</th><th scope="col">Party</th></tr></thead><tbody>{rows}</tbody></table></div>
+<p>The three candidates sum to {combined['valid']:,} valid votes in the African Union table. Shares are calculated from that denominator. The government separately stated 94.9% for Obiang, which does not reconcile with these candidate totals.</p>
+<p><a href="{escape(result['government_source'], quote=True)}">Government publication of the electoral board’s announcement</a> · <a href="{escape(result['au_source'], quote=True)}">African Union results table</a> · <a href="{escape(result['context_source'], quote=True)}">UN report on the election</a> · <a href="/world/gnq-2022.json">Download result JSON</a></p></section>
+<section class="panel world-panel" id="accounting"><h2>Published ballot summaries</h2><p>The government does not specify the geographic scope of its general summary. Adding that summary to its diplomatic figures gives two fewer voters and valid votes than the African Union combined table; its diplomatic candidate figures exceed its diplomatic valid total by 20. These are separate reported figures, not a reconciled geographic breakdown.</p>
+<p>Scroll the table sideways to see all columns.</p><div class="world-table" tabindex="0" role="region" aria-label="Equatorial Guinea ballot accounting"><table><caption>Ballot totals by source and stated scope</caption><thead><tr><th scope="col">Source</th><th scope="col">Registered</th><th scope="col">Voters</th><th scope="col">Valid</th></tr></thead><tbody>{accounting}</tbody></table></div></section>
+<section class="panel world-panel" id="seats"><h2>Other offices elected that day</h2><p>The electoral board also reported the following elected seats for PDGE and its allies. The Senate includes additional appointed members; these are election allocations, not current membership. Local seat allocations are not indexed.</p><div class="world-table" tabindex="0" role="region" aria-label="Equatorial Guinea elected seats"><table><caption>Election seats reported by the electoral board</caption><thead><tr><th scope="col">Office</th><th scope="col">Elected seats</th><th scope="col">PDGE and allies</th></tr></thead><tbody>{seat_rows}</tbody></table></div></section>'''
+    folder = Path(target) / 'world'
+    folder.mkdir(exist_ok=True)
+    (folder / 'gnq.html').write_text(page_shell('Equatorial Guinea · Election Atlas', 'Equatorial Guinea’s 2022 national election results and published ballot accounting.', '/world/gnq', body, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
+    (folder / 'gnq-2022.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

@@ -1,9 +1,12 @@
 """Cross-country comparison keeps dates, sources, and missing coverage explicit."""
 import json
+from shutil import copytree
+from tempfile import TemporaryDirectory
 from pathlib import Path
 import unittest
 
 from comparison.cross_country import build_cross_country, comparison_rows
+from comparison.legislative_cards import legislative_summaries, summary
 
 PUBLIC = Path(__file__).resolve().parent.parent / 'public'
 
@@ -47,20 +50,56 @@ class CrossCountryTest(unittest.TestCase):
         if any(item.get('src') == 'Costa Rica TSE, definitive scrutiny' for item in votes['CRI']['pres']):
             self.assertEqual(costa_rica['ballot']['date'], '2026-02-01')
 
+    def test_legislative_summaries_preserve_election_scope(self):
+        rows = legislative_summaries(PUBLIC)
+        self.assertEqual(rows['ARG']['date'], '2025-10-26')
+        self.assertEqual((rows['ARG']['leader_seats'], rows['ARG']['contested'], rows['ARG']['chamber_size']), (64, 127, 257))
+        self.assertIn('provisional', rows['ARG']['status'].lower())
+        self.assertEqual((rows['AGO']['leader_seats'], rows['AGO']['contested']), (124, 220))
+        self.assertEqual((rows['STP']['leader_seats'], rows['STP']['contested']), (24, 55))
+        self.assertEqual((rows['MOZ']['leader_seats'], rows['MOZ']['contested']), (171, 250))
+        self.assertEqual(rows['STP']['status'], 'Reported seat allocation')
+        self.assertIn('local press', rows['STP']['note'])
+        self.assertEqual(rows['ESP']['date'], '2023-07-23')
+        self.assertIn('awaiting certification', rows['ESP']['note'])
+        self.assertNotIn('CUB', rows)
+        tied = summary('2023-01-01', 'Assembly', 10, 10, [('A', 5), ('B', 5)], 'Official', 'Source', 'https://example.org')
+        self.assertEqual(tied['leaders'], ['A', 'B'])
+        with self.assertRaises(ValueError):
+            summary('2023-01-01', 'Assembly', 10, 10, [('A', 9)], 'Official', 'Source', 'https://example.org')
+
+    def test_equatorial_guinea_summary_appears_when_its_profile_is_indexed(self):
+        with TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            copytree(PUBLIC / 'world', target / 'world')
+            (target / 'world' / 'gnq-2022.json').write_text(json.dumps({
+                'date': '2022-11-20', 'government_source': 'https://example.org/result',
+                'seat_results': [{'office': 'Chamber of Deputies', 'elected': 100, 'pdge_allies': 100}]}))
+            row = legislative_summaries(target)['GNQ']
+            self.assertEqual((row['leader_seats'], row['contested']), (100, 100))
+            self.assertIn('contested', row['note'])
+
     def test_page_explains_scope_and_links_to_country_detail(self):
         page = (PUBLIC / 'compare-countries.html').read_text()
         self.assertIn('not necessarily each country\'s most recent election', page)
         self.assertIn('Missing records are not zero', page)
+        self.assertIn('Presidential votes and legislative seats are separate measures', page)
+        self.assertIn('64 of 127 seats contested', page)
+        self.assertIn('257 seats in full chamber', page)
+        self.assertIn('Seat allocation reported by local press', page)
+        self.assertIn('The indexed 2023 Assembly ballot had one nominated candidate per seat', page)
         self.assertIn('href="/countries/bra"', page)
         self.assertIn('href="/compare/bra"', page)
         self.assertIn('href="/iberia/esp"', page)
-        self.assertIn('No comparable first-round result', page)
+        self.assertIn('No comparable presidential first-round result', page)
         self.assertIn('data-country="ESP"', page)
         self.assertIn('data-country="PRT"', page)
         self.assertIn('data-country="AGO"', page)
         self.assertIn('href="/world/ago#results"', page)
         self.assertIn('data-country="TLS"', page)
         self.assertIn('href="/world/tls#results"', page)
+        self.assertIn('data-country="GNQ"', page)
+        self.assertIn('href="/world/gnq#accounting"', page)
         self.assertIn('data-country="STP"', page)
         self.assertIn('href="/world/stp#constituencies"', page)
         self.assertIn('data-country="GNB"', page)

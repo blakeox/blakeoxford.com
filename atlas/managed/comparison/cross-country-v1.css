@@ -13,3 +13,6 @@
 .cc-filter select, .cc-filter button { min-height: 44px; max-width: 100%; font: inherit; }
 .cc-filter button { cursor: pointer; padding-inline: .8rem; }
 .cc-filter p { flex-basis: 100%; margin: 0; }
+
+.cc-legislature { border-top: 1px solid currentColor; margin-top: 1rem; padding-top: .75rem; }
+.cc-legislature h3 { font-size: 1rem; margin: 0 0 .4rem; }

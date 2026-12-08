@@ -1,0 +1,16 @@
+{
+  "date": "2022-11-20",
+  "government_source": "https://www.guineaecuatorialpress.com/noticias/s_e_obiang_nguema_mbasogo_proclamado_presidente_electo_de_guinea_ecuatorial",
+  "au_source": "https://au.int/sites/default/files/documents/43570-doc-AU_Annual_Report_2022-English-Web.pdf#page=177",
+  "context_source": "https://digitallibrary.un.org/record/3996630/files/S_2022_896-EN.pdf#page=4",
+  "government_claim_pct": 94.9,
+  "combined": {"registered": 427671, "voters": 420531, "valid": 418449, "invalid_reported": 2082},
+  "government_summary": {"registered": 419817, "voters": 413148, "valid": 411081, "invalid": 1264, "blank": 803},
+  "diplomatic": {"registered": 7854, "voters": 7381, "valid": 7366, "invalid": 14, "blank": 1, "candidate_votes": [7365, 16, 5]},
+  "candidates": [
+    {"name": "Teodoro Obiang Nguema Mbasogo", "party": "PDGE and allies", "votes": 405910},
+    {"name": "Andrés Esono Ondo", "party": "CPDS", "votes": 9684},
+    {"name": "Buenaventura Monsuy Asumu", "party": "PCSD-Baboro", "votes": 2855}
+  ],
+  "seat_results": [{"office": "Chamber of Deputies", "elected": 100, "pdge_allies": 100}, {"office": "Senate", "elected": 55, "pdge_allies": 55}, {"office": "Municipal councils", "elected": 588, "pdge_allies": 588}]
+}
