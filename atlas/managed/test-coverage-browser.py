@@ -33,5 +33,7 @@ with sync_playwright() as p:
     item.locator('summary').click()
     expect(item.get_by_text('Not indexed', exact=True)).to_be_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    expect(page.get_by_role('link', name='Constituency votes and seats')).to_have_attribute('href', '/world/gnb#constituencies')
+    expect(page.get_by_role('link', name='Reported constituency seats')).to_have_attribute('href', '/world/stp#constituencies')
     browser.close()
 print('Coverage navigation, local-result links, responsive layout and no-JavaScript access passed.')

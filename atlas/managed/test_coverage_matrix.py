@@ -22,6 +22,10 @@ class CoverageMatrixTest(unittest.TestCase):
             for entry in row['local_results']:
                 path = urlsplit(entry['url']).path.lstrip('/')
                 self.assertTrue((PUBLIC / (path + '.html')).is_file(), entry['url'])
+        wider = {row['code']: row for row in data['other_cplp_members']}
+        self.assertIsNone(wider['GNQ']['local_results'])
+        self.assertEqual(wider['GNB']['local_results']['url'], '/world/gnb#constituencies')
+        self.assertEqual(wider['STP']['local_results']['label'], 'Reported constituency seats')
         self.assertIn('Archived legislative constituencies', rows['ECU']['local_results'][0]['label'])
 
 

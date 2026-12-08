@@ -20,6 +20,13 @@ OTHER_CPLP = (
 
 
 # Labels describe indexed geographic returns, not complete country coverage.
+WORLD_LOCAL = {
+    'CPV': 'Constituency seats',
+    'GNB': 'Constituency votes and seats',
+    'MOZ': 'Constituency seats',
+    'STP': 'Reported constituency seats',
+}
+
 LOCAL_RESULTS = {
     'ARG': [('2023 presidential results by province', '/argentina'), ('2023 voting circuits', '/local')],
     'BLZ': [('Municipal elections', '/countries/blz/municipal')],
@@ -101,11 +108,14 @@ def build_coverage(target, overlay, page_shell):
         result_file = target / 'world' / filename if filename else None
         available = bool(profile_file and profile_file.is_file() and result_file.is_file())
         record = read(result_file) if available else None
+        local = None
+        if available and code in WORLD_LOCAL and 'id="constituencies"' in profile_file.read_text(encoding='utf-8'):
+            local = {'label': WORLD_LOCAL[code], 'url': f'/world/{slug}#constituencies'}
         wider.append({'code': code, 'name': name,
                       'status': 'available' if available else 'not_indexed',
                       'profile': f'/world/{slug}' if available else None,
                       'election_date': record['date'] if record else None,
-                      'coverage': detail if available else None,
+                      'coverage': detail if available else None, 'local_results': local,
                       'included_in_latin_america_totals': False})
     output = {'latin_america_count': len(rows), 'latin_america': rows, 'iberian_peers': peers,
               'other_cplp_members': wider}
@@ -148,7 +158,8 @@ def build_coverage(target, overlay, page_shell):
                          + '</li>' for p in peers)
     wider_items = ''.join(
         f'<li><strong><a href="{escape(row["profile"], quote=True)}">{escape(row["name"])}</a></strong>'
-        f' <span>· {escape(row["election_date"])} · {escape(row["coverage"])}</span></li>'
+        f' <span>· {escape(row["election_date"])} · {escape(row["coverage"])}</span>'
+        + (f' · <a href="{escape(row["local_results"]["url"], quote=True)}">{escape(row["local_results"]["label"])}</a>' if row['local_results'] else '') + '</li>'
         if row['profile'] else f'<li><strong>{escape(row["name"])}</strong> <span>· Not indexed</span></li>'
         for row in wider)
     body = f'''<header><p class="eyebrow">Latin America Election Atlas</p><h1>Election coverage by country</h1>
