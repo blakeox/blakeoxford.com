@@ -30,6 +30,7 @@ UNAVAILABLE = {
     'SUR': 'Suriname’s president is elected indirectly. Its National Assembly results are not a direct presidential ballot.',
 }
 NOTES = {
+    'PRY': 'The 2023 presidential comparison uses all 13 lists in the signed national count. Labels identify lists, as printed by the tribunal; blank and invalid ballots are excluded.',
     'URY': 'The 2024 first-round comparison uses official party totals, including votes cast only for a party; referendum-only ballots are excluded. The separate archive map omits Partido Avanzar Republicano.',
     'BRA': 'The 2022 first-round comparison uses the complete TSE candidate return. The separate archive map omits Léo Péricles; use the official source for complete totals.',
     'BOL': 'The October 2019 election was annulled under Law 1266 and is excluded from the comparable series.',
@@ -128,6 +129,27 @@ def brazil_2022_ballot():
 
 
 
+def paraguay_2023_ballot():
+    """Use every list in the signed national presidential return."""
+    data = json.loads((Path(__file__).parent / 'sources' / 'paraguay-2023-first.json').read_text(encoding='utf-8'))
+    lists = data['lists']
+    total = data['valid_list_votes']
+    if (data['country'] != 'PRY' or data['date'] != '2023-04-30' or data['stage'] != 'first'
+            or type(total) is not int or total != 2939087 or len(lists) != 13
+            or len({row['number'] for row in lists}) != 13
+            or any(type(row['votes']) is not int or row['votes'] <= 0 for row in lists)
+            or sum(row['votes'] for row in lists) != total
+            or data['blank'] != 68288 or data['invalid'] != 13694
+            or data['ballots_cast'] != total + data['blank'] + data['invalid']):
+        raise ValueError('Invalid Paraguay 2023 official list supplement')
+    rows = [(row['name'], '', round(100 * row['votes'] / total, 3), row['votes']) for row in lists]
+    result = ballot('PRY', data['date'], data['stage'], rows, 'Paraguay TSJE definitive count',
+                    data['source'], 'official_proclamation')
+    if not result:
+        raise ValueError('Paraguay 2023 official return failed comparison validation')
+    return result
+
+
 def uruguay_2024_ballot():
     """Use the complete official national party totals for the presidential tickets."""
     path = Path(__file__).parent / 'sources' / 'uruguay-2024-first.json'
@@ -185,6 +207,9 @@ def structure_comparison(code, country):
         # The archive omits one party; use complete official party totals for this stage.
         groups['first'] = [r for r in groups['first'] if r['date'] != '2024-10-27']
         groups['first'].append(uruguay_2024_ballot())
+    if code == 'PRY' and any(r.get('date') == '2023-04-30' for r in country['pres']):
+        groups['first'] = [r for r in groups['first'] if r['date'] != '2023-04-30']
+        groups['first'].append(paraguay_2023_ballot())
     if code == 'ECU':
         groups['runoff'].extend(ecuador_ballots())
     if code == 'PER':
