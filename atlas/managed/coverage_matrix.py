@@ -19,6 +19,23 @@ OTHER_CPLP = (
 )
 
 
+# Labels describe indexed geographic returns, not complete country coverage.
+LOCAL_RESULTS = {
+    'ARG': [('2023 presidential results by province', '/argentina'), ('2023 voting circuits', '/local')],
+    'BLZ': [('Municipal elections', '/countries/blz/municipal')],
+    'BRA': [('State governor elections', '/countries/bra/governors')],
+    'CHL': [('Presidential runoffs by commune', '/countries/chl/runoffs'), ('Regional governor elections', '/countries/chl/governors')],
+    'CUB': [('Municipal participation', '/countries/cub/municipal')],
+    'GUY': [('Regional council elections', '/countries/guy/regional-councils')],
+    'MEX': [('Federal-entity comparison', '/compare/mex')],
+    'NIC': [('Caribbean regional councils', '/countries/nic/caribbean-councils')],
+    'PER': [('Regional governor elections', '/countries/per/governors')],
+    'PRY': [('Departmental elections', '/countries/pry/departments')],
+    'SLV': [('Municipal elections', '/countries/slv/municipal')],
+    'URY': [('Departmental elections', '/countries/ury/departments')],
+}
+
+
 
 def read(path):
     return json.loads(path.read_text(encoding='utf-8'))
@@ -50,10 +67,17 @@ def build_coverage(target, overlay, page_shell):
             compare_status = 'not_indexed'
             compare_note = 'Not indexed'
             compare_path = None
+        local = []
+        for label, path in LOCAL_RESULTS.get(code, []):
+            if (target / (path.lstrip('/') + '.html')).is_file():
+                local.append({'label': label, 'url': path})
+        if country.get('leg'):
+            local.append({'label': 'Archived legislative constituencies', 'url': f'/countries/{slug}#districts'})
         rows.append({
             'code': code, 'name': country['name'], 'region': country['region'],
             'profile': f'/countries/{slug}', 'timeline': f'/timelines/{slug}',
             'congress': timeline['congress_href'], 'compare': compare_path,
+            'local_results': local,
             'comparison_status': compare_status, 'comparison_label': compare_note,
             'legislative_comparison_href': comparison.get('legislative_comparison_href'),
             'sourced_congressional_dates': len({event['date'] for event in registered.get(code, {}).get('contests', [])}
@@ -98,12 +122,26 @@ def build_coverage(target, overlay, page_shell):
         count = f'{congress} sourced' if congress else 'Archive only or no returns'
         seats_label = (f'{seat_tables} indexed' + (f', {provisional} provisional' if provisional else '')
                        if seat_tables else 'Not indexed')
+        local = '<br>'.join(link(item['url'], item['label']) for item in row['local_results']) or 'Not indexed'
         annotations = len(row['historical_annotations'])
         history = f'{annotations} documented type' + ('s' if annotations != 1 else '') if annotations else 'Timeline'
         return (f'<tr><th scope="row">{link(row["profile"], row["name"])}</th>'
                 f'<td>{escape(row["region"])}</td><td>{link(row["legislative_comparison_href"] or row["compare"], row["comparison_label"])}</td>'
-                f'<td>{link(row["congress"], count)}</td><td>{link(row["congress"], seats_label)}</td>'
+                f'<td>{local}</td><td>{link(row["congress"], count)}</td><td>{link(row["congress"], seats_label)}</td>'
                 f'<td>{link(row["timeline"], history)}</td></tr>')
+
+    def mobile_card(row):
+        def anchor(url, text):
+            return f'<a href="{escape(url, quote=True)}">{escape(text)}</a>' if url else escape(text)
+        comparison = row['legislative_comparison_href'] or row['compare']
+        local = ''.join(f'<li>{anchor(item["url"], item["label"])}</li>' for item in row['local_results'])
+        local_html = f'<ul>{local}</ul>' if local else '<p>Not indexed</p>'
+        return (f'<li><details><summary><strong>{escape(row["name"])}</strong>'
+                f'<span>{escape(row["region"])} · {escape(row["comparison_label"])}</span></summary>'
+                f'<div><p>{anchor(row["profile"], "Country profile")} · {anchor(comparison, row["comparison_label"])}</p>'
+                f'<h3>Local results</h3>{local_html}'
+                f'<p>{anchor(row["congress"], "Congressional coverage")} · {anchor(row["timeline"], "Election history")}</p>'
+                '</div></details></li>')
 
     peer_links = ''.join(f'<li><a href="{p["profile"]}">{escape(p["name"])}</a>'
                          + (f' · <a href="{p["compare"]}">Compare elections</a>' if p['compare'] else '')
@@ -117,10 +155,12 @@ def build_coverage(target, overlay, page_shell):
 <p class="sub">See what can be compared, where congressional results are sourced, and which historical gaps are documented.</p></header>
 <section class="panel atlas-coverage"><h2>Latin America · {len(rows)} countries</h2>
 <p>“Not indexed” describes this Atlas, not whether an election took place. National comparison pages are not a claim of comparable local boundaries. A sourced election date does not necessarily include a party seat table.</p>
+<p class="atlas-coverage-mobile-intro">Choose a country to see its available comparisons, local results and history.</p>
+<ul class="atlas-coverage-cards">{''.join(map(mobile_card, rows))}</ul>
 <div class="atlas-coverage-scroll" tabindex="0" role="region" aria-label="Country coverage table">
 <table><caption>Indexed datasets and coverage by country</caption><thead><tr>
 <th scope="col">Country</th><th scope="col">Region</th><th scope="col">Compare</th>
-<th scope="col">National congressional dates</th><th scope="col">Party seat tables</th><th scope="col">History</th>
+<th scope="col">Local results</th><th scope="col">National congressional dates</th><th scope="col">Party seat tables</th><th scope="col">History</th>
 </tr></thead><tbody>{''.join(map(row_html, rows))}</tbody></table></div></section>
 <section class="panel atlas-coverage"><h2>Iberian peers</h2><p>Spain and Portugal are separate from Latin American coverage totals.</p><ul>{peer_links}</ul></section>
 <section class="panel atlas-coverage"><h2>Other Portuguese-speaking community members</h2>

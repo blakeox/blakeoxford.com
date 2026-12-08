@@ -4,3 +4,18 @@
 .atlas-coverage caption { text-align: start; padding-block: .5rem; color: var(--runtime-muted-foreground); }
 .atlas-coverage th, .atlas-coverage td { text-align: start; border-bottom: 1px solid var(--runtime-border); padding: .55rem .7rem; }
 .atlas-coverage a { text-underline-offset: .16em; }
+
+.atlas-coverage-cards,.atlas-coverage-mobile-intro { display:none; }
+@media (max-width: 900px) {
+  .atlas-coverage-scroll { display:none; }
+  .atlas-coverage-mobile-intro { display:block; }
+  .atlas-coverage-cards { display:grid; gap:.5rem; list-style:none; padding:0; margin:1rem 0 0; }
+  .atlas-coverage-cards details { border:1px solid var(--runtime-border); border-radius:.5rem; background:var(--runtime-surface); }
+  .atlas-coverage-cards summary { cursor:pointer; padding:.7rem .8rem; }
+  .atlas-coverage-cards summary strong { margin-inline-end:.35rem; }
+  .atlas-coverage-cards summary span { display:block; padding-inline-start:1.15rem; color:var(--runtime-muted-foreground); font-size:.88rem; }
+  .atlas-coverage-cards details > div { padding:0 .8rem .6rem; }
+  .atlas-coverage-cards h3 { font-size:1rem; margin:.8rem 0 .3rem; }
+  .atlas-coverage-cards ul { padding-inline-start:1.25rem; }
+  .atlas-coverage-cards a { overflow-wrap:anywhere; }
+}
