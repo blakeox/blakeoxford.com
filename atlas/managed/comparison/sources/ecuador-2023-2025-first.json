@@ -1,0 +1,146 @@
+{
+  "country": "ECU",
+  "elections": [
+    {
+      "date": "2023-08-20",
+      "source": "https://www.cne.gob.ec/wp-content/uploads/2023/09/R-31-AGOSTO-2023.pdf#page=8",
+      "source_label": "Ecuador CNE definitive proclamation",
+      "source_type": "official_proclamation",
+      "candidate_votes": 9864640,
+      "candidates": [
+        {
+          "name": "Yaku Pérez",
+          "votes": 391674,
+          "reported_share": 3.97
+        },
+        {
+          "name": "Daniel Noboa Azín",
+          "votes": 2315296,
+          "reported_share": 23.47
+        },
+        {
+          "name": "Luisa González",
+          "votes": 3315663,
+          "reported_share": 33.61
+        },
+        {
+          "name": "Jan Topic",
+          "votes": 1446812,
+          "reported_share": 14.67
+        },
+        {
+          "name": "Otto Sonnenholzner",
+          "votes": 696548,
+          "reported_share": 7.06
+        },
+        {
+          "name": "Bolívar Armijos",
+          "votes": 35785,
+          "reported_share": 0.36
+        },
+        {
+          "name": "Fernando Villavicencio",
+          "votes": 1614434,
+          "reported_share": 16.37
+        },
+        {
+          "name": "Xavier Hervas",
+          "votes": 48428,
+          "reported_share": 0.49
+        }
+      ]
+    },
+    {
+      "date": "2025-02-09",
+      "source": "https://www.eeas.europa.eu/sites/default/files/2025/documents/Final%20Report%20EU%20EOM%20Ecuador%202025%20EN%20Total%20-%20Cover.pdf#page=78",
+      "source_label": "EU election observation mission final report",
+      "source_type": "observation_report",
+      "report_sha256": "63a5cf5bf99f709abc76edbda9b31a32e16db89c903b048a594514637f25ab81",
+      "proclamation": "https://www.cne.gob.ec/wp-content/uploads/2025/03/R-12-MARZO-2025-SV-FINAL-signed.pdf#page=22",
+      "corroborating_table": "https://www.scielo.edu.uy/j/rucp/a/c9bJCNLwCYCsh44MymHTwYS/?format=pdf&ilang=pt_BR&lang=es#page=22",
+      "candidate_votes": 10251189,
+      "candidates": [
+        {
+          "name": "Daniel Noboa Azín",
+          "votes": 4527606,
+          "reported_share": 44.17
+        },
+        {
+          "name": "Luisa González",
+          "votes": 4510860,
+          "reported_share": 44.0
+        },
+        {
+          "name": "Leonidas Iza",
+          "votes": 538456,
+          "reported_share": 5.25
+        },
+        {
+          "name": "Andrea González",
+          "votes": 275376,
+          "reported_share": 2.69
+        },
+        {
+          "name": "Henry Kronfle Kozhaya",
+          "votes": 73293,
+          "reported_share": 0.71
+        },
+        {
+          "name": "Pedro Granja",
+          "votes": 53940,
+          "reported_share": 0.53
+        },
+        {
+          "name": "Jimmy Jairala Vallazza",
+          "votes": 40559,
+          "reported_share": 0.4
+        },
+        {
+          "name": "Jorge Escala",
+          "votes": 40483,
+          "reported_share": 0.39
+        },
+        {
+          "name": "Henry Cucalón",
+          "votes": 37316,
+          "reported_share": 0.36
+        },
+        {
+          "name": "Luis Felipe Tillería",
+          "votes": 33239,
+          "reported_share": 0.32
+        },
+        {
+          "name": "Francesco Tabacchi",
+          "votes": 26768,
+          "reported_share": 0.26
+        },
+        {
+          "name": "Víctor Araus",
+          "votes": 22678,
+          "reported_share": 0.22
+        },
+        {
+          "name": "Carlos Rabascall",
+          "votes": 22270,
+          "reported_share": 0.22
+        },
+        {
+          "name": "Enrique Gómez",
+          "votes": 18815,
+          "reported_share": 0.18
+        },
+        {
+          "name": "Juan Iván Cueva",
+          "votes": 17545,
+          "reported_share": 0.17
+        },
+        {
+          "name": "Iván Saquicela",
+          "votes": 11985,
+          "reported_share": 0.12
+        }
+      ]
+    }
+  ]
+}
