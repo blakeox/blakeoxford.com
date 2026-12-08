@@ -16,6 +16,9 @@ with sync_playwright() as p:
             item.locator('summary').focus()
             page.keyboard.press('Enter')
             expect(item.get_by_role('link', name='Departmental elections')).to_be_visible()
+            expect(item).to_contain_text('Congressional dates:')
+            expect(item).to_contain_text('Party seat tables:')
+            expect(item).to_contain_text('History:')
             assert item.get_by_role('link', name='Departmental elections').get_attribute('href') == '/countries/pry/departments'
             item.get_by_role('link', name='Departmental elections').click()
             expect(page.get_by_role('heading', level=1)).to_contain_text('Departmental')
@@ -31,7 +34,7 @@ with sync_playwright() as p:
     assert page.goto(base + '/coverage').ok
     item = page.locator('.atlas-coverage-cards details').filter(has=page.get_by_text('Haiti', exact=True))
     item.locator('summary').click()
-    expect(item.get_by_text('Not indexed', exact=True)).to_be_visible()
+    expect(item.get_by_text('Not indexed', exact=True).first).to_be_visible()
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     expect(page.get_by_role('link', name='Constituency votes and seats')).to_have_attribute('href', '/world/gnb#constituencies')
     expect(page.get_by_role('link', name='Reported constituency seats')).to_have_attribute('href', '/world/stp#constituencies')

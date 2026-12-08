@@ -146,11 +146,21 @@ def build_coverage(target, overlay, page_shell):
         comparison = row['legislative_comparison_href'] or row['compare']
         local = ''.join(f'<li>{anchor(item["url"], item["label"])}</li>' for item in row['local_results'])
         local_html = f'<ul>{local}</ul>' if local else '<p>Not indexed</p>'
+        dates = row['sourced_congressional_dates']
+        date_label = f'{dates} sourced' if dates else 'Archive only or no returns'
+        seats = row['party_seat_tables']
+        provisional = row['provisional_party_seat_tables']
+        seats_label = (f'{seats} indexed' + (f', {provisional} provisional' if provisional else '')
+                       if seats else 'Not indexed')
+        annotations = len(row['historical_annotations'])
+        history_label = f'{annotations} documented type' + ('s' if annotations != 1 else '') if annotations else 'Timeline'
         return (f'<li><details><summary><strong>{escape(row["name"])}</strong>'
                 f'<span>{escape(row["region"])} · {escape(row["comparison_label"])}</span></summary>'
                 f'<div><p>{anchor(row["profile"], "Country profile")} · {anchor(comparison, row["comparison_label"])}</p>'
                 f'<h3>Local results</h3>{local_html}'
-                f'<p>{anchor(row["congress"], "Congressional coverage")} · {anchor(row["timeline"], "Election history")}</p>'
+                f'<p>Congressional dates: {anchor(row["congress"], date_label)}<br>'
+                f'Party seat tables: {anchor(row["congress"], seats_label)}<br>'
+                f'History: {anchor(row["timeline"], history_label)}</p>'
                 '</div></details></li>')
 
     peer_links = ''.join(f'<li><a href="{p["profile"]}">{escape(p["name"])}</a>'
