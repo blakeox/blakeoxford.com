@@ -1,0 +1,121 @@
+{
+  "country": "GTM",
+  "date": "2023-06-25",
+  "stage": "first",
+  "valid_votes": 4212460,
+  "source": "https://www.tse.org.gt/images/Acuerdos2023/1328-2023.pdf#page=2",
+  "source_sha256": "d917d13bf067e7d8f4d7a528904294258c3d02cb6f3e4dd7c2500bd6bd3f0276",
+  "candidate_source": "https://www.ecoi.net/en/file/local/2101115/EU%20EOM%20GT%202023%20FINAL%20REPORT%20ENGLISH_0.pdf#page=98",
+  "candidates": [
+    {
+      "name": "Sandra Torres",
+      "party": "UNE",
+      "votes": 888924
+    },
+    {
+      "name": "César Bernardo Arévalo",
+      "party": "Movimiento Semilla",
+      "votes": 653486
+    },
+    {
+      "name": "Manuel Conde",
+      "party": "VAMOS",
+      "votes": 436918
+    },
+    {
+      "name": "Armando Castillo",
+      "party": "VIVA",
+      "votes": 397469
+    },
+    {
+      "name": "Edmond Mulet",
+      "party": "CABAL",
+      "votes": 369903
+    },
+    {
+      "name": "Zury Ríos",
+      "party": "Coalición Valor-Unionista",
+      "votes": 366574
+    },
+    {
+      "name": "Manuel Villacorta Orantes",
+      "party": "VOS",
+      "votes": 236886
+    },
+    {
+      "name": "Giovanni Reyes",
+      "party": "BIEN",
+      "votes": 142129
+    },
+    {
+      "name": "Amílcar Rivera",
+      "party": "VICTORIA",
+      "votes": 137793
+    },
+    {
+      "name": "Amílcar Pop",
+      "party": "URNG-MAIZ-WINAQ",
+      "votes": 88211
+    },
+    {
+      "name": "Ricardo Sagastume",
+      "party": "TODOS",
+      "votes": 78503
+    },
+    {
+      "name": "Rudy Guzmán",
+      "party": "PPN",
+      "votes": 66962
+    },
+    {
+      "name": "Isaac Farchi",
+      "party": "AZUL",
+      "votes": 61544
+    },
+    {
+      "name": "Julio Rivera Clavería",
+      "party": "Mi Familia",
+      "votes": 46365
+    },
+    {
+      "name": "Francisco Arredondo",
+      "party": "CREO",
+      "votes": 43786
+    },
+    {
+      "name": "Giulio Talamonti",
+      "party": "UR",
+      "votes": 40363
+    },
+    {
+      "name": "Hugo Peña",
+      "party": "ELEFANTE",
+      "votes": 39658
+    },
+    {
+      "name": "Rudio Lecsán Mérida",
+      "party": "PHG",
+      "votes": 35423
+    },
+    {
+      "name": "Rafael Espada",
+      "party": "PR",
+      "votes": 32497
+    },
+    {
+      "name": "Samuel Morales",
+      "party": "FCN",
+      "votes": 22816
+    },
+    {
+      "name": "Álvaro Trujillo",
+      "party": "CAMBIO",
+      "votes": 18306
+    },
+    {
+      "name": "Luis Lam",
+      "party": "PIN",
+      "votes": 7944
+    }
+  ]
+}
