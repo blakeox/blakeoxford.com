@@ -220,7 +220,8 @@ def presidential(country, code):
         map_note = (f'<p class="ct-note">Archive source: {source_link(e.get("src"),e.get("url"))}. '
                     f'<a href="{href_map(code,"pres",pres_key(e),"#details")}">Open the archived map for this election</a>.</p>'
                     if not e.get('profile_no_archive_map') else '')
-        details.append(f'<details class="ct-result" data-contest="{pkey}"{" open" if i==0 else ""}><summary>Candidate results · {esc(date_label(e.get("date"),year))}</summary>{round_details("First round",first,e.get("date"),"first")}{round_details("Runoff",run,e.get("runDate"),"run")}{note}{map_note}</details>')
+        map_state = ' data-map-unavailable="true"' if e.get('profile_no_archive_map') else ''
+        details.append(f'<details class="ct-result" data-contest="{pkey}"{map_state}{" open" if i==0 else ""}><summary>Candidate results · {esc(date_label(e.get("date"),year))}</summary>{round_details("First round",first,e.get("date"),"first")}{round_details("Runoff",run,e.get("runDate"),"run")}{note}{map_note}</details>')
     plot=chart([list(reversed(line)) for line in series],'Share won by the leading candidate in each indexed contest, not a continuous party trend. Runoffs are shown only where recorded.',['First-round leader','Runoff leader'])
     return f'''{section_open("presidential", f"{len(records)} contests · {span(records)}")}
 <div class="ct-specific"><label class="ct-control" hidden>Choose a presidential election<select name="pres" data-country-control="pres">{date_options(records,True)}</select></label><div id="ct-contest-results">{"".join(details)}</div></div>
