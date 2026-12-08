@@ -1,8 +1,8 @@
 .atlas-coverage { padding: clamp(.8rem, 2vw, 1.5rem); margin-block: 1rem; min-width: 0; }
 .atlas-coverage-scroll { overflow: auto; max-width: 100%; }
-.atlas-coverage table { border-collapse: collapse; width: 100%; min-width: 40rem; }
+.atlas-coverage table { border-collapse: collapse; width: 100%; min-width: 40rem; table-layout: fixed; }
 .atlas-coverage caption { text-align: start; padding-block: .5rem; color: var(--runtime-muted-foreground); }
-.atlas-coverage th, .atlas-coverage td { text-align: start; border-bottom: 1px solid var(--runtime-border); padding: .55rem .7rem; }
+.atlas-coverage th, .atlas-coverage td { text-align: start; border-bottom: 1px solid var(--runtime-border); padding: .55rem .7rem; overflow-wrap: anywhere; white-space: normal; }
 .atlas-coverage a { text-underline-offset: .16em; }
 
 .atlas-coverage-cards,.atlas-coverage-mobile-intro { display:none; }
@@ -19,3 +19,5 @@
   .atlas-coverage-cards ul { padding-inline-start:1.25rem; }
   .atlas-coverage-cards a { overflow-wrap:anywhere; }
 }
+
+.atlas-coverage thead th:nth-child(4) { width: 20%; }

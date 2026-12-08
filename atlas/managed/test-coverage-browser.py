@@ -6,7 +6,7 @@ from playwright.sync_api import expect, sync_playwright
 base = sys.argv[1] if len(sys.argv) > 1 else 'http://127.0.0.1:8278'
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ.get('CHROMIUM_BIN'), args=['--no-sandbox'])
-    for width in (320, 390, 768, 1280):
+    for width in (320, 390, 768, 901, 1024, 1280):
         page = browser.new_page(viewport={'width': width, 'height': 844})
         assert page.goto(base + '/coverage').ok
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
@@ -25,6 +25,7 @@ with sync_playwright() as p:
         else:
             table = page.get_by_role('table', name='Indexed datasets and coverage by country')
             expect(table).to_be_visible()
+            assert page.locator('.atlas-coverage-scroll').evaluate('(element) => element.scrollWidth <= element.clientWidth + 1')
             expect(table.get_by_role('rowheader', name='Paraguay').locator('..').get_by_role('link', name='Departmental elections')).to_be_visible()
         if width == 390:
             page.goto(base + '/coverage')
