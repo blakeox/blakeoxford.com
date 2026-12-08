@@ -1,0 +1,16 @@
+.prt-menu { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11rem), 1fr)); gap: .4rem; padding: 0; list-style: none; }
+.prt-menu a { display: flex; align-items: center; min-height: 44px; padding: .4rem .65rem; border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); }
+.prt-district { scroll-margin-top: 1rem; }
+.prt-district h2 { margin-block: 0 .5rem; }
+.prt-years { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: .7rem; }
+.prt-result { min-width: 0; border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); padding: .5rem; }
+.prt-result summary { cursor: pointer; min-height: 44px; padding: .55rem .2rem; }
+.prt-scroll { overflow-x: auto; }
+.prt-result table { border-collapse: collapse; width: 100%; min-width: 19rem; font-variant-numeric: tabular-nums; }
+.prt-result caption { text-align: start; padding: .5rem 0; }
+.prt-result :is(th, td) { border-bottom: 1px solid var(--runtime-border); padding: .5rem .3rem; text-align: right; vertical-align: top; }
+.prt-result th:first-child { text-align: left; overflow-wrap: anywhere; }
+.prt-result small { display: block; font-weight: normal; }
+.prt-result table { min-width: 0; table-layout: fixed; font-size: .875rem; }
+.prt-result th:first-child { width: 40%; }
+.prt-result :is(th, td) { overflow-wrap: anywhere; }
