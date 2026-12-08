@@ -180,7 +180,7 @@ def guatemala_2023_ballots():
     runoff = ballot('GTM', '2023-08-20', 'runoff',
                     [('César Bernardo Arévalo', 'Movimiento Semilla', 60.91, 2442718),
                      ('Sandra Torres', 'UNE', 39.09, 1567664)],
-                    'EU mission final runoff table', data['candidate_source'], 'observation_report',
+                    'EU mission final runoff table', data['candidate_source'].replace('#page=98', '#page=99'), 'observation_report',
                     extra_sources=({'label': 'TSE declaration of winning ticket and votes', 'url': runoff_source},))
     if not first or not runoff:
         raise ValueError('Guatemala 2023 return failed comparison validation')
