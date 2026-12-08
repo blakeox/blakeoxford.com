@@ -21,3 +21,21 @@
 .cc-local h3 { font-size: 1rem; margin: 0 0 .4rem; }
 .cc-local ul { margin-block: .4rem; padding-inline-start: 1.25rem; }
 .cc-local li { margin-block: .45rem; }
+
+.cc-matrix:not([hidden]) { margin-block: 1rem; padding: clamp(.8rem, 2vw, 1.25rem); }
+.cc-matrix h2 { margin-block: 0 .5rem; }
+.cc-matrix table { width: 100%; border-collapse: collapse; table-layout: fixed; font-variant-numeric: tabular-nums; }
+.cc-matrix caption { text-align: start; margin-block: .5rem; }
+.cc-matrix :is(th, td) { padding: .55rem .35rem; border-bottom: 1px solid var(--runtime-border); text-align: start; vertical-align: top; overflow-wrap: anywhere; }
+.cc-matrix thead th { width: 35%; }
+.cc-matrix thead th:first-child { width: 30%; }
+@media (max-width: 480px) { .cc-matrix table { font-size: .875rem; } }
+.cc-matrix :is(table, th, td) { white-space: normal; }
+@media (max-width: 480px) {
+  .cc-matrix :is(table, thead, tbody) { display: block; }
+  .cc-matrix tr { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .cc-matrix tr > th:first-child { grid-column: 1 / -1; }
+  .cc-matrix thead th, .cc-matrix thead th:first-child { width: auto; }
+  .cc-matrix :is(th, td) { min-width: 0; }
+}
+@media (max-width: 480px) { .cc-matrix caption { display: block; width: 100%; } }

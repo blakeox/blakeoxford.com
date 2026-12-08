@@ -55,6 +55,29 @@ def comparison_rows(votes):
     return sorted(rows, key=lambda row: row['name'])
 
 
+def comparison_metrics(row):
+    """Expose only like-labelled election snapshots; source details stay on each card."""
+    ballot = row['ballot']
+    legislature = row.get('legislature')
+    if ballot:
+        lead, second = ballot['candidates'][:2]
+        presidential = [ballot['date'], lead['candidate'], f"{lead['share_pct']:.2f}%",
+                        f"{lead['share_pct'] - second['share_pct']:.2f} percentage points",
+                        f"{ballot['candidate_vote_denominator']:,}"]
+    else:
+        presidential = ['Not comparable in this view'] * 5
+    if legislature:
+        chamber = f"{legislature['chamber']} · {legislature['date']}"
+        full = (f"; {legislature['chamber_size']:,} in full chamber"
+                if legislature['contested'] != legislature['chamber_size'] else '')
+        legislative = [chamber, ' / '.join(legislature['leaders']),
+                       f"{legislature['leader_seats']:,} of {legislature['contested']:,} seats contested{full}",
+                       legislature['status']]
+    else:
+        legislative = ['Not indexed'] * 4
+    return presidential + legislative
+
+
 def render_card(row):
     name = escape(row['name'])
     profile = escape(row['profile'], quote=True)
@@ -102,7 +125,8 @@ def render_card(row):
         local_html = '<section class="cc-local" aria-label="Local results"><h3>Local results</h3><p>No local results indexed in the coverage ledger.</p></section>'
     comparison_label = escape(row.get('comparison_label', f'Explore {row["name"]} comparisons'))
     comparison_link = '' if any(item['url'] == row['comparison'] for item in local) else f'<a href="{comparison}">{comparison_label}</a> · '
-    return (f'<li class="panel cc-card" data-country="{escape(row["code"], quote=True)}"><h2><a href="{profile}">{name}</a></h2>'
+    metrics = escape(json.dumps(comparison_metrics(row), ensure_ascii=False), quote=True)
+    return (f'<li class="panel cc-card" data-country="{escape(row["code"], quote=True)}" data-metrics="{metrics}"><h2><a href="{profile}">{name}</a></h2>'
             f'<p class="cc-region">{escape(row["region"])}</p>{detail}{local_html}'
             f'<p>{comparison_link}'
             f'<a href="{profile}">Country profile and available detail</a></p></li>')
@@ -187,6 +211,11 @@ def build_cross_country(target, page_shell):
 <p>Presidential figures are the most recent indexed first or only rounds whose source and candidate totals meet this view's checks, not necessarily each country's most recent election. Dates and source coverage differ. A first-round leader is not necessarily the eventual winner.</p>
 <p>Shares use the listed choices in each reconciled return, including unregistered candidates when included by the source; they are not turnout or all ballots cast. Electoral rules, candidate fields, and political conditions differ; a larger lead does not by itself mean broader support or a fairer election. Missing records are not zero.</p>
 <p><a href="/coverage">See coverage and limitations</a> · <a href="/iberia">Explore Spain and Portugal</a></p></details>
+<section id="cc-matrix" class="panel cc-matrix" hidden aria-labelledby="cc-matrix-title">
+<h2 id="cc-matrix-title">Election snapshots side by side</h2>
+<p>Presidential figures are first or only rounds and may not identify the eventual winner. Elections, electoral systems, and sources differ. See each country card below for source links and qualifications.</p>
+<table role="table"><caption>Selected countries: presidential and legislative election snapshots</caption><thead role="rowgroup"><tr role="row"><th role="columnheader" scope="col">Election field</th><th role="columnheader" scope="col" id="cc-column-first"></th><th role="columnheader" scope="col" id="cc-column-second"></th></tr></thead><tbody role="rowgroup" id="cc-matrix-rows"></tbody></table>
+</section>
 <ul class="cc-grid">{cards}</ul>
 <section class="panel cc-method"><h2>Beyond presidential ballots</h2><p>Countries without a directly elected president and Iberian parliamentary elections require different measures. Explore their profiles and coverage rather than treating those results as presidential votes.</p><p><a href="/iberia/esp">Spain</a> · <a href="/iberia/prt">Portugal</a> · <a href="/coverage">Full coverage ledger</a></p></section>'''
     (target / 'compare-countries.html').write_text(page_shell(
