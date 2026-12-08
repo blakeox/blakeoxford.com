@@ -1,5 +1,6 @@
 """Static country profiles for the Latin America Election Atlas."""
 from collections import Counter
+from copy import deepcopy
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -128,6 +129,57 @@ def empty_section(key, message):
             + f'<div class="ct-empty"><p>{esc(message)}</p></div></section>')
 
 
+def reconciled_profile_country(code, country):
+    """Add reviewed national returns without rewriting the independent map archive."""
+    from comparison.regional import (NOTES, brazil_2022_ballot, ecuador_ballots,
+                                     ecuador_first_rounds, guatemala_2023_ballots,
+                                     paraguay_2023_ballot, uruguay_2024_ballot)
+    supplements = {
+        'BRA': lambda: [brazil_2022_ballot()],
+        'URY': lambda: [uruguay_2024_ballot()],
+        'PRY': lambda: [paraguay_2023_ballot()],
+        'GTM': lambda: list(guatemala_2023_ballots()),
+        'ECU': lambda: ecuador_first_rounds() + ecuador_ballots(),
+    }
+    if code not in supplements:
+        return country
+    result = deepcopy(country)
+    if code == 'ECU':
+        result['note'] = ' '.join(filter(None, (result.get('note'),
+            'The regional map uses an older archive and does not include the 2023 or 2025 presidential returns shown below.')))
+    for ballot_record in supplements[code]():
+        stage, when = ballot_record['stage'], ballot_record['date']
+        if stage == 'first':
+            matching = [r for r in result['pres'] if r.get('date') == when]
+        else:
+            matching = [r for r in result['pres'] if r.get('runDate') == when]
+        if len(matching) > 1:
+            raise ValueError(f'Duplicate {code} presidential records for {when}')
+        if matching:
+            record = matching[0]
+        elif code == 'ECU' and stage == 'first':
+            record = {'year': int(when[:4]), 'date': when, 'first': [], 'run': [], 'runDate': '',
+                      'src': '', 'profile_no_archive_map': True}
+            result['pres'].append(record)
+        elif code == 'ECU' and stage == 'runoff':
+            same_year = [r for r in result['pres'] if r.get('year') == int(when[:4]) and r.get('profile_no_archive_map')]
+            if len(same_year) != 1:
+                raise ValueError(f'Missing Ecuador first round for {when}')
+            record = same_year[0]
+            record['runDate'] = when
+        else:
+            continue  # Do not invent an archive record for another dataset.
+        key = 'first' if stage == 'first' else 'run'
+        record[key] = [[r['candidate'], r['party'], r['share_pct'], r['votes']]
+                       for r in ballot_record['candidates']]
+        record.setdefault('profile_round_sources', {})[key] = {
+            **ballot_record['source'], 'additional': ballot_record.get('additional_sources', [])}
+        record['profile_note'] = NOTES[code]
+        if code == 'PRY' and key == 'first':
+            record['profile_first_lists'] = True
+    return result
+
+
 def presidential(country, code):
     name=country['name']
     records=sorted(country['pres'], key=lambda e:(e['year'],str(e.get('date',''))), reverse=True)
@@ -146,17 +198,30 @@ def presidential(country, code):
         history.append(f'<tr><th scope="row">{esc(date_label(e.get("date"),year))}</th><td>{first_desc}</td><td>{run_desc}</td></tr>')
         series[0].append((year,first[0][2] if first else None))
         series[1].append((year,run[0][2] if run else None))
-        def round_details(label,candidates,iso):
+        def round_details(label,candidates,iso,key):
             if not candidates:
                 return ''
             rows=[]
             for c in candidates:
                 who,party,share,votes=c[:4]
                 rows.append(f'<tr><th scope="row">{esc(who)}</th><td>{esc(party or "—")}</td><td>{number(share,2)}%</td><td>{number(votes,0) if isinstance(votes,(float,int)) else "—"}</td></tr>')
-            return f'<div class="ct-round"><h4>{esc(label)} · {esc(date_label(iso,year))}</h4><div class="ct-table-wrap" tabindex="0" role="region" aria-label="{esc(label)} candidate results"><table><thead><tr><th scope="col">Candidate</th><th scope="col">Party or coalition</th><th scope="col">Share</th><th scope="col">Votes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div></div>'
+            choice_heading='Political list' if key == 'first' and e.get('profile_first_lists') else 'Candidate'
+            source=e.get('profile_round_sources',{}).get(key)
+            source_html=''
+            if source:
+                links=''.join(f' · {source_link(item["label"], item["url"])}' for item in source.get('additional', []))
+                source_html=f'<p class="ct-note">Source: {source_link(source["label"],source["url"])}{links}.</p>'
+            return f'<div class="ct-round"><h4>{esc(label)} · {esc(date_label(iso,year))}</h4><p class="ct-scroll-hint">Scroll sideways to see all columns.</p><div class="ct-table-wrap" tabindex="0" role="region" aria-label="{esc(label)} candidate results"><table><thead><tr><th scope="col">{choice_heading}</th><th scope="col">Party or coalition</th><th scope="col">Share</th><th scope="col">Votes</th></tr></thead><tbody>{"".join(rows)}</tbody></table></div>{source_html}</div>'
         note=f'<p class="ct-note">{esc(e["note"])}</p>' if e.get('note') else ''
-        details.append(f'<details class="ct-result" data-contest="{pkey}"{" open" if i==0 else ""}><summary>Candidate results · {esc(date_label(e.get("date"),year))}</summary>{round_details("First round",first,e.get("date"))}{round_details("Runoff",run,e.get("runDate"))}{note}<p class="ct-note">Source: {source_link(e.get("src"),e.get("url"))}. <a href="{href_map(code,"pres",pres_key(e),"#details")}">Open this election on the regional map</a>.</p></details>')
-    plot=chart([list(reversed(line)) for line in series],'Share won by the leading candidate in each archived contest, not a continuous party trend. Runoffs are shown only where recorded.',['First-round leader','Runoff leader'])
+        if e.get('profile_note'):
+            note += f'<p class="ct-note">{esc(e["profile_note"])}</p>'
+            if not e.get('profile_no_archive_map'):
+                note += '<p class="ct-note">The archived map may differ from these reconciled national results.</p>'
+        map_note = (f'<p class="ct-note">Archive source: {source_link(e.get("src"),e.get("url"))}. '
+                    f'<a href="{href_map(code,"pres",pres_key(e),"#details")}">Open the archived map for this election</a>.</p>'
+                    if not e.get('profile_no_archive_map') else '')
+        details.append(f'<details class="ct-result" data-contest="{pkey}"{" open" if i==0 else ""}><summary>Candidate results · {esc(date_label(e.get("date"),year))}</summary>{round_details("First round",first,e.get("date"),"first")}{round_details("Runoff",run,e.get("runDate"),"run")}{note}{map_note}</details>')
+    plot=chart([list(reversed(line)) for line in series],'Share won by the leading candidate in each indexed contest, not a continuous party trend. Runoffs are shown only where recorded.',['First-round leader','Runoff leader'])
     return f'''{section_open("presidential", f"{len(records)} contests · {span(records)}")}
 <div class="ct-specific"><label class="ct-control" hidden>Choose a presidential election<select name="pres" data-country-control="pres">{date_options(records,True)}</select></label><div id="ct-contest-results">{"".join(details)}</div></div>
 <details class="ct-data"><summary>Compare presidential elections over time</summary>{plot}</details>
@@ -278,7 +343,10 @@ def national_csv(country):
             for candidate in e.get(key,[]):
                 # External labels are text, never spreadsheet formulas.
                 bits=[("'"+v if v.lstrip()[:1] in ('=','+','-','@') else v) if isinstance(v,str) else v for v in candidate[:4]]
-                writer.writerow([e['year'],r,d,*bits,e.get('src')])
+                source = e.get('profile_round_sources', {}).get(key, {}).get('label', e.get('src'))
+                if key == 'first' and e.get('profile_first_lists'):
+                    source += ' (political lists)'
+                writer.writerow([e['year'],r,d,*bits,source])
     return out.getvalue()
 
 COUNTRY_VIEW_ASSETS = '<link rel="stylesheet" href="/countries/views-v1.css"><script defer src="/countries/views-v1.js"></script>'
@@ -341,7 +409,7 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
                     f'Show {esc(name)} on map</a>')
     return f'<nav class="ct-views" aria-label="{esc(name)} election views"><ul>{"".join(items)}</ul>{map_link}</nav>'
 
-def profile(code,country,context,shapes):
+def profile(code,country,context,shapes, archive_country=None):
     name=country['name']
     region,region_label=REGION[country['region']]
     note=f'<p class="ct-alert">{esc(country["note"])}'+(f' <a href="{esc(valid_url(country.get("url")))}">Coverage source</a>' if valid_url(country.get('url')) else '')+'</p>' if country.get('note') else ''
@@ -349,7 +417,7 @@ def profile(code,country,context,shapes):
     chile='<a href="/chile-history">Election history since 1810</a>' if code=='CHL' else ''
     csv_url=f'<a download href="/countries/{code.lower()}-presidential.csv">Download presidential CSV</a>' if country['pres'] else ''
     has_context=any(isinstance(context.get(k),(int,float)) and math.isfinite(context[k]) for k in CONTEXT)
-    map_defaults = country_map_defaults(country)
+    map_defaults = country_map_defaults(archive_country or country)
     scopes=[('presidential','Presidential results',country['pres']),
             ('districts','Congressional districts',country['leg']),
             ('blocs','Voting trends',country['blocs']),
@@ -362,7 +430,7 @@ def profile(code,country,context,shapes):
         for key,label,records in scopes
     )
     return f'''<div class="ct-page"><nav aria-label="Breadcrumb" class="ct-breadcrumb"><a href="/countries">All countries</a><span aria-hidden="true">›</span><a href="/countries#{region}">{esc(region_label)}</a><span aria-hidden="true">›</span><span aria-current="page">{esc(name)}</span></nav>
-<header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns available in the archive over time.</p>
+<header class="ct-hero"><p class="eyebrow">Country election profile · {esc(region_label)}</p><h1>{esc(name)}</h1><p class="sub">Explore the elections and voting patterns indexed in the Atlas over time.</p>
 {country_views(code,name,'results',**map_defaults)}
 <nav class="ct-result-hub" aria-label="On this page"><h2>Explore {esc(name)}’s results</h2><ul>{scope_cards}</ul></nav>
 {f'<div class="ct-actions">{argentina}{chile}{csv_url}</div>' if argentina or chile or csv_url else ""}{note}
@@ -390,7 +458,7 @@ def directory(votes):
         cards=[]
         for k,c in group:
             slots=[e['year'] for name in ('pres','leg','blocs') for e in c[name]]
-            detail=f'Archive through {max(slots)}' if slots else 'Context and coverage notes'
+            detail=f'Records through {max(slots)}' if slots else 'Context and coverage notes'
             cards.append(f'<li data-country="{k.lower()}"><a href="/countries/{k.lower()}"><strong>{esc(c["name"])}</strong><span>{esc(detail)}</span><b aria-hidden="true">›</b></a></li>')
         body.append(f'<section class="ct-directory-region" id="{slug}"><header><h2>{esc(label)}</h2><span>{len(group)} {"country" if len(group)==1 else "countries"}</span></header><ul>{"".join(cards)}</ul></section>')
     return f'<div class="ct-page ct-directory"><header class="ct-hero"><p class="eyebrow">Latin America Election Atlas</p><h1>Country profiles</h1><p class="sub">Explore election history, voting trends and local results across {len(votes)} Latin American countries.</p><p class="ct-map-return"><a href="/regional">Browse on the map <span aria-hidden="true">›</span></a> · <a href="/timelines">Browse election timelines</a> · <a href="/coverage">Check coverage by country</a> · <a href="/iberia">Iberian peers</a></p></header><div class="ct-find" hidden><label for="ct-country-query">Find a country</label><input type="search" id="ct-country-query" placeholder="e.g. Brazil" autocomplete="off" spellcheck="false"><p id="ct-country-count" role="status">{len(votes)} countries</p><p id="ct-country-empty" hidden>No matches. Try a shorter name.</p></div><nav class="ct-jump" aria-label="Select a region">'+''.join(f'<a href="#{slug}">{esc(label)}</a>' for slug,label in REGION.values())+'</nav>'+''.join(body)+'</div>'
@@ -399,16 +467,18 @@ def build_country_pages(target, overlay, page_shell):
     votes=json.loads((overlay/'regional-votes.json').read_text())
     contexts=json.loads((overlay/'regional-context.json').read_text())
     geography=json.loads((overlay/'regional-geography.json').read_text())['districts']
+    profiles={code: reconciled_profile_country(code, row) for code, row in votes.items()}
     folder=target/'countries'
     folder.mkdir(exist_ok=True)
     assets='<link rel="stylesheet" href="/countries/profile-v3.css"><script defer src="/countries/profile-v1.js"></script>' + COUNTRY_VIEW_ASSETS
-    (target/'countries.html').write_text(page_shell('Country profiles','Explore election history and voting trends across the countries in the Atlas.','/countries',directory(votes),assets+'<link rel="stylesheet" href="/countries/directory-v1.css"><script defer src="/countries/directory-v1.js"></script>'))
+    (target/'countries.html').write_text(page_shell('Country profiles','Explore election history and voting trends across the countries in the Atlas.','/countries',directory(profiles),assets+'<link rel="stylesheet" href="/countries/directory-v1.css"><script defer src="/countries/directory-v1.js"></script>'))
     for code,row in votes.items():
         if not re.fullmatch('[A-Z]{3}',code):
             raise ValueError(f'Invalid country code: {code}')
         slug=code.lower()
-        (folder/f'{slug}.html').write_text(page_shell(f'{row["name"]} election history',f'Explore {row["name"]} election results, voting trends, constituency coverage and national context.',f'/countries/{slug}',profile(code,row,contexts.get(code,{}),geography.get(code,[])),assets))
-        if row['pres']:
-            (folder/f'{slug}-presidential.csv').write_text(national_csv(row))
+        profile_row=profiles[code]
+        (folder/f'{slug}.html').write_text(page_shell(f'{row["name"]} election history',f'Explore {row["name"]} election results, voting trends, constituency coverage and national context.',f'/countries/{slug}',profile(code,profile_row,contexts.get(code,{}),geography.get(code,[]),row),assets))
+        if profile_row['pres']:
+            (folder/f'{slug}-presidential.csv').write_text(national_csv(profile_row))
     for file in ('profile-v1.css','profile-v2.css','profile-v3.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
         shutil.copyfile(Path(__file__).parent/file, folder/file)
