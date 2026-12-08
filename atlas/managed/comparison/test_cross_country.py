@@ -32,6 +32,16 @@ class CrossCountryTest(unittest.TestCase):
         self.assertEqual(len(uruguay['candidates']), 11)
         self.assertEqual(next(c for c in uruguay['candidates'] if c['party'] == 'Partido Avanzar Republicano')['votes'], 1909)
         self.assertEqual(uruguay['source']['label'], 'Uruguay INE / Electoral Court')
+        paraguay_row = next(row for row in rows if row['code'] == 'PRY')
+        paraguay = paraguay_row['ballot']
+        self.assertEqual(paraguay['date'], '2023-04-30')
+        self.assertEqual(paraguay['candidate_vote_denominator'], 2939087)
+        self.assertEqual(len(paraguay['candidates']), 13)
+        self.assertEqual(paraguay['candidates'][0]['candidate'], 'Partido Colorado')
+        self.assertEqual(paraguay['candidates'][0]['votes'], 1291209)
+        self.assertEqual(paraguay['candidates'][1]['votes'], 830302)
+        self.assertIn('Labels identify lists', paraguay_row['note'])
+        self.assertEqual(paraguay['source']['label'], 'Paraguay TSJE definitive count')
         argentina = next(row for row in rows if row['code'] == 'ARG')['ballot']
         self.assertEqual(argentina['date'], '2023-10-22')
         self.assertEqual(argentina['source']['label'], 'Argentina CNE')
