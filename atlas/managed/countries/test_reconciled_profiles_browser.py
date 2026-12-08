@@ -24,9 +24,11 @@ with sync_playwright() as p:
         expect(current).to_contain_text('The archive map uses different counts')
         expect(current.get_by_role('link', name='Guatemala TSE final declaration')).to_be_visible()
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
-        assert page.goto(base + '/countries/ecu').ok
+        assert page.goto(base + '/countries/ecu?pres=2025-02-09&map=pres').ok
         expect(page.locator('.ct-alert')).to_contain_text('does not include the 2023 or 2025')
         current = page.locator('.ct-result:not([hidden])')
+        map_link = page.locator('[data-country-map]')
+        assert 'election=2025-02-09' not in map_link.get_attribute('href')
         expect(current).to_contain_text('4,527,606')
         expect(current).to_contain_text('5,870,618')
         expect(current.get_by_role('link', name='EU election observation mission final report', exact=True)).to_be_visible()
@@ -34,8 +36,11 @@ with sync_playwright() as p:
         selector = page.locator('[data-country-control="pres"]')
         selector.select_option('2023-08-20')
         expect(page.locator('.ct-result:not([hidden])')).to_contain_text('Noboa')
+        assert 'election=2023-08-20' not in map_link.get_attribute('href')
+        assert 'pres=2023-08-20' not in page.locator('[data-country-view=compare]').get_attribute('href')
         page.reload()
         expect(selector).to_have_value('2023-08-20')
+        assert 'election=2023-08-20' not in map_link.get_attribute('href')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         if width == 390:
             page.screenshot(path='/tmp/atlas-profile-ecu-390.png', full_page=True)
