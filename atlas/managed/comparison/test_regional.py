@@ -45,6 +45,13 @@ class RegionalComparisonTest(unittest.TestCase):
         self.assertEqual(final['candidates'][0]['votes'], 1291209)
         self.assertEqual(final['source']['type'], 'official_proclamation')
         ecuador = structure_comparison('ECU', PROFILES['ECU'])
+        first_old, first_new = ecuador['ballots']['first']
+        self.assertEqual((first_old['date'], first_new['date']), ('2023-08-20', '2025-02-09'))
+        self.assertEqual((first_old['candidate_vote_denominator'], first_new['candidate_vote_denominator']),
+                         (9864640, 10251189))
+        self.assertEqual((len(first_old['candidates']), len(first_new['candidates'])), (8, 16))
+        self.assertEqual(first_new['source']['type'], 'observation_report')
+        self.assertIn('4,078', ecuador['note'])
         old, new = ecuador['ballots']['runoff']
         self.assertEqual((old['date'], new['date']), ('2023-10-15', '2025-04-13'))
         self.assertEqual((old['candidate_vote_denominator'], new['candidate_vote_denominator']), (10132226, 10553878))

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, ecuador_first_rounds, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
@@ -26,7 +26,9 @@ def comparison_rows(votes):
         if record and code == 'BOL' and record['date'] == '2019-10-20':
             record = None  # Annulled under Law 1266, as in the national series.
         latest = None
-        if record and code == 'BRA' and record['date'] == '2022-10-02':
+        if code == 'ECU' and (not records or max(item['date'] for item in records) <= '2025-02-09'):
+            latest = ecuador_first_rounds()[-1]
+        elif record and code == 'BRA' and record['date'] == '2022-10-02':
             latest = brazil_2022_ballot()
         elif record and code == 'URY' and record['date'] == '2024-10-27':
             latest = uruguay_2024_ballot()
@@ -46,7 +48,7 @@ def comparison_rows(votes):
                      'comparison': '/compare' if code == 'ARG' else f'/compare/{code.lower()}',
                      'ballot': latest,
                      'note': ' '.join(dict.fromkeys(filter(None, (
-                         data['note'], record.get('note') if latest else None)))),
+                         data['note'], record.get('note') if latest and record else None)))),
                      'reason': UNAVAILABLE.get(code) if code != 'HTI' else None})
     return sorted(rows, key=lambda row: row['name'])
 
@@ -61,11 +63,15 @@ def render_card(row):
         margin = leader['share_pct'] - second['share_pct']
         source = ballot['source']
         source_link = f'<a href="{escape(source["url"], quote=True)}">{escape(source["label"])}</a>'
+        supporting_links = ''.join(
+            f' · <a href="{escape(item["url"], quote=True)}">{escape(item["label"])}</a>'
+            for item in ballot.get('additional_sources', ())
+        )
         detail = (f'<h3>Presidential election</h3><p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>'
                   f'<p><strong>{escape(leader["candidate"])}</strong> · {leader["share_pct"]:.2f}%</p>'
                   f'<p>Lead over second: {margin:.2f} percentage points</p>'
                   f'<p>Votes in denominator: {ballot["candidate_vote_denominator"]:,}</p>'
-                  f'<p>Source: {source_link}</p>')
+                  f'<p>Sources: {source_link}{supporting_links}</p>')
     else:
         detail = '<p>No comparable presidential first-round result is available in this view.</p>'
         if row['reason']:

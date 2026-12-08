@@ -17,3 +17,7 @@ The PPEG snapshot omits Partido Avanzar Republicano. The electoral court's signe
 # Paraguay 2023 presidential supplement
 
 `paraguay-2023-first.json` transcribes all 13 list totals from the signed TSJE Acuerdo y Sentencia 15/2023, printed page 82 (PDF page 83), archived by Paraguay's legislative digest. The source SHA-256 pins the 112-page scanned copy reviewed. The 2,939,087 list votes plus 68,288 blank and 13,694 invalid ballots equal 3,021,069 ballots cast. The signed table labels lists rather than individual candidates, so the comparison uses list names and explicitly identifies them as such. The incomplete archive and its map are unchanged.
+
+# Ecuador 2023 and 2025 first rounds
+
+`ecuador-2023-2025-first.json` records the eight candidate totals in the CNE's 2023 definitive proclamation and the 16 candidate totals printed in the EU Election Observation Mission's 2025 final report. The 2023 proclamation embeds a results report labeled preliminary. For 2025, the signed CNE proclamation independently confirms the leading two totals, and a CNE-sourced academic table corroborates all 16 and the 10,251,189 valid-vote total. The EU report's separate turnout table gives 11,264,489 voters; the academic table's valid, blank and invalid votes sum to 11,260,411, a 4,078 difference. We do not calculate turnout or reconcile those totals by assumption. The comparison denominator is explicitly the sum of candidate votes.

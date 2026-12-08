@@ -52,6 +52,13 @@ with sync_playwright() as p:
         expect(paraguay).to_contain_text('2,939,087')
         expect(paraguay).to_contain_text('Labels identify lists')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+        page.get_by_label('First country').select_option('ECU')
+        ecuador = page.locator('.cc-card[data-country="ECU"]')
+        expect(ecuador).to_contain_text('Daniel Noboa Azín')
+        expect(ecuador).to_contain_text('44.17%')
+        expect(ecuador).to_contain_text('4,078')
+        expect(ecuador.get_by_role('link', name='CNE proclamation of top-two totals')).to_be_visible()
+        assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         if page.locator('#cc-first option[value="GNQ"]').count():
             page.get_by_label('First country').select_option('GNQ')
             page.get_by_label('Second country').select_option('STP')
