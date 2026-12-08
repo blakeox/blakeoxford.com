@@ -20,7 +20,7 @@ with sync_playwright() as p:
         expect(matrix.get_by_role('columnheader', name='Mexico')).to_be_visible()
         expect(matrix.get_by_role('columnheader', name='Spain')).to_be_visible()
         expect(matrix.get_by_role('row', name='Presidential election date')).to_contain_text('2024-06-02')
-        expect(matrix.get_by_role('row', name='Presidential election date')).to_contain_text('Not indexed')
+        expect(matrix.get_by_role('row', name='Presidential election date')).to_contain_text('Not comparable in this view')
         expect(matrix.get_by_role('row', name='Legislative election')).to_contain_text('2023-07-23')
         assert page.locator('.cc-card:visible').evaluate_all('(cards) => cards.map(card => card.dataset.country)') == ['MEX', 'ESP']
         expect(page.locator('.cc-card[data-country="MEX"] .cc-legislature')).to_contain_text('Chamber of Deputies')
