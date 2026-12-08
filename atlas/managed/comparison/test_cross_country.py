@@ -22,6 +22,11 @@ class CrossCountryTest(unittest.TestCase):
                 self.assertTrue(row['ballot']['date'])
                 self.assertGreater(row['ballot']['candidate_vote_denominator'], 0)
         self.assertIsNone(next(row for row in rows if row['code'] == 'CUB')['ballot'])
+        guatemala = next(row for row in rows if row['code'] == 'GTM')
+        self.assertEqual(guatemala['ballot']['candidate_vote_denominator'], 4212460)
+        self.assertEqual(len(guatemala['ballot']['candidates']), 22)
+        self.assertEqual(guatemala['ballot']['candidates'][0]['votes'], 888924)
+        self.assertIn('56,832', guatemala['note'])
         ecuador_row = next(row for row in rows if row['code'] == 'ECU')
         ecuador = ecuador_row['ballot']
         self.assertEqual(ecuador['date'], '2025-02-09')
