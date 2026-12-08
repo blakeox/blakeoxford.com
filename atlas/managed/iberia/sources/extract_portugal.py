@@ -85,4 +85,12 @@ if __name__ == '__main__':
     data = {'country': 'PRT', 'scope': 'constituency_legislative_returns',
             'included_in_latin_america_totals': False,
             'elections': [extract(path, source) for path, source in zip(sys.argv[1:], SOURCES)]}
-    (HERE / 'portugal-2024-2025.json').write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+    # Keep each constituency on its own line for review and bounded diffs.
+    header = json.dumps({k: v for k, v in data.items() if k != 'elections'}, ensure_ascii=False)[:-1]
+    elections = []
+    for election in data['elections']:
+        metadata = json.dumps({k: v for k, v in election.items() if k != 'constituencies'}, ensure_ascii=False)[:-1]
+        districts = ',\n'.join('    ' + json.dumps(d, ensure_ascii=False, separators=(',', ':')) for d in election['constituencies'])
+        elections.append('  ' + metadata + ',\n   \"constituencies\": [\n' + districts + '\n   ]}')
+    output = header + ',\n \"elections\": [\n' + ',\n'.join(elections) + '\n ]}\n'
+    (HERE / 'portugal-2024-2025.json').write_text(output, encoding='utf-8')
