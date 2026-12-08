@@ -61,7 +61,8 @@ with sync_playwright() as p:
         no_horizontal_overflow(page)
     ledger = page.request.get(base + '/coverage.json').json()
     assert page.goto(base + '/coverage').ok
-    expect(page.get_by_role('table')).to_be_visible()
+    expect(page.locator('.atlas-coverage-cards')).to_be_visible()
+    expect(page.locator('.atlas-coverage-cards details')).to_have_count(23)
     no_horizontal_overflow(page)
     wider = ledger['other_cplp_members']
     assert {row['code'] for row in wider} == {'AGO', 'CPV', 'GNQ', 'GNB', 'MOZ', 'STP', 'TLS'}
