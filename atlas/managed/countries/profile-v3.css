@@ -92,3 +92,6 @@
 .ct-specific{margin-top:.8rem}
 @media(max-width:700px){.ct-result-hub ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .ct-timeline-link { display: inline-flex; min-height: 44px; align-items: center; gap: .65rem; font-weight: 700; }
+
+.ct-scroll-hint{display:none}
+@media(max-width:700px){.ct-scroll-hint{display:block;font-size:.82rem;color:var(--runtime-muted-foreground);margin:.25rem 0}}

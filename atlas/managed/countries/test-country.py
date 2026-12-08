@@ -16,7 +16,7 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         if width in (390,1440):
             page.screenshot(path=f'/tmp/atlas-country-directory-{width}.png')
-        page.get_by_role('link',name='Argentina Archive').click()
+        page.get_by_role('link',name='Argentina Records').click()
         assert page.url.endswith('/countries/arg')
         expect(page.locator('h1')).to_have_text('Argentina')
         expect(page.locator('.ct-result:not([hidden])')).to_contain_text('Javier Milei')
@@ -66,7 +66,7 @@ with sync_playwright() as p:
     for path in country_paths:
         assert page.goto(base+path).ok, path
         assert page.locator('.ct-result-hub strong').all_text_contents() == [
-            'Presidential results','Local results','Voting trends','Population & economy'
+            'Presidential results','Congressional districts','Voting trends','Population & economy'
         ], path
         assert page.locator('.ct-section').evaluate_all('(sections) => sections.map(s => s.id)') == [
             section for section,_ in contract
