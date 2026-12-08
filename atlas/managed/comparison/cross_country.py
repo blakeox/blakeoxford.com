@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, ecuador_first_rounds, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
@@ -32,6 +32,8 @@ def comparison_rows(votes):
             latest = brazil_2022_ballot()
         elif record and code == 'URY' and record['date'] == '2024-10-27':
             latest = uruguay_2024_ballot()
+        elif record and code == 'GTM' and record['date'] == '2023-06-25':
+            latest = guatemala_2023_ballots()[0]
         elif record and code == 'PRY' and record['date'] == '2023-04-30':
             latest = paraguay_2023_ballot()
         elif record:

@@ -30,6 +30,7 @@ UNAVAILABLE = {
     'SUR': 'Suriname’s president is elected indirectly. Its National Assembly results are not a direct presidential ballot.',
 }
 NOTES = {
+    'GTM': 'Guatemala’s 2023 comparison uses final TSE counts; candidate names are supplied by the EU observation mission. The archive map uses different counts. The EU report excludes 56,832 separately listed invalid votes from its first-round ballots-cast denominator; these comparisons use valid candidate votes and do not calculate turnout.',
     'PRY': 'The 2023 presidential comparison uses all 13 lists in the signed national count. Labels identify lists, as printed by the tribunal; blank and invalid ballots are excluded.',
     'URY': 'The 2024 first-round comparison uses official party totals, including votes cast only for a party; referendum-only ballots are excluded. The separate archive map omits Partido Avanzar Republicano.',
     'BRA': 'The 2022 first-round comparison uses the complete TSE candidate return. The separate archive map omits Léo Péricles; use the official source for complete totals.',
@@ -159,6 +160,33 @@ def brazil_2022_ballot():
 
 
 
+def guatemala_2023_ballots():
+    """Pair the TSE's complete first-round lists with EU candidate identities."""
+    data = json.loads((Path(__file__).parent / 'sources' / 'guatemala-2023-first.json').read_text(encoding='utf-8'))
+    candidates = data['candidates']
+    total = data['valid_votes']
+    if (data['country'] != 'GTM' or data['date'] != '2023-06-25' or data['stage'] != 'first'
+            or type(total) is not int or total != 4212460 or len(candidates) != 22
+            or len({row['name'] for row in candidates}) != 22
+            or any(not row['name'].strip() or not row['party'].strip()
+                   or type(row['votes']) is not int or row['votes'] <= 0 for row in candidates)
+            or sum(row['votes'] for row in candidates) != total or not valid_url(data['candidate_source'])):
+        raise ValueError('Invalid Guatemala 2023 first-round supplement')
+    rows = [(row['name'], row['party'], round(100 * row['votes'] / total, 3), row['votes']) for row in candidates]
+    first = ballot('GTM', data['date'], 'first', rows, 'Guatemala TSE final declaration', data['source'],
+                   'official_proclamation', extra_sources=({'label': 'EU mission candidate names and ballot accounting',
+                                                           'url': data['candidate_source']},))
+    runoff_source = 'https://www.tse.org.gt/images/Acuerdos2023/1659-2023.pdf#page=2'
+    runoff = ballot('GTM', '2023-08-20', 'runoff',
+                    [('César Bernardo Arévalo', 'Movimiento Semilla', 60.91, 2442718),
+                     ('Sandra Torres', 'UNE', 39.09, 1567664)],
+                    'EU mission final runoff table', data['candidate_source'].replace('#page=98', '#page=99'), 'observation_report',
+                    extra_sources=({'label': 'TSE declaration of winning ticket and votes', 'url': runoff_source},))
+    if not first or not runoff:
+        raise ValueError('Guatemala 2023 return failed comparison validation')
+    return first, runoff
+
+
 def paraguay_2023_ballot():
     """Use every list in the signed national presidential return."""
     data = json.loads((Path(__file__).parent / 'sources' / 'paraguay-2023-first.json').read_text(encoding='utf-8'))
@@ -240,6 +268,10 @@ def structure_comparison(code, country):
     if code == 'PRY' and any(r.get('date') == '2023-04-30' for r in country['pres']):
         groups['first'] = [r for r in groups['first'] if r['date'] != '2023-04-30']
         groups['first'].append(paraguay_2023_ballot())
+    if code == 'GTM' and any(r.get('date') == '2023-06-25' for r in country['pres']):
+        first, runoff = guatemala_2023_ballots()
+        groups['first'] = [r for r in groups['first'] if r['date'] != first['date']] + [first]
+        groups['runoff'] = [r for r in groups['runoff'] if r['date'] != runoff['date']] + [runoff]
     if code == 'ECU':
         official_first = ecuador_first_rounds()
         official_dates = {row['date'] for row in official_first}
