@@ -65,7 +65,7 @@ def comparison_metrics(row):
                         f"{lead['share_pct'] - second['share_pct']:.2f} percentage points",
                         f"{ballot['candidate_vote_denominator']:,}"]
     else:
-        presidential = ['Not indexed'] * 5
+        presidential = ['Not comparable in this view'] * 5
     if legislature:
         chamber = f"{legislature['chamber']} · {legislature['date']}"
         full = (f"; {legislature['chamber_size']:,} in full chamber"

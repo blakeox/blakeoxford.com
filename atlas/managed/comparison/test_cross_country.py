@@ -117,7 +117,7 @@ class CrossCountryTest(unittest.TestCase):
         self.assertEqual(metrics[0], '2023-10-22')
         self.assertIn('64 of 127 seats contested; 257 in full chamber', metrics[7])
         no_ballot = {'ballot': None, 'legislature': None}
-        self.assertEqual(comparison_metrics(no_ballot), ['Not indexed'] * 9)
+        self.assertEqual(comparison_metrics(no_ballot), ['Not comparable in this view'] * 5 + ['Not indexed'] * 4)
 
     def test_every_card_matches_the_coverage_ledger(self):
         class LocalLinks(HTMLParser):
