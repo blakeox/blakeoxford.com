@@ -38,6 +38,14 @@ class RegionalComparisonTest(unittest.TestCase):
                     self.assertIn('Turnout is not calculated', page)
 
     def test_source_and_exact_denominator(self):
+        guatemala = structure_comparison('GTM', PROFILES['GTM'])
+        first = next(row for row in guatemala['ballots']['first'] if row['date'] == '2023-06-25')
+        runoff = next(row for row in guatemala['ballots']['runoff'] if row['date'] == '2023-08-20')
+        self.assertEqual((len(first['candidates']), first['candidate_vote_denominator']), (22, 4212460))
+        self.assertEqual(first['candidates'][0]['votes'], 888924)
+        self.assertEqual((runoff['candidate_vote_denominator'], runoff['candidates'][0]['votes']), (4010382, 2442718))
+        self.assertNotIn('map_href', first)
+        self.assertIn('56,832', guatemala['note'])
         paraguay = structure_comparison('PRY', PROFILES['PRY'])
         final = next(row for row in paraguay['ballots']['first'] if row['date'] == '2023-04-30')
         self.assertEqual(final['candidate_vote_denominator'], 2939087)
