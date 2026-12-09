@@ -131,11 +131,12 @@ def empty_section(key, message):
 
 def reconciled_profile_country(code, country):
     """Add reviewed national returns without rewriting the independent map archive."""
-    from comparison.regional import (NOTES, brazil_2022_ballot, chile_ballots, ecuador_ballots,
+    from comparison.regional import (NOTES, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_ballots,
                                      ecuador_first_rounds, guatemala_2023_ballots,
                                      paraguay_2023_ballot, panama_2024_ballot, uruguay_2024_ballot)
     supplements = {
         'CHL': lambda: [item for group in chile_ballots() for item in group],
+        'BOL': lambda: bolivia_2025_ballots(),
         'BRA': lambda: [brazil_2022_ballot()],
         'URY': lambda: [uruguay_2024_ballot()],
         'PRY': lambda: [paraguay_2023_ballot()],
@@ -387,6 +388,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.insert(3, ('departments', 'Departments', '/countries/pry/departments', 'Paraguay departmental elections'))
     if code == 'PAN':
         views.insert(3, ('presidential-2024', '2024 areas', '/countries/pan/presidential-2024', 'Panama 2024 presidential votes by area'))
+    if code == 'BOL':
+        views.insert(3, ('runoff-2025', '2025 runoff', '/countries/bol/runoff-2025', 'Bolivia 2025 runoff results by area'))
     if code == 'GTM':
         views.insert(3, ('departments', '2023 areas', '/countries/gtm/departments', 'Guatemala preliminary presidential votes by area'))
     if code == 'HTI':

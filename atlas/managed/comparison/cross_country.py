@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, panama_2024_ballot, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, panama_2024_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 from presidential_results import load_results
 from timor_presidential import load_tl_presidential
@@ -32,6 +32,8 @@ def comparison_rows(votes):
             latest = chile_ballots()[0][-1]
         elif code == 'ECU' and (not records or max(item['date'] for item in records) <= '2025-02-09'):
             latest = ecuador_first_rounds()[-1]
+        elif record and code == 'BOL' and record['date'] == '2025-08-17':
+            latest = bolivia_2025_ballots()[0]
         elif record and code == 'PAN' and record['date'] == '2024-05-05':
             latest = panama_2024_ballot()
         elif record and code == 'BRA' and record['date'] == '2022-10-02':
