@@ -33,6 +33,7 @@ LOCAL_RESULTS = {
     'BRA': [('State governor elections', '/countries/bra/governors')],
     'CHL': [('Presidential first rounds by region', '/countries/chl/first-rounds'), ('Presidential runoffs by commune', '/countries/chl/runoffs'), ('Regional governor elections', '/countries/chl/governors')],
     'CUB': [('Municipal participation', '/countries/cub/municipal')],
+    'CRI': [('2026 presidential votes by province, canton and district', '/countries/cri/presidential-2026')],
     'BOL': [('2025 presidential runoff departments and overseas', '/countries/bol/runoff-2025')],
     'GTM': [('2023 preliminary presidential votes by area', '/countries/gtm/departments')],
     'HTI': [('2016 preliminary presidential votes by department', '/countries/hti/departments')],
