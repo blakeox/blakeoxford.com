@@ -48,3 +48,5 @@ Work in isolated branches; keep unrelated local changes untouched. Validate the 
 Legislative seat summaries are published for indexed Latin American and wider-world elections; the cards distinguish partial renewals, preliminary and secondary-source allocations, and presidential ballots.
 
 - Portugal and Cabo Verde presidential elections: adding official 2026 national comparisons and Cabo Verde constituency detail, retaining published accounting discrepancies and overseas scope. Portugal’s runoff includes CNE-documented omissions; no adjusted counts are inferred.
+
+- Haiti 2016: the CEP preliminary scan provides all ten departments, 27 candidates and no-candidate choices. This geographic table differs from the January 2017 final national tally and must remain explicitly preliminary; the final geographic breakdown is not indexed.
