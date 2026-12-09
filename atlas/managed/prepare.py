@@ -17,6 +17,7 @@ from comparison.cross_country import build_cross_country
 from world import build_world
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
+from subnational.santa_fe import build_santa_fe
 from history import build_brazil_history, build_chile_history, build_history
 from history.timelines import build_timelines
 from iberia.pages import build_iberia
@@ -161,6 +162,7 @@ build_world(target, page_shell)
 build_upcoming(target, page_shell)
 build_cuba_municipal(target, page_shell, country_views("CUB", "Cuba", "local", map_view=None), COUNTRY_VIEW_ASSETS)
 build_governors(target, page_shell, lambda code, name, active: country_views(code, name, active, map_view=None), COUNTRY_VIEW_ASSETS)
+build_santa_fe(target, page_shell, country_views("ARG", "Argentina", "santa-fe-governors", map_view=None), COUNTRY_VIEW_ASSETS)
 build_chile_governors(target, page_shell, country_views("CHL", "Chile", "regional-governors", map_view=None), COUNTRY_VIEW_ASSETS)
 build_peru_governors(target, page_shell, country_views("PER", "Peru", "regional-governors", map_view=None), COUNTRY_VIEW_ASSETS)
 build_chile_runoffs(target, page_shell, country_views("CHL", "Chile", "runoffs", map_view=None), COUNTRY_VIEW_ASSETS)
