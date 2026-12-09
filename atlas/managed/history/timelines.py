@@ -76,7 +76,8 @@ def rows(code, country):
                 'note': f'Leading candidate in this round: {leader[0].strip()} ({leader[2]:.2f}%).'
                         + (f' {caveat}' if caveat else ''),
                 'source': source, 'url': valid_url(contest.get('url')) or SOURCES.get(source),
-                'href': href_map(code, 'pres', pres_key(contest)),
+                'href': ('/countries/cri/presidential-2026' if code == 'CRI' and kind == 'presidential' and when == '2026-02-01'
+                         else href_map(code, 'pres', pres_key(contest))),
             })
     if code == 'PER':
         from peru_2026 import load_peru_2026, RUNOFF_SOURCE

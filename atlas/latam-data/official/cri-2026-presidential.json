@@ -128,7 +128,7 @@
   "run": [],
   "src": "Costa Rica TSE, definitive scrutiny",
   "url": "https://www.tse.go.cr/juris/relevantes/1876-E11-2026.html",
-  "note": "Certified March 3, 2026. National total includes overseas votes; shares use all 2,561,343 valid votes, rounded to three decimals. Excludes 12,824 null and 9,018 blank ballots (2,583,185 ballots received). No runoff; Pueblo Soberano exceeded the 40% threshold. Atlas coverage is national only; no province return or ideology coding added. TSE resolution 3788-E10-2026 independently reproduces all 20 totals; names follow the TSE nomination directory (capitalization normalized).",
+  "note": "Certified March 3, 2026. National total includes overseas votes; shares use all 2,561,343 valid votes, rounded to three decimals. Excludes 12,824 null and 9,018 blank ballots (2,583,185 ballots received). No runoff; Pueblo Soberano exceeded the 40% threshold. Geographic returns are available separately; no ideology coding is assigned. TSE resolution 3788-E10-2026 independently reproduces all 20 totals; names follow the TSE nomination directory (capitalization normalized).",
   "status": "certified",
   "validVotes": 2561343,
   "ballotsCast": 2583185,

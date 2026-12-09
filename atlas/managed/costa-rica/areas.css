@@ -1,0 +1,11 @@
+.cri-province, .cri-canton, .cri-district { margin-block: .75rem; padding: .75rem; border: 1px solid var(--runtime-border); border-radius: .45rem; }
+.cri-province summary, .cri-canton summary, .cri-district summary { min-height: 44px; cursor: pointer; font-weight: 700; overflow-wrap: anywhere; }
+.cri-canton, .cri-district { margin-inline-start: clamp(.25rem, 1vw, .75rem); }
+.cri-province h3, .cri-canton h4 { margin-block: 1rem .5rem; }
+.ct-page table { min-width: 0; table-layout: fixed; }
+.ct-page table :is(th, td) { overflow-wrap: anywhere; }
+.ct-page table th:first-child { width: 56%; }
+.ct-page table :is(th, td):not(:first-child) { width: 22%; }
+.ct-page table caption { overflow-wrap: anywhere; text-align: left; }
+@media (max-width: 480px) { .ct-page table { font-size: .8rem; } .ct-page table :is(th, td) { padding-inline: .2rem; } }
+.ct-page table caption { white-space: normal; max-width: 100%; }

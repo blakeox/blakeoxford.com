@@ -391,6 +391,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.append(('municipal', 'Municipal', '/countries/slv/municipal', 'Municipal elections'))
     if code == 'PER':
         views.insert(3, ('presidential-2026', '2026 presidential', '/countries/per/presidential-2026', '2026 presidential votes by area, both rounds'))
+    if code == 'CRI':
+        views.insert(3, ('presidential-2026', '2026 areas', '/countries/cri/presidential-2026', '2026 presidential votes by province, canton and district'))
     if code == 'NIC':
         views.insert(3, ('caribbean-councils', 'Regional councils', '/countries/nic/caribbean-councils', 'Caribbean regional councils'))
     if code == 'PRY':
