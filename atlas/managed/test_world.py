@@ -122,7 +122,7 @@ class AngolaTest(unittest.TestCase):
             self.assertEqual(sum(data[k] for k in ('valid', 'blank', 'invalid', 'rejected', 'abandoned')), data['voters'])
             page = (target / 'world/tls.html').read_text()
             self.assertIn('not a direct presidential ballot', page)
-            self.assertIn('Municipal and overseas returns are not yet indexed', page)
+            self.assertIn('Parliamentary local returns are not yet indexed', page)
             self.assertIn('288,289', page)
             self.assertIn('26 abandoned', page)
             self.assertIn('href="/world/tls-2023.json"', page)

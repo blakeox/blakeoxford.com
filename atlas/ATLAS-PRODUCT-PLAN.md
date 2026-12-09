@@ -54,3 +54,5 @@ Legislative seat summaries are published for indexed Latin American and wider-wo
 - Panama 2024: integrating the tribunal’s complete presidential returns for 12 published geographic groupings, 39 circuits and a separate advance-vote category. Combined comarca boundaries and source percentage errors remain explicit; the official national tally reconciles to the proclamation.
 
 - Guatemala 2023 local results: FOCO's tabulation of tribunal preliminary reporting covers 22 departments, with the Central District separate. Overseas voting is excluded from the local view; blank and invalid ballots are combined. FOCO's national figures differ from certified national results, which remain separate.
+
+- Timor-Leste 2022: adding court-certified presidential rounds and Ministry of State Administration runoff votes for 13 domestic areas and five overseas locations. The court omits abandoned ballots from its published accounting breakdown; the observation report records them separately. First-round local counts and parliamentary local results remain gaps.
