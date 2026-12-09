@@ -17,7 +17,8 @@ CYCLES = {
               '95': 'Frente de Izquierda y de Trabajadores – Unidad'}),
 }
 NAMES = {'CONSTITUCION': 'Constitución', 'GENERAL LOPEZ': 'General López',
-         'SAN JERONIMO': 'San Jerónimo', 'SAN MARTIN': 'San Martín',
+         'SAN CRISTOBAL': 'San Cristóbal', 'SAN JERONIMO': 'San Jerónimo',
+         'SAN MARTIN': 'San Martín',
          'LA CAPITAL': 'La Capital', 'LAS COLONIAS': 'Las Colonias', '9 DE JULIO': '9 de Julio'}
 
 

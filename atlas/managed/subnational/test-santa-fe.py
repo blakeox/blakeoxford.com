@@ -27,9 +27,13 @@ assert (rosario['affirmative'], rosario['valid_source'], rosario['cast']) == (63
 with (folder / 'santa-fe-governors.csv').open(newline='', encoding='utf-8') as source:
     rows = list(csv.DictReader(source))
 assert len(rows) == 140
+assert all('SAN CRISTOBAL' in cycle['departments'] for cycle in data['cycles'].values())
+assert {row['date'] for row in rows if row['area'] == 'San Cristóbal'} == {'2019-06-16', '2023-09-10'}
+assert all(row['area'] != 'San Cristobal' for row in rows)
 assert all(not row['registered'] for row in rows if row['scope'] == 'Department')
 page = (folder / 'santa-fe-governors.html').read_text(encoding='utf-8')
 assert page.count('<details class="gov-state"') == 19
+assert 'id="san-cristobal"><summary><strong>San Cristóbal</strong>' in page
 assert all(x in page for x in ('Omar Perotti', 'Maximiliano Pullaro', 'Share of affirmative votes',
                                'id="rosario"', '636,755', 'aria-current="page"'))
 assert 'href="/countries/arg/santa-fe-governors"' in folder.with_suffix('.html').read_text(encoding='utf-8')
