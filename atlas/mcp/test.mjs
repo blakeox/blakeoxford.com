@@ -157,8 +157,9 @@ for (const slug of slugs) {
   if (e.href) {
    const peru2026 = slug === 'per' && ((e.date === '2026-04-12' && e.href === '/countries/per/presidential-2026') ||
     (e.date === '2026-06-07' && e.href === '/countries/per/presidential-2026#runoff'));
-   const costaRica2026 = slug === 'cri' && e.date === '2026-02-01' && e.type === 'presidential' && e.href === '/countries/cri/presidential-2026';
-   assert.ok((peru2026 || costaRica2026 || e.href.startsWith('/regional?')) && !e.href.includes('&amp;'));
+   const costaRicaAreas = slug === 'cri' && e.type === 'presidential' &&
+    ((e.date === '2026-02-01' && e.href === '/countries/cri/presidential-2026') || (e.date === '2022-02-06' && e.href === '/countries/cri/presidential-2022'));
+   assert.ok((peru2026 || costaRicaAreas || e.href.startsWith('/regional?')) && !e.href.includes('&amp;'));
   }
  }
  if (slug === 'cub') {
