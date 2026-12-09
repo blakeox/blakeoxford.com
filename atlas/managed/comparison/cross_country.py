@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot, iso_day, paraguay_2023_ballot, panama_2024_ballot, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot, iso_day, paraguay_2023_ballot, panama_2024_ballot, peru_2026_ballots, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 from presidential_results import load_results
 from timor_presidential import load_tl_presidential
@@ -28,7 +28,9 @@ def comparison_rows(votes):
         if record and code == 'BOL' and record['date'] == '2019-10-20':
             record = None  # Annulled under Law 1266, as in the national series.
         latest = None
-        if code == 'HND' and (not records or max(item['date'] for item in records) <= '2025-11-30'):
+        if code == 'PER' and (not records or max(item['date'] for item in records) <= '2026-04-12'):
+            latest = peru_2026_ballots()[0]
+        elif code == 'HND' and (not records or max(item['date'] for item in records) <= '2025-11-30'):
             latest = honduras_2025_ballot()
         elif code == 'CHL' and (not records or max(item['date'] for item in records) <= '2025-11-16'):
             latest = chile_ballots()[0][-1]
@@ -60,7 +62,7 @@ def comparison_rows(votes):
                      'comparison': '/compare' if code == 'ARG' else f'/compare/{code.lower()}',
                      'ballot': latest,
                      'note': ' '.join(dict.fromkeys(filter(None, (
-                         data['note'], record.get('note') if latest and record else None)))),
+                         data['note'], record.get('note') if latest and record and latest['date'] == record['date'] else None)))),
                      'reason': UNAVAILABLE.get(code) if code != 'HTI' else None})
     return sorted(rows, key=lambda row: row['name'])
 
