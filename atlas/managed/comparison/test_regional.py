@@ -66,7 +66,7 @@ class RegionalComparisonTest(unittest.TestCase):
         self.assertEqual(new['source']['type'], 'official_proclamation')
         self.assertAlmostEqual(ecuador['pairs'][0]['leader_margin_change_pp'], 7.5872, 4)
         peru = structure_comparison('PER', PROFILES['PER'])
-        self.assertEqual([r['date'] for r in peru['ballots']['runoff']][-2:], ['2016-06-05', '2021-06-06'])
+        self.assertEqual([r['date'] for r in peru['ballots']['runoff']][-3:], ['2016-06-05', '2021-06-06', '2026-06-07'])
         bolivia = structure_comparison('BOL', PROFILES['BOL'])
         self.assertNotIn('2019-10-20', [r['date'] for r in bolivia['ballots']['first']])
         self.assertTrue(bolivia['context_sources'])

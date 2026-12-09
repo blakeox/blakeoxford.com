@@ -154,7 +154,11 @@ for (const slug of slugs) {
   assert.match(e.date, /^\d{4}(-\d{2}(-\d{2})?)?$/);
   if (e.type === 'senate') assert.equal(e.chamber, 'upper');
   if (e.seats_at_stake !== undefined) assert.ok(Number.isInteger(e.seats_at_stake) && e.seats_at_stake > 0);
-  if (e.href) assert.ok(e.href.startsWith('/regional?') && !e.href.includes('&amp;'));
+  if (e.href) {
+   const peru2026 = slug === 'per' && ((e.date === '2026-04-12' && e.href === '/countries/per/presidential-2026') ||
+    (e.date === '2026-06-07' && e.href === '/compare/per'));
+   assert.ok((peru2026 || e.href.startsWith('/regional?')) && !e.href.includes('&amp;'));
+  }
  }
  if (slug === 'cub') {
   assert.deepEqual(timeline.events.filter(e=>!(e.type in timeline.coverage_categories)).map(e=>e.type), ['indirect','assembly_ballot']);
@@ -167,8 +171,9 @@ for (const slug of slugs) {
   assert.equal(timeline.events.filter(e=>e.type==='senate').length,3);
  }
  if (slug === 'per') {
-  const election = timeline.events.filter(e=>e.date==='2026-04-12');
+  const election = timeline.events.filter(e=>e.date==='2026-04-12' && ['senate','legislative'].includes(e.type));
   assert.deepEqual(election.map(e=>[e.type,e.seats_at_stake]), [['senate',60],['legislative',130]]);
+  assert.ok(timeline.events.some(e=>e.date==='2026-04-12' && e.type==='presidential' && e.href==='/countries/per/presidential-2026'));
  }
  if (slug === 'mex') {
   const election = timeline.events.filter(e=>e.type==='legislative' && e.date.startsWith('2024-06'));
