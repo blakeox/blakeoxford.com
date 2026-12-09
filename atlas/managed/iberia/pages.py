@@ -82,8 +82,8 @@ def peer_page(slug, peer, page_shell):
     safename = escape(name)
     election_items = ''.join(election_html(item, chamber) for item in peer['elections'])
     history_items = ''.join(history_html(item) for item in peer['history'])
-    local_link = '<a href="/iberia/prt/constituencies">Constituency results</a>' if slug == 'prt' else ''
-    local_scope = 'Portugal constituency returns are available for 2024 and 2025. Presidential elections are not included.' if slug == 'prt' else 'The profile does not include subnational returns or presidential elections.'
+    local_link = '<a href="/iberia/prt/constituencies">Constituency results</a><a href="/iberia/prt/presidential">2026 presidential results</a>' if slug == 'prt' else ''
+    local_scope = 'Portugal parliamentary constituency returns are available for 2024 and 2025; the 2026 presidential first round and runoff are available nationally.' if slug == 'prt' else 'The profile does not include subnational returns or presidential elections.'
     body = f"""
 <div class="ib-page">
 {peer_nav(slug)}

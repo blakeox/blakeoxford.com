@@ -116,6 +116,7 @@ def build_coverage(target, overlay, page_shell):
                       'profile': f'/world/{slug}' if available else None,
                       'election_date': record['date'] if record else None,
                       'coverage': detail if available else None, 'local_results': local,
+                      'additional_local_results': [{'label': 'Presidential votes by constituency', 'url': '/world/cpv/presidential'}] if code == 'CPV' and (target / 'world/cpv/presidential.html').is_file() else [],
                       'included_in_latin_america_totals': False})
     output = {'latin_america_count': len(rows), 'latin_america': rows, 'iberian_peers': peers,
               'other_cplp_members': wider}
@@ -170,7 +171,7 @@ def build_coverage(target, overlay, page_shell):
     wider_items = ''.join(
         f'<li><strong><a href="{escape(row["profile"], quote=True)}">{escape(row["name"])}</a></strong>'
         f' <span>· {escape(row["election_date"])} · {escape(row["coverage"])}</span>'
-        + (f' · <a href="{escape(row["local_results"]["url"], quote=True)}">{escape(row["local_results"]["label"])}</a>' if row['local_results'] else '') + '</li>'
+        + (f' · <a href="{escape(row["local_results"]["url"], quote=True)}">{escape(row["local_results"]["label"])}</a>' if row['local_results'] else '') + ''.join(f' · <a href="{escape(item["url"], quote=True)}">{escape(item["label"])}</a>' for item in row['additional_local_results']) + '</li>'
         if row['profile'] else f'<li><strong>{escape(row["name"])}</strong> <span>· Not indexed</span></li>'
         for row in wider)
     body = f'''<header><p class="eyebrow">Latin America Election Atlas</p><h1>Election coverage by country</h1>

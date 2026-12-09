@@ -1,0 +1,5 @@
+# 2026 presidential source notes
+
+Cabo Verde: the 20 November 2026 CNE gazette, Edital 02/EleiçãoPresidencial/2026, is transcribed by constituency from https://boe.incv.cv/Bulletins/DownloadAct?id=114872 (SHA-256 `01dc3498b9e15993d90d9e3fb739a3d45d48d49e69bed9ae335bcb4c2cecc6a2`). It contains ten domestic and three overseas constituencies. The candidate counts and all published national categories sum from the constituencies. Santiago Sul's published valid, blank and invalid counts sum to one more than its published voters; the same discrepancy appears nationally. Preserve the printed counts. The CNE's proclamation and a court's procedural rejection of a candidate challenge are linked on the result page.
+
+Portugal: first-round and runoff counts are transcribed from the CNE's official gazette tables linked in the data. The runoff source explicitly identifies omissions and a net register discrepancy; published results are not adjusted here. Both candidate lists sum to the official valid-vote denominator. These results include overseas voters but do not establish official subnational presidential returns.
