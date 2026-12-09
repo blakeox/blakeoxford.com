@@ -87,7 +87,7 @@ def rows(code, country):
              'source': 'JNE signed first-round proclamation', 'url': first_source, 'href': '/countries/per/presidential-2026'},
             {'date': '2026-06-07', 'type': 'runoff', 'title': 'Runoff results',
              'note': 'Keiko Fujimori won the certified runoff with 50.135% of valid votes.',
-             'source': 'JNE Resolution 1625-2026', 'url': RUNOFF_SOURCE, 'href': '/compare/per'},
+             'source': 'JNE Resolution 1625-2026', 'url': RUNOFF_SOURCE, 'href': '/countries/per/presidential-2026#runoff'},
         ]
         existing = {(event['date'], event['type']) for event in events}
         events.extend(event for event in extra if (event['date'], event['type']) not in existing)
