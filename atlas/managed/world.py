@@ -136,7 +136,7 @@ def build_timor_leste(target, page_shell):
                    for p in sorted(parties, key=lambda p: -p['votes']))
     body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Timor-Leste</span></nav>
 <header><p class="eyebrow">Portuguese-speaking world · Southeast Asia</p><h1>Timor-Leste</h1>
-<p class="sub">Explore the 2023 national parliamentary result. Municipal and overseas returns are not yet indexed.</p></header>
+<p class="sub">Explore the 2023 national parliamentary result and <a href="/world/tls/presidential">2022 presidential results by runoff area</a>. Parliamentary local returns are not yet indexed.</p></header>
 <section class="panel world-panel" id="results"><h2>National Parliament · 21 May 2023</h2>
 <p>This party-list election filled 65 parliamentary seats; it was not a direct presidential ballot. Parties needed at least 4% of valid votes to qualify for seats, which were allocated using D’Hondt.</p>
 <div class="world-table" tabindex="0" role="region" aria-label="Timor-Leste national party results"><table><caption>Final national party votes and seats</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th><th scope="col">Seats</th></tr></thead><tbody>{rows}</tbody></table></div>

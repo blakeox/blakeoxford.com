@@ -15,7 +15,7 @@ OTHER_CPLP = (
     ('GNB', 'Guinea-Bissau', 'gnb', 'gnb-2023.json', '2023 elected groups; 29 constituency vote and seat tables'),
     ('MOZ', 'Mozambique', 'moz', 'moz-2024.json', 'National presidential votes; Assembly constituency seats'),
     ('STP', 'São Tomé and Príncipe', 'stp', 'stp-2026.json', '2026 national votes; constituency seats reported by local press'),
-    ('TLS', 'Timor-Leste', 'tls', 'tls-2023.json', 'National votes and seats; local returns not indexed'),
+    ('TLS', 'Timor-Leste', 'tls', 'tls-2023.json', '2023 parliamentary totals; 2022 presidential rounds and runoff areas'),
 )
 
 
@@ -119,7 +119,7 @@ def build_coverage(target, overlay, page_shell):
                       'profile': f'/world/{slug}' if available else None,
                       'election_date': record['date'] if record else None,
                       'coverage': detail if available else None, 'local_results': local,
-                      'additional_local_results': [{'label': 'Presidential votes by constituency', 'url': '/world/cpv/presidential'}] if code == 'CPV' and (target / 'world/cpv/presidential.html').is_file() else [],
+                      'additional_local_results': ([{'label': 'Presidential votes by constituency', 'url': '/world/cpv/presidential'}] if code == 'CPV' and (target / 'world/cpv/presidential.html').is_file() else [{'label': '2022 presidential runoff areas', 'url': '/world/tls/presidential'}] if code == 'TLS' and (target / 'world/tls/presidential.html').is_file() else []),
                       'included_in_latin_america_totals': False})
     output = {'latin_america_count': len(rows), 'latin_america': rows, 'iberian_peers': peers,
               'other_cplp_members': wider}
