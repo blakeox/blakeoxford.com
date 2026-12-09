@@ -8,6 +8,7 @@ from history.seat_results import SEAT_GAPS
 from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, panama_2024_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 from presidential_results import load_results
+from timor_presidential import load_tl_presidential
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
                     'Dominican Republic JCE', 'Costa Rica TSE, definitive scrutiny'}
@@ -157,6 +158,11 @@ def build_cross_country(target, page_shell):
     if not gnq_ballot:
         raise ValueError('Equatorial Guinea presidential comparison does not reconcile')
     cv, pt = load_results()
+    tl = load_tl_presidential()
+    tl_first = tl['first']
+    tl_ballot = ballot('TLS', tl_first['date'], 'first', [[name, '', round(100 * votes / tl_first['valid'], 3), votes] for name, votes in tl_first['candidates']], 'Court of Appeal', tl_first['source'], 'official_proclamation', '/world/tls/presidential')
+    if not tl_ballot:
+        raise ValueError('Timor-Leste presidential comparison does not reconcile')
     def official_ballot(code, date, names, votes, valid, source, route):
         rows = [(name, '', round(100 * n / valid, 3), n) for name, n in zip(names, votes, strict=True)]
         result = ballot(code, date, 'first', rows, 'National Electoral Commission', source, 'official_proclamation', route)
@@ -191,8 +197,8 @@ def build_cross_country(target, page_shell):
          'reason': None},
         {'code': 'TLS', 'name': 'Timor-Leste', 'region': 'Southeast Asia', 'profile': '/world/tls',
          'comparison': '/world/tls#results', 'comparison_label': 'Explore Timor-Leste’s 2023 result',
-         'ballot': None, 'note': None,
-         'reason': 'Timor-Leste’s 2023 parliamentary election was not a presidential ballot.'},
+         'presidential_href': '/world/tls/presidential', 'ballot': tl_ballot,
+         'note': 'The 2022 presidential runoff and 2023 parliamentary election are separate; explore the results for both rounds and runoff areas.', 'reason': None},
         {'code': 'ESP', 'name': 'Spain', 'region': 'Iberia', 'profile': '/iberia/esp',
          'comparison': '/iberia/esp/compare', 'ballot': None, 'note': None,
          'reason': 'Spain elects a parliament; its legislative results are not a direct presidential ballot.'},

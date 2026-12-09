@@ -30,6 +30,7 @@ from peru_governors import build_peru_governors
 from chile_runoffs import build_chile_runoffs
 from chile_first_rounds import build_chile_first_rounds
 from presidential_results import build_presidential
+from timor_presidential import build_tl_presidential
 from haiti_departments import build_haiti_departments
 from guatemala_departments import build_guatemala_departments
 from panama_presidential import build_panama
@@ -161,6 +162,7 @@ build_peru_governors(target, page_shell, country_views("PER", "Peru", "regional-
 build_chile_runoffs(target, page_shell, country_views("CHL", "Chile", "runoffs", map_view=None), COUNTRY_VIEW_ASSETS)
 build_chile_first_rounds(target, page_shell, country_views("CHL", "Chile", "first-rounds", map_view=None), COUNTRY_VIEW_ASSETS)
 build_presidential(target, page_shell)
+build_tl_presidential(target, page_shell)
 build_haiti_departments(target, page_shell, country_views("HTI", "Haiti", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
 build_guatemala_departments(target, page_shell, country_views("GTM", "Guatemala", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
 build_panama(target, page_shell, country_views("PAN", "Panama", "presidential-2024", map_view=None), COUNTRY_VIEW_ASSETS)
