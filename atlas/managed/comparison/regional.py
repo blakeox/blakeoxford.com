@@ -79,6 +79,20 @@ def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_so
             **({'additional_sources': list(extra_sources)} if extra_sources else {})}
 
 
+def bolivia_2025_ballots():
+    """Complete official first-round and runoff presidential totals."""
+    from bolivia_runoff import load_bolivia, NATIONAL
+    data = load_bolivia()
+    first = [(name, party, round(100 * votes / 5356534, 3), votes) for name, party, votes in data['first_candidates']]
+    runoff_names = [(data['first_candidates'][0][0], data['first_candidates'][0][1], NATIONAL[0]), (data['first_candidates'][1][0], data['first_candidates'][1][1], NATIONAL[1])]
+    runoff = [(name, party, round(100 * votes / NATIONAL[2], 3), votes) for name, party, votes in runoff_names]
+    results = [ballot('BOL', '2025-08-17', 'first', first, 'Bolivia electoral tribunal', data['first_source'], 'official_proclamation'),
+               ballot('BOL', '2025-10-19', 'runoff', runoff, 'Bolivia electoral tribunal', data['runoff_source'], 'official_proclamation')]
+    if not all(results):
+        raise ValueError('Bolivia official results failed comparison validation')
+    return results
+
+
 def panama_2024_ballot():
     """The signed proclamation and tribunal tables reconcile to candidate totals."""
     from panama_presidential import load_data
@@ -313,6 +327,10 @@ def structure_comparison(code, country):
         for stage, records in (('first', first), ('runoff', runoff)):
             dates = {r['date'] for r in records}
             groups[stage] = [r for r in groups[stage] if r['date'] not in dates] + records
+    if code == 'BOL' and any(r.get('date') == '2025-08-17' for r in country['pres']):
+        first, runoff = bolivia_2025_ballots()
+        groups['first'] = [r for r in groups['first'] if r['date'] != first['date']] + [first]
+        groups['runoff'] = [r for r in groups['runoff'] if r['date'] != runoff['date']] + [runoff]
     if code == 'PAN' and any(r.get('date') == '2024-05-05' for r in country['pres']):
         groups['first'] = [r for r in groups['first'] if r['date'] != '2024-05-05'] + [panama_2024_ballot()]
     if code == 'BRA' and any(r.get('date') == '2022-10-02' for r in country['pres']):
