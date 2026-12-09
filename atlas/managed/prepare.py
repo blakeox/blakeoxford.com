@@ -28,6 +28,7 @@ from official import apply_official_legislative, apply_official_presidential
 from governors import build_governors
 from peru_governors import build_peru_governors
 from chile_runoffs import build_chile_runoffs
+from chile_first_rounds import build_chile_first_rounds
 from chile_governors import build_chile_governors
 
 here = Path(__file__).resolve().parent
@@ -154,6 +155,7 @@ build_governors(target, page_shell, lambda code, name, active: country_views(cod
 build_chile_governors(target, page_shell, country_views("CHL", "Chile", "regional-governors", map_view=None), COUNTRY_VIEW_ASSETS)
 build_peru_governors(target, page_shell, country_views("PER", "Peru", "regional-governors", map_view=None), COUNTRY_VIEW_ASSETS)
 build_chile_runoffs(target, page_shell, country_views("CHL", "Chile", "runoffs", map_view=None), COUNTRY_VIEW_ASSETS)
+build_chile_first_rounds(target, page_shell, country_views("CHL", "Chile", "first-rounds", map_view=None), COUNTRY_VIEW_ASSETS)
 build_coverage(target, target, page_shell)
 build_cross_country(target, page_shell)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")

@@ -71,6 +71,9 @@ class CrossCountryTest(unittest.TestCase):
         self.assertEqual(haiti['source']['label'], 'Haiti CEP, final tally')
         self.assertEqual(haiti['candidate_vote_denominator'], 1062839)
         self.assertEqual(haiti['candidates'][0]['votes'], 590927)
+        chile = next(row for row in rows if row['code'] == 'CHL')['ballot']
+        self.assertEqual((chile['date'], chile['candidates'][0]['candidate'], chile['candidate_vote_denominator']),
+                         ('2025-11-16', 'Jeannette Jara Román', 12975034))
         mexico = next(row for row in rows if row['code'] == 'MEX')
         self.assertEqual(mexico['ballot']['date'], '2024-06-02')
         self.assertEqual(mexico['ballot']['source']['label'], 'Mexico INE')

@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
@@ -26,7 +26,9 @@ def comparison_rows(votes):
         if record and code == 'BOL' and record['date'] == '2019-10-20':
             record = None  # Annulled under Law 1266, as in the national series.
         latest = None
-        if code == 'ECU' and (not records or max(item['date'] for item in records) <= '2025-02-09'):
+        if code == 'CHL' and (not records or max(item['date'] for item in records) <= '2025-11-16'):
+            latest = chile_ballots()[0][-1]
+        elif code == 'ECU' and (not records or max(item['date'] for item in records) <= '2025-02-09'):
             latest = ecuador_first_rounds()[-1]
         elif record and code == 'BRA' and record['date'] == '2022-10-02':
             latest = brazil_2022_ballot()

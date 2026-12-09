@@ -37,6 +37,8 @@ This is a living plan for a comparative election atlas across Latin America and 
 
 - Comparison readability: an aligned two-country election snapshot is being added, preserving election dates, denominators, contested-seat scope, and links to detailed sources. It does not equate presidential votes with legislative seats.
 
+- Chile 2021 and 2025: certified first-round national and regional returns and the existing runoff records are being reconciled into profiles and comparisons. The 2021 tribunal decision contains a prose typo; its table and workbook agree. Voting rules differ between cycles.
+
 ## Release controls
 
 Work in isolated branches; keep unrelated local changes untouched. Validate the specific changes and required CI before merging. A deployment requires the intended Cloudflare account and a verified build; rollback uses the previous verified Worker deployment, not a tool uninstall. When a dependency, source or authentication check fails, stop the affected release and record the failure and next action.

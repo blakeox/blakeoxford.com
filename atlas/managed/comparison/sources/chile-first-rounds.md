@@ -1,0 +1,7 @@
+# Chile certified presidential first rounds
+
+The data in `../../chile-first-rounds.json` comes from the Chilean election tribunal's official first-round workbooks. The extraction script pins both workbook SHA-256 digests and verifies candidate order, all 16 region sheets, overseas votes, each area's ballot arithmetic, and the national sums. Regenerate with `python3 extract-chile-first-rounds.py /path/to/2021.xlsx /path/to/2025.xlsx` from `atlas/managed` using a research environment with openpyxl; production builds use the checked-in JSON.
+
+The [2021 tribunal decision](https://tricel.cl/wp-content/uploads/2023/01/2021-Primera-votacion-Presidente.pdf) has 7,082,345 in narrative prose, but the decision's table, candidate sum, and official workbook agree on 7,028,345 valid votes. The [2025 decision](https://www.bcn.cl/leychile/navegar?idNorma=1219231) reports 12,975,034 valid votes including abroad; its candidate counts and the 17 workbook areas reconcile. Haiti's polling station did not open in 2021; Haiti and Jordan did not open in 2025, as noted in the overseas worksheets. Voting was voluntary in 2021 and compulsory within Chile in 2025.
+
+The first-round leader is not necessarily the elected president: Jeannette Jara led the first round in 2025, and José Antonio Kast won the certified runoff. The pre-existing runoff dataset supplies runoff results and its commune drilldown. The independent archival map remains unchanged, and its first-round geography must not be presented as the newly certified national supplement.
