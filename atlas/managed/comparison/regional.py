@@ -40,6 +40,7 @@ NOTES = {
     'VEN': 'The comparisons reflect recorded tallies, not an assessment of electoral conditions or a substitute for disputed and unindexed later returns.',
     'NIC': 'The comparisons reflect recorded tallies, not an assessment of competition, participation, or whether parties were able to contest the ballot.',
     'HND': 'The 2025 declaration counted 18,820 of 19,167 voting records (98.18%); it is not a complete count. Shares are recalculated from the five published candidate totals; the declaration truncates its printed percentages. Comparisons do not resolve disputes over the conduct of elections.',
+    'PER': 'The 2026 first round identifies political organizations rather than candidates; the JNE assigned votes for the excluded PTE-Perú ticket to invalid ballots. Its national and geographic counts include overseas votes. The runoff is a separate contest.',
     'ECU': 'The 2023 first round uses the CNE proclamation; its embedded report is labeled preliminary. The 2025 first round uses the EU mission’s complete candidate table, corroborated by the CNE’s top-two proclamation and a CNE-sourced academic table. The EU report lists a turnout total 4,078 higher than that table; these comparisons sum candidate votes and do not calculate turnout. Ecuador’s 2023 runoff was a snap election. Both runoffs featured the same two leading candidates, but Daniel Noboa’s 2023 electoral alliance and 2025 ticket are not identical party labels.',
 }
 
@@ -223,6 +224,24 @@ def peru_ballots():
     return ballots
 
 
+def peru_2026_ballots():
+    from peru_2026 import load_peru_2026, RUNOFF_SOURCE
+    d = load_peru_2026()
+    total = sum(d['national'])
+    rows = [(name, '', round(100 * votes / total, 3), votes)
+            for name, votes in zip(d['parties'], d['national'], strict=True)]
+    first = ballot('PER', d['date'], 'first', rows, 'JNE signed first-round proclamation', d['source'],
+                   'official_proclamation')
+    runoff = ballot('PER', '2026-06-07', 'runoff',
+                    [('Keiko Fujimori', 'Fuerza Popular', 50.135, 9223396),
+                     ('Roberto Sánchez', 'Juntos por el Perú', 49.865, 9173755)],
+                    'JNE Resolution 1625-2026', RUNOFF_SOURCE, 'official_proclamation')
+    if not first or not runoff:
+        raise ValueError('Peru 2026 returns failed validation')
+    first['detail_href'] = '/countries/per/presidential-2026'
+    return first, runoff
+
+
 
 def brazil_2022_ballot():
     """Use TSE's complete national return; leave the incomplete archive untouched."""
@@ -377,6 +396,9 @@ def structure_comparison(code, country):
         groups['runoff'].extend(ecuador_ballots())
     if code == 'PER':
         groups['runoff'].extend(peru_ballots())
+        first, runoff = peru_2026_ballots()
+        groups['first'] = [r for r in groups['first'] if r['date'] != first['date']] + [first]
+        groups['runoff'] = [r for r in groups['runoff'] if r['date'] != runoff['date']] + [runoff]
     pairs = []
     included = {}
     for stage, selected in groups.items():
@@ -415,6 +437,8 @@ def ballot_html(row):
     links.extend(source_link(source) for source in row.get('additional_sources', []))
     if row.get('map_href'):
         links.append(f'<a href="{escape(row["map_href"], quote=True)}">Open archive result</a>')
+    if row.get('detail_href'):
+        links.append(f'<a href="{escape(row["detail_href"], quote=True)}">Explore first-round areas</a>')
     when = row['date']
     status = f'<p>{escape(row["count_status"])}</p>' if row.get('count_status') else ''
     return f'''<div class="rc-ballot">

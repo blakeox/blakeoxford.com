@@ -32,6 +32,7 @@ from chile_first_rounds import build_chile_first_rounds
 from presidential_results import build_presidential
 from timor_presidential import build_tl_presidential
 from bolivia_runoff import build_bolivia_runoff
+from peru_2026 import build_peru_2026
 from haiti_departments import build_haiti_departments
 from guatemala_departments import build_guatemala_departments
 from panama_presidential import build_panama
@@ -168,6 +169,7 @@ build_haiti_departments(target, page_shell, country_views("HTI", "Haiti", "depar
 build_guatemala_departments(target, page_shell, country_views("GTM", "Guatemala", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
 build_panama(target, page_shell, country_views("PAN", "Panama", "presidential-2024", map_view=None), COUNTRY_VIEW_ASSETS)
 build_bolivia_runoff(target, page_shell, country_views("BOL", "Bolivia", "runoff-2025", map_view=None), COUNTRY_VIEW_ASSETS)
+build_peru_2026(target, page_shell, country_views("PER", "Peru", "presidential-2026", map_view=None), COUNTRY_VIEW_ASSETS)
 build_coverage(target, target, page_shell)
 build_cross_country(target, page_shell)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
