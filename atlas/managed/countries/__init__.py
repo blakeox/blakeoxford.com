@@ -387,6 +387,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.insert(3, ('departments', 'Departments', '/countries/pry/departments', 'Paraguay departmental elections'))
     if code == 'PAN':
         views.insert(3, ('presidential-2024', '2024 areas', '/countries/pan/presidential-2024', 'Panama 2024 presidential votes by area'))
+    if code == 'GTM':
+        views.insert(3, ('departments', '2023 areas', '/countries/gtm/departments', 'Guatemala preliminary presidential votes by area'))
     if code == 'HTI':
         views.insert(3, ('departments', 'Departments', '/countries/hti/departments', 'Haiti preliminary presidential votes by department'))
     if code == 'URY':
