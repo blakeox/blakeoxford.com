@@ -1,0 +1,41 @@
+{"country":"CHL","fields":"candidate votes in ballot order; null, blank, valid, cast, registered",
+"cycles":[
+{"date": "2021-11-21", "rule": "Voluntary", "source": "https://tricel.cl/wp-content/uploads/2021/12/Resultados-Ofciales-Eleccion-Presidencial-21-de-noviembre-de-2021.xlsx", "sha256": "2adf8a2505f76453df63966a646b10b81dcef0e41c8ce8b22f7111f673acc049", "decision": "https://tricel.cl/wp-content/uploads/2023/01/2021-Primera-votacion-Presidente.pdf", "names": ["Gabriel Boric Font", "José Antonio Kast Rist", "Yasna Provoste Campillay", "Sebastián Sichel Ramírez", "Eduardo Artés Brichetti", "Marco Enríquez-Ominami Gumucio", "Franco Parisi Fernández"], "national": [1815024, 1961779, 815563, 898635, 102897, 534383, 900064, 55480, 30493, 7028345, 7114318, 15030974],"areas":[
+{"id":1,"name":"Tarapacá","overseas":false,"values":[19975,33273,9441,8354,1343,6874,29906,826,362,109166,110354,260147]},
+{"id":2,"name":"Antofagasta","overseas":false,"values":[41487,42299,17542,14729,2551,14395,68473,1684,678,201476,203838,481800]},
+{"id":3,"name":"Atacama","overseas":false,"values":[20418,19017,27501,7097,1309,5295,25443,738,367,106080,107185,242779]},
+{"id":4,"name":"Coquimbo","overseas":false,"values":[68203,56998,35992,27404,3735,18795,52426,2141,1321,263553,267015,623580]},
+{"id":5,"name":"Valparaíso","overseas":false,"values":[223384,211904,81855,95658,13223,63842,103996,6301,2813,793862,802976,1612630]},
+{"id":6,"name":"O’Higgins","overseas":false,"values":[87861,92349,48274,50330,4063,28306,52409,3187,2094,363592,368873,780303]},
+{"id":7,"name":"Maule","overseas":false,"values":[78918,127027,56257,54919,3756,27453,55047,3711,2424,403377,409512,892246]},
+{"id":8,"name":"Biobío","overseas":false,"values":[117325,199475,72905,63009,7213,39976,112004,5289,3199,611907,620395,1337610]},
+{"id":9,"name":"La Araucanía","overseas":false,"values":[65297,166017,48731,40957,4069,21824,46934,3774,2536,393829,400139,887606]},
+{"id":10,"name":"Los Lagos","overseas":false,"values":[66520,105763,47930,35552,4013,17539,48430,2733,2471,325747,330951,746353]},
+{"id":11,"name":"Aysén","overseas":false,"values":[9975,11761,6574,3921,508,2017,5153,428,340,39909,40677,98558]},
+{"id":12,"name":"Magallanes","overseas":false,"values":[21136,19291,6854,5759,655,6640,8740,648,304,69075,70027,158483]},
+{"id":13,"name":"Santiago Metropolitan","overseas":false,"values":[892593,721457,294990,440052,51045,256723,220716,20029,8860,2877576,2906465,5862179]},
+{"id":14,"name":"Los Ríos","overseas":false,"values":[36980,52919,21780,16287,2044,8681,20932,1426,1076,159623,162125,353056]},
+{"id":15,"name":"Arica y Parinacota","overseas":false,"values":[15077,25120,8423,6194,983,4703,24296,756,332,84796,85884,191628]},
+{"id":16,"name":"Ñuble","overseas":false,"values":[31702,69937,28358,24616,1699,10491,24162,1645,1250,190965,193860,430998]},
+{"id":17,"name":"Abroad","overseas":true,"values":[18173,7172,2156,3797,688,829,997,164,66,33812,34042,71018]}
+]},
+{"date": "2025-11-16", "rule": "Compulsory in Chile", "source": "https://tricel.cl/wp-content/uploads/2026/02/Resultados-definitivos-eleccion-Presidencial-2025-Primera-Vuelta.xlsx", "sha256": "d39e58a427adaf7f0befd10dd8f16d1767ca10983775e3bd66e45e4b64da0f91", "decision": "https://www.bcn.cl/leychile/navegar?idNorma=1219231", "names": ["Franco Parisi Fernández", "Jeannette Jara Román", "Marco Antonio Enríquez-Ominami Gumucio", "Johannes Kaiser Barents-Von Hohenhagen", "José Antonio Kast Rist", "Eduardo Antonio Artés Brichetti", "Evelyn Matthei Fornet", "Harold Mayne-Nicholls Sécul"], "national": [2557737, 3483490, 154698, 1808434, 3104458, 85392, 1617720, 163105, 361403, 141989, 12975034, 13478426, 15779102],"areas":[
+{"id":1,"name":"Tarapacá","overseas":false,"values":[64165,45297,2225,30010,46609,1116,14310,2359,5165,2149,206091,213405,266119]},
+{"id":2,"name":"Antofagasta","overseas":false,"values":[138278,92110,4465,51556,71074,2106,29443,5475,12578,4576,394507,411661,500062]},
+{"id":3,"name":"Atacama","overseas":false,"values":[65949,53457,2339,26593,38009,1103,12770,2004,5886,2755,202224,210865,248271]},
+{"id":4,"name":"Coquimbo","overseas":false,"values":[149396,153843,6695,76985,106700,3271,56437,6289,18175,8093,559616,585884,677000]},
+{"id":5,"name":"Valparaíso","overseas":false,"values":[271022,410666,18191,214143,281859,9677,165236,19315,45035,16481,1390109,1451625,1693743]},
+{"id":6,"name":"O’Higgins","overseas":false,"values":[159709,178477,9063,101129,186243,3843,82768,8185,21593,8397,729417,759407,830744]},
+{"id":7,"name":"Maule","overseas":false,"values":[183607,179029,9159,113150,253046,3710,79690,7715,23029,9968,829106,862103,950226]},
+{"id":8,"name":"Biobío","overseas":false,"values":[294839,259422,12717,155910,318432,7458,114016,12469,32279,12125,1175263,1219667,1379927]},
+{"id":9,"name":"La Araucanía","overseas":false,"values":[154474,147282,8191,115519,244577,4662,69011,7386,19186,8911,751102,779199,925402]},
+{"id":10,"name":"Los Lagos","overseas":false,"values":[140907,142719,6848,104352,174962,3943,64453,7288,18616,9278,645472,673366,789065]},
+{"id":11,"name":"Aysén","overseas":false,"values":[11557,19040,802,14140,16069,458,7018,719,1909,1148,69803,72860,99575]},
+{"id":12,"name":"Magallanes","overseas":false,"values":[19170,33616,2177,19739,27426,695,11784,1768,4249,1770,116375,122394,160092]},
+{"id":13,"name":"Santiago Metropolitan","overseas":false,"values":[712720,1556040,62419,642526,1090443,37888,821876,72883,130359,46689,4996795,5173843,6080386]},
+{"id":14,"name":"Los Ríos","overseas":false,"values":[61322,73871,3177,47386,81293,2057,30042,3473,7903,3350,302621,313874,370100]},
+{"id":15,"name":"Arica y Parinacota","overseas":false,"values":[41996,34346,1735,27284,33064,874,10105,1452,5037,1737,150856,157630,195604]},
+{"id":16,"name":"Ñuble","overseas":false,"values":[86747,74512,3966,59269,123894,2006,38066,3424,10049,4435,391884,406368,451851]},
+{"id":17,"name":"Abroad","overseas":true,"values":[1879,29763,529,8743,10758,525,10695,901,355,127,63793,64275,160935]}
+]}
+]}

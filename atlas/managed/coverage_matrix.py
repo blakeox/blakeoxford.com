@@ -31,7 +31,7 @@ LOCAL_RESULTS = {
     'ARG': [('2023 presidential results by province', '/argentina'), ('2023 voting circuits', '/local')],
     'BLZ': [('Municipal elections', '/countries/blz/municipal')],
     'BRA': [('State governor elections', '/countries/bra/governors')],
-    'CHL': [('Presidential runoffs by commune', '/countries/chl/runoffs'), ('Regional governor elections', '/countries/chl/governors')],
+    'CHL': [('Presidential first rounds by region', '/countries/chl/first-rounds'), ('Presidential runoffs by commune', '/countries/chl/runoffs'), ('Regional governor elections', '/countries/chl/governors')],
     'CUB': [('Municipal participation', '/countries/cub/municipal')],
     'GUY': [('Regional council elections', '/countries/guy/regional-councils')],
     'MEX': [('Federal-entity comparison', '/compare/mex')],
