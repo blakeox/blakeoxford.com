@@ -1,0 +1,315 @@
+{
+  "country": "PER",
+  "date": "2026-06-07",
+  "source": "https://portal.jne.gob.pe/portal_documentos/files/8a35eaaf-9da8-486a-8681-c911e4cbafa4.pdf",
+  "parties": [
+    "FUERZA POPULAR",
+    "JUNTOS POR EL PERÚ"
+  ],
+  "national": [
+    9223396,
+    9173755
+  ],
+  "areas": [
+    {
+      "name": "Amazonas",
+      "votes": [
+        69220,
+        125555
+      ],
+      "blank": 1825,
+      "invalid": 11449,
+      "cast": 208049
+    },
+    {
+      "name": "Áncash",
+      "votes": [
+        270818,
+        353564
+      ],
+      "blank": 6118,
+      "invalid": 50592,
+      "cast": 681092
+    },
+    {
+      "name": "Apurímac",
+      "votes": [
+        43413,
+        187285
+      ],
+      "blank": 1938,
+      "invalid": 12426,
+      "cast": 245062
+    },
+    {
+      "name": "Arequipa",
+      "votes": [
+        334264,
+        584000
+      ],
+      "blank": 3777,
+      "invalid": 56775,
+      "cast": 978816
+    },
+    {
+      "name": "Ayacucho",
+      "votes": [
+        67502,
+        258505
+      ],
+      "blank": 2362,
+      "invalid": 15922,
+      "cast": 344291
+    },
+    {
+      "name": "Cajamarca",
+      "votes": [
+        246039,
+        494097
+      ],
+      "blank": 7519,
+      "invalid": 50471,
+      "cast": 798126
+    },
+    {
+      "name": "Callao",
+      "votes": [
+        403845,
+        211803
+      ],
+      "blank": 3233,
+      "invalid": 42070,
+      "cast": 660951
+    },
+    {
+      "name": "Cusco",
+      "votes": [
+        167218,
+        596621
+      ],
+      "blank": 5010,
+      "invalid": 47125,
+      "cast": 815974
+    },
+    {
+      "name": "Huancavelica",
+      "votes": [
+        37004,
+        161991
+      ],
+      "blank": 1556,
+      "invalid": 9928,
+      "cast": 210479
+    },
+    {
+      "name": "Huánuco",
+      "votes": [
+        140904,
+        252225
+      ],
+      "blank": 3235,
+      "invalid": 25152,
+      "cast": 421516
+    },
+    {
+      "name": "Ica",
+      "votes": [
+        282464,
+        261387
+      ],
+      "blank": 3365,
+      "invalid": 29110,
+      "cast": 576326
+    },
+    {
+      "name": "Junín",
+      "votes": [
+        323824,
+        394718
+      ],
+      "blank": 4788,
+      "invalid": 45196,
+      "cast": 768526
+    },
+    {
+      "name": "La Libertad",
+      "votes": [
+        604436,
+        445569
+      ],
+      "blank": 7078,
+      "invalid": 79694,
+      "cast": 1136777
+    },
+    {
+      "name": "Lambayeque",
+      "votes": [
+        437358,
+        305863
+      ],
+      "blank": 5223,
+      "invalid": 55617,
+      "cast": 804061
+    },
+    {
+      "name": "Lima",
+      "votes": [
+        4072836,
+        2340068
+      ],
+      "blank": 33023,
+      "invalid": 385502,
+      "cast": 6831429
+    },
+    {
+      "name": "Loreto",
+      "votes": [
+        214215,
+        189943
+      ],
+      "blank": 3444,
+      "invalid": 26217,
+      "cast": 433819
+    },
+    {
+      "name": "Madre de Dios",
+      "votes": [
+        29401,
+        66058
+      ],
+      "blank": 596,
+      "invalid": 4567,
+      "cast": 100622
+    },
+    {
+      "name": "Moquegua",
+      "votes": [
+        33495,
+        88558
+      ],
+      "blank": 622,
+      "invalid": 6699,
+      "cast": 129374
+    },
+    {
+      "name": "Pasco",
+      "votes": [
+        51747,
+        79930
+      ],
+      "blank": 992,
+      "invalid": 8405,
+      "cast": 141074
+    },
+    {
+      "name": "Piura",
+      "votes": [
+        590489,
+        445100
+      ],
+      "blank": 9082,
+      "invalid": 80007,
+      "cast": 1124678
+    },
+    {
+      "name": "Puno",
+      "votes": [
+        96486,
+        613281
+      ],
+      "blank": 2743,
+      "invalid": 33291,
+      "cast": 745801
+    },
+    {
+      "name": "San Martín",
+      "votes": [
+        219293,
+        264127
+      ],
+      "blank": 4581,
+      "invalid": 34569,
+      "cast": 522570
+    },
+    {
+      "name": "Tacna",
+      "votes": [
+        66335,
+        165063
+      ],
+      "blank": 1134,
+      "invalid": 12319,
+      "cast": 244851
+    },
+    {
+      "name": "Tumbes",
+      "votes": [
+        82280,
+        45530
+      ],
+      "blank": 996,
+      "invalid": 9769,
+      "cast": 138575
+    },
+    {
+      "name": "Ucayali",
+      "votes": [
+        143122,
+        129181
+      ],
+      "blank": 2215,
+      "invalid": 16474,
+      "cast": 290992
+    },
+    {
+      "name": "África",
+      "votes": [
+        30,
+        20
+      ],
+      "blank": 0,
+      "invalid": 2,
+      "cast": 52
+    },
+    {
+      "name": "América",
+      "votes": [
+        121769,
+        61200
+      ],
+      "blank": 1198,
+      "invalid": 11577,
+      "cast": 195744
+    },
+    {
+      "name": "Asia",
+      "votes": [
+        8135,
+        989
+      ],
+      "blank": 31,
+      "invalid": 256,
+      "cast": 9411
+    },
+    {
+      "name": "Europa",
+      "votes": [
+        64067,
+        50741
+      ],
+      "blank": 702,
+      "invalid": 6523,
+      "cast": 122033
+    },
+    {
+      "name": "Oceanía",
+      "votes": [
+        1387,
+        783
+      ],
+      "blank": 10,
+      "invalid": 132,
+      "cast": 2312
+    }
+  ]
+}
