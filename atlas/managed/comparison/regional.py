@@ -39,7 +39,7 @@ NOTES = {
     'BOL': 'The October 2019 election was annulled under Law 1266 and is excluded from the comparable series.',
     'VEN': 'The comparisons reflect recorded tallies, not an assessment of electoral conditions or a substitute for disputed and unindexed later returns.',
     'NIC': 'The comparisons reflect recorded tallies, not an assessment of competition, participation, or whether parties were able to contest the ballot.',
-    'HND': 'The comparisons reflect recorded tallies and do not resolve disputes over the conduct of elections.',
+    'HND': 'The 2025 declaration counted 18,820 of 19,167 voting records (98.18%); it is not a complete count. Shares are recalculated from the five published candidate totals; the declaration truncates its printed percentages. Comparisons do not resolve disputes over the conduct of elections.',
     'ECU': 'The 2023 first round uses the CNE proclamation; its embedded report is labeled preliminary. The 2025 first round uses the EU mission’s complete candidate table, corroborated by the CNE’s top-two proclamation and a CNE-sourced academic table. The EU report lists a turnout total 4,078 higher than that table; these comparisons sum candidate votes and do not calculate turnout. Ecuador’s 2023 runoff was a snap election. Both runoffs featured the same two leading candidates, but Daniel Noboa’s 2023 electoral alliance and 2025 ticket are not identical party labels.',
 }
 
@@ -91,6 +91,25 @@ def bolivia_2025_ballots():
     if not all(results):
         raise ValueError('Bolivia official results failed comparison validation')
     return results
+
+
+def honduras_2025_ballot():
+    """Declared candidate totals, explicitly limited to the records counted."""
+    candidates = [('Nasry Juan Asfura Zablah', 'Partido Nacional de Honduras', 1479822),
+                  ('Salvador Alejandro César Nasralla Salum', 'Partido Liberal de Honduras', 1452796),
+                  ('Rixi Ramona Moncada Godoy', 'Partido Libertad y Refundación', 705428),
+                  ('Jorge Nelson Ávila Gutiérrez', 'Partido Innovación y Unidad Social Demócrata', 29988),
+                  ('Mario Enrique Rivera Callejas', 'Partido Demócrata Cristiano de Honduras', 6442)]
+    total = sum(votes for _, _, votes in candidates)
+    rows = [(name, party, round(100 * votes / total, 3), votes) for name, party, votes in candidates]
+    result = ballot('HND', '2025-11-30', 'first', rows, 'Honduras CNE declaration',
+                    'https://www.tsc.gob.hn/web/leyes/Certificacion-3014-2025.pdf', 'official_proclamation',
+                    extra_sources=({'label': 'EU election observation report',
+                        'url': 'https://www.eeas.europa.eu/sites/default/files/2026/documents/EU%20EOM%20HND%202025%20FR%20-%20EN.pdf'},))
+    if not result or total != 3674476:
+        raise ValueError('Honduras declared candidate totals failed validation')
+    result['count_status'] = 'Declared from 18,820 of 19,167 voting records (98.18%); incomplete count'
+    return result
 
 
 def panama_2024_ballot():
@@ -327,6 +346,8 @@ def structure_comparison(code, country):
         for stage, records in (('first', first), ('runoff', runoff)):
             dates = {r['date'] for r in records}
             groups[stage] = [r for r in groups[stage] if r['date'] not in dates] + records
+    if code == 'HND' and not any(r.get('date', '') > '2025-11-30' for r in country['pres']):
+        groups['first'] = [r for r in groups['first'] if r['date'] != '2025-11-30'] + [honduras_2025_ballot()]
     if code == 'BOL' and any(r.get('date') == '2025-08-17' for r in country['pres']):
         first, runoff = bolivia_2025_ballots()
         groups['first'] = [r for r in groups['first'] if r['date'] != first['date']] + [first]
@@ -395,8 +416,10 @@ def ballot_html(row):
     if row.get('map_href'):
         links.append(f'<a href="{escape(row["map_href"], quote=True)}">Open archive result</a>')
     when = row['date']
+    status = f'<p>{escape(row["count_status"])}</p>' if row.get('count_status') else ''
     return f'''<div class="rc-ballot">
 <h3><time datetime="{when}">{date.fromisoformat(when):%d %b %Y}</time></h3>
+{status}
 <p><strong>{escape(leader['candidate'])}</strong> <span>{leader['share_pct']:.2f}%</span><br>{escape(leader['party'])}</p>
 <p>Second: {escape(second['candidate'])} ({second['share_pct']:.2f}%)</p>
 <p>Lead over second: {margin:.2f} pp · Candidate votes: {row['candidate_vote_denominator']:,}</p>
