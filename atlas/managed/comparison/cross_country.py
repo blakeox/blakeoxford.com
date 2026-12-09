@@ -232,6 +232,7 @@ def build_cross_country(target, page_shell):
 <h1>Compare countries</h1>
 <p class="sub">Place recorded presidential and legislative election results side by side, then explore each country's history and available local detail.</p></header>
 <p>Presidential votes and legislative seats are separate measures. Dates, sources and electoral systems differ; first-round leaders may not win the election.</p>
+<p id="cc-fallback" class="panel cc-method">Country selection and shared comparison links require JavaScript. All country records are shown below, with links to their sources and local results.</p>
 <form class="cc-filter panel" id="cc-filter" hidden aria-label="Choose countries to compare">
 <div><label for="cc-first">First country</label><select id="cc-first"><option value="">All countries</option>{options}</select></div>
 <div><label for="cc-second">Second country</label><select id="cc-second"><option value="">None selected</option>{options}</select></div>
