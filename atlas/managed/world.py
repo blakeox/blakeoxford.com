@@ -88,7 +88,7 @@ def build_cabo_verde(target, page_shell):
 <div class="world-table" tabindex="0" role="region" aria-label="{escape(row['name'], quote=True)} party votes"><table><caption>{escape(row['name'])}: votes by party</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{breakdown}</tbody></table></div></details>''')
     body = f'''<nav class="bo-drill-trail" aria-label="Breadcrumb"><a href="/compare-countries">Compare countries</a><span aria-current="page">Cabo Verde</span></nav>
 <header><p class="eyebrow">Portuguese-speaking world · Africa</p><h1>Cabo Verde</h1>
-<p class="sub">Explore the 2026 national legislative results and vote and seat allocations across the 13 electoral constituencies. Other years are not yet indexed.</p></header>
+<p class="sub">Explore the 2026 national legislative results and vote and seat allocations across the 13 electoral constituencies. <a href="/world/cpv/presidential">Explore the 2026 presidential election by constituency</a>.</p></header>
 <section class="panel world-panel" id="results"><h2>Legislative election · 17 May 2026</h2>
 <p>Voters elected the National Assembly; this was not a direct presidential election. Party shares below use the {valid:,} votes in the five published national party totals.</p>
 <div class="world-table" tabindex="0" role="region" aria-label="Cabo Verde national party results"><table><caption>Official final national party votes and seats</caption><thead><tr><th scope="col">Party</th><th scope="col">Votes</th><th scope="col">Reported share</th><th scope="col">Seats</th></tr></thead><tbody>{rows}</tbody></table></div>

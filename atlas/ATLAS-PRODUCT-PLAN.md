@@ -35,9 +35,9 @@ This is a living plan for a comparative election atlas across Latin America and 
 
 - Cross-country journey: direct geographic links and explicit local-data gaps are connected to the coverage ledger in release 3eab02da, so comparison readers can reach indexed drilldowns without searching through country profiles.
 
-- Comparison readability: an aligned two-country election snapshot is being added, preserving election dates, denominators, contested-seat scope, and links to detailed sources. It does not equate presidential votes with legislative seats.
+- Comparison readability: an aligned two-country election snapshot is deployed, preserving election dates, denominators, contested-seat scope, and links to detailed sources. It does not equate presidential votes with legislative seats.
 
-- Chile 2021 and 2025: certified first-round national and regional returns and the existing runoff records are being reconciled into profiles and comparisons. The 2021 tribunal decision contains a prose typo; its table and workbook agree. Voting rules differ between cycles.
+- Chile 2021 and 2025: certified first-round national and regional returns and the existing runoff records are deployed in profiles and comparisons. The 2021 tribunal decision contains a prose typo; its table and workbook agree. Voting rules differ between cycles.
 
 ## Release controls
 
@@ -46,3 +46,5 @@ Work in isolated branches; keep unrelated local changes untouched. Validate the 
 ## Comparison review
 
 Legislative seat summaries are published for indexed Latin American and wider-world elections; the cards distinguish partial renewals, preliminary and secondary-source allocations, and presidential ballots.
+
+- Portugal and Cabo Verde presidential elections: adding official 2026 national comparisons and Cabo Verde constituency detail, retaining published accounting discrepancies and overseas scope. Portugal’s runoff includes CNE-documented omissions; no adjusted counts are inferred.
