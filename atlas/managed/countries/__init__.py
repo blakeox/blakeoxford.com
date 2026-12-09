@@ -132,7 +132,7 @@ def empty_section(key, message):
 def reconciled_profile_country(code, country):
     """Add reviewed national returns without rewriting the independent map archive."""
     from comparison.regional import (NOTES, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_ballots,
-                                     ecuador_first_rounds, guatemala_2023_ballots,
+                                     ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot,
                                      paraguay_2023_ballot, panama_2024_ballot, uruguay_2024_ballot)
     supplements = {
         'CHL': lambda: [item for group in chile_ballots() for item in group],
@@ -142,6 +142,7 @@ def reconciled_profile_country(code, country):
         'PRY': lambda: [paraguay_2023_ballot()],
         'PAN': lambda: [panama_2024_ballot()],
         'GTM': lambda: list(guatemala_2023_ballots()),
+        'HND': lambda: [honduras_2025_ballot()],
         'ECU': lambda: ecuador_first_rounds() + ecuador_ballots(),
     }
     if code not in supplements:
@@ -153,6 +154,9 @@ def reconciled_profile_country(code, country):
     if code == 'ECU':
         result['note'] = ' '.join(filter(None, (result.get('note'),
             'The regional map uses an older archive and does not include the 2023 or 2025 presidential returns shown below.')))
+    if code == 'HND':
+        result['note'] = ' '.join(filter(None, (result.get('note'),
+            'The regional archive map does not include the 2025 presidential declaration below.')))
     for ballot_record in supplements[code]():
         stage, when = ballot_record['stage'], ballot_record['date']
         if stage == 'first':
@@ -163,7 +167,7 @@ def reconciled_profile_country(code, country):
             raise ValueError(f'Duplicate {code} presidential records for {when}')
         if matching:
             record = matching[0]
-        elif code in {'ECU', 'CHL'} and stage == 'first':
+        elif code in {'ECU', 'CHL', 'HND'} and stage == 'first':
             record = {'year': int(when[:4]), 'date': when, 'first': [], 'run': [], 'runDate': '',
                       'src': '', 'profile_no_archive_map': True}
             result['pres'].append(record)
@@ -180,6 +184,8 @@ def reconciled_profile_country(code, country):
                        for r in ballot_record['candidates']]
         record.setdefault('profile_round_sources', {})[key] = {
             **ballot_record['source'], 'additional': ballot_record.get('additional_sources', [])}
+        if ballot_record.get('count_status'):
+            record['profile_round_sources'][key]['label'] += f" ({ballot_record['count_status']})"
         record['profile_note'] = NOTES[code]
         if code == 'PRY' and key == 'first':
             record['profile_first_lists'] = True
