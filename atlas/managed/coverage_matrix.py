@@ -37,6 +37,7 @@ LOCAL_RESULTS = {
     'GUY': [('Regional council elections', '/countries/guy/regional-councils')],
     'MEX': [('Federal-entity comparison', '/compare/mex')],
     'NIC': [('Caribbean regional councils', '/countries/nic/caribbean-councils')],
+    'PAN': [('2024 presidential votes by area and circuit', '/countries/pan/presidential-2024')],
     'PER': [('Regional governor elections', '/countries/per/governors')],
     'PRY': [('Departmental elections', '/countries/pry/departments')],
     'SLV': [('Municipal elections', '/countries/slv/municipal')],

@@ -31,6 +31,7 @@ from chile_runoffs import build_chile_runoffs
 from chile_first_rounds import build_chile_first_rounds
 from presidential_results import build_presidential
 from haiti_departments import build_haiti_departments
+from panama_presidential import build_panama
 from chile_governors import build_chile_governors
 
 here = Path(__file__).resolve().parent
@@ -160,6 +161,7 @@ build_chile_runoffs(target, page_shell, country_views("CHL", "Chile", "runoffs",
 build_chile_first_rounds(target, page_shell, country_views("CHL", "Chile", "first-rounds", map_view=None), COUNTRY_VIEW_ASSETS)
 build_presidential(target, page_shell)
 build_haiti_departments(target, page_shell, country_views("HTI", "Haiti", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
+build_panama(target, page_shell, country_views("PAN", "Panama", "presidential-2024", map_view=None), COUNTRY_VIEW_ASSETS)
 build_coverage(target, target, page_shell)
 build_cross_country(target, page_shell)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")

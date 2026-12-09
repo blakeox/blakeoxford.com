@@ -30,6 +30,7 @@ UNAVAILABLE = {
     'SUR': 'Suriname’s president is elected indirectly. Its National Assembly results are not a direct presidential ballot.',
 }
 NOTES = {
+    'PAN': 'The 2024 result uses the tribunal’s official candidate totals, including advance votes. Circuit groupings and the separate archive map may use different boundaries.',
     'CHL': 'First-round and runoff results use the election tribunal’s certified counts, including votes abroad. The 2021 first-round decision’s prose reports 7,082,345 valid votes, while its table and workbook reconcile to 7,028,345. Voting was voluntary in 2021 and compulsory within Chile in 2025. A first-round leader may not win the runoff.',
     'GTM': 'Guatemala’s 2023 comparison uses final TSE counts; candidate names are supplied by the EU observation mission. The archive map uses different counts. The EU report excludes 56,832 separately listed invalid votes from its first-round ballots-cast denominator; these comparisons use valid candidate votes and do not calculate turnout.',
     'PRY': 'The 2023 presidential comparison uses all 13 lists in the signed national count. Labels identify lists, as printed by the tribunal; blank and invalid ballots are excluded.',
@@ -76,6 +77,20 @@ def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_so
             'source': {'label': label, 'url': url, 'type': source_type},
             'candidates': candidates, **({'map_href': href.replace('&amp;', '&')} if href else {}),
             **({'additional_sources': list(extra_sources)} if extra_sources else {})}
+
+
+def panama_2024_ballot():
+    """The signed proclamation and tribunal tables reconcile to candidate totals."""
+    from panama_presidential import load_data
+    data = load_data()
+    rows = [(name, '', round(100 * votes / data['national']['valid'], 3), votes)
+            for name, votes in zip(data['candidates'], data['national']['votes'], strict=True)]
+    item = ballot('PAN', data['date'], 'first', rows, 'Panama electoral tribunal', data['pdf'],
+                  'election_authority', extra_sources=({'label': 'National proclamation',
+                  'url': 'https://jnepanama.com/wp-content/uploads/2024/05/Acta-de-Proclamacion-del-Presidente.pdf'},))
+    if not item:
+        raise ValueError('Panama presidential return failed comparison validation')
+    return item
 
 
 def chile_ballots():
@@ -298,6 +313,8 @@ def structure_comparison(code, country):
         for stage, records in (('first', first), ('runoff', runoff)):
             dates = {r['date'] for r in records}
             groups[stage] = [r for r in groups[stage] if r['date'] not in dates] + records
+    if code == 'PAN' and any(r.get('date') == '2024-05-05' for r in country['pres']):
+        groups['first'] = [r for r in groups['first'] if r['date'] != '2024-05-05'] + [panama_2024_ballot()]
     if code == 'BRA' and any(r.get('date') == '2022-10-02' for r in country['pres']):
         # The archive omits one candidate; use the complete TSE return for this stage.
         groups['first'] = [r for r in groups['first'] if r['date'] != '2022-10-02']
