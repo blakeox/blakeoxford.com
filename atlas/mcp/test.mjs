@@ -156,7 +156,7 @@ for (const slug of slugs) {
   if (e.seats_at_stake !== undefined) assert.ok(Number.isInteger(e.seats_at_stake) && e.seats_at_stake > 0);
   if (e.href) {
    const peru2026 = slug === 'per' && ((e.date === '2026-04-12' && e.href === '/countries/per/presidential-2026') ||
-    (e.date === '2026-06-07' && e.href === '/compare/per'));
+    (e.date === '2026-06-07' && e.href === '/countries/per/presidential-2026#runoff'));
    assert.ok((peru2026 || e.href.startsWith('/regional?')) && !e.href.includes('&amp;'));
   }
  }

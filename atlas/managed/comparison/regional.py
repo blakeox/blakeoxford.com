@@ -239,6 +239,7 @@ def peru_2026_ballots():
     if not first or not runoff:
         raise ValueError('Peru 2026 returns failed validation')
     first['detail_href'] = '/countries/per/presidential-2026'
+    runoff['detail_href'] = '/countries/per/presidential-2026#runoff'
     return first, runoff
 
 
@@ -438,7 +439,8 @@ def ballot_html(row):
     if row.get('map_href'):
         links.append(f'<a href="{escape(row["map_href"], quote=True)}">Open archive result</a>')
     if row.get('detail_href'):
-        links.append(f'<a href="{escape(row["detail_href"], quote=True)}">Explore first-round areas</a>')
+        label = 'Explore runoff areas' if row['stage'] == 'runoff' else 'Explore first-round areas'
+        links.append(f'<a href="{escape(row["detail_href"], quote=True)}">{label}</a>')
     when = row['date']
     status = f'<p>{escape(row["count_status"])}</p>' if row.get('count_status') else ''
     return f'''<div class="rc-ballot">
