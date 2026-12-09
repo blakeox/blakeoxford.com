@@ -33,10 +33,14 @@
     });
     matrixRows.replaceChildren(...rows);
   }
-  const params = new URLSearchParams(location.search);
-  first.value = known.has(params.get('first')) ? params.get('first') : '';
-  second.value = known.has(params.get('second')) ? params.get('second') : '';
-  function render(updateUrl) {
+  function readSelection() {
+    const params = new URLSearchParams(location.search);
+    const values = [params.get('first'), params.get('second')];
+    first.value = known.has(values[0]) ? values[0] : '';
+    second.value = known.has(values[1]) ? values[1] : '';
+    return values.some(value => value && !known.has(value));
+  }
+  function render(updateUrl, invalidSelection = false) {
     const selection = [first.value, second.value].filter(Boolean);
     const chosen = new Set(selection);
     const ordered = [...cards].sort((a, b) => {
@@ -50,7 +54,9 @@
       if (!card.hidden) visible++;
     });
     renderMatrix(selection);
-    status.textContent = first.value && first.value === second.value
+    status.textContent = invalidSelection
+      ? 'A country in this link is unavailable. Choose from the countries listed.'
+      : first.value && first.value === second.value
       ? 'Both selections are the same. Choose a different second country to compare.'
       : chosen.size ? `Showing ${visible} ${visible === 1 ? 'country' : 'countries'}.` : `Showing all ${visible} countries.`;
     if (updateUrl) {
@@ -58,7 +64,7 @@
       for (const [key, value] of [['first', first.value], ['second', second.value]]) {
         if (value) url.searchParams.set(key, value); else url.searchParams.delete(key);
       }
-      history.replaceState(null, '', url);
+      if (url.href !== location.href) history.pushState(null, '', url);
     }
   }
   form.addEventListener('change', () => render(true));
@@ -68,6 +74,8 @@
     second.value = '';
     render(true);
   });
+  window.addEventListener('popstate', () => render(false, readSelection()));
   form.hidden = false;
-  render(false);
+  render(false, readSelection());
+  document.querySelector('#cc-fallback').hidden = true;
 })();
