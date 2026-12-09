@@ -217,7 +217,7 @@ def build_cross_country(target, page_shell):
     for entry in coverage['other_cplp_members']:
         local_by_country[entry['code']] = ([entry['local_results']] if entry['local_results'] else []) + entry.get('additional_local_results', [])
     for entry in coverage['iberian_peers']:
-        local_by_country[entry['code']] = ([{'label': '2024 and 2025 constituency results', 'url': entry['local_results']}]
+        local_by_country[entry['code']] = ([{'label': '2023 constituency seats' if entry['code'] == 'ESP' else '2024 and 2025 constituency results', 'url': entry['local_results']}]
                                            if entry['local_results'] else [])
     legislatures = legislative_summaries(target)
     for row in rows:
