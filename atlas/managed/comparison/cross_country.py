@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, panama_2024_ballot, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot, iso_day, paraguay_2023_ballot, panama_2024_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 from presidential_results import load_results
 from timor_presidential import load_tl_presidential
@@ -28,7 +28,9 @@ def comparison_rows(votes):
         if record and code == 'BOL' and record['date'] == '2019-10-20':
             record = None  # Annulled under Law 1266, as in the national series.
         latest = None
-        if code == 'CHL' and (not records or max(item['date'] for item in records) <= '2025-11-16'):
+        if code == 'HND' and (not records or max(item['date'] for item in records) <= '2025-11-30'):
+            latest = honduras_2025_ballot()
+        elif code == 'CHL' and (not records or max(item['date'] for item in records) <= '2025-11-16'):
             latest = chile_ballots()[0][-1]
         elif code == 'ECU' and (not records or max(item['date'] for item in records) <= '2025-02-09'):
             latest = ecuador_first_rounds()[-1]
@@ -69,7 +71,8 @@ def comparison_metrics(row):
     legislature = row.get('legislature')
     if ballot:
         lead, second = ballot['candidates'][:2]
-        presidential = [ballot['date'], lead['candidate'], f"{lead['share_pct']:.2f}%",
+        date_label = ballot['date'] + (f" · {ballot['count_status']}" if ballot.get('count_status') else '')
+        presidential = [date_label, lead['candidate'], f"{lead['share_pct']:.2f}%",
                         f"{lead['share_pct'] - second['share_pct']:.2f} percentage points",
                         f"{ballot['candidate_vote_denominator']:,}"]
     else:
@@ -100,7 +103,8 @@ def render_card(row):
             f' · <a href="{escape(item["url"], quote=True)}">{escape(item["label"])}</a>'
             for item in ballot.get('additional_sources', ())
         )
-        detail = (f'<h3>Presidential election</h3><p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>'
+        status = f'<p>{escape(ballot["count_status"])}</p>' if ballot.get('count_status') else ''
+        detail = (f'<h3>Presidential election</h3><p><time datetime="{ballot["date"]}">{ballot["date"]}</time> · First or only round</p>{status}'
                   f'<p><strong>{escape(leader["candidate"])}</strong> · {leader["share_pct"]:.2f}%</p>'
                   f'<p>Lead over second: {margin:.2f} percentage points</p>'
                   f'<p>Votes in denominator: {ballot["candidate_vote_denominator"]:,}</p>'
