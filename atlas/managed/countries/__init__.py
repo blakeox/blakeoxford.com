@@ -387,6 +387,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
         ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
+    if code == 'ARG':
+        views.insert(3, ('santa-fe-governors', 'Santa Fe governors', '/countries/arg/santa-fe-governors', 'Santa Fe provincial governor elections'))
     if code == 'SLV':
         views.append(('municipal', 'Municipal', '/countries/slv/municipal', 'Municipal elections'))
     if code == 'PER':
