@@ -133,12 +133,13 @@ def reconciled_profile_country(code, country):
     """Add reviewed national returns without rewriting the independent map archive."""
     from comparison.regional import (NOTES, brazil_2022_ballot, chile_ballots, ecuador_ballots,
                                      ecuador_first_rounds, guatemala_2023_ballots,
-                                     paraguay_2023_ballot, uruguay_2024_ballot)
+                                     paraguay_2023_ballot, panama_2024_ballot, uruguay_2024_ballot)
     supplements = {
         'CHL': lambda: [item for group in chile_ballots() for item in group],
         'BRA': lambda: [brazil_2022_ballot()],
         'URY': lambda: [uruguay_2024_ballot()],
         'PRY': lambda: [paraguay_2023_ballot()],
+        'PAN': lambda: [panama_2024_ballot()],
         'GTM': lambda: list(guatemala_2023_ballots()),
         'ECU': lambda: ecuador_first_rounds() + ecuador_ballots(),
     }
@@ -384,6 +385,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.insert(3, ('caribbean-councils', 'Regional councils', '/countries/nic/caribbean-councils', 'Caribbean regional councils'))
     if code == 'PRY':
         views.insert(3, ('departments', 'Departments', '/countries/pry/departments', 'Paraguay departmental elections'))
+    if code == 'PAN':
+        views.insert(3, ('presidential-2024', '2024 areas', '/countries/pan/presidential-2024', 'Panama 2024 presidential votes by area'))
     if code == 'HTI':
         views.insert(3, ('departments', 'Departments', '/countries/hti/departments', 'Haiti preliminary presidential votes by department'))
     if code == 'URY':

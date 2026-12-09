@@ -8,7 +8,7 @@
   "scripts": {
     "build": "npm run build --workspace blakeoxford-atlas-managed",
     "dev": "npm run dev --workspace blakeoxford-atlas-managed",
-    "test": "npm run build && (cd managed && python3 -m unittest test_haiti_departments test_presidential_results test_chile_first_rounds iberia.test_portugal comparison.test_regional comparison.test_cross_country countries.test_reconciled_profiles test_coverage_matrix test_world) && python3 managed/test-governors.py && python3 managed/test-chile-runoffs.py && python3 managed/test-chile-governors.py && python3 managed/test-peru-governors.py && python3 managed/subnational/test-uruguay.py && python3 managed/subnational/test-nicaragua.py && node managed/test.mjs",
+    "test": "npm run build && (cd managed && python3 -m unittest test_panama_presidential test_haiti_departments test_presidential_results test_chile_first_rounds iberia.test_portugal comparison.test_regional comparison.test_cross_country countries.test_reconciled_profiles test_coverage_matrix test_world) && python3 managed/test-governors.py && python3 managed/test-chile-runoffs.py && python3 managed/test-chile-governors.py && python3 managed/test-peru-governors.py && python3 managed/subnational/test-uruguay.py && python3 managed/subnational/test-nicaragua.py && node managed/test.mjs",
     "test:live": "node managed/test.mjs --live",
     "deploy": "npm run deploy --workspace blakeoxford-atlas-managed"
   }
