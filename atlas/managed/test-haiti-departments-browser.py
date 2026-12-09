@@ -21,7 +21,7 @@ with sync_playwright() as p:
     assert page.locator('#cc-first').input_value() == 'HTI'
     assert page.get_by_role('link', name='2016 preliminary presidential votes by department').is_visible()
     page.get_by_role('link', name='2016 preliminary presidential votes by department').click()
-    assert page.get_by_role('heading', name='2016 preliminary votes by department').is_visible()
+    page.get_by_role('heading', name='2016 preliminary votes by department').wait_for(state='visible')
     page.screenshot(path='/tmp/atlas-haiti-departments-390.png', full_page=True)
     browser.close()
 print('Haiti preliminary department navigation, keyboard, responsive and no-JavaScript checks passed')
