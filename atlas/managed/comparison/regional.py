@@ -30,6 +30,7 @@ UNAVAILABLE = {
     'SUR': 'Suriname’s president is elected indirectly. Its National Assembly results are not a direct presidential ballot.',
 }
 NOTES = {
+    'CHL': 'First-round and runoff results use the election tribunal’s certified counts, including votes abroad. The 2021 first-round decision’s prose reports 7,082,345 valid votes, while its table and workbook reconcile to 7,028,345. Voting was voluntary in 2021 and compulsory within Chile in 2025. A first-round leader may not win the runoff.',
     'GTM': 'Guatemala’s 2023 comparison uses final TSE counts; candidate names are supplied by the EU observation mission. The archive map uses different counts. The EU report excludes 56,832 separately listed invalid votes from its first-round ballots-cast denominator; these comparisons use valid candidate votes and do not calculate turnout.',
     'PRY': 'The 2023 presidential comparison uses all 13 lists in the signed national count. Labels identify lists, as printed by the tribunal; blank and invalid ballots are excluded.',
     'URY': 'The 2024 first-round comparison uses official party totals, including votes cast only for a party; referendum-only ballots are excluded. The separate archive map omits Partido Avanzar Republicano.',
@@ -75,6 +76,41 @@ def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_so
             'source': {'label': label, 'url': url, 'type': source_type},
             'candidates': candidates, **({'map_href': href.replace('&amp;', '&')} if href else {}),
             **({'additional_sources': list(extra_sources)} if extra_sources else {})}
+
+
+def chile_ballots():
+    """Certified first rounds and independently indexed runoff totals."""
+    from chile_first_rounds import load_data
+    first = []
+    for cycle in load_data()['cycles']:
+        count = len(cycle['names'])
+        total = cycle['national'][count+2]
+        candidates = [(name, '', round(100 * votes / total, 3), votes)
+                      for name, votes in zip(cycle['names'], cycle['national'][:count], strict=True)]
+        item = ballot('CHL', cycle['date'], 'first', candidates, 'Chile election tribunal',
+                      cycle['decision'], 'official_proclamation',
+                      extra_sources=({'label': 'Official regional workbook', 'url': cycle['source']},))
+        if not item:
+            raise ValueError('Chile first-round return failed comparison validation')
+        first.append(item)
+    data = json.loads((Path(__file__).parent.parent / 'chile-runoffs.json').read_text(encoding='utf-8'))
+    expected = {'2021-12-19': (4621231, 3650662), '2025-12-14': (5222558, 7263236)}
+    runoff = []
+    for cycle in data['cycles']:
+        other, kast, null, blank, cast, registered = cycle['areas']['national']['totals']
+        if ((other, kast) != expected.get(cycle['date']) or other + kast + null + blank != cast or cast > registered):
+            raise ValueError('Chile runoff national totals do not reconcile')
+        total = other + kast
+        rows = [(cycle['opponent'], '', round(100 * other / total, 3), other),
+                ('José Antonio Kast', '', round(100 * kast / total, 3), kast)]
+        item = ballot('CHL', cycle['date'], 'runoff', rows, 'Chile election tribunal', cycle['source'],
+                      'official_proclamation', href='/countries/chl/runoffs')
+        if not item:
+            raise ValueError('Chile runoff return failed comparison validation')
+        runoff.append(item)
+    if len(runoff) != 2 or {r['date'] for r in runoff} != set(expected):
+        raise ValueError('Missing Chile runoff')
+    return first, runoff
 
 
 def ecuador_first_rounds():
@@ -257,6 +293,11 @@ def structure_comparison(code, country):
                           href_map(code, 'pres', pres_key(record), '#details'), extra)
             if item:
                 groups[stage].append(item)
+    if code == 'CHL':
+        first, runoff = chile_ballots()
+        for stage, records in (('first', first), ('runoff', runoff)):
+            dates = {r['date'] for r in records}
+            groups[stage] = [r for r in groups[stage] if r['date'] not in dates] + records
     if code == 'BRA' and any(r.get('date') == '2022-10-02' for r in country['pres']):
         # The archive omits one candidate; use the complete TSE return for this stage.
         groups['first'] = [r for r in groups['first'] if r['date'] != '2022-10-02']

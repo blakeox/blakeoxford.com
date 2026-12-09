@@ -131,10 +131,11 @@ def empty_section(key, message):
 
 def reconciled_profile_country(code, country):
     """Add reviewed national returns without rewriting the independent map archive."""
-    from comparison.regional import (NOTES, brazil_2022_ballot, ecuador_ballots,
+    from comparison.regional import (NOTES, brazil_2022_ballot, chile_ballots, ecuador_ballots,
                                      ecuador_first_rounds, guatemala_2023_ballots,
                                      paraguay_2023_ballot, uruguay_2024_ballot)
     supplements = {
+        'CHL': lambda: [item for group in chile_ballots() for item in group],
         'BRA': lambda: [brazil_2022_ballot()],
         'URY': lambda: [uruguay_2024_ballot()],
         'PRY': lambda: [paraguay_2023_ballot()],
@@ -144,6 +145,9 @@ def reconciled_profile_country(code, country):
     if code not in supplements:
         return country
     result = deepcopy(country)
+    if code == 'CHL':
+        result['note'] = ' '.join(filter(None, (result.get('note'),
+            'The archived map does not include the certified 2025 national results shown below.')))
     if code == 'ECU':
         result['note'] = ' '.join(filter(None, (result.get('note'),
             'The regional map uses an older archive and does not include the 2023 or 2025 presidential returns shown below.')))
@@ -157,14 +161,14 @@ def reconciled_profile_country(code, country):
             raise ValueError(f'Duplicate {code} presidential records for {when}')
         if matching:
             record = matching[0]
-        elif code == 'ECU' and stage == 'first':
+        elif code in {'ECU', 'CHL'} and stage == 'first':
             record = {'year': int(when[:4]), 'date': when, 'first': [], 'run': [], 'runDate': '',
                       'src': '', 'profile_no_archive_map': True}
             result['pres'].append(record)
-        elif code == 'ECU' and stage == 'runoff':
+        elif code in {'ECU', 'CHL'} and stage == 'runoff':
             same_year = [r for r in result['pres'] if r.get('year') == int(when[:4]) and r.get('profile_no_archive_map')]
             if len(same_year) != 1:
-                raise ValueError(f'Missing Ecuador first round for {when}')
+                raise ValueError(f'Missing {code} first round for {when}')
             record = same_year[0]
             record['runDate'] = when
         else:
@@ -385,8 +389,9 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
     if code == 'CUB':
         views.append(('local', 'Local elections', '/countries/cub/municipal', ''))
     if code == 'CHL':
-        views.insert(3, ('runoffs', 'Runoffs', '/countries/chl/runoffs', 'Chile presidential runoff results by commune'))
-        views.insert(4, ('regional-governors', 'Regional governors', '/countries/chl/governors', 'Chile regional governor elections'))
+        views.insert(3, ('first-rounds', 'First rounds', '/countries/chl/first-rounds', 'Chile presidential first rounds by region'))
+        views.insert(4, ('runoffs', 'Runoffs', '/countries/chl/runoffs', 'Chile presidential runoff results by commune'))
+        views.insert(5, ('regional-governors', 'Regional governors', '/countries/chl/governors', 'Chile regional governor elections'))
     if code == 'PER':
         views.insert(3, ('regional-governors', 'Regional governors', '/countries/per/governors', 'Peru regional governor elections'))
     if code == 'BRA':

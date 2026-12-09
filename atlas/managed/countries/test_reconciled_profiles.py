@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 import unittest
 
-from comparison.regional import (brazil_2022_ballot, ecuador_ballots, ecuador_first_rounds,
+from comparison.regional import (brazil_2022_ballot, chile_ballots, ecuador_ballots, ecuador_first_rounds,
                                  guatemala_2023_ballots, paraguay_2023_ballot, uruguay_2024_ballot)
 
 PUBLIC = Path(__file__).resolve().parents[1] / 'public'
@@ -13,7 +13,8 @@ PUBLIC = Path(__file__).resolve().parents[1] / 'public'
 class ReconciledProfilesTest(unittest.TestCase):
     def test_published_profiles_and_downloads_match_reviewed_ballots(self):
         ballots = [brazil_2022_ballot(), uruguay_2024_ballot(), paraguay_2023_ballot(),
-                   *guatemala_2023_ballots(), *ecuador_first_rounds(), *ecuador_ballots()]
+                   *guatemala_2023_ballots(), *ecuador_first_rounds(), *ecuador_ballots(),
+                   *(item for group in chile_ballots() for item in group)]
         for ballot in ballots:
             with self.subTest(country=ballot['country'], date=ballot['date']):
                 slug = ballot['country'].lower()
