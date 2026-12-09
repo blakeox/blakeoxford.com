@@ -185,7 +185,7 @@ def reconciled_profile_country(code, country):
         record.setdefault('profile_round_sources', {})[key] = {
             **ballot_record['source'], 'additional': ballot_record.get('additional_sources', [])}
         if ballot_record.get('count_status'):
-            record['profile_round_sources'][key]['label'] += ' (incomplete count: 98.18% of voting records)'
+            record['profile_round_sources'][key]['label'] += f" ({ballot_record['count_status']})"
         record['profile_note'] = NOTES[code]
         if code == 'PRY' and key == 'first':
             record['profile_first_lists'] = True

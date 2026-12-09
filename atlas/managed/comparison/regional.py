@@ -56,7 +56,7 @@ def iso_day(value):
 def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_sources=()):
     if not iso_day(when) or not valid_url(url) or len(rows) < 2:
         return None
-    # Refuse partial/incompatible counts; never infer missing votes or turnout.
+    # Refuse incomplete candidate lists or incompatible shares; never infer missing votes or turnout.
     if any(len(row) != 4 or not isinstance(row[0], str) or not row[0].strip()
            or type(row[3]) is not int or row[3] < 0
            or type(row[2]) not in (float, int) or not math.isfinite(row[2])

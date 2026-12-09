@@ -71,7 +71,7 @@ def comparison_metrics(row):
     legislature = row.get('legislature')
     if ballot:
         lead, second = ballot['candidates'][:2]
-        date_label = ballot['date'] + (' · incomplete count (98.18% of records)' if ballot.get('count_status') else '')
+        date_label = ballot['date'] + (f" · {ballot['count_status']}" if ballot.get('count_status') else '')
         presidential = [date_label, lead['candidate'], f"{lead['share_pct']:.2f}%",
                         f"{lead['share_pct'] - second['share_pct']:.2f} percentage points",
                         f"{ballot['candidate_vote_denominator']:,}"]
