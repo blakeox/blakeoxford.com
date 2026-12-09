@@ -41,6 +41,7 @@ NOTES = {
     'NIC': 'The comparisons reflect recorded tallies, not an assessment of competition, participation, or whether parties were able to contest the ballot.',
     'HND': 'The 2025 declaration counted 18,820 of 19,167 voting records (98.18%); it is not a complete count. Shares are recalculated from the five published candidate totals; the declaration truncates its printed percentages. Comparisons do not resolve disputes over the conduct of elections.',
     'PER': 'The 2026 first round identifies political organizations rather than candidates; the JNE assigned votes for the excluded PTE-Perú ticket to invalid ballots. Its national and geographic counts include overseas votes. The runoff is a separate contest.',
+    'CRI': 'The 2022 first-round return identifies parties rather than candidates; 2026 identifies candidates. The 2022 first round led to a runoff; in 2026 Pueblo Soberano exceeded the 40% threshold. Both counts include votes abroad.',
     'ECU': 'The 2023 first round uses the CNE proclamation; its embedded report is labeled preliminary. The 2025 first round uses the EU mission’s complete candidate table, corroborated by the CNE’s top-two proclamation and a CNE-sourced academic table. The EU report lists a turnout total 4,078 higher than that table; these comparisons sum candidate votes and do not calculate turnout. Ecuador’s 2023 runoff was a snap election. Both runoffs featured the same two leading candidates, but Daniel Noboa’s 2023 electoral alliance and 2025 ticket are not identical party labels.',
 }
 
@@ -400,6 +401,33 @@ def structure_comparison(code, country):
         first, runoff = peru_2026_ballots()
         groups['first'] = [r for r in groups['first'] if r['date'] != first['date']] + [first]
         groups['runoff'] = [r for r in groups['runoff'] if r['date'] != runoff['date']] + [runoff]
+    if code == 'CRI':
+        from costa_rica_2022 import load_costa_rica_2022
+        from costa_rica_2026 import load_costa_rica_2026
+        import unicodedata
+        old = load_costa_rica_2022()
+        if any(r.get('date') == old['date'] for r in country['pres']):
+            total = old['national']['valid']
+            rows = [(name, '', round(100 * votes / total, 3), votes)
+                    for name, votes in zip(old['parties'], old['national']['votes'], strict=True)]
+            item = ballot('CRI', old['date'], 'first', rows, 'Costa Rica TSE vote report', old['report'], 'election_authority')
+            if not item:
+                raise ValueError('Costa Rica 2022 return failed comparison validation')
+            item['detail_href'] = '/countries/cri/presidential-2022'
+            groups['first'] = [r for r in groups['first'] if r['date'] != old['date']] + [item]
+        records = [r for r in country['pres'] if r.get('date') == '2026-02-01' and r.get('src') == 'Costa Rica TSE, definitive scrutiny']
+        if len(records) == 1:
+            current = load_costa_rica_2026()
+            normalize = lambda s: ''.join(c for c in unicodedata.normalize('NFKD', s.casefold()) if not unicodedata.combining(c))
+            official = {normalize(name): votes for name, votes in zip(current['parties'], current['national']['votes'], strict=True)}
+            record = records[0]
+            if {normalize(row[1]): row[3] for row in record['first']} != official or len(record['first']) != len(official):
+                raise ValueError('Costa Rica 2026 candidates do not match certified party totals')
+            item = ballot('CRI', record['date'], 'first', record['first'], record['src'], record['url'], 'election_authority')
+            if not item:
+                raise ValueError('Costa Rica 2026 return failed comparison validation')
+            item['detail_href'] = '/countries/cri/presidential-2026'
+            groups['first'] = [r for r in groups['first'] if r['date'] != record['date']] + [item]
     pairs = []
     included = {}
     for stage, selected in groups.items():
