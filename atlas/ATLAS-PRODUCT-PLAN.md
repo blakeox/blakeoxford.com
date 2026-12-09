@@ -52,3 +52,5 @@ Legislative seat summaries are published for indexed Latin American and wider-wo
 - Haiti 2016: the CEP preliminary scan provides all ten departments, 27 candidates and no-candidate choices. This geographic table differs from the January 2017 final national tally and must remain explicitly preliminary; the final geographic breakdown is not indexed.
 
 - Panama 2024: integrating the tribunal’s complete presidential returns for 12 published geographic groupings, 39 circuits and a separate advance-vote category. Combined comarca boundaries and source percentage errors remain explicit; the official national tally reconciles to the proclamation.
+
+- Guatemala 2023 local results: FOCO's tabulation of tribunal preliminary reporting covers 22 departments, with the Central District separate. Overseas voting is excluded from the local view; blank and invalid ballots are combined. FOCO's national figures differ from certified national results, which remain separate.
