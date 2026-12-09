@@ -33,6 +33,7 @@ LOCAL_RESULTS = {
     'BRA': [('State governor elections', '/countries/bra/governors')],
     'CHL': [('Presidential first rounds by region', '/countries/chl/first-rounds'), ('Presidential runoffs by commune', '/countries/chl/runoffs'), ('Regional governor elections', '/countries/chl/governors')],
     'CUB': [('Municipal participation', '/countries/cub/municipal')],
+    'HTI': [('2016 preliminary presidential votes by department', '/countries/hti/departments')],
     'GUY': [('Regional council elections', '/countries/guy/regional-councils')],
     'MEX': [('Federal-entity comparison', '/compare/mex')],
     'NIC': [('Caribbean regional councils', '/countries/nic/caribbean-councils')],

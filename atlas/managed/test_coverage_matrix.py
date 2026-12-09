@@ -12,8 +12,8 @@ class CoverageMatrixTest(unittest.TestCase):
         data = json.loads((PUBLIC / 'coverage.json').read_text())
         rows = {row['code']: row for row in data['latin_america']}
         self.assertEqual(len(rows), 23)
-        self.assertEqual(rows['HTI']['local_results'], [])
-        expected = {'PRY': '/countries/pry/departments', 'URY': '/countries/ury/departments',
+        self.assertIn('preliminary', rows['HTI']['local_results'][0]['label'])
+        expected = {'HTI': '/countries/hti/departments', 'PRY': '/countries/pry/departments', 'URY': '/countries/ury/departments',
                     'BRA': '/countries/bra/governors', 'PER': '/countries/per/governors',
                     'CUB': '/countries/cub/municipal', 'ARG': '/local'}
         for code, url in expected.items():
