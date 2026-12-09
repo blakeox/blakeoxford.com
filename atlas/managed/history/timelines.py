@@ -76,7 +76,7 @@ def rows(code, country):
                 'note': f'Leading candidate in this round: {leader[0].strip()} ({leader[2]:.2f}%).'
                         + (f' {caveat}' if caveat else ''),
                 'source': source, 'url': valid_url(contest.get('url')) or SOURCES.get(source),
-                'href': ('/countries/cri/presidential-2026' if code == 'CRI' and kind == 'presidential' and when == '2026-02-01'
+                'href': (f'/countries/cri/presidential-{when[:4]}' if code == 'CRI' and kind == 'presidential' and when in {'2022-02-06', '2026-02-01'}
                          else href_map(code, 'pres', pres_key(contest))),
             })
     if code == 'PER':
