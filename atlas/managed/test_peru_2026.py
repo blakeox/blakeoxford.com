@@ -7,7 +7,7 @@ from unittest.mock import patch
 import unittest
 
 from comparison.cross_country import comparison_rows
-from comparison.regional import peru_2026_ballots, structure_comparison
+from comparison.regional import ballot_html, peru_2026_ballots, structure_comparison
 from peru_2026 import load_peru_2026
 
 PUBLIC = Path(__file__).parent / 'public'
@@ -32,6 +32,10 @@ class Peru2026Test(unittest.TestCase):
     def test_comparisons_and_newer_record_guard(self):
         first, runoff = peru_2026_ballots()
         self.assertEqual(first['candidate_vote_denominator'], 16738039)
+        self.assertEqual(first['detail_href'], '/countries/per/presidential-2026')
+        self.assertNotIn('map_href', first)
+        self.assertIn('Explore first-round areas', ballot_html(first))
+        self.assertNotIn('Open archive result', ballot_html(first))
         self.assertEqual(runoff['candidate_vote_denominator'], 18397151)
         self.assertEqual(runoff['candidates'][0]['votes'], 9223396)
         votes = json.loads((PUBLIC / 'regional-votes.json').read_text())

@@ -231,13 +231,14 @@ def peru_2026_ballots():
     rows = [(name, '', round(100 * votes / total, 3), votes)
             for name, votes in zip(d['parties'], d['national'], strict=True)]
     first = ballot('PER', d['date'], 'first', rows, 'JNE signed first-round proclamation', d['source'],
-                   'official_proclamation', '/countries/per/presidential-2026')
+                   'official_proclamation')
     runoff = ballot('PER', '2026-06-07', 'runoff',
                     [('Keiko Fujimori', 'Fuerza Popular', 50.135, 9223396),
                      ('Roberto Sánchez', 'Juntos por el Perú', 49.865, 9173755)],
                     'JNE Resolution 1625-2026', RUNOFF_SOURCE, 'official_proclamation')
     if not first or not runoff:
         raise ValueError('Peru 2026 returns failed validation')
+    first['detail_href'] = '/countries/per/presidential-2026'
     return first, runoff
 
 
@@ -436,6 +437,8 @@ def ballot_html(row):
     links.extend(source_link(source) for source in row.get('additional_sources', []))
     if row.get('map_href'):
         links.append(f'<a href="{escape(row["map_href"], quote=True)}">Open archive result</a>')
+    if row.get('detail_href'):
+        links.append(f'<a href="{escape(row["detail_href"], quote=True)}">Explore first-round areas</a>')
     when = row['date']
     status = f'<p>{escape(row["count_status"])}</p>' if row.get('count_status') else ''
     return f'''<div class="rc-ballot">
