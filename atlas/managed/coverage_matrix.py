@@ -103,8 +103,9 @@ def build_coverage(target, overlay, page_shell):
     for slug in ('esp', 'prt'):
         record = read(target / 'iberia' / f'{slug}.json')
         compare = f'/iberia/{slug}/compare' if (target / 'iberia' / slug / 'compare.html').is_file() else None
+        local_path = f'/iberia/{slug}/constituencies'
         peers.append({'code': record['iso3'], 'name': record['name'], 'profile': f'/iberia/{slug}',
-                      'compare': compare, 'local_results': '/iberia/prt/constituencies' if slug == 'prt' and (target / 'iberia' / 'prt' / 'constituencies.html').is_file() else None, 'selected_elections': len(record['elections']),
+                      'compare': compare, 'local_results': local_path if (target / (local_path.lstrip('/') + '.html')).is_file() else None, 'selected_elections': len(record['elections']),
                       'included_in_latin_america_totals': False})
     wider = []
     for code, name, slug, filename, detail in OTHER_CPLP:
