@@ -148,7 +148,7 @@ class CrossCountryTest(unittest.TestCase):
         parser.feed((PUBLIC / 'compare-countries.html').read_text())
         coverage = json.loads((PUBLIC / 'coverage.json').read_text())
         expected = {r['code']: [item['url'] for item in r['local_results']] for r in coverage['latin_america']}
-        expected.update({r['code']: [r['local_results']['url']] if r['local_results'] else [] for r in coverage['other_cplp_members']})
+        expected.update({r['code']: ([r['local_results']['url']] if r['local_results'] else []) + [item['url'] for item in r.get('additional_local_results', [])] for r in coverage['other_cplp_members']})
         expected.update({r['code']: [r['local_results']] if r['local_results'] else [] for r in coverage['iberian_peers']})
         self.assertEqual(parser.links, expected)
         self.assertIn('/iberia/prt/constituencies', parser.links['PRT'])

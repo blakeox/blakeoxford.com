@@ -7,6 +7,7 @@ from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
 from comparison.regional import PPEG, UNAVAILABLE, ballot, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, iso_day, paraguay_2023_ballot, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
+from presidential_results import load_results
 
 OFFICIAL_SOURCES = {'Argentina CNE', 'Haiti CEP, final tally', 'Mexico INE',
                     'Dominican Republic JCE', 'Costa Rica TSE, definitive scrutiny'}
@@ -103,6 +104,8 @@ def render_card(row):
         detail = '<p>No comparable presidential first-round result is available in this view.</p>'
         if row['reason']:
             detail += f'<p>{escape(row["reason"])}</p>'
+    if row.get('presidential_href'):
+        detail += f'<p><a href="{escape(row["presidential_href"], quote=True)}">Explore presidential results</a></p>'
     if row['note']:
         detail += f'<p>{escape(row["note"])}</p>'
     legislature = row.get('legislature')
@@ -151,6 +154,16 @@ def build_cross_country(target, page_shell):
                         extra_sources=({'label': 'Government publication of board announcement', 'url': gnq['government_source']},))
     if not gnq_ballot:
         raise ValueError('Equatorial Guinea presidential comparison does not reconcile')
+    cv, pt = load_results()
+    def official_ballot(code, date, names, votes, valid, source, route):
+        rows = [(name, '', round(100 * n / valid, 3), n) for name, n in zip(names, votes, strict=True)]
+        result = ballot(code, date, 'first', rows, 'National Electoral Commission', source, 'official_proclamation', route)
+        if not result:
+            raise ValueError(f'{code} presidential comparison does not reconcile')
+        return result
+    cv_ballot = official_ballot('CPV', cv['date'], cv['candidates'], cv['national']['votes'], cv['national']['valid'], cv['source'], '/world/cpv/presidential')
+    first = pt['rounds'][0]
+    pt_ballot = official_ballot('PRT', first['date'], [c[0] for c in first['candidates']], [c[1] for c in first['candidates']], first['valid'], first['source'], '/iberia/prt/presidential')
     rows += [
         {'code': 'MOZ', 'name': 'Mozambique', 'region': 'Africa', 'profile': '/world/moz',
          'comparison': '/world/moz#constituencies', 'comparison_label': 'Explore Mozambique’s constituency seats',
@@ -171,9 +184,9 @@ def build_cross_country(target, page_shell):
          'ballot': None, 'note': None,
          'reason': 'Angola’s 2022 general election used party lists; it was not a separate presidential ballot.'},
         {'code': 'CPV', 'name': 'Cabo Verde', 'region': 'Africa', 'profile': '/world/cpv',
-         'comparison': '/world/cpv#constituencies', 'comparison_label': 'Explore Cabo Verde’s constituency seats',
-         'ballot': None, 'note': None,
-         'reason': 'Cabo Verde’s 2026 legislative election was not a presidential ballot.'},
+         'comparison': '/world/cpv#constituencies', 'comparison_label': 'Explore Cabo Verde’s constituency seats', 'presidential_href': '/world/cpv/presidential',
+         'ballot': cv_ballot, 'note': 'Cabo Verde’s presidential and legislative elections are separate; the gazette reports a one-ballot accounting difference in Santiago Sul. A challenge was rejected as premature; see the presidential results for context.',
+         'reason': None},
         {'code': 'TLS', 'name': 'Timor-Leste', 'region': 'Southeast Asia', 'profile': '/world/tls',
          'comparison': '/world/tls#results', 'comparison_label': 'Explore Timor-Leste’s 2023 result',
          'ballot': None, 'note': None,
@@ -182,13 +195,13 @@ def build_cross_country(target, page_shell):
          'comparison': '/iberia/esp/compare', 'ballot': None, 'note': None,
          'reason': 'Spain elects a parliament; its legislative results are not a direct presidential ballot.'},
         {'code': 'PRT', 'name': 'Portugal', 'region': 'Iberia', 'profile': '/iberia/prt',
-         'comparison': '/iberia/prt/compare', 'ballot': None, 'note': None,
-         'reason': 'The available Iberian dataset covers parliamentary, not presidential, results.'},
+         'comparison': '/iberia/prt/compare', 'presidential_href': '/iberia/prt/presidential', 'ballot': pt_ballot, 'note': 'Portugal’s presidential election includes a later runoff; its parliamentary election is separate.',
+         'reason': None},
     ]
     coverage = json.loads((target / 'coverage.json').read_text(encoding='utf-8'))
     local_by_country = {entry['code']: entry['local_results'] for entry in coverage['latin_america']}
     for entry in coverage['other_cplp_members']:
-        local_by_country[entry['code']] = [entry['local_results']] if entry['local_results'] else []
+        local_by_country[entry['code']] = ([entry['local_results']] if entry['local_results'] else []) + entry.get('additional_local_results', [])
     for entry in coverage['iberian_peers']:
         local_by_country[entry['code']] = ([{'label': '2024 and 2025 constituency results', 'url': entry['local_results']}]
                                            if entry['local_results'] else [])
