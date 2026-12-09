@@ -133,7 +133,7 @@ def reconciled_profile_country(code, country):
     """Add reviewed national returns without rewriting the independent map archive."""
     from comparison.regional import (NOTES, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_ballots,
                                      ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot,
-                                     paraguay_2023_ballot, panama_2024_ballot, uruguay_2024_ballot)
+                                     paraguay_2023_ballot, panama_2024_ballot, peru_2026_ballots, uruguay_2024_ballot)
     supplements = {
         'CHL': lambda: [item for group in chile_ballots() for item in group],
         'BOL': lambda: bolivia_2025_ballots(),
@@ -143,6 +143,7 @@ def reconciled_profile_country(code, country):
         'PAN': lambda: [panama_2024_ballot()],
         'GTM': lambda: list(guatemala_2023_ballots()),
         'HND': lambda: [honduras_2025_ballot()],
+        'PER': lambda: peru_2026_ballots(),
         'ECU': lambda: ecuador_first_rounds() + ecuador_ballots(),
     }
     if code not in supplements:
@@ -167,11 +168,11 @@ def reconciled_profile_country(code, country):
             raise ValueError(f'Duplicate {code} presidential records for {when}')
         if matching:
             record = matching[0]
-        elif code in {'ECU', 'CHL', 'HND'} and stage == 'first':
+        elif code in {'ECU', 'CHL', 'HND', 'PER'} and stage == 'first':
             record = {'year': int(when[:4]), 'date': when, 'first': [], 'run': [], 'runDate': '',
                       'src': '', 'profile_no_archive_map': True}
             result['pres'].append(record)
-        elif code in {'ECU', 'CHL'} and stage == 'runoff':
+        elif code in {'ECU', 'CHL', 'PER'} and stage == 'runoff':
             same_year = [r for r in result['pres'] if r.get('year') == int(when[:4]) and r.get('profile_no_archive_map')]
             if len(same_year) != 1:
                 raise ValueError(f'Missing {code} first round for {when}')
@@ -187,7 +188,7 @@ def reconciled_profile_country(code, country):
         if ballot_record.get('count_status'):
             record['profile_round_sources'][key]['label'] += f" ({ballot_record['count_status']})"
         record['profile_note'] = NOTES[code]
-        if code == 'PRY' and key == 'first':
+        if code in {'PRY', 'PER'} and key == 'first':
             record['profile_first_lists'] = True
     return result
 
@@ -388,6 +389,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
     ]
     if code == 'SLV':
         views.append(('municipal', 'Municipal', '/countries/slv/municipal', 'Municipal elections'))
+    if code == 'PER':
+        views.insert(3, ('presidential-2026', '2026 first round', '/countries/per/presidential-2026', '2026 first-round votes by area'))
     if code == 'NIC':
         views.insert(3, ('caribbean-councils', 'Regional councils', '/countries/nic/caribbean-councils', 'Caribbean regional councils'))
     if code == 'PRY':
