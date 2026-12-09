@@ -64,3 +64,5 @@ Legislative seat summaries are published for indexed Latin American and wider-wo
 - Spain 2023: adding certified Congress seat allocations across all 52 constituencies, reconciled to the 350-seat national allocation. This seat-only view does not imply that all competing lists or votes are indexed. The later 2026 election remains separate pending a certified national return.
 
 - Peru 2026: adding the JNE's signed first-round national return and organization totals for 25 domestic areas and five overseas continents, plus the certified national runoff. Every area and organization reconciles to the national return; votes for the excluded PTE-Perú ticket were assigned to invalid ballots. The geographic first-round table does not imply that runoff areas or finer local results are indexed.
+
+- Comparison recovery: preserve selection changes in browser history, explain unavailable country codes in shared links, and identify the all-country fallback when JavaScript is disabled. Validate Back, Forward, reset, shared links, keyboard use and mobile reflow before release.
