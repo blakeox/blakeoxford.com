@@ -58,3 +58,5 @@ Legislative seat summaries are published for indexed Latin American and wider-wo
 - Timor-Leste 2022: adding court-certified presidential rounds and Ministry of State Administration runoff votes for 13 domestic areas and five overseas locations. The court omits abandoned ballots from its published accounting breakdown; the observation report records them separately. First-round local counts and parliamentary local results remain gaps.
 
 - Bolivia 2025: adding the tribunal’s official national first-round and runoff counts and runoff results for nine departments, 22 overseas countries and their 66 reported locations. Domestic municipality results and first-round local returns remain gaps in this view; the annulled 2019 election remains excluded.
+
+- Honduras 2025: adding the declared national presidential candidate totals with the incomplete 98.18% record coverage visible in comparison and profile downloads. The gazette truncates its percentages; Atlas recomputes shares from the candidate totals. Verified presidential department results and any later reconciliation remain open research, not inferred geographic coverage.
