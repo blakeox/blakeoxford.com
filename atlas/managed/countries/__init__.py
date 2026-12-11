@@ -387,6 +387,8 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         ('congress', 'Congress', f'/timelines/{slug}/congress', 'Congressional elections'),
         ('compare', 'Compare', compare[0] if compare else f'/compare/{slug}', f'Compare {compare[1]}' if compare else 'Compare elections'),
     ]
+    if code == 'MEX':
+        views.insert(3, ('state-contests-2027', '2027 state contests', '/countries/mex/state-contests-2027', 'Scheduled state offices'))
     if code == 'ARG':
         views.insert(3, ('santa-fe-governors', 'Santa Fe governors', '/countries/arg/santa-fe-governors', 'Santa Fe provincial governor elections'))
     if code == 'SLV':
