@@ -3,6 +3,7 @@ from calendar import monthrange
 from datetime import date
 from html import escape
 from peru_governors import ROUTE as PER_GOVERNORS_ROUTE
+from subnational.mexico_state_2027 import DATE as MEX_STATE_DATE, ROUTE as MEX_STATE_ROUTE
 import json
 
 LABELS = {'scheduled': 'Official schedule', 'preliminary': 'Preliminary date',
@@ -27,7 +28,7 @@ EVENTS = (
     ('blz-municipal', 'BLZ', 'Municipal elections', '2027-03-03', None, 'announced',
      'Elections and Boundaries Department', 'https://elections.gov.bz/',
      'The election authority lists this date. The writ and nomination notice have not been verified here.'),
-    ('mex-legislative-local', 'MEX', 'Federal Chamber and concurrent local elections', '2027-06-06', None, 'scheduled',
+    ('mex-legislative-local', 'MEX', 'Federal Chamber and concurrent local elections', MEX_STATE_DATE, None, 'scheduled',
      'INE federal election calendar', 'https://ine.mx/elecciones-2027/', 'All 500 federal Chamber seats are up. This is not a presidential election.'),
     ('gtm-general', 'GTM', 'General election and Central American Parliament', '2027-06-27', None, 'preliminary',
      'TSE preliminary calendar', 'https://tse.org.gt/images/2026/11/Cronograma_preliminar.pdf', 'The tribunal has not finalized the polling or presidential runoff date.'),
@@ -75,7 +76,9 @@ def entries():
         row['country'], row['region'] = COUNTRIES[code]
         row['profile'] = ('/iberia/' if row['region'] == 'Iberian peers' else '/countries/') + code.lower()
         if row['id'] == 'per-regional-runoffs':
-            row['detail_url'] = PER_GOVERNORS_ROUTE
+            row['detail_url'], row['detail_label'] = PER_GOVERNORS_ROUTE, 'Runoff roster'
+        if row['id'] == 'mex-legislative-local':
+            row['detail_url'], row['detail_label'] = MEX_STATE_ROUTE, 'State contest roster'
         row['precision'] = 'month' if row['through'] else 'day'
         rows.append(row)
     return sorted(rows, key=lambda row: (row['date'], row['id']))
@@ -90,7 +93,7 @@ def format_date(row):
 
 def card(row):
     day = escape(row['date'])
-    detail = f' · <a href="{row["detail_url"]}">Runoff roster</a>' if row.get('detail_url') else ''
+    detail = f' · <a href="{row["detail_url"]}">{escape(row["detail_label"])}</a>' if row.get('detail_url') else ''
     return f'''<article id="{escape(row['id'])}" class="panel up-card" data-event
  data-region="{escape(row['region'])}" data-year="{day[:4]}" data-confidence="{row['confidence']}" data-until="{escape(row['through'] or day)}">
  <p class="up-meta"><time datetime="{day}">{format_date(row)}</time> · <span class="up-confidence">{LABELS[row['confidence']]}</span></p>
