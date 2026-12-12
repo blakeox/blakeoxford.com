@@ -430,6 +430,7 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.insert(5, ('presidential-2026-states', '2026 by state', '/countries/bra/presidential-2026-states', 'Brazil 2026 presidential results by state'))
         views.insert(6, ('senate-2026', '2026 Senate', '/countries/bra/senate-2026', 'Brazil 2026 federal Senate results'))
         views.insert(7, ('chamber-2026', '2026 Chamber', '/countries/bra/chamber-2026', 'Brazil 2026 federal Chamber results'))
+        views.insert(8, ('assemblies-2026', '2026 State assemblies', '/countries/bra/assemblies-2026', 'Brazil 2026 state assembly and Federal District results'))
     if code == 'GUY':
         views.append(('regional-councils', 'Regional councils', '/countries/guy/regional-councils', ''))
     if code == 'BLZ':
