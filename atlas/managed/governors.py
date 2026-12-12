@@ -5,11 +5,12 @@ import json
 from pathlib import Path
 from datetime import date
 
-DATA = {year: Path(__file__).with_name(f'governors-bra-{year}.json') for year in (2018, 2022)}
+DATA = {year: Path(__file__).with_name(f'governors-bra-{year}.json') for year in (2018, 2022, 2026)}
 ROUTE = '/countries/bra/governors'
 FIELDS = ('country', 'state_code', 'state', 'office', 'year', 'round', 'date', 'eligible',
           'cast', 'valid', 'blank', 'null', 'annulled', 'annulled_under_review', 'candidate_number',
           'candidate', 'party', 'candidate_valid_votes', 'official_status')
+EXTRA_2026 = ('candidate_id', 'technical_null_included', 'source_url', 'source_sha256')
 STATUS = {'ELEITO': 'Elected', '2º TURNO': 'Advanced to runoff', 'NÃO ELEITO': 'Not elected'}
 
 
@@ -43,9 +44,12 @@ def state_section(state, data, comparison):
                             [('valid','valid'),('blank','blank'),('null','null'),
                              ('annulled','annulled'),('annulledUnderReview','annulled under review'),
                              ('annulledSeparatelyTallied','annulled, tallied separately')] if k in ('valid','blank','null') or race.get(k))
+        provenance = ''
+        if data['year'] == 2026:
+            provenance = f'<p><a href="{escape(race["source"], quote=True)}">Official TSE result</a></p>'
         rounds.append(f'<section><h3>{title}</h3><p>{pct(race["cast"],race["eligible"])} turnout · '
                       f'{race["cast"]:,} ballots cast / {race["eligible"]:,} eligible<br>{numbers}</p>'
-                      + result_table(race) + '</section>')
+                      + result_table(race) + provenance + '</section>')
     chosen = state['rounds'][-1]
     winner = chosen['candidates'][0]
     outcome = 'runoff' if len(state['rounds']) == 2 else 'first round'
@@ -71,7 +75,9 @@ def rows(data):
                 yield ['BRA',state['code'],state['name'],'governor',data['year'],race['round'],day,
                        *[race[k] for k in ('eligible','cast','valid','blank','null','annulled','annulledUnderReview')],
                        *[c[k] for k in ('number','name','party','votes','result')],
-                       *([race.get('annulledSeparatelyTallied', 0)] if data['year'] == 2018 else [])]
+                       *([race.get('annulledSeparatelyTallied', 0)] if data['year'] == 2018 else []),
+                       *([c['candidate_id'], race['technicalNullIncluded'], race['source'], race['sha256']]
+                         if data['year'] == 2026 else [])]
 
 
 def cycle_route(year):
@@ -99,10 +105,10 @@ def build_cycle(target, shell, country_views, assets, data, comparisons):
     page.mkdir(parents=True, exist_ok=True)
     with archive.with_suffix('.csv').open('w', encoding='utf-8', newline='') as f:
         writer = csv.writer(f)
-        writer.writerow(FIELDS + (('annulled_separately_tallied',) if year == 2018 else ()))
+        writer.writerow(FIELDS + (('annulled_separately_tallied',) if year == 2018 else EXTRA_2026 if year == 2026 else ()))
         writer.writerows(rows(data))
     archive.with_suffix('.json').write_text(DATA[year].read_text(), encoding='utf-8')
-    links = ''.join(f'<a href="{escape(s["url"], quote=True)}">{k}</a> ' for k, s in
+    links = '' if year == 2026 else ''.join(f'<a href="{escape(s["url"], quote=True)}">{k}</a> ' for k, s in
                     [('Candidate results (ZIP)', data['sources']['candidate']), ('Ballot totals (ZIP)', data['sources']['totals'])])
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Brazil · State elections</p>
 <h1>Governor elections, {year}</h1><p class="sub">Results for Brazil’s 26 states and the Federal District. These are elections for governor, not presidential votes by state.</p>
@@ -114,5 +120,5 @@ def build_cycle(target, shell, country_views, assets, data, comparisons):
 <section class="ct-section" aria-labelledby="gov-method"><h2 id="gov-method">Sources and ballot totals</h2>
 <p><a href="{escape(data['sourcePage'], quote=True)}">Superior Electoral Court (TSE) · Open election data</a><br>{links}</p>
 <p>Candidate share uses valid votes. Turnout uses all ballots cast divided by eligible voters. Blank and null ballots are shown separately. The null total includes technical null ballots. TSE distinguishes annulled ballots, ballots annulled under judicial review, and annulled ballots it tallied separately. None are added to valid votes.</p>
-<p>This view covers the regular {year} cycle. It excludes special elections. Winning shares in a first round and a runoff are not directly comparable. Other cycles and state assemblies are not yet included.</p></section></div>'''
+<p>This view covers the regular {year} cycle. It excludes special elections. Winning shares in a first round and a runoff are not directly comparable. The archive covers governor races only; state assemblies are not yet included.</p></section></div>'''
     archive.with_suffix('.html').write_text(shell(f'Brazil governor elections, {year}', 'State governor election results for all 27 Brazilian federal units.', route, body, assets + '<link rel="stylesheet" href="/governors-v1.css">'), encoding='utf-8')
