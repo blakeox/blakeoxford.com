@@ -36,6 +36,7 @@ from brazil_2026 import build_brazil_2026
 from brazil_2026_states import build_brazil_2026_states
 from brazil_senate_2026 import build_brazil_senate
 from brazil_chamber_2026 import build_brazil_chamber
+from brazil_assemblies_2026 import build_brazil_assemblies
 from timor_presidential import build_tl_presidential
 from bolivia_runoff import build_bolivia_runoff
 from peru_2026 import build_peru_2026
@@ -178,6 +179,7 @@ build_brazil_2026(target, page_shell, country_views("BRA", "Brazil", "presidenti
 build_brazil_2026_states(target, page_shell, country_views("BRA", "Brazil", "presidential-2026-states", map_view=None), COUNTRY_VIEW_ASSETS)
 build_brazil_senate(target, page_shell, country_views("BRA", "Brazil", "senate-2026", map_view=None), COUNTRY_VIEW_ASSETS)
 build_brazil_chamber(target, page_shell, country_views("BRA", "Brazil", "chamber-2026", map_view=None), COUNTRY_VIEW_ASSETS)
+build_brazil_assemblies(target, page_shell, country_views("BRA", "Brazil", "assemblies-2026", map_view=None), COUNTRY_VIEW_ASSETS)
 build_tl_presidential(target, page_shell)
 build_haiti_departments(target, page_shell, country_views("HTI", "Haiti", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
 build_guatemala_departments(target, page_shell, country_views("GTM", "Guatemala", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
