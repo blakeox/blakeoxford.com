@@ -171,7 +171,7 @@ build_peru_governors(target, page_shell, country_views("PER", "Peru", "regional-
 build_chile_runoffs(target, page_shell, country_views("CHL", "Chile", "runoffs", map_view=None), COUNTRY_VIEW_ASSETS)
 build_chile_first_rounds(target, page_shell, country_views("CHL", "Chile", "first-rounds", map_view=None), COUNTRY_VIEW_ASSETS)
 build_presidential(target, page_shell)
-build_brazil_2026(target, page_shell)
+build_brazil_2026(target, page_shell, country_views("BRA", "Brazil", "presidential-2026", map_view=None), COUNTRY_VIEW_ASSETS)
 build_tl_presidential(target, page_shell)
 build_haiti_departments(target, page_shell, country_views("HTI", "Haiti", "departments", map_view=None), COUNTRY_VIEW_ASSETS)
 build_guatemala_departments(target, page_shell, country_views("GTM", "Guatemala", "departments", map_view=None), COUNTRY_VIEW_ASSETS)

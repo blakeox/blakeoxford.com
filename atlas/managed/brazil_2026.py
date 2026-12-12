@@ -38,7 +38,7 @@ def load_data():
     return data
 
 
-def build_brazil_2026(target, shell):
+def build_brazil_2026(target, shell, nav, assets):
     data = load_data()
     root = target / ROUTE.lstrip('/')
     root.parent.mkdir(parents=True, exist_ok=True)
@@ -54,10 +54,10 @@ def build_brazil_2026(target, shell):
 <p><a href="{escape(item["source"], quote=True)}">Official TSE national file</a></p></section>''')
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Brazil · National presidential results</p><h1>Presidential election, 2026</h1>
 <p class="sub">Flávio Bolsonaro led the first round. Luiz Inácio Lula da Silva won the runoff by 4,430,191 votes.</p>
-<nav aria-label="Brazil presidential results"><a href="/countries/bra">Brazil profile</a> · <a href="/timelines/bra">Election timeline</a> · <a href="/compare/bra">Compare elections</a></nav></header>
+</header>{nav}
 <p><a href="#first-round">First round</a> · <a href="#runoff">Runoff</a> · <a href="{ROUTE}.csv" download>Download CSV</a> · <a href="{ROUTE}.json">Download JSON</a></p>
 {''.join(sections)}<section class="ct-section"><h2>Sources and scope</h2><p>Shares use valid votes only. In the first round, the null total includes 5,246 technical null votes. These national totals include overseas ballots; they do not provide state, municipal, or congressional results. <a href="{DATASET}">TSE’s 2026 results archive</a>.</p></section></div>'''
-    css = '<link rel="stylesheet" href="/countries/profile-v2.css">'
+    css = '<link rel="stylesheet" href="/countries/profile-v2.css">' + assets
     root.with_suffix('.html').write_text(shell('Brazil presidential election 2026 · Election Atlas', 'Official national results for both rounds of Brazil’s 2026 presidential election.', ROUTE, body, css), encoding='utf-8')
     root.with_suffix('.json').write_text(json.dumps(data, ensure_ascii=False) + '\n', encoding='utf-8')
     with root.with_suffix('.csv').open('w', encoding='utf-8', newline='') as f:
