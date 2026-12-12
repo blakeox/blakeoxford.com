@@ -56,6 +56,6 @@ class BrazilSenateTest(unittest.TestCase):
                              {(a['area'], c['candidate_id']): (c['votes'], c['status'], c['elected'])
                               for a in data['areas'] for c in a['candidates']})
             for a in data['areas']:
-                self.assertIn(f'id="state-{a["area"]}"', html)
+                self.assertRegex(html, fr'<details><summary>[^<]+</summary><p id="state-{a["area"]}">')
                 self.assertIn(f'href="#state-{a["area"]}"', html)
                 self.assertIn(a['source'], html)
