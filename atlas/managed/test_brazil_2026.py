@@ -6,7 +6,7 @@ import unittest
 
 from brazil_2026 import ROUTE, build_brazil_2026, load_data
 from comparison.regional import ballot_html, brazil_2026_ballots, brazil_2022_ballot
-from countries import reconciled_profile_country
+from countries import COUNTRY_VIEW_ASSETS, country_views, reconciled_profile_country
 from history.timelines import rows
 
 
@@ -15,7 +15,8 @@ class Brazil2026Test(unittest.TestCase):
         data = load_data()
         self.assertEqual([r['valid_votes'] for r in data['rounds']], [119300788, 124082273])
         with TemporaryDirectory() as tmp:
-            build_brazil_2026(Path(tmp), lambda title, description, route, body, css: body)
+            nav = country_views("BRA", "Brazil", "presidential-2026", map_view=None)
+            build_brazil_2026(Path(tmp), lambda title, description, route, body, css: css + body, nav, COUNTRY_VIEW_ASSETS)
             path = Path(tmp) / ROUTE.lstrip('/')
             self.assertEqual(json.loads(path.with_suffix('.json').read_text()), data)
             with path.with_suffix('.csv').open(newline='') as f:
@@ -27,6 +28,10 @@ class Brazil2026Test(unittest.TestCase):
             html = path.with_suffix('.html').read_text()
             self.assertIn('4,430,191', html)
             self.assertIn('id="runoff"', html)
+            self.assertIn('href="/countries/views-v1.css"', html)
+            self.assertIn('data-country-view="presidential-2026"', html)
+            self.assertRegex(html, r'data-country-view="presidential-2026"[^>]+aria-current="page"')
+            self.assertIn('href="/timelines/bra"', html)
             self.assertIn('do not provide state, municipal, or congressional results', html)
 
     def test_views_distinguish_national_from_archive(self):
