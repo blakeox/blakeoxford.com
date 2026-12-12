@@ -5,7 +5,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from brazil_2026 import ROUTE, build_brazil_2026, load_data
-from comparison.regional import brazil_2026_ballots, brazil_2022_ballot
+from comparison.regional import ballot_html, brazil_2026_ballots, brazil_2022_ballot
 from countries import reconciled_profile_country
 from history.timelines import rows
 
@@ -33,6 +33,9 @@ class Brazil2026Test(unittest.TestCase):
         first, runoff = brazil_2026_ballots()
         self.assertEqual(first['detail_href'], ROUTE + '#first-round')
         self.assertEqual(runoff['detail_href'], ROUTE + '#runoff')
+        self.assertIn('View national first-round results', ballot_html(first))
+        self.assertIn('View national runoff results', ballot_html(runoff))
+        self.assertNotIn('areas</a>', ballot_html(first) + ballot_html(runoff))
         self.assertEqual(len(brazil_2022_ballot()['candidates']), 11)
         country = {'pres': [], 'leg': []}
         profile = reconciled_profile_country('BRA', country)

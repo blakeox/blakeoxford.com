@@ -274,6 +274,7 @@ def brazil_2026_ballots():
         if not record:
             raise ValueError('Brazil 2026 official return failed comparison validation')
         record['detail_href'] = f'{ROUTE}#{anchor}'
+        record['detail_scope'] = 'national'
         result.append(record)
     return result
 
@@ -483,7 +484,10 @@ def ballot_html(row):
     if row.get('map_href'):
         links.append(f'<a href="{escape(row["map_href"], quote=True)}">Open archive result</a>')
     if row.get('detail_href'):
-        label = 'Explore runoff areas' if row['stage'] == 'runoff' else 'Explore first-round areas'
+        if row.get('detail_scope') == 'national':
+            label = 'View national runoff results' if row['stage'] == 'runoff' else 'View national first-round results'
+        else:
+            label = 'Explore runoff areas' if row['stage'] == 'runoff' else 'Explore first-round areas'
         links.append(f'<a href="{escape(row["detail_href"], quote=True)}">{label}</a>')
     when = row['date']
     status = f'<p>{escape(row["count_status"])}</p>' if row.get('count_status') else ''
