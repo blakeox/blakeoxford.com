@@ -93,7 +93,10 @@ class BrazilAssembliesTest(unittest.TestCase):
             html = page.with_suffix(".html").read_text(encoding="utf-8")
             for area in SEATS:
                 self.assertIn(f'href="#state-{area}"', html)
-                self.assertIn(f'<summary id="state-{area}">', html)
+                self.assertRegex(
+                    html,
+                    rf'<details open><summary>[^<]+</summary><p id="state-{area}">',
+                )
             for term in (
                 "District deputy",
                 "Nonfinal TSE EA20",

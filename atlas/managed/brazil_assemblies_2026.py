@@ -213,14 +213,14 @@ def build_brazil_assemblies(target, shell, nav, assets):
         )
         note = f"<p>{escape(AP_RECONCILIATION)}</p>" if area == "AP" else ""
         details.append(
-            f'<details><summary id="state-{area}">{escape(name)}: {a["seats"]} elected</summary>'
-            f"<p>{office} · {a['cast']:,} ballots · {a['valid']:,} valid votes.</p>"
+            f"<details open><summary>{escape(name)}: {a['seats']} elected</summary>"
+            f'<p id="state-{area}">{office} · {a["cast"]:,} ballots · {a["valid"]:,} valid votes.</p>'
             + table(
                 f"{name}: elected {office.lower()} candidates",
                 ("Candidate", "Party", "Federation", "Candidate votes", "Allocation"),
                 rows,
             )
-            + f"<p>{sources}</p>{note}</details>"
+            + f'<p>{sources}</p>{note}<p><a href="#assembly-jump">Back to jurisdictions</a></p></details>'
         )
     party_rows = [
         f'<tr><th scope="row">{escape(k)}</th><td>{n}</td></tr>'
@@ -230,7 +230,7 @@ def build_brazil_assemblies(target, shell, nav, assets):
 <h1>2026 state and district assembly results</h1>
 <p class="sub">1,035 state deputies in 26 states and 24 district deputies in the Federal District · 4 October 2026.</p>
 </header>{nav}<p><a href="{ROUTE}.csv" download>Download candidate CSV</a> · <a href="{ROUTE}.json">Download results JSON</a></p>
-<section class="ct-section"><h2>Results by jurisdiction</h2>
+<section class="ct-section"><h2 id="assembly-jump">Results by jurisdiction</h2>
 {table("State and Federal District totals", ("Jurisdiction", "Office", "Seats", "Valid votes"), area_rows)}</section>
 <section class="ct-section"><h2>Elected deputies</h2>{"".join(details)}</section>
 <section class="ct-section"><h2>Seats by election-time party</h2>
