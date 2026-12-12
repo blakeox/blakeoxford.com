@@ -93,8 +93,8 @@ def build_brazil_senate(target, shell, nav, assets):
                       'annulled_under_review': 'Annulled under review'}[c['status']]
             rows.append(f'<tr><th scope="row">{escape(c["candidate"])}</th><td>{escape(c["party"])}</td>'
                         f'<td>{c["votes"]:,}</td><td>{share}</td><td>{status}</td></tr>')
-        details.append(f'<details id="state-{area}"><summary>{name} candidate totals</summary>'
-            f'<p>{a["participated"]:,} voters participated · {a["selections"]:,} Senate selections · '
+        details.append(f'<details><summary>{name} candidate totals</summary>'
+            f'<p id="state-{area}">{a["participated"]:,} voters participated · {a["selections"]:,} Senate selections · '
             f'{a["valid"]:,} valid · {a["blank"]:,} blank · {a["null"]:,} null · {a["annulled"]:,} annulled · '
             f'{a["annulled_under_review"]:,} annulled under review</p>'
             f'<div class="ct-table-wrap" tabindex="0" role="region" aria-label="{name} Senate results"><table>'
