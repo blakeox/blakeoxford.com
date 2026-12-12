@@ -213,8 +213,8 @@ def build_brazil_assemblies(target, shell, nav, assets):
         )
         note = f"<p>{escape(AP_RECONCILIATION)}</p>" if area == "AP" else ""
         details.append(
-            f"<details><summary>{escape(name)}: {a['seats']} elected</summary>"
-            f'<p id="state-{area}">{office} · {a["cast"]:,} ballots · {a["valid"]:,} valid votes.</p>'
+            f'<details><summary id="state-{area}">{escape(name)}: {a["seats"]} elected</summary>'
+            f"<p>{office} · {a['cast']:,} ballots · {a['valid']:,} valid votes.</p>"
             + table(
                 f"{name}: elected {office.lower()} candidates",
                 ("Candidate", "Party", "Federation", "Candidate votes", "Allocation"),
