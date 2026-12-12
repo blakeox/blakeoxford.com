@@ -159,7 +159,17 @@ for (const slug of slugs) {
     (e.date === '2026-06-07' && e.href === '/countries/per/presidential-2026#runoff'));
    const costaRicaAreas = slug === 'cri' && e.type === 'presidential' &&
     ((e.date === '2026-02-01' && e.href === '/countries/cri/presidential-2026') || (e.date === '2022-02-06' && e.href === '/countries/cri/presidential-2022'));
-   assert.ok((peru2026 || costaRicaAreas || e.href.startsWith('/regional?')) && !e.href.includes('&amp;'));
+   const brazil2026 = slug === 'bra' &&
+    ((e.type === 'presidential' && e.date === '2026-10-04' && e.href === '/countries/bra/presidential-2026#first-round') ||
+     (e.type === 'runoff' && e.date === '2026-10-25' && e.href === '/countries/bra/presidential-2026#runoff'));
+   assert.ok((peru2026 || costaRicaAreas || brazil2026 || e.href.startsWith('/regional?')) && !e.href.includes('&amp;'));
+   if (brazil2026) {
+    const response = await f(e.href.split('#')[0] + '.json');
+    assert.equal(response.status, 200);
+    assert.match(response.headers.get('content-type'), /application\/json/);
+    const record = await response.json();
+    assert.deepEqual(record.rounds.map(r => r.valid_votes), [119300788, 124082273]);
+   }
   }
  }
  if (slug === 'cub') {
