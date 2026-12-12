@@ -92,6 +92,17 @@ def rows(code, country):
         ]
         existing = {(event['date'], event['type']) for event in events}
         events.extend(event for event in extra if (event['date'], event['type']) not in existing)
+    if code == 'BRA':
+        from comparison.regional import brazil_2026_ballots
+        for item, kind in zip(brazil_2026_ballots(), ('presidential', 'runoff'), strict=True):
+            events = [event for event in events if (event['date'], event['type']) != (item['date'], kind)]
+            leader = max(item['candidates'], key=lambda candidate: candidate['votes'])
+            events.append({
+                'date': item['date'], 'type': kind,
+                'title': 'First-round results' if kind == 'presidential' else 'Runoff results',
+                'note': f"National leader: {leader['candidate']} ({leader['share_pct']:.2f}% of valid votes).",
+                'source': item['source']['label'], 'url': item['source']['url'], 'href': item['detail_href'],
+            })
     congress = CONGRESS.get(code, {})
     verified = {row['date'][:7]: row for row in congress.get('contests', [])}
     lower_months = [f"{e['year']}-{int(e['month']):02d}" for e in country['leg']]

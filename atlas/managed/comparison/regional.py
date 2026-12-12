@@ -265,6 +265,20 @@ def brazil_2022_ballot():
 
 
 
+def brazil_2026_ballots():
+    from brazil_2026 import ROUTE, load_data
+    result = []
+    for item, stage, anchor in zip(load_data()['rounds'], ('first', 'runoff'), ('first-round', 'runoff'), strict=True):
+        rows = [(r['name'], r['party'], round(100 * r['votes'] / item['valid_votes'], 3), r['votes']) for r in item['rows']]
+        record = ballot('BRA', item['date'], stage, rows, 'Brazil TSE', item['source'], 'election_authority')
+        if not record:
+            raise ValueError('Brazil 2026 official return failed comparison validation')
+        record['detail_href'] = f'{ROUTE}#{anchor}'
+        record['detail_scope'] = 'national'
+        result.append(record)
+    return result
+
+
 def guatemala_2023_ballots():
     """Pair the TSE's complete first-round lists with EU candidate identities."""
     data = json.loads((Path(__file__).parent / 'sources' / 'guatemala-2023-first.json').read_text(encoding='utf-8'))
@@ -379,6 +393,9 @@ def structure_comparison(code, country):
         # The archive omits one candidate; use the complete TSE return for this stage.
         groups['first'] = [r for r in groups['first'] if r['date'] != '2022-10-02']
         groups['first'].append(brazil_2022_ballot())
+    if code == 'BRA':
+        for item in brazil_2026_ballots():
+            groups[item['stage']] = [r for r in groups[item['stage']] if r['date'] != item['date']] + [item]
     if code == 'URY' and any(r.get('date') == '2024-10-27' for r in country['pres']):
         # The archive omits one party; use complete official party totals for this stage.
         groups['first'] = [r for r in groups['first'] if r['date'] != '2024-10-27']
@@ -467,7 +484,10 @@ def ballot_html(row):
     if row.get('map_href'):
         links.append(f'<a href="{escape(row["map_href"], quote=True)}">Open archive result</a>')
     if row.get('detail_href'):
-        label = 'Explore runoff areas' if row['stage'] == 'runoff' else 'Explore first-round areas'
+        if row.get('detail_scope') == 'national':
+            label = 'View national runoff results' if row['stage'] == 'runoff' else 'View national first-round results'
+        else:
+            label = 'Explore runoff areas' if row['stage'] == 'runoff' else 'Explore first-round areas'
         links.append(f'<a href="{escape(row["detail_href"], quote=True)}">{label}</a>')
     when = row['date']
     status = f'<p>{escape(row["count_status"])}</p>' if row.get('count_status') else ''

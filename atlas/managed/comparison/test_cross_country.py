@@ -43,9 +43,10 @@ class CrossCountryTest(unittest.TestCase):
         later_ecuador = next(row for row in comparison_rows(later_votes) if row['code'] == 'ECU')
         self.assertIsNone(later_ecuador['ballot'])
         brazil = next(row for row in rows if row['code'] == 'BRA')['ballot']
-        self.assertEqual(brazil['candidate_vote_denominator'], 118229719)
-        self.assertEqual(len(brazil['candidates']), 11)
-        self.assertEqual(next(c for c in brazil['candidates'] if c['candidate'] == 'LÉO PÉRICLES')['votes'], 53519)
+        self.assertEqual(brazil['date'], '2026-10-04')
+        self.assertEqual(brazil['candidate_vote_denominator'], 119300788)
+        self.assertEqual(len(brazil['candidates']), 12)
+        self.assertEqual(next(c for c in brazil['candidates'] if c['party'] == 'PL')['votes'], 56104503)
         self.assertEqual(brazil['source']['label'], 'Brazil TSE')
         uruguay = next(row for row in rows if row['code'] == 'URY')['ballot']
         self.assertEqual(uruguay['candidate_vote_denominator'], 2324147)
