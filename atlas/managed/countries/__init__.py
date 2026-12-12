@@ -131,13 +131,13 @@ def empty_section(key, message):
 
 def reconciled_profile_country(code, country):
     """Add reviewed national returns without rewriting the independent map archive."""
-    from comparison.regional import (NOTES, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_ballots,
+    from comparison.regional import (NOTES, bolivia_2025_ballots, brazil_2022_ballot, brazil_2026_ballots, chile_ballots, ecuador_ballots,
                                      ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot,
                                      paraguay_2023_ballot, panama_2024_ballot, peru_2026_ballots, uruguay_2024_ballot)
     supplements = {
         'CHL': lambda: [item for group in chile_ballots() for item in group],
         'BOL': lambda: bolivia_2025_ballots(),
-        'BRA': lambda: [brazil_2022_ballot()],
+        'BRA': lambda: [brazil_2022_ballot(), *brazil_2026_ballots()],
         'URY': lambda: [uruguay_2024_ballot()],
         'PRY': lambda: [paraguay_2023_ballot()],
         'PAN': lambda: [panama_2024_ballot()],
@@ -155,6 +155,9 @@ def reconciled_profile_country(code, country):
     if code == 'ECU':
         result['note'] = ' '.join(filter(None, (result.get('note'),
             'The regional map uses an older archive and does not include the 2023 or 2025 presidential returns shown below.')))
+    if code == 'BRA':
+        result['note'] = ' '.join(filter(None, (result.get('note'),
+            'The regional map does not include the 2026 national results shown below.')))
     if code == 'HND':
         result['note'] = ' '.join(filter(None, (result.get('note'),
             'The regional archive map does not include the 2025 presidential declaration below.')))
@@ -168,11 +171,11 @@ def reconciled_profile_country(code, country):
             raise ValueError(f'Duplicate {code} presidential records for {when}')
         if matching:
             record = matching[0]
-        elif code in {'ECU', 'CHL', 'HND', 'PER'} and stage == 'first':
+        elif stage == 'first' and (code in {'ECU', 'CHL', 'HND', 'PER'} or (code == 'BRA' and when == '2026-10-04')):
             record = {'year': int(when[:4]), 'date': when, 'first': [], 'run': [], 'runDate': '',
                       'src': '', 'profile_no_archive_map': True}
             result['pres'].append(record)
-        elif code in {'ECU', 'CHL', 'PER'} and stage == 'runoff':
+        elif code in {'BRA', 'ECU', 'CHL', 'PER'} and stage == 'runoff':
             same_year = [r for r in result['pres'] if r.get('year') == int(when[:4]) and r.get('profile_no_archive_map')]
             if len(same_year) != 1:
                 raise ValueError(f'Missing {code} first round for {when}')
@@ -187,7 +190,8 @@ def reconciled_profile_country(code, country):
             **ballot_record['source'], 'additional': ballot_record.get('additional_sources', [])}
         if ballot_record.get('count_status'):
             record['profile_round_sources'][key]['label'] += f" ({ballot_record['count_status']})"
-        record['profile_note'] = NOTES[code]
+        record['profile_note'] = ('National counts include overseas votes; geographic and congressional results are separate.'
+                                  if code == 'BRA' and when.startswith('2026-') else NOTES[code])
         if code in {'PRY', 'PER'} and key == 'first':
             record['profile_first_lists'] = True
     return result
@@ -422,6 +426,7 @@ def country_views(code, name, active, *, map_view='pres', map_key=None):
         views.insert(3, ('regional-governors', 'Regional governors', '/countries/per/governors', 'Peru regional governor elections'))
     if code == 'BRA':
         views.insert(3, ('governors', 'State elections', '/countries/bra/governors', 'Brazil state governor elections'))
+        views.insert(4, ('presidential-2026', '2026 presidential', '/countries/bra/presidential-2026', 'Brazil 2026 national presidential results'))
     if code == 'GUY':
         views.append(('regional-councils', 'Regional councils', '/countries/guy/regional-councils', ''))
     if code == 'BLZ':

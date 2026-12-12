@@ -5,7 +5,7 @@ from pathlib import Path
 
 from comparison.legislative_cards import legislative_summaries
 from history.seat_results import SEAT_GAPS
-from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2022_ballot, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot, iso_day, paraguay_2023_ballot, panama_2024_ballot, peru_2026_ballots, structure_comparison, uruguay_2024_ballot
+from comparison.regional import PPEG, UNAVAILABLE, ballot, bolivia_2025_ballots, brazil_2026_ballots, chile_ballots, ecuador_first_rounds, guatemala_2023_ballots, honduras_2025_ballot, iso_day, paraguay_2023_ballot, panama_2024_ballot, peru_2026_ballots, structure_comparison, uruguay_2024_ballot
 from countries import SOURCES, href_map, pres_key, valid_url
 from presidential_results import load_results
 from timor_presidential import load_tl_presidential
@@ -40,8 +40,8 @@ def comparison_rows(votes):
             latest = bolivia_2025_ballots()[0]
         elif record and code == 'PAN' and record['date'] == '2024-05-05':
             latest = panama_2024_ballot()
-        elif record and code == 'BRA' and record['date'] == '2022-10-02':
-            latest = brazil_2022_ballot()
+        elif code == 'BRA' and (not records or max(item['date'] for item in records) <= '2026-10-04'):
+            latest = brazil_2026_ballots()[0]
         elif record and code == 'URY' and record['date'] == '2024-10-27':
             latest = uruguay_2024_ballot()
         elif record and code == 'GTM' and record['date'] == '2023-06-25':
@@ -62,7 +62,8 @@ def comparison_rows(votes):
                      'comparison': '/compare' if code == 'ARG' else f'/compare/{code.lower()}',
                      'ballot': latest,
                      'note': ' '.join(dict.fromkeys(filter(None, (
-                         data['note'], record.get('note') if latest and record and latest['date'] == record['date'] else None)))),
+                         ('Brazil 2026 covers both national presidential rounds; this card compares first rounds only.'
+                          if code == 'BRA' and latest and latest['date'] == '2026-10-04' else data['note']), record.get('note') if latest and record and latest['date'] == record['date'] else None)))),
                      'reason': UNAVAILABLE.get(code) if code != 'HTI' else None})
     return sorted(rows, key=lambda row: row['name'])
 

@@ -1,0 +1,159 @@
+{
+  "country": "BRA",
+  "office": "president",
+  "scope": "national",
+  "rounds": [
+    {
+      "round": 1,
+      "date": "2026-10-04",
+      "source": "https://resultados.tse.jus.br/oficial/ele2026/6257/dados/br/br-c0001-e006257-u.json",
+      "sha256": "2866703eb4fc0ad6f17f0e081a00ab1175490b0786325e700cff1d8b40d25bca",
+      "valid_votes": 119300788,
+      "ballots_cast": 125275835,
+      "blank": 2300798,
+      "null_total": 3674249,
+      "technical_null_included": 5246,
+      "rows": [
+        {
+          "rank": 1,
+          "candidate_id": "280002551544",
+          "name": "FLAVIO BOLSONARO",
+          "party": "PL",
+          "votes": 56104503,
+          "status": "2º turno",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 2,
+          "candidate_id": "280002542548",
+          "name": "LULA",
+          "party": "PT",
+          "votes": 53879538,
+          "status": "2º turno",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 3,
+          "candidate_id": "280002551547",
+          "name": "ESCRITOR AUGUSTO CURY",
+          "party": "AVANTE",
+          "votes": 3448569,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 4,
+          "candidate_id": "280002540694",
+          "name": "RENAN SANTOS",
+          "party": "MISSÃO",
+          "votes": 2675887,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 5,
+          "candidate_id": "280002551932",
+          "name": "RONALDO CAIADO",
+          "party": "PSD",
+          "votes": 2605148,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 6,
+          "candidate_id": "280002539826",
+          "name": "ZEMA",
+          "party": "NOVO",
+          "votes": 326488,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 7,
+          "candidate_id": "280002538811",
+          "name": "SAMARA",
+          "party": "UP",
+          "votes": 122911,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 8,
+          "candidate_id": "280002541457",
+          "name": "HERTZ DIAS",
+          "party": "PSTU",
+          "votes": 43103,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 9,
+          "candidate_id": "280002552484",
+          "name": "CLARIANA BARAO",
+          "party": "DC",
+          "votes": 40043,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 10,
+          "candidate_id": "280002551975",
+          "name": "EDMILSON COSTA",
+          "party": "PCB",
+          "votes": 22693,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 11,
+          "candidate_id": "280002548139",
+          "name": "VETERINÁRIO WILSON GRASSI",
+          "party": "DEMOCRATA",
+          "votes": 16881,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 12,
+          "candidate_id": "280002552487",
+          "name": "RUI COSTA PIMENTA",
+          "party": "PCO",
+          "votes": 15024,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "date": "2026-10-25",
+      "source": "https://resultados.tse.jus.br/oficial/ele2026/6258/dados/br/br-c0001-e006258-u.json",
+      "sha256": "67fae708b0c7977fc9847d36100c63313621bff971178c48f2da99969707c263",
+      "valid_votes": 124082273,
+      "ballots_cast": 128236074,
+      "blank": 1430496,
+      "null_total": 2723305,
+      "technical_null_included": 0,
+      "rows": [
+        {
+          "rank": 1,
+          "candidate_id": "280002542548",
+          "name": "LULA",
+          "party": "PT",
+          "votes": 64256232,
+          "status": "Eleito",
+          "vote_type": "Válido"
+        },
+        {
+          "rank": 2,
+          "candidate_id": "280002551544",
+          "name": "FLAVIO BOLSONARO",
+          "party": "PL",
+          "votes": 59826041,
+          "status": "Não eleito",
+          "vote_type": "Válido"
+        }
+      ]
+    }
+  ]
+}
