@@ -55,7 +55,7 @@ def build_brazil_2026(target, shell, nav, assets):
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Brazil · National presidential results</p><h1>Presidential election, 2026</h1>
 <p class="sub">Flávio Bolsonaro led the first round. Luiz Inácio Lula da Silva won the runoff by 4,430,191 votes.</p>
 </header>{nav}
-<p><a href="#first-round">First round</a> · <a href="#runoff">Runoff</a> · <a href="{ROUTE}.csv" download>Download CSV</a> · <a href="{ROUTE}.json">Download JSON</a></p>
+<p><a href="{ROUTE}-states">Results by state</a> · <a href="#first-round">First round</a> · <a href="#runoff">Runoff</a> · <a href="{ROUTE}.csv" download>Download CSV</a> · <a href="{ROUTE}.json">Download JSON</a></p>
 {''.join(sections)}<section class="ct-section"><h2>Sources and scope</h2><p>Shares use valid votes only. In the first round, the null total includes 5,246 technical null votes. These national totals include overseas ballots; they do not provide state, municipal, or congressional results. <a href="{DATASET}">TSE’s 2026 results archive</a>.</p></section></div>'''
     css = '<link rel="stylesheet" href="/countries/profile-v2.css">' + assets
     root.with_suffix('.html').write_text(shell('Brazil presidential election 2026 · Election Atlas', 'Official national results for both rounds of Brazil’s 2026 presidential election.', ROUTE, body, css), encoding='utf-8')
