@@ -11,7 +11,7 @@ ROUTE = '/countries/arg/santa-fe-governors'
 TRIBUNAL = 'https://www.santafe.gov.ar/tribunalelectoral/wp-content/uploads/sites/84/'
 CYCLES = {
     '2015': ('2015-06-14', 'Miguel Lifschitz', '6', 2580882,
-             'https://www.santafe.gov.ar/tribunalelectoral/wp-content/uploads/2023/04/G000000.pdf#page=1',
+             TRIBUNAL + '2023/04/G000000.pdf#page=1',
              {'6': 'Frente Progresista Cívico y Social', '5': 'Unión PRO Federal',
               '4': 'Frente Justicialista para la Victoria', '8': 'Frente Renovador de la Esperanza',
               '1': 'Frente de Izquierda y de los Trabajadores'}),
