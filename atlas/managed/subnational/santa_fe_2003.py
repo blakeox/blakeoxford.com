@@ -74,7 +74,7 @@ Obeid led the winning grouping with 345,744 direct votes; Binner led all tickets
 <p><a href="{ROUTE}.csv" download>Download 2003 CSV</a> · <a href="{ROUTE}.json">Data and sources (JSON)</a></p></section>
 <section class="ct-section"><h2>Sources and definitions</h2><p>{sources}.</p>
 <p>The CSV labels pooled votes and direct ticket votes separately. They overlap; never add them together.
-Direct votes combine ballot lists that nominated the same governor and vice governor within a grouping.
+The <a href="{escape(data['law_amendment'], quote=True)}">2002 amendment, Law 12,079</a>, required combining sublists that nominated the same ticket within a party grouping.
 Percentages use affirmative votes. A verified registration denominator is unavailable.</p>
 <p>The <a href="{escape(data['yearbook'], quote=True)}">provincial yearbook</a> differs from the Tribunal workbook by
 one Partido Demócrata Progresista vote in Belgrano, and one ballot province-wide. Atlas uses the Tribunal workbook consistently.</p></section></div>'''

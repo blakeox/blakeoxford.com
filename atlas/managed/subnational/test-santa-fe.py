@@ -74,6 +74,7 @@ assert 'href="/countries/arg/santa-fe-governors"' in folder.with_suffix('.html')
 print('Santa Fe: 2007 and 2011 source crosswalk, 2015 province-only, 76 department observations, all candidate and ballot totals, CSV, and profile navigation verified.')
 
 historical = json.loads((folder / 'santa-fe-governors-2003.json').read_text(encoding='utf-8'))
+assert historical['law_amendment'].endswith('04-12-2002ley12079.htm')
 assert historical['voting_system'] == 'ley_de_lemas' and historical['elected_ticket'] == 'I:001'
 p = historical['province']
 assert p['lema_votes']['I'] == 721394 and p['lema_votes']['Y'] == 639440
@@ -96,4 +97,5 @@ assert sum(int(r['votes']) for r in old if r['basis'] == 'direct_ticket') == p['
 assert 'santa-fe-governors-2003' in page
 html_2003 = (folder / 'santa-fe-governors-2003.html').read_text(encoding='utf-8')
 assert all(x in html_2003 for x in ('Jorge Obeid', 'Hermes Binner', '721,394', '600,249', 'Belgrano'))
+assert 'Law 12,079' in html_2003
 print('Santa Fe 2003: separately reconciled ticket and lema votes, ballot categories and exports.')

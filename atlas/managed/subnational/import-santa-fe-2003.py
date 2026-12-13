@@ -18,6 +18,7 @@ LEMAS = {'I': 'Partido Justicialista', 'Y': 'Partido Socialista', 'C': 'Partido 
 CONTROLS = dict(zip('IYCETPM[{', (721394, 639440, 34388, 9220, 5256, 4648, 1311, 254696, 20394)))
 SPLITS = {'10': ('LA CAPITAL (CAMPA¥A)', 'LA CAPITAL'), '15': ('ROSARIO (CAMPA¥A)', 'ROSARIO')}
 LAW = 'https://www.santafe.gob.ar/normativa/getFile.php?cod=7660b6ee77c7e9e2ff91f922464aab37&id=222545&item=106990#page=1'
+AMENDMENT = 'https://www.santafe.gov.ar/boletinoficial/ver.php?seccion=04-12-2002ley12079.htm'
 YEARBOOK = 'https://www.santafe.gov.ar/index.php/web/content/download/40114/204150/file/c0308002.xls'
 
 
@@ -102,7 +103,7 @@ def verified(directory):
             'elected_ticket':winner,'lemas':LEMAS,'tickets':groups,'province':province,
             'departments':{k:{**summarize(v),'source_sections':sorted(sections[k])} for k,v in sorted(areas.items())},
             'sources':{k:{'url':BASE+k,'sha256':digest} for k,digest in HASHES.items()},
-            'law':LAW,'yearbook':YEARBOOK,'registered_province':None}
+            'law':LAW,'law_amendment':AMENDMENT,'yearbook':YEARBOOK,'registered_province':None}
 
 
 if __name__ == '__main__':
