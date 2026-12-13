@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 
 from governors import pct
+from subnational.santa_fe_2003 import build_santa_fe_2003
 
 DATA = Path(__file__).with_name('santa-fe-governors.json')
 ROUTE = '/countries/arg/santa-fe-governors'
@@ -52,6 +53,7 @@ def build_santa_fe(target, shell, nav, assets):
                                 'coverage': 'province_and_departments' if raw[year]['departments'] else 'province_only'}
     page = target / 'countries/arg'
     page.mkdir(parents=True, exist_ok=True)
+    build_santa_fe_2003(page, shell, nav, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/governors-v1.css">', department_name)
     (page / 'santa-fe-governors.json').write_text(json.dumps(data, ensure_ascii=False) + '\n', encoding='utf-8')
     with (page / 'santa-fe-governors.csv').open('w', encoding='utf-8', newline='') as out:
         writer = csv.writer(out)
@@ -105,7 +107,8 @@ def build_santa_fe(target, shell, nav, assets):
                          for year, cycle in cycles.items())
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Argentina · Santa Fe</p>
 <h1>Santa Fe governor elections, 2007–2023</h1>
-<p class="sub">Province-wide results for five governor elections. The 2015 tally is province-only; 2007, 2011, 2019 and 2023 cover all 19 departments.</p>{nav}</header>
+<p class="sub">Province-wide results for five governor elections. The 2015 tally is province-only; 2007, 2011, 2019 and 2023 cover all 19 departments.</p>{nav}
+<p><a href="{ROUTE}-2003">2003 archive: the Ley de Lemas election</a></p></header>
 <section class="ct-section"><h2>Province-wide results</h2><div class="gov-state">{summary}</div></section>
 <section class="ct-section"><h2>Results by department</h2>
 <p>2007, 2011, 2019 and 2023. Department results show where lists received votes, not separate governor contests.</p>
