@@ -10,6 +10,11 @@ DATA = Path(__file__).with_name('santa-fe-governors.json')
 ROUTE = '/countries/arg/santa-fe-governors'
 TRIBUNAL = 'https://www.santafe.gov.ar/tribunalelectoral/wp-content/uploads/sites/84/'
 CYCLES = {
+    '2015': ('2015-06-14', 'Miguel Lifschitz', '6', 2580882,
+             TRIBUNAL + '2023/04/G000000.pdf#page=1',
+             {'6': 'Frente Progresista Cívico y Social', '5': 'Unión PRO Federal',
+              '4': 'Frente Justicialista para la Victoria', '8': 'Frente Renovador de la Esperanza',
+              '1': 'Frente de Izquierda y de los Trabajadores'}),
     '2019': ('2019-06-16', 'Omar Perotti', '40', 2675157, TRIBUNAL + '2019/06/gobernador.pdf#page=1',
              {'40': 'Juntos', '16': 'Frente Progresista, Cívico y Social', '44': 'Cambiemos'}),
     '2023': ('2023-09-10', 'Maximiliano Pullaro', '102', 2813695, TRIBUNAL + '2023/09/G.pdf#page=1',
@@ -33,7 +38,8 @@ def build_santa_fe(target, shell, nav, assets):
                             'department_registered': None}, 'cycles': {}}
     for year, (date, elected, winner, registered, tally, lists) in CYCLES.items():
         data['cycles'][year] = {**raw[year], 'date': date, 'elected': elected, 'winning_list': winner,
-                                'registered_province': registered, 'definitive_tally': tally, 'lists': lists}
+                                'registered_province': registered, 'definitive_tally': tally, 'lists': lists,
+                                'coverage': 'province_and_departments' if raw[year]['departments'] else 'province_only'}
     page = target / 'countries/arg'
     page.mkdir(parents=True, exist_ok=True)
     (page / 'santa-fe-governors.json').write_text(json.dumps(data, ensure_ascii=False) + '\n', encoding='utf-8')
@@ -76,24 +82,25 @@ def build_santa_fe(target, shell, nav, assets):
     for key in cycles['2019']['departments']:
         name = escape(department_name(key))
         tables = ''.join(contest(year, cycle, cycle['departments'][key], department_name(key))
-                         for year, cycle in cycles.items())
+                         for year, cycle in cycles.items() if key in cycle['departments'])
         anchor = key.lower().replace(' ', '-')
         departments.append(f'<details class="gov-state" id="{anchor}"><summary><strong>{name}</strong></summary>{tables}</details>')
     sources = ' · '.join(f'<a href="{cycle["definitive_tally"]}">{year} definitive tally</a> '
-                         f'(<a href="{cycle["source_url"]}">department workbook</a>)'
+                         + (f'(<a href="{cycle["source_url"]}">department workbook</a>)' if cycle['departments'] else '')
                          for year, cycle in cycles.items())
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Argentina · Santa Fe</p>
-<h1>Santa Fe governor elections, 2019 and 2023</h1>
-<p class="sub">Two provincial governor elections across all 19 departments. Department results show where each list received votes; they did not elect separate governors.</p>{nav}</header>
+<h1>Santa Fe governor elections, 2015, 2019 and 2023</h1>
+<p class="sub">Province-wide results for three governor elections. The 2015 tally is province-only; 2019 and 2023 cover all 19 departments.</p>{nav}</header>
 <section class="ct-section"><h2>Province-wide results</h2><div class="gov-state">{summary}</div></section>
 <section class="ct-section"><h2>Results by department</h2>
+<p>2019 and 2023 only. Department results show where lists received votes, not separate governor contests.</p>
 <p><a href="{ROUTE}.csv" download>Download CSV</a> · <a href="{ROUTE}.json">Data and sources (JSON)</a></p>
 {''.join(departments)}</section>
 <section class="ct-section"><h2>Sources and definitions</h2><p>{sources}.</p>
 <p>List shares divide by affirmative votes, excluding blanks. The tribunal's valid-vote subtotal includes blanks.
 The CSV repeats area totals on each list row; count each area once. Turnout is shown only for the province.
 List names are as reported for each election; similar names do not establish a continuous coalition.</p></section></div>'''
-    (page / 'santa-fe-governors.html').write_text(shell('Santa Fe governor elections, 2019 and 2023',
-        'Definitive provincial governor election results across the 19 departments of Santa Fe, Argentina.',
+    (page / 'santa-fe-governors.html').write_text(shell('Santa Fe governor elections, 2015, 2019 and 2023',
+        'Definitive Santa Fe governor totals for 2015, 2019 and 2023, with department results for 2019 and 2023.',
         ROUTE, body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/governors-v1.css">'),
         encoding='utf-8')
