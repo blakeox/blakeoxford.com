@@ -10,6 +10,10 @@ DATA = Path(__file__).with_name('santa-fe-governors.json')
 ROUTE = '/countries/arg/santa-fe-governors'
 TRIBUNAL = 'https://www.santafe.gov.ar/tribunalelectoral/wp-content/uploads/sites/84/'
 CYCLES = {
+    '2011': ('2011-07-24', 'Antonio Bonfatti', '9000', 2437901, TRIBUNAL + '2022/10/regr2011.ods',
+             {'9000': 'Frente Progresista, Cívico y Social', '9006': 'Unión PRO Federal',
+              '9001': 'Frente Santa Fe para Todos', '0014': 'Partido Obrero',
+              '0704': 'Movimiento Independiente, Justicia y Dignidad', '0036': 'Partido Autonomista'}),
     '2015': ('2015-06-14', 'Miguel Lifschitz', '6', 2580882,
              TRIBUNAL + '2023/04/G000000.pdf#page=1',
              {'6': 'Frente Progresista Cívico y Social', '5': 'Unión PRO Federal',
@@ -78,29 +82,34 @@ def build_santa_fe(target, shell, nav, assets):
     cycles = data['cycles']
     summary = ''.join(contest(year, cycle, cycle['province'], 'Santa Fe province', province=True)
                       for year, cycle in cycles.items())
+    registration = escape(cycles['2011']['registration_source'], quote=True)
+    department_links = ' · '.join(f'<a href="#{key.lower().replace(" ", "-")}-votes">{escape(department_name(key))}</a>'
+                                  for key in cycles['2019']['departments'])
     departments = []
     for key in cycles['2019']['departments']:
         name = escape(department_name(key))
         tables = ''.join(contest(year, cycle, cycle['departments'][key], department_name(key))
                          for year, cycle in cycles.items() if key in cycle['departments'])
         anchor = key.lower().replace(' ', '-')
-        departments.append(f'<details class="gov-state" id="{anchor}"><summary><strong>{name}</strong></summary>{tables}</details>')
+        departments.append(f'<details class="gov-state" id="{anchor}"><summary><strong>{name}</strong></summary><div id="{anchor}-votes">{tables}</div></details>')
     sources = ' · '.join(f'<a href="{cycle["definitive_tally"]}">{year} definitive tally</a> '
-                         + (f'(<a href="{cycle["source_url"]}">department workbook</a>)' if cycle['departments'] else '')
+                         + (f'(<a href="{cycle["source_url"]}">department workbook</a>)' if cycle['departments'] and cycle['source_url'] != cycle['definitive_tally'] else '')
                          for year, cycle in cycles.items())
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Argentina · Santa Fe</p>
-<h1>Santa Fe governor elections, 2015, 2019 and 2023</h1>
-<p class="sub">Province-wide results for three governor elections. The 2015 tally is province-only; 2019 and 2023 cover all 19 departments.</p>{nav}</header>
+<h1>Santa Fe governor elections, 2011–2023</h1>
+<p class="sub">Province-wide results for four governor elections. The 2015 tally is province-only; 2011, 2019 and 2023 cover all 19 departments.</p>{nav}</header>
 <section class="ct-section"><h2>Province-wide results</h2><div class="gov-state">{summary}</div></section>
 <section class="ct-section"><h2>Results by department</h2>
-<p>2019 and 2023 only. Department results show where lists received votes, not separate governor contests.</p>
+<p>2011, 2019 and 2023. Department results show where lists received votes, not separate governor contests.</p>
+<nav aria-label="Jump to a department"><p>{department_links}</p></nav>
 <p><a href="{ROUTE}.csv" download>Download CSV</a> · <a href="{ROUTE}.json">Data and sources (JSON)</a></p>
 {''.join(departments)}</section>
 <section class="ct-section"><h2>Sources and definitions</h2><p>{sources}.</p>
+<p>The 2011 workbook separates the city and surrounding areas of La Capital and Rosario. Atlas combines each pair into its department and preserves original section IDs in JSON. The <a href="{registration}">2011 provincial registration count</a> comes from a separate report for Santa Fe’s Ministry of Justice and Human Rights.</p>
 <p>List shares divide by affirmative votes, excluding blanks. The tribunal's valid-vote subtotal includes blanks.
 The CSV repeats area totals on each list row; count each area once. Turnout is shown only for the province.
 List names are as reported for each election; similar names do not establish a continuous coalition.</p></section></div>'''
-    (page / 'santa-fe-governors.html').write_text(shell('Santa Fe governor elections, 2015, 2019 and 2023',
-        'Definitive Santa Fe governor totals for 2015, 2019 and 2023, with department results for 2019 and 2023.',
+    (page / 'santa-fe-governors.html').write_text(shell('Santa Fe governor elections, 2011–2023',
+        'Definitive Santa Fe governor totals for 2011, 2015, 2019 and 2023, with department results for 2011, 2019 and 2023.',
         ROUTE, body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/governors-v1.css">'),
         encoding='utf-8')
