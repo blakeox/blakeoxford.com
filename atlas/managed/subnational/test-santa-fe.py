@@ -72,3 +72,28 @@ assert all(x in page for x in ('Hermes Binner', '864,524', '688,197', 'Antonio B
                                'id="rosario"', '636,755', 'aria-current="page"'))
 assert 'href="/countries/arg/santa-fe-governors"' in folder.with_suffix('.html').read_text(encoding='utf-8')
 print('Santa Fe: 2007 and 2011 source crosswalk, 2015 province-only, 76 department observations, all candidate and ballot totals, CSV, and profile navigation verified.')
+
+historical = json.loads((folder / 'santa-fe-governors-2003.json').read_text(encoding='utf-8'))
+assert historical['voting_system'] == 'ley_de_lemas' and historical['elected_ticket'] == 'I:001'
+p = historical['province']
+assert p['lema_votes']['I'] == 721394 and p['lema_votes']['Y'] == 639440
+assert p['ticket_votes']['I:001'] == 345744 and p['ticket_votes']['Y:030'] == 600249
+assert (p['cast'], p['affirmative'], p['blank'], p['annulled']) == (1690747, 1415657, 254696, 20394)
+assert sum(p['unattributed_lema_votes'].values()) == 2173
+departments = historical['departments']
+assert set(departments) == set(archived['departments'])
+assert departments['BELGRANO']['lema_votes']['C'] == 242
+for basis in ('lema_votes','ticket_votes','unattributed_lema_votes'):
+    assert all(sum(row[basis].get(k,0) for row in departments.values()) == v for k,v in p[basis].items())
+for row in (p, *departments.values()):
+    assert row['affirmative'] == sum(row['lema_votes'].values())
+    assert row['affirmative'] == sum(row['ticket_votes'].values()) + sum(row['unattributed_lema_votes'].values())
+    assert row['cast'] == sum(row[k] for k in ('affirmative','blank','annulled'))
+with (folder / 'santa-fe-governors-2003.csv').open(encoding='utf-8', newline='') as f:
+    old = [r for r in csv.DictReader(f) if r['scope'] == 'Province']
+assert sum(int(r['votes']) for r in old if r['basis'] == 'pooled_lema') == p['affirmative']
+assert sum(int(r['votes']) for r in old if r['basis'] == 'direct_ticket') == p['affirmative'] - 2173
+assert 'santa-fe-governors-2003' in page
+html_2003 = (folder / 'santa-fe-governors-2003.html').read_text(encoding='utf-8')
+assert all(x in html_2003 for x in ('Jorge Obeid', 'Hermes Binner', '721,394', '600,249', 'Belgrano'))
+print('Santa Fe 2003: separately reconciled ticket and lema votes, ballot categories and exports.')
