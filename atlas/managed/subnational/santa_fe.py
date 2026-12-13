@@ -10,6 +10,12 @@ DATA = Path(__file__).with_name('santa-fe-governors.json')
 ROUTE = '/countries/arg/santa-fe-governors'
 TRIBUNAL = 'https://www.santafe.gov.ar/tribunalelectoral/wp-content/uploads/sites/84/'
 CYCLES = {
+    '2007': ('2007-09-02', 'Hermes Binner', '0501', None, TRIBUNAL + '2022/10/regr2007.ods',
+             {'0501': 'Frente Progresista, Cívico y Social', '0500': 'Frente para la Victoria',
+              '0003': 'Unión Cívica Radical', '0505': 'Jubilados y Jóvenes', '0022': 'Partido Humanista',
+              '0014': 'Partido Obrero', '0038': 'Movimiento Socialista de los Trabajadores',
+              '0172': 'Partido de Participación Popular', '0174': 'Frente de Agrupaciones Políticas Autoconvocadas',
+              '0037': 'Movimiento por la Dignidad y la Independencia', '0036': 'Partido Autonomista'}),
     '2011': ('2011-07-24', 'Antonio Bonfatti', '9000', 2437901, TRIBUNAL + '2022/10/regr2011.ods',
              {'9000': 'Frente Progresista, Cívico y Social', '9006': 'Unión PRO Federal',
               '9001': 'Frente Santa Fe para Todos', '0014': 'Partido Obrero',
@@ -65,8 +71,10 @@ def build_santa_fe(target, shell, nav, assets):
     def contest(year, cycle, row, area, province=False):
         lists = cycle['lists']
         leader = max(lists, key=lambda code: row['list_votes'][code])
+        registered = cycle['registered_province']
+        turnout = f' · {pct(row["cast"], registered)} turnout' if registered else ''
         result = (f'<strong>Elected province-wide: {escape(cycle["elected"])}</strong>'
-                  f' · {pct(row["cast"], cycle["registered_province"])} turnout'
+                  f'{turnout}'
                   if province else f'Leading list in this department: {escape(lists[leader])}')
         rows = ''.join(f'<tr><th scope="row">{escape(lists[code])}</th><td>{row["list_votes"][code]:,}</td>'
                        f'<td>{pct(row["list_votes"][code], row["affirmative"])}</td></tr>'
@@ -96,20 +104,21 @@ def build_santa_fe(target, shell, nav, assets):
                          + (f'(<a href="{cycle["source_url"]}">department workbook</a>)' if cycle['departments'] and cycle['source_url'] != cycle['definitive_tally'] else '')
                          for year, cycle in cycles.items())
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Argentina · Santa Fe</p>
-<h1>Santa Fe governor elections, 2011–2023</h1>
-<p class="sub">Province-wide results for four governor elections. The 2015 tally is province-only; 2011, 2019 and 2023 cover all 19 departments.</p>{nav}</header>
+<h1>Santa Fe governor elections, 2007–2023</h1>
+<p class="sub">Province-wide results for five governor elections. The 2015 tally is province-only; 2007, 2011, 2019 and 2023 cover all 19 departments.</p>{nav}</header>
 <section class="ct-section"><h2>Province-wide results</h2><div class="gov-state">{summary}</div></section>
 <section class="ct-section"><h2>Results by department</h2>
-<p>2011, 2019 and 2023. Department results show where lists received votes, not separate governor contests.</p>
+<p>2007, 2011, 2019 and 2023. Department results show where lists received votes, not separate governor contests.</p>
 <nav aria-label="Jump to a department"><p>{department_links}</p></nav>
 <p><a href="{ROUTE}.csv" download>Download CSV</a> · <a href="{ROUTE}.json">Data and sources (JSON)</a></p>
 {''.join(departments)}</section>
 <section class="ct-section"><h2>Sources and definitions</h2><p>{sources}.</p>
-<p>The 2011 workbook separates the city and surrounding areas of La Capital and Rosario. Atlas combines each pair into its department and preserves original section IDs in JSON. The <a href="{registration}">2011 provincial registration count</a> comes from a separate report for Santa Fe’s Ministry of Justice and Human Rights.</p>
+<p>The <a href="{TRIBUNAL}2022/10/gagr2007.ods">2007 elected roster</a> identifies Hermes Binner as governor. The 2007 workbook records 16,436 annulled ballots separately; the <a href="https://www.santafe.gov.ar/archivos/estadisticas/Santa_Fe_en_Cifras.pdf#page=42">provincial statistical summary</a> reports an other-votes total that exceeds the other lists by exactly that count. The archive does not show 2007 turnout without a verified registration denominator.</p>
+<p>The 2007 and 2011 workbooks separate the city and surrounding areas of La Capital and Rosario. Atlas combines each pair into its department and preserves original section IDs in JSON. The <a href="{registration}">2011 provincial registration count</a> comes from a separate report for Santa Fe’s Ministry of Justice and Human Rights.</p>
 <p>List shares divide by affirmative votes, excluding blanks. The tribunal's valid-vote subtotal includes blanks.
-The CSV repeats area totals on each list row; count each area once. Turnout is shown only for the province.
+The CSV repeats area totals on each list row; count each area once. Turnout is shown only where provincial registration is verified.
 List names are as reported for each election; similar names do not establish a continuous coalition.</p></section></div>'''
-    (page / 'santa-fe-governors.html').write_text(shell('Santa Fe governor elections, 2011–2023',
-        'Definitive Santa Fe governor totals for 2011, 2015, 2019 and 2023, with department results for 2011, 2019 and 2023.',
+    (page / 'santa-fe-governors.html').write_text(shell('Santa Fe governor elections, 2007–2023',
+        'Definitive Santa Fe governor totals for 2007, 2011, 2015, 2019 and 2023, with department results for four cycles.',
         ROUTE, body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/governors-v1.css">'),
         encoding='utf-8')
