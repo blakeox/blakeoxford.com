@@ -5,6 +5,7 @@ import re
 import shutil
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
+from regional_payloads import write_regional_views
 from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from countries.salvador import build_salvador_municipal
@@ -138,6 +139,7 @@ votes = apply_official_presidential(json.loads(votes_file.read_text()), root / '
 votes = apply_official_legislative(votes, root / "latam-data/official",
                                   json.loads((target / "regional-geography.json").read_text()))
 votes_file.write_text(json.dumps(votes, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
+write_regional_views(target, votes)
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, target, page_shell)
@@ -202,7 +204,7 @@ shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
-shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-explorer-v3.js')
+shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-explorer-v4.js')
 shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / 'regional-explorer-v2.js')
 for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
     shutil.copyfile(here / asset, target / asset)
