@@ -41,6 +41,16 @@ tests/              # Vitest + Playwright
 
 Product React features live under `src/features/` (Ask, Find, contact form, overlay). Astro UI layers stay in `src/components/`.
 
+## Election Atlas
+
+The [Election Atlas](https://atlas.blakeoxford.com) is a separate application in `atlas/`. It publishes historical election results, comparisons and source-linked downloads.
+
+- `atlas/managed/`: Python builders and the Cloudflare Worker.
+- `atlas/latam-ui/`: regional map and publication snapshots.
+- `atlas/mcp/`: read-only MCP tools and protocol tests.
+
+From the repository root, run `npm --prefix atlas ci` and `npm --prefix atlas test`. Keep the portfolio's root pnpm install separate. See the [Atlas guide](atlas/README.md) and [release runbook](atlas/managed/README.md).
+
 ## Edge APIs
 
 Routed by `functions/index.ts`:

@@ -11,13 +11,17 @@ Public project: https://atlas.blakeoxford.com. Explore national elections, histo
 
 ## Build
 
-Requires Node 22.18+ and Python 3.
+Use the Node release pinned in the root `.node-version` and Python 3.
+The npm workspace and its lockfile are separate from the portfolio’s pnpm workspace.
 
 ```sh
 npm ci
 npm test
 npm run dev
 ```
+
+Atlas CI runs `npm test` and an Atlas-only dependency audit on relevant changes.
+The test command discovers `test_*.py` unit modules in the managed package and its comparison, country, and Iberian packages. It also runs standalone data checks and the local Worker integration suite. Python Playwright scripts are separate browser checks.
 
 [Deployment, testing and rollback](managed/README.md) · [Homepage UX review](managed/HOME-UX-REVIEW.md)
 
