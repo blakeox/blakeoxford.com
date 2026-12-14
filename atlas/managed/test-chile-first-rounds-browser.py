@@ -14,7 +14,7 @@ with sync_playwright() as p:
         region = page.locator('#region-1')
         region.locator('summary').first.focus()
         page.keyboard.press('Enter')
-        year = region.locator('.chl-first-year').nth(1)
+        year = region.locator('.election-disclosure-year').nth(1)
         year.locator('summary').focus()
         page.keyboard.press('Enter')
         expect(year.get_by_role('table', name='Tarapacá · 2025-11-16')).to_be_visible()

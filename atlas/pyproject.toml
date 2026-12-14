@@ -1,0 +1,14 @@
+[tool.mypy]
+python_version = "3.12"
+files = [
+  "managed/countries/__init__.py",
+  "managed/comparison/regional.py",
+  "managed/world.py",
+  "managed/history/timelines.py",
+]
+mypy_path = "managed"
+explicit_package_bases = true
+namespace_packages = true
+follow_imports = "silent"
+ignore_missing_imports = true
+warn_unused_ignores = true

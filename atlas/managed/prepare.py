@@ -7,6 +7,7 @@ import subprocess
 import sys
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
+from site_tools import publish_site_tools
 from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from countries.salvador import build_salvador_municipal
@@ -35,6 +36,7 @@ from governors import build_governors
 from peru_governors import build_peru_governors
 from chile_runoffs import build_chile_runoffs
 from chile_first_rounds import build_chile_first_rounds
+from election_disclosures import STYLESHEET_NAME as ELECTION_DISCLOSURES_CSS
 from presidential_results import build_presidential
 from brazil_2026 import build_brazil_2026
 from brazil_2026_states import build_brazil_2026_states
@@ -57,7 +59,7 @@ base = root / 'styled'
 overlay = root / 'latam-ui/output'
 target = here / 'public.next'
 HTMLS = {'regional.html', 'index.html', 'local.html', 'context.html', 'south-america.html'}
-OVERLAYS = HTMLS | {'regional-geography.json', 'regional-context.json', 'regional.js', 'regional.css'}
+OVERLAYS = HTMLS | {'regional-geography.json', 'regional-context.json'}
 
 def public_path(f):
     rel = f.relative_to(base)
@@ -118,8 +120,8 @@ for source in sorted(base.rglob('*')):
     if not source.is_file() or source.is_symlink() or not public_path(source):
         continue
     rel = source.relative_to(base).as_posix()
-    if rel == 'regional-votes.json':
-        continue  # Generated from the disjoint sources above, not copied.
+    if rel in {'regional-votes.json', 'regional.js', 'regional.css'}:
+        continue  # Votes are generated above; the explorer uses versioned assets.
     input_file = overlay / rel if rel in OVERLAYS else source
     if rel == 'regional.html':
         input_file = root / 'latam-ui/explorer' / rel
@@ -206,14 +208,15 @@ build_costa_rica_2022(target, page_shell, country_views("CRI", "Costa Rica", "pr
 build_coverage(target, target, page_shell)
 build_cross_country(target, page_shell)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
+shutil.copyfile(here / ELECTION_DISCLOSURES_CSS, target / ELECTION_DISCLOSURES_CSS)
 for suffix in ('css', 'js'):
-    shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
-    shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')
-shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-explorer-v3.js')
-shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / 'regional-explorer-v2.js')
-for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
+    shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v3.{suffix}')
+for asset in ('atlas-menu-v3.js', 'atlas-menu-v5.css', 'recent-v2.css', 'recent-v2.js',
+              'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js',
+              'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
     shutil.copyfile(here / asset, target / asset)
 shutil.copyfile(here / 'social-card.jpg', target / 'social-card.jpg')
+publish_site_tools(target, votes)
 write_discovery(target)
 write_asset_headers(target)
 if (here / 'public').exists():
