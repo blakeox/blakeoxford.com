@@ -36,6 +36,31 @@ updates:
       - dependency-name: "astro"
         versions: ["latest"]
 
+  # Atlas is a separate npm workspace with its own lockfile.
+  - package-ecosystem: "npm"
+    directory: "/atlas"
+    target-branch: "development"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore(deps)"
+    reviewers:
+      - blakeox
+    labels:
+      - dependencies
+      - area:atlas
+
+  - package-ecosystem: "npm"
+    directory: "/atlas"
+    schedule:
+      interval: "weekly"
+    open-pull-requests-limit: 0
+    labels:
+      - dependencies
+      - security
+      - area:atlas
+
   - package-ecosystem: "github-actions"
     directory: "/"
     target-branch: "development"

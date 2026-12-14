@@ -4,12 +4,14 @@ This release layer expands the regional landing page from 19 to 23 selectable co
 
 ## Build
 
+Run this optional snapshot generator from the repository root, using a fresh scratch output path. The normal production build uses the committed snapshots and the explorer source in `latam-ui/explorer/`.
+
 ```sh
-python atlas-cloudflare/latam-ui/build.py
-node --check atlas-cloudflare/latam-ui/output/regional.js
+python3 atlas/latam-ui/build.py --geography atlas/latam-ui/source/ne-countries.geojson --output /tmp/atlas-regional-preview
+node --check /tmp/atlas-regional-preview/regional.js
 ```
 
-Default inputs are the **unmodified 19-country** `atlas-cloudflare/styled/` base, `argentina-election/raw/ne-countries.geojson` (Natural Earth 1:50m), and `atlas-cloudflare/latam-data/` country data. `--base`, `--data`, `--geography` and `--output` override these paths. Output is a ten-file patch (the five HTML pages, regional JS/CSS, and three merged JSON files). Do not write output over styled; overlay the patch during release staging. MCP's `prepare.py` owns the Connect AI link and documentation shell. The existing `<header><p class="eyebrow">Election atlas` shell marker is unchanged.
+Default inputs are the **unmodified 19-country** `atlas/styled/` base, the Natural Earth 1:50m file at the explicit `--geography` path above, and `atlas/latam-data/` country data. `--base`, `--data`, `--geography` and `--output` override these paths. Output is a ten-file patch (the five HTML pages, regional JS/CSS, and three merged JSON files). Do not write output over styled; overlay the patch during release staging. The production builder `atlas/managed/prepare.py` owns the Connect AI link and documentation shell. The existing `<header><p class="eyebrow">Election atlas` shell marker is unchanged.
 
 ## Contracts
 
@@ -25,6 +27,6 @@ No changes are made to the original historical election returns or ADM1 shape in
 
 ## Smoke tests
 
-Run `node atlas-cloudflare/latam-ui/logic-test.cjs` to validate all 23 map hits and key drilldowns without browser dependencies.
+Run `node atlas/latam-ui/logic-test.cjs` to validate all 23 map hits and key drilldowns without browser dependencies.
 
-Use a complete directory (base assets plus this patch) served over HTTP; the preview server must route `/` to regional.html, as production does. Run `node atlas-cloudflare/latam-ui/smoke.cjs <origin>` with Playwright and its Chromium installed (override with `CHROMIUM_BIN` if needed). The smoke test covers desktop and phone-sized widths, all regions, Mexico's table-only legislative results, latest national result links, and missing Cuba presidential data.
+Use a complete directory (base assets plus this patch) served over HTTP; the preview server must route `/` to regional.html, as production does. Run `node atlas/latam-ui/smoke.cjs <origin>` with Playwright and its Chromium installed (override with `CHROMIUM_BIN` if needed). The smoke test covers desktop and phone-sized widths, all regions, Mexico's table-only legislative results, latest national result links, and missing Cuba presidential data.
