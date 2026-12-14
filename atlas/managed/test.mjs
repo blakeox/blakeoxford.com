@@ -31,7 +31,13 @@ try{
  } else {
   const countryExpansion=fileURLToPath(new URL('./test-country-expansion.mjs',import.meta.url));
   const [expansionCode]=await once(run(process.execPath,[countryExpansion],{env:{...process.env,ATLAS_TEST_URL:base}}),'exit');
-  process.exitCode=expansionCode??1;
+  if (expansionCode !== 0) {
+   process.exitCode=expansionCode??1;
+  } else {
+   const discovery=fileURLToPath(new URL('./test-public-discovery.mjs',import.meta.url));
+   const [discoveryCode]=await once(run(process.execPath,[discovery],{env:{...process.env,ATLAS_TEST_URL:base}}),'exit');
+   process.exitCode=discoveryCode??1;
+  }
  }
 } finally {
  try{process.kill(-dev.pid,'SIGTERM');}catch{/* The process may have already exited. */}

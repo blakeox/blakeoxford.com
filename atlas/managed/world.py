@@ -45,6 +45,22 @@ def build_world(target, page_shell):
     for asset in ('world-v1.css', 'world-v2.css'):
         (target / asset).write_text((HERE / 'world' / asset).read_text(), encoding='utf-8')
     build_cabo_verde(target, page_shell)
+    profiles = (
+        ('ago', 'Angola'), ('cpv', 'Cabo Verde'), ('gnq', 'Equatorial Guinea'),
+        ('gnb', 'Guinea-Bissau'), ('moz', 'Mozambique'), ('stp', 'São Tomé and Príncipe'),
+        ('tls', 'Timor-Leste'),
+    )
+    if {slug for slug, _ in profiles} != {path.stem for path in folder.glob('*.html')}:
+        raise ValueError('World directory and published country profiles differ')
+    links = ''.join(f'<li><a href="/world/{slug}">{escape(name)}</a></li>' for slug, name in profiles)
+    directory = (
+        '<header><p class="eyebrow">Outside Latin America</p><h1>World election profiles</h1>'
+        '<p class="sub">Selected elections with official sources. These profiles sit outside the Latin America totals.</p></header>'
+        '<section class="panel world-panel"><h2>Countries covered</h2><ul>' + links + '</ul></section>'
+    )
+    (target / 'world.html').write_text(page_shell(
+        'World election profiles · Election Atlas', 'Browse selected election profiles outside Latin America.',
+        '/world', directory, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
 
 
 def build_cabo_verde(target, page_shell):

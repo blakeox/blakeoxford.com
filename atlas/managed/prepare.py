@@ -15,6 +15,7 @@ from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.cross_country import build_cross_country
 from world import build_world
+from discovery import write_discovery
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
 from subnational.santa_fe import build_santa_fe
@@ -165,6 +166,13 @@ build_brazil_history(target, page_shell)
 build_timelines(target, target, page_shell)
 build_iberia(target, page_shell)
 build_world(target, page_shell)
+(target / '404.html').write_text(page_shell(
+    'Page not found · Election Atlas', 'Find a working route in the Election Atlas.', '/404',
+    '<header><p class="eyebrow">Error 404</p><h1>Page not found</h1>'
+    '<p class="sub">This Atlas page may have moved or the address may be incomplete.</p></header>'
+    '<section class="panel" aria-label="Explore the Atlas"><ul><li><a href="/">Atlas home</a></li>'
+    '<li><a href="/regional">Regional map</a></li><li><a href="/countries">Country profiles</a></li>'
+    '<li><a href="/world">World profiles</a></li></ul></section>'), encoding='utf-8')
 build_upcoming(target, page_shell)
 build_mexico_state_2027(target, page_shell, comparison_country_views("MEX", "Mexico", "state-contests-2027"), COUNTRY_VIEW_ASSETS)
 build_cuba_municipal(target, page_shell, country_views("CUB", "Cuba", "local", map_view=None), COUNTRY_VIEW_ASSETS)
@@ -198,6 +206,8 @@ shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-e
 shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / 'regional-explorer-v2.js')
 for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
     shutil.copyfile(here / asset, target / asset)
+shutil.copyfile(here / 'social-card.jpg', target / 'social-card.jpg')
+write_discovery(target)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')
 target.rename(here / 'public')
