@@ -37,7 +37,7 @@ try {
   assert.equal(page.headers.get('x-content-type-options'), 'nosniff');
   const argentina = await get('/argentina');
   const html = await argentina.text();
-  const scripts = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)];
+  const scripts = [...html.matchAll(/<script\s*>([\s\S]*?)<\/script\s*>/gi)];
   assert.ok(scripts.length, 'Exercise the existing inline Argentina runtime.');
   for (const script of scripts) {
     const hash = createHash('sha256').update(script[1]).digest('base64');
