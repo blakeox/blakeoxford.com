@@ -44,7 +44,7 @@ def write_asset_headers(target):
         scripts += ' ' + ' '.join(sorted(parser.hashes))
     policy = '; '.join((
         "default-src 'none'", scripts, "style-src 'self' 'unsafe-inline'",
-        "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "object-src 'none'",
+        "img-src 'self' data:", "font-src 'self'", "connect-src 'self'", "manifest-src 'self'", "object-src 'none'",
         "base-uri 'self'", "form-action 'self'", "frame-ancestors 'none'",
     ))
     header = '  Content-Security-Policy: ' + policy

@@ -31,6 +31,7 @@ try {
   const page = await get('/');
   const policy = page.headers.get('content-security-policy');
   assert.match(policy, /frame-ancestors 'none'/);
+  assert.match(policy, /manifest-src 'self'/);
   assert.doesNotMatch(policy.match(/script-src [^;]*/)[0], /'unsafe-inline'|'unsafe-eval'/);
   assert.match(page.headers.get('strict-transport-security'), /max-age=31536000/);
   assert.equal(page.headers.get('x-frame-options'), 'DENY');
