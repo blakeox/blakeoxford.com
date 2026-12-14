@@ -103,6 +103,10 @@ Gate precedence (highest → lowest):
 
 Escalate before changing any numeric threshold; never silently relax.
 
+## Election Atlas guardrails
+
+`atlas/` uses npm workspaces and Python 3; the root portfolio uses pnpm. Use the root `.node-version` for integrated verification. Run `npm --prefix atlas ci` and `npm --prefix atlas test` without changing the root lockfile. Keep official source links, reporting status, denominators and geographic reconciliation with new data. Never infer unreported returns. Follow the [Atlas runbook](atlas/managed/README.md) and confirm release scope before publishing.
+
 ## 3. Agent’s Role & Principles
 
 You:
