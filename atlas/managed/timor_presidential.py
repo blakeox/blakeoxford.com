@@ -1,4 +1,5 @@
 """Court-certified Timor-Leste presidential totals and runoff area results."""
+from election_disclosures import STYLESHEET_LINK
 import csv
 import json
 from html import escape
@@ -41,7 +42,7 @@ def build_tl_presidential(target, shell):
                 w.writerow([d['runoff']['date'], 'runoff', area['name'], area['scope'], name, votes, sum(area['votes']), d['areas_source']])
     def table(candidates, total, caption):
         rows = ''.join(f'<tr><th scope="row">{escape(name)}</th><td>{votes:,}</td><td>{100*votes/total:.2f}%</td></tr>' for name, votes in sorted(candidates, key=lambda c: -c[1]))
-        return f'<div class="chl-first-year"><table><caption>{escape(caption)}</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{rows}</tbody></table></div>'
+        return f'<div class="election-disclosure-year"><table><caption>{escape(caption)}</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{rows}</tbody></table></div>'
     rounds = []
     for key, title in [('first', 'First round'), ('runoff', 'Runoff')]:
         r = d[key]
@@ -50,10 +51,10 @@ def build_tl_presidential(target, shell):
     for i, area in enumerate(d['areas'], 1):
         names = [c[0] for c in d['runoff']['candidates']]
         rows = list(zip(names, area['votes'], strict=True))
-        areas.append(f'<details class="panel chl-first-region" id="area-{i}"><summary>{escape(area["name"])}{" · overseas" if area["scope"] == "overseas" else ""}</summary>{table(rows, sum(area["votes"]), area["name"]+" runoff")}</details>')
+        areas.append(f'<details class="panel election-disclosure-region" id="area-{i}"><summary>{escape(area["name"])}{" · overseas" if area["scope"] == "overseas" else ""}</summary>{table(rows, sum(area["votes"]), area["name"]+" runoff")}</details>')
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Timor-Leste · Presidential election</p><h1>Presidential election, 2022</h1><p class="sub">Explore both national rounds and runoff results across the 13 domestic election areas and five overseas voting locations.</p><nav aria-label="Timor-Leste results"><a href="/world/tls">Parliamentary results</a> · <a href="/compare-countries?first=TLS">Compare countries</a> · <a href="/coverage">Coverage</a></nav></header>
 <section class="ct-section"><p>José Ramos Horta led the first round and won the runoff. Presidential votes are separate from the 2023 parliamentary party-list election. Candidate shares use valid candidate votes, not all voters or registered electors.</p><p><a href="/world/tls/presidential.csv">Download CSV</a> · <a href="/world/tls/presidential.json">Download JSON</a></p></section>{''.join(rounds)}
 <section class="ct-section"><h2>Explore runoff areas</h2><p>Open an area to compare the two candidates. Domestic election areas and overseas voting locations are listed separately; these are the 2022 reporting boundaries.</p>{''.join(areas)}</section>
 <section class="ct-section"><h2>Sources and accounting</h2><p>National candidate counts come from the Court of Appeal decisions linked above; local runoff counts come from the <a href="{escape(d['areas_source'], quote=True)}">Ministry of State Administration report</a>. Its 13 domestic and five overseas rows sum to the court's national candidate totals. The report does not give area-level turnout in this table.</p><p>The court’s listed valid, blank, invalid and rejected ballots fall 53 short of reported voters in the first round and 17 short in the runoff. The <a href="{escape(d['observation'], quote=True)}">EU election observation report</a> identifies those amounts as abandoned ballots, which are not separately listed in the court tables. The EU report also misprints one first-round candidate's percentage; shares here are calculated from the court's candidate counts.</p><p>First-round local candidate counts are not indexed. National results include overseas voting; area-level results are available only for the runoff.</p></section></div>'''
-    html = shell('Timor-Leste presidential results · Election Atlas', 'Timor-Leste 2022 presidential national and runoff area results.', '/world/tls/presidential', body, '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/chile-first-rounds-v1.css">')
+    html = shell('Timor-Leste presidential results · Election Atlas', 'Timor-Leste 2022 presidential national and runoff area results.', '/world/tls/presidential', body, '<link rel="stylesheet" href="/countries/profile-v2.css">' + STYLESHEET_LINK)
     (dest / 'presidential.html').write_text(html, encoding='utf-8')

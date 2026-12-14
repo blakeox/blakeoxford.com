@@ -17,7 +17,9 @@ The build assembles the committed publication snapshots from `styled/` and `lata
 
 ## Release and verify
 
-Atlas deploys separately from the portfolio. From a clean, approved release checkout and the correct Cloudflare account, run `npm test`, then `npm run deploy`, then `npm run test:live` from `atlas/`. The build step must succeed before deployment; deploy uses the prebuilt Worker. Check the deployment in Cloudflare before calling the release live.
+Atlas deploys separately from the portfolio. After approval, from a fresh, clean checkout of the exact current `main` commit, run `npm ci`, then `ATLAS_APPROVED_COMMIT=<full SHA> npm run deploy` from `atlas/` with the proper Cloudflare credentials. The command pins the production account, rejects changed or out-of-date source, rebuilds and tests, deploys without provisioning, then checks the live home page, country pages and MCP. Supply `--check-only` to `bash managed/deploy-production.sh` to verify release guards without building or deploying.
+
+The equivalent **Deploy Atlas Worker** GitHub workflow is manual-only and requires the approved full main SHA. A failed smoke check means the release is not verified. Inspect the Cloudflare deployment and follow the rollback section if needed.
 
 ## Homepage and country profiles
 
