@@ -14,6 +14,9 @@ export default defineConfig({
       notFoundHandling: '404-page',
       runWorkerFirst: ['/mcp', '/mcp/', '/index.html'],
     },
-    env: { ASSETS: bindings.assets() },
+    env: {
+      ASSETS: bindings.assets(),
+      ATLAS_MCP_LIMIT: bindings.rateLimit({ namespace: '1499261206', simple: { limit: 120, period: 60 } }),
+    },
   },
 });
