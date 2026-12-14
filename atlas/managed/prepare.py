@@ -16,6 +16,7 @@ from comparison.regional import build_regional_comparisons
 from comparison.cross_country import build_cross_country
 from world import build_world
 from discovery import write_discovery
+from asset_headers import write_asset_headers
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
 from subnational.santa_fe import build_santa_fe
@@ -208,6 +209,7 @@ for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atl
     shutil.copyfile(here / asset, target / asset)
 shutil.copyfile(here / 'social-card.jpg', target / 'social-card.jpg')
 write_discovery(target)
+write_asset_headers(target)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')
 target.rename(here / 'public')
