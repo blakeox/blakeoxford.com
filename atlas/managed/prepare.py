@@ -15,6 +15,7 @@ from comparison.build import build_comparison
 from comparison.regional import build_regional_comparisons
 from comparison.cross_country import build_cross_country
 from world import build_world
+from asset_headers import write_asset_headers
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
 from subnational.santa_fe import build_santa_fe
@@ -198,6 +199,7 @@ shutil.copyfile(root / 'latam-ui/explorer' / 'regional.js', target / 'regional-e
 shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / 'regional-explorer-v2.js')
 for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
     shutil.copyfile(here / asset, target / asset)
+write_asset_headers(target)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')
 target.rename(here / 'public')
