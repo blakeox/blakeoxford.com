@@ -36,6 +36,12 @@ Core commands:
 | Format check (Prettier + Tailwind sort) | `pnpm format:check`     |
 | Format write                            | `pnpm format`           |
 
+## Election Atlas changes
+
+Use the pinned root Node version with Python 3. The portfolio uses pnpm; Atlas is an npm workspace with its own lockfile. From the root, run `npm --prefix atlas ci` and `npm --prefix atlas test`; use the explicit [live smoke command](atlas/managed/README.md#release-and-verify) only to verify a published release.
+
+For election data, cite the official source, label the reporting status and denominator, and reconcile geographic subtotals before promotion. Preserve coverage gaps rather than inventing values. The [Atlas runbook](atlas/managed/README.md) describes its separate deployment and rollback; a merge to main can also rebuild the portfolio.
+
 ## Deterministic Testing Guidelines
 
 Avoid brittle timeouts. Prefer utility waits:

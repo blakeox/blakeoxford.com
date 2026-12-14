@@ -1,0 +1,41 @@
+name: Atlas CI
+
+on:
+  pull_request:
+    paths:
+      - 'atlas/**'
+      - '.node-version'
+      - '.github/workflows/atlas.yml'
+  push:
+    branches: [development, testing, main]
+    paths:
+      - 'atlas/**'
+      - '.node-version'
+      - '.github/workflows/atlas.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: atlas-ci-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  atlas:
+    name: Atlas data and Worker tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: atlas
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: atlas/package-lock.json
+      - run: npm ci
+      - run: npm audit --audit-level=high
+      - run: npm test

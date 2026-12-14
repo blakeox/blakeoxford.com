@@ -4,18 +4,20 @@ The Atlas runs at https://atlas.blakeoxford.com on the `blakeoxford-voting-atlas
 
 ## Build and verify
 
-Run from the `atlas-cloudflare` directory with Node 22.18+ and Python 3:
+Run from the repository’s `atlas/` directory with the root `.node-version` and Python 3:
 
 ```sh
 npm ci
 npm test
-npm run deploy
-npm run test:live
 ```
 
-`npm test` creates the versionable output with Cloudflare's official CLI and Vite integration, then runs the protocol and route suite against the local Cloudflare runtime. Deploy only with the correct Cloudflare account authenticated. To rebuild without testing, use `npm run build`; to run the checked site locally after building, use `npm run dev`. Deployment does not provision additional infrastructure, enable workers.dev, or enable public preview URLs. Keep the compatibility date and dependency lock pinned and test releases before shipping upgrades.
+`npm test` creates the versionable output with Cloudflare's official CLI and Vite integration, then runs the protocol and route suite against the local Cloudflare runtime. To rebuild without testing, use `npm run build`; to run the checked site locally after building, use `npm run dev`. Deployment does not provision additional infrastructure, enable workers.dev, or enable public preview URLs. Keep the compatibility date and dependency lock pinned and test releases before shipping upgrades.
 
 The build assembles the committed publication snapshots from `styled/` and `latam-ui/output/`, overlays the Atlas Connect page, and lets Cloudflare upload and version the result. Election and demographic source notes are public on the site. New data still needs provenance and validation: do not automate unreviewed merges of official returns, reference geometry, or incompatible denominators.
+
+## Release and verify
+
+Atlas deploys separately from the portfolio. From a clean, approved release checkout and the correct Cloudflare account, run `npm test`, then `npm run deploy`, then `npm run test:live` from `atlas/`. The build step must succeed before deployment; deploy uses the prebuilt Worker. Check the deployment in Cloudflare before calling the release live.
 
 ## Homepage and country profiles
 
