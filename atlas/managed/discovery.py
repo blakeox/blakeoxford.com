@@ -88,11 +88,12 @@ def write_discovery(target):
         ElementTree.SubElement(ElementTree.SubElement(sitemap, 'url'), 'loc').text = url
         metadata = [] if head.description else [f'<meta name="description" content="{escape(description, quote=True)}">']
         metadata.append(f'<link rel="canonical" href="{url}">')
-        image = ORIGIN + '/social-card.jpg'
-        image_alt = 'Detroit skyline seen from Belle Isle'
+        image = ORIGIN + '/social-card.jpg?v=2'
+        image_alt = 'Latin America Election Atlas title beside a map of the region'
         for prop, value in (
             ('type', 'website'), ('site_name', SITE_NAME), ('url', url), ('title', head.title.strip()),
             ('description', description), ('image', image), ('image:alt', image_alt),
+            ('image:width', '1200'), ('image:height', '630'),
         ):
             metadata.append(f'<meta property="og:{prop}" content="{escape(value, quote=True)}">')
         for name, value in (
