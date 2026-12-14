@@ -32,6 +32,7 @@ from governors import build_governors
 from peru_governors import build_peru_governors
 from chile_runoffs import build_chile_runoffs
 from chile_first_rounds import build_chile_first_rounds
+from election_disclosures import STYLESHEET_NAME as ELECTION_DISCLOSURES_CSS
 from presidential_results import build_presidential
 from brazil_2026 import build_brazil_2026
 from brazil_2026_states import build_brazil_2026_states
@@ -199,6 +200,7 @@ build_costa_rica_2022(target, page_shell, country_views("CRI", "Costa Rica", "pr
 build_coverage(target, target, page_shell)
 build_cross_country(target, page_shell)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
+shutil.copyfile(here / ELECTION_DISCLOSURES_CSS, target / ELECTION_DISCLOSURES_CSS)
 for suffix in ('css', 'js'):
     shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v2.{suffix}')
     shutil.copyfile(root / 'latam-ui/explorer/legacy' / f'regional.{suffix}', target / f'regional-explorer-v1.{suffix}')

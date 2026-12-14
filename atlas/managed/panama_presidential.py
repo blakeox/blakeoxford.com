@@ -1,4 +1,5 @@
 """Official Panama 2024 presidential votes by tribunal grouping and circuit."""
+from election_disclosures import STYLESHEET_LINK
 import csv
 import json
 from html import escape
@@ -43,7 +44,7 @@ def validate_row(row):
 def table(row, candidates):
     pairs = sorted(zip(candidates, row['votes'], strict=True), key=lambda x: -x[1])
     result = ''.join(f'<tr><th scope="row">{escape(n)}</th><td>{v:,}</td><td>{100*v/row["valid"]:.2f}%</td></tr>' for n, v in pairs)
-    return f'<div class="chl-first-year"><table><caption>{escape(row["name"])} · 2024 presidential votes</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Valid share</th></tr></thead><tbody>{result}</tbody></table></div>'
+    return f'<div class="election-disclosure-year"><table><caption>{escape(row["name"])} · 2024 presidential votes</caption><thead><tr><th scope="col">Candidate</th><th scope="col">Votes</th><th scope="col">Valid share</th></tr></thead><tbody>{result}</tbody></table></div>'
 
 
 def build_panama(target, shell, nav, assets):
@@ -59,12 +60,12 @@ def build_panama(target, shell, nav, assets):
                     w.writerow([data['date'], scope, group['name'], row['name'], name, votes, row['valid']])
     sections = []
     for i, group in enumerate(data['groups'], 1):
-        circuits = ''.join(f'<details class="chl-first-region"><summary>{escape(c["name"])} · {c["valid"]:,} valid votes</summary>{table(c, data["candidates"])}</details>' for c in group['circuits'])
+        circuits = ''.join(f'<details class="election-disclosure-region"><summary>{escape(c["name"])} · {c["valid"]:,} valid votes</summary>{table(c, data["candidates"])}</details>' for c in group['circuits'])
         label = 'Advance vote · abroad and eligible domestic voters' if group['name'] == 'Voto Adelantado' else group['name']
-        sections.append(f'<details class="panel chl-first-region" id="area-{i}"><summary>{escape(label)} · {group["valid"]:,} valid votes</summary>{table(group, data["candidates"])}{circuits}</details>')
+        sections.append(f'<details class="panel election-disclosure-region" id="area-{i}"><summary>{escape(label)} · {group["valid"]:,} valid votes</summary>{table(group, data["candidates"])}{circuits}</details>')
     body = f'''<div class="ct-page"><header class="ct-hero"><p class="eyebrow">Panama · Presidential election</p><h1>2024 presidential votes by area</h1><p class="sub">Explore the electoral tribunal’s official returns in its 12 geographic groupings and 39 circuits, plus the separate advance vote.</p>{nav}</header>
 <section class="ct-section"><h2>National result</h2><p>José Raúl Mulino won the single-round presidential election. Shares use valid votes and exclude blank and invalid ballots. The tribunal groups votes cast for the same candidate across their nominating parties.</p>{table({**data['national'], 'name': 'National including advance vote'}, data['candidates'])}<p><a href="/countries/pan/presidential-2024.csv">Download CSV</a> · <a href="/countries/pan/presidential-2024.json">Download data JSON</a> · <a href="/compare-countries?first=PAN">Compare Panama</a></p></section>
 <section class="ct-section"><h2>Explore areas and circuits</h2><p>Open an area for its candidate totals, then open a circuit for the local breakdown. Advance voting is separate and includes registered overseas voters and eligible domestic advance voters.</p>{''.join(sections)}</section>
 <section class="ct-section"><h2>Boundaries and sources</h2><p>The tribunal groups Naso Tjër Di with Bocas del Toro and Emberá Wounaan with Darién; Kuna Yala and Ngäbe Buglé appear as separate groupings. The table does not provide separate returns for every comarca. These are 2024 electoral groupings, not necessarily later administrative or electoral boundaries. Do not add circuit figures to their parent totals.</p><p><a href="{PDF}">Tribunal’s published table (PDF)</a> · <a href="{SOURCE}">Source CSV</a> · <a href="https://jnepanama.com/wp-content/uploads/2024/05/Acta-de-Proclamacion-del-Presidente.pdf">National proclamation</a> · <a href="https://sineisen.tribunal-electoral.gob.pa/portal/article?articleId=76573">Advance-vote registers</a> · <a href="https://www.gacetaoficial.gob.pa/storage/gacetas/2022/05/29530_B/GacetaNo_29530b_20220505.pdf">2022 circuit law</a>.</p><p>Shares are recalculated from vote counts: for example, the source prints 50.7% for Arrocha in circuit 12.2, while 150 of 39,284 valid votes is 0.38%. The tribunal’s source reports valid votes; this page does not infer turnout or registered voters. The archived map on the country profile is a separate dataset.</p></section></div>'''
-    page = shell('Panama 2024 presidential votes by area', 'Official Panama presidential candidate votes by electoral grouping and circuit in 2024.', '/countries/pan/presidential-2024', body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/chile-first-rounds-v1.css">')
+    page = shell('Panama 2024 presidential votes by area', 'Official Panama presidential candidate votes by electoral grouping and circuit in 2024.', '/countries/pan/presidential-2024', body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css">' + STYLESHEET_LINK)
     (folder / 'presidential-2024.html').write_text(page, encoding='utf-8')
