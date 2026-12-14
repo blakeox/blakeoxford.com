@@ -38,6 +38,35 @@ class Head(HTMLParser):
             self.title += data
 
 
+class DownloadLinks(HTMLParser):
+    def __init__(self, source):
+        super().__init__()
+        self.urls = set()
+        self.feed(source)
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'a':
+            href = dict(attrs).get('href')
+            if href:
+                self.urls.add(href)
+
+
+def dataset_distribution(target, route, source):
+    # Only describe a dataset when this page visibly links its own published
+    # CSV and JSON. Related resources and calendar listings are not datasets.
+    if not route.startswith('/countries/'):
+        return []
+    links = DownloadLinks(source).urls
+    formats = {'csv': 'text/csv', 'json': 'application/json'}
+    if not all(f'{route}.{ext}' in links and (target / f'{route[1:]}.{ext}').is_file()
+               for ext in formats):
+        return []
+    return [
+        {'@type': 'DataDownload', 'contentUrl': f'{ORIGIN}{route}.{ext}', 'encodingFormat': media}
+        for ext, media in formats.items()
+    ]
+
+
 def write_discovery(target):
     sitemap = ElementTree.Element('urlset', xmlns='http://www.sitemaps.org/schemas/sitemap/0.9')
     for path in sorted(target.rglob('*.html')):
@@ -59,12 +88,19 @@ def write_discovery(target):
         ElementTree.SubElement(ElementTree.SubElement(sitemap, 'url'), 'loc').text = url
         metadata = [] if head.description else [f'<meta name="description" content="{escape(description, quote=True)}">']
         metadata.append(f'<link rel="canonical" href="{url}">')
+        image = ORIGIN + '/social-card.jpg'
+        image_alt = 'Detroit skyline seen from Belle Isle'
         for prop, value in (
             ('type', 'website'), ('site_name', SITE_NAME), ('url', url), ('title', head.title.strip()),
-            ('description', description), ('image', ORIGIN + '/social-card.jpg'),
-            ('image:alt', 'Detroit skyline seen from Belle Isle'),
+            ('description', description), ('image', image), ('image:alt', image_alt),
         ):
             metadata.append(f'<meta property="og:{prop}" content="{escape(value, quote=True)}">')
+        for name, value in (
+            ('card', 'summary_large_image'), ('title', head.title.strip()),
+            ('description', description), ('image', image), ('image:alt', image_alt),
+        ):
+            metadata.append(f'<meta name="twitter:{name}" content="{escape(value, quote=True)}">')
+        distribution = dataset_distribution(target, route, source)
         structured = {
             '@context': 'https://schema.org',
             '@type': 'WebSite' if route == '/' else 'WebPage',
@@ -72,6 +108,15 @@ def write_discovery(target):
             'url': url,
             'description': description,
         }
+        if distribution:
+            structured['mainEntity'] = {
+                '@type': 'Dataset',
+                '@id': url + '#dataset',
+                'name': structured['name'],
+                'description': description,
+                'url': url,
+                'distribution': distribution,
+            }
         data = json.dumps(structured, ensure_ascii=True).replace('<', '\\u003c')
         metadata.append(f'<script type="application/ld+json">{data}</script>')
         path.write_text(source.replace('</head>', '\n'.join(metadata) + '</head>', 1), encoding='utf-8')
