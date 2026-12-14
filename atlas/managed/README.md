@@ -39,7 +39,17 @@ On phones the header keeps direct Map, Countries and Recent elections links visi
 
 Edit `navigation.py` to update destinations and labels on every Atlas page. `prepare.py` renders the shared header at build time; the menu uses native HTML disclosures, with a small script for the mobile toggle and Escape behavior. Colors and typography use the same theme tokens as the rest of the Atlas. The portfolio links are in the footer.
 
-To run the optional browser check, install Python Playwright and Chromium and start the local Cloudflare runtime on port 8278. Run `python managed/test-navigation.py` from the project root, or pass the live origin to check production. Set `CHROMIUM_BIN` only to use a non-default Chromium binary.
+Run the full Chromium suite locally from `atlas/` after `npm ci`:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m playwright install chromium
+npm run build
+.venv/bin/python managed/run-browser-tests.py
+```
+
+Atlas Browser CI runs the same suite on relevant PRs. The runner starts and stops a loopback-only Worker. Pass test basenames to run a subset, or set `CHROMIUM_BIN` for a non-default executable.
 
 ## Rollback
 
