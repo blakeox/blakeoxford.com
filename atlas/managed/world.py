@@ -7,10 +7,12 @@ import math
 from pathlib import Path
 from urllib.parse import urlsplit
 
+from atlas_types import PageShell
+
 HERE = Path(__file__).resolve().parent
 
 
-def build_world(target, page_shell):
+def build_world(target: Path, page_shell: PageShell) -> None:
     target = Path(target)
     result = json.loads((HERE / 'world' / 'angola-2022.json').read_text(encoding='utf-8'))
     parties = result['parties']
@@ -63,7 +65,7 @@ def build_world(target, page_shell):
         '/world', directory, '<link rel="stylesheet" href="/world-v2.css">'), encoding='utf-8')
 
 
-def build_cabo_verde(target, page_shell):
+def build_cabo_verde(target: Path, page_shell: PageShell) -> None:
     result = json.loads((HERE / 'world' / 'cabo-verde-2026.json').read_text(encoding='utf-8'))
     parties = result['parties']
     districts = result['constituencies']
@@ -123,7 +125,7 @@ def build_cabo_verde(target, page_shell):
     build_equatorial_guinea(target, page_shell)
 
 
-def build_timor_leste(target, page_shell):
+def build_timor_leste(target: Path, page_shell: PageShell) -> None:
     result = json.loads((HERE / 'world' / 'timor-leste-2023.json').read_text(encoding='utf-8'))
     parties = result['parties']
     valid = result['valid']
@@ -164,7 +166,7 @@ def build_timor_leste(target, page_shell):
     (folder / 'tls-2023.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_mozambique(target, page_shell):
+def build_mozambique(target: Path, page_shell: PageShell) -> None:
     result = json.loads((HERE / 'world' / 'mozambique-2024.json').read_text(encoding='utf-8'))
     candidates = result['candidates']
     districts = result['constituencies']
@@ -205,7 +207,7 @@ def build_mozambique(target, page_shell):
     (folder / 'moz-2024.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_guinea_bissau(target, page_shell):
+def build_guinea_bissau(target: Path, page_shell: PageShell) -> None:
     result = json.loads((HERE / 'world' / 'guinea-bissau-2023.json').read_text(encoding='utf-8'))
     districts, parties = result['constituencies'], result['parties']
     if (result['date'] != '2023-06-04' or result['registered'] != 893618 or result['total_seats'] != 102 or
@@ -268,7 +270,7 @@ def build_guinea_bissau(target, page_shell):
     (folder / 'gnb-2023.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_sao_tome(target, page_shell):
+def build_sao_tome(target: Path, page_shell: PageShell) -> None:
     result = json.loads((HERE / 'world' / 'sao-tome-2026.json').read_text(encoding='utf-8'))
     parties, districts, seat_parties = result['parties'], result['constituencies'], result['seat_parties']
     if (result['date'] != '2026-09-27' or len(parties) != 7 or len(districts) != 9 or
@@ -305,7 +307,7 @@ def build_sao_tome(target, page_shell):
     (folder / 'stp-2026.json').write_text(json.dumps(result, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
 
 
-def build_equatorial_guinea(target, page_shell):
+def build_equatorial_guinea(target: Path, page_shell: PageShell) -> None:
     result = json.loads((HERE / 'world' / 'equatorial-guinea-2022.json').read_text(encoding='utf-8'))
     combined, general, diplomatic = (result[k] for k in ('combined', 'government_summary', 'diplomatic'))
     candidates, seats = result['candidates'], result['seat_results']

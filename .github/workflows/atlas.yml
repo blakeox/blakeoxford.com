@@ -39,3 +39,8 @@ jobs:
       - run: npm ci
       - run: npm audit --audit-level=high
       - run: npm test
+      - name: Check typed Python data boundaries
+        run: |
+          python3 -m venv "$RUNNER_TEMP/atlas-type-env"
+          "$RUNNER_TEMP/atlas-type-env/bin/python" -m pip install -r requirements-types.txt
+          "$RUNNER_TEMP/atlas-type-env/bin/python" -m mypy --cache-dir "$RUNNER_TEMP/atlas-mypy-cache"
