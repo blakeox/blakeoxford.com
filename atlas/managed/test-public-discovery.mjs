@@ -26,6 +26,9 @@ for (let i = 0; i < paths.length; i += 8) {
     assert.equal((head.match(/rel="canonical"/g) || []).length, 1, path);
     assert.match(head, /<meta name="description" content="[^"]+"/, path);
     assert.match(head, /<meta property="og:title" content="[^"]+"/, path);
+    assert.ok(head.includes(`property="og:image" content="${origin}/social-card.jpg?v=2"`), path);
+    assert.match(head, /property="og:image:width" content="1200"/, path);
+    assert.match(head, /property="og:image:height" content="630"/, path);
     const data = JSON.parse(head.match(/<script type="application\/ld\+json">(.*?)<\/script>/s)[1]);
     assert.equal(data.url, origin + path, path);
     assert.match(head, /<meta name="twitter:card" content="summary_large_image"/, path);
@@ -47,7 +50,7 @@ for (let i = 0; i < paths.length; i += 8) {
 }
 for (const ext of ['csv', 'json']) assert.equal((await get(verifiedDataset + '.' + ext)).status, 200);
 assert.match(await (await get('/robots.txt')).text(), /Sitemap: https:\/\/atlas\.blakeoxford\.com\/sitemap\.xml/);
-const card = await get('/social-card.jpg');
+const card = await get('/social-card.jpg?v=2');
 assert.equal(card.status, 200);
 assert.match(card.headers.get('content-type'), /^image\/jpeg/);
 assert.ok((await card.arrayBuffer()).byteLength > 5000);
