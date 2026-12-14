@@ -11,7 +11,7 @@ export default defineConfig({
     domains: ['atlas.blakeoxford.com'],
     assets: {
       htmlHandling: 'drop-trailing-slash',
-      notFoundHandling: 'none',
+      notFoundHandling: '404-page',
       runWorkerFirst: ['/mcp', '/mcp/', '/index.html'],
     },
     env: { ASSETS: bindings.assets() },
