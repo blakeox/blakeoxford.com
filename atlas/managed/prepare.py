@@ -5,6 +5,7 @@ import re
 import shutil
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
+from site_tools import publish_site_tools
 from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from countries.salvador import build_salvador_municipal
@@ -207,6 +208,7 @@ shutil.copyfile(root / 'latam-ui/explorer/legacy' / 'regional-v2.js', target / '
 for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atlas-menu-v3.js', 'atlas-menu-v4.css', 'atlas-menu-v5.css', 'recent-v1.css', 'recent-v1.js', 'recent-v2.css', 'recent-v2.js', 'atlas-home-v1.css', 'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js', 'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
     shutil.copyfile(here / asset, target / asset)
 shutil.copyfile(here / 'social-card.jpg', target / 'social-card.jpg')
+publish_site_tools(target, votes)
 write_discovery(target)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')
