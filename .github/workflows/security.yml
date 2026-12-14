@@ -58,24 +58,7 @@ jobs:
         run: pnpm security:audit
 
       - name: Check for secrets in code
-        run: |
-          echo "🕵️ Scanning for exposed secrets..."
-          # Basic patterns to avoid committing secrets
-          SECRETS_FOUND=0
-
-          # Check for common secret patterns
-          if grep -r "AKIA[0-9A-Z]{16}" . --exclude-dir=.git || \
-             grep -r "ghp_[a-zA-Z0-9]{36}" . --exclude-dir=.git || \
-             grep -r "sk-[a-zA-Z0-9]{48}" . --exclude-dir=.git; then
-            SECRETS_FOUND=1
-          fi
-
-          if [ $SECRETS_FOUND -eq 1 ]; then
-            echo "❌ Potential secrets found in codebase!"
-            exit 1
-          else
-            echo "✅ No obvious secrets detected"
-          fi
+        run: bash scripts/security/check-tracked-secrets.sh
 
       - name: Validate secure headers
         run: |

@@ -13,7 +13,7 @@
   "scripts": {
     "build": "npm run build --workspace blakeoxford-atlas-managed",
     "dev": "npm run dev --workspace blakeoxford-atlas-managed",
-    "test": "npm run build && python3 managed/run-unit-tests.py && python3 managed/test-governors.py && python3 managed/test-governors-2026.py && python3 managed/test-chile-runoffs.py && python3 managed/test-chile-governors.py && python3 managed/test-peru-governors.py && python3 managed/subnational/test-santa-fe.py && python3 managed/subnational/test-uruguay.py && python3 managed/subnational/test-nicaragua.py && python3 managed/subnational/test-mexico-state-2027.py && python3 managed/history/test_coverage.py && npm run test:integration",
+    "test": "npm run build && python3 managed/run-unit-tests.py && python3 managed/test-governors.py && python3 managed/test-governors-2026.py && python3 managed/test-chile-runoffs.py && python3 managed/test-chile-governors.py && python3 managed/test-peru-governors.py && python3 managed/subnational/test-santa-fe.py && python3 managed/subnational/test-uruguay.py && python3 managed/subnational/test-nicaragua.py && python3 managed/subnational/test-mexico-state-2027.py && python3 managed/history/test_coverage.py && node mcp/test-rate-guard.mjs && npm run test:integration && node managed/test-headers.mjs",
     "test:live": "node managed/test.mjs --live",
     "deploy": "npm run deploy --workspace blakeoxford-atlas-managed",
     "test:integration": "node managed/test.mjs"

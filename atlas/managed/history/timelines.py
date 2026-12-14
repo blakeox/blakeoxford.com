@@ -1,10 +1,12 @@
 """Comparable country timelines built from the same archives as country profiles."""
 from calendar import month_abbr
+from collections.abc import Mapping, Sequence
 from datetime import date
 from html import escape
 import json
 from pathlib import Path
 
+from atlas_types import PageShell
 from countries import COUNTRY_VIEW_ASSETS, REGION, SOURCES, country_map_defaults, country_views, href_map, pres_key, valid_url
 
 from .seat_results import RESULTS as SEAT_RESULTS, SEAT_GAPS, render_seat_results, validate as validate_seat_results
@@ -49,7 +51,7 @@ EVENT_GROUPS = {
 GROUP_BY_TYPE = {kind: group for group, (_, types) in EVENT_GROUPS.items() for kind in types}
 
 
-def filter_controls(events):
+def filter_controls(events: Sequence[Mapping[str, str]]) -> str:
     counts = {group: sum(GROUP_BY_TYPE[e['type']] == group for e in events) for group in EVENT_GROUPS}
     options = ''.join(f'<option value="{group}">{escape(label)} ({counts[group]})</option>'
                       for group, (label, _) in EVENT_GROUPS.items() if counts[group])
@@ -158,7 +160,7 @@ def coverage_rows(code, elections):
 
 
 
-def date_text(when):
+def date_text(when: str) -> str:
     parts = when.split('-')
     if len(parts) == 3:
         d = date.fromisoformat(when)
@@ -196,7 +198,7 @@ def period(events):
     return first if first == last else f'{first}–{last}'
 
 
-def build_timelines(target, overlay, page_shell):
+def build_timelines(target: Path, overlay: Path, page_shell: PageShell) -> None:
     validate_seat_results(CONGRESS)
     votes = json.loads((overlay / 'regional-votes.json').read_text())
     folder = target / 'timelines'

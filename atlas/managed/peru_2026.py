@@ -1,4 +1,5 @@
 """Certified Peru 2026 presidential national and geographic returns."""
+from election_disclosures import STYLESHEET_LINK
 import csv
 from html import escape
 import json
@@ -82,7 +83,7 @@ def build_peru_2026(target, shell, nav, assets):
         valid = sum(area['votes'])
         choices = sorted(zip(runoff['parties'], area['votes'], strict=True), key=lambda pair: -pair[1])
         rows = ''.join(f'<tr><th scope="row">{escape(name)}</th><td>{votes:,}</td><td>{100 * votes / valid:.2f}%</td></tr>' for name, votes in choices)
-        runoff_cards.append(f'<details class="panel chl-first-region"><summary>{escape(area["name"])} · {valid:,} valid votes</summary>'
+        runoff_cards.append(f'<details class="panel election-disclosure-region"><summary>{escape(area["name"])} · {valid:,} valid votes</summary>'
                             f'<p>{area["blank"]:,} blank · {area["invalid"]:,} invalid · {area["cast"]:,} ballots cast</p>'
                             f'<div class="ct-table-wrap" tabindex="0" role="region" aria-label="{escape(area["name"], quote=True)} runoff organization votes">'
                             f'<table><caption>{escape(area["name"])} · runoff votes</caption><thead><tr><th scope="col">Organization</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
@@ -92,7 +93,7 @@ def build_peru_2026(target, shell, nav, assets):
         choices = sorted(zip(d['parties'], area['votes'], strict=True), key=lambda pair: -pair[1])
         rows = ''.join(f'<tr><th scope="row">{escape(name)}</th><td>{votes:,}</td><td>{100 * votes / valid:.2f}%</td></tr>'
                        for name, votes in choices if name != d['parties'][-1])
-        cards.append(f'<details class="panel chl-first-region"><summary>{escape(area["name"])} · {valid:,} valid votes</summary>'
+        cards.append(f'<details class="panel election-disclosure-region"><summary>{escape(area["name"])} · {valid:,} valid votes</summary>'
                      f'<p>{area["blank"]:,} blank · {area["invalid"]:,} invalid · {area["cast"]:,} ballots cast</p>'
                      f'<div class="ct-table-wrap" tabindex="0" role="region" aria-label="{escape(area["name"], quote=True)} organization votes">'
                      f'<table><caption>{escape(area["name"])} · first-round votes</caption><thead><tr><th scope="col">Organization</th><th scope="col">Votes</th><th scope="col">Share of valid votes</th></tr></thead><tbody>{rows}</tbody></table></div></details>')
@@ -110,5 +111,5 @@ def build_peru_2026(target, shell, nav, assets):
 <section class="ct-section"><h2>Sources and limitations</h2><p>The <a href="{first_source}">signed JNE first-round proclamation</a> reports the organization totals and geographic groupings. Each area and organization reconciles to the national total. Shares are of valid votes, excluding blank and invalid ballots.</p>
 <p>The tribunal assigned the votes for the excluded PTE-Perú ticket to invalid ballots; the proclamation lists that organization with zero valid votes. The area tables omit that zero row, while the downloads preserve it. Candidate names are not assigned to the first-round organization totals in this view.</p>
 <p>The <a href="{escape(runoff["source"], quote=True)}">signed JNE runoff proclamation</a> reports the 30 geographic groupings. Both organizations and ballot categories reconcile to the national result. Provinces and districts are not indexed here. See the <a href="/compare/per">Peru comparison</a> for the national series.</p></section></div>'''
-    page = shell('Peru 2026 presidential votes by area · Election Atlas', 'Official Peru 2026 presidential votes in both rounds by domestic area and overseas continent.', '/countries/per/presidential-2026', body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css"><link rel="stylesheet" href="/chile-first-rounds-v1.css">')
+    page = shell('Peru 2026 presidential votes by area · Election Atlas', 'Official Peru 2026 presidential votes in both rounds by domestic area and overseas continent.', '/countries/per/presidential-2026', body, assets + '<link rel="stylesheet" href="/countries/profile-v2.css">' + STYLESHEET_LINK)
     (dest / 'presidential-2026.html').write_text(page, encoding='utf-8')

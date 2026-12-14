@@ -1,11 +1,13 @@
 """Static national same-stage comparisons and coverage limits."""
 from collections import Counter
+from collections.abc import Sequence
 from datetime import date
 from html import escape
 import json
 import math
 from pathlib import Path
 from shutil import copyfile
+from typing import Literal, NotRequired, TypedDict, TypeGuard
 
 from countries import href_map, pres_key, valid_url
 
@@ -46,7 +48,31 @@ NOTES = {
 }
 
 
-def iso_day(value):
+class Source(TypedDict):
+    label: str
+    url: str
+    type: str
+
+
+class Candidate(TypedDict):
+    candidate: str
+    party: str
+    votes: int
+    share_pct: float
+
+
+class NationalBallot(TypedDict):
+    country: str
+    date: str
+    stage: Literal['first', 'runoff']
+    candidate_vote_denominator: int
+    source: Source
+    candidates: list[Candidate]
+    map_href: NotRequired[str]
+    additional_sources: NotRequired[list[Source]]
+
+
+def iso_day(value: object) -> TypeGuard[str]:
     if not isinstance(value, str):
         return False
     try:
@@ -55,8 +81,12 @@ def iso_day(value):
         return False
 
 
-def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_sources=()):
-    if not iso_day(when) or not valid_url(url) or len(rows) < 2:
+def ballot(code: str, when: object, stage: Literal['first', 'runoff'],
+           rows: Sequence[tuple[str, str | None, float, int]], label: str, url: object,
+           source_type: str, href: str | None = None,
+           extra_sources: Sequence[Source] = ()) -> NationalBallot | None:
+    source_url = valid_url(url)
+    if not iso_day(when) or source_url is None or len(rows) < 2:
         return None
     # Refuse incomplete candidate lists or incompatible shares; never infer missing votes or turnout.
     if any(len(row) != 4 or not isinstance(row[0], str) or not row[0].strip()
@@ -72,13 +102,18 @@ def ballot(code, when, stage, rows, label, url, source_type, href=None, extra_so
     # denominator, even if their reported shares nearly add up to 100%.
     if any(abs(row[2] - 100 * row[3] / total) > .0051 for row in rows):
         return None
-    candidates = [{'candidate': name.strip(), 'party': party.strip() if isinstance(party, str) else '',
+    candidates: list[Candidate] = [{'candidate': name.strip(), 'party': party.strip() if isinstance(party, str) else '',
                    'votes': votes, 'share_pct': round(100 * votes / total, 6)}
                   for name, party, _, votes in sorted(rows, key=lambda row: -row[3])]
-    return {'country': code, 'date': when, 'stage': stage, 'candidate_vote_denominator': total,
-            'source': {'label': label, 'url': url, 'type': source_type},
-            'candidates': candidates, **({'map_href': href.replace('&amp;', '&')} if href else {}),
-            **({'additional_sources': list(extra_sources)} if extra_sources else {})}
+    result: NationalBallot = {
+        'country': code, 'date': when, 'stage': stage, 'candidate_vote_denominator': total,
+        'source': {'label': label, 'url': source_url, 'type': source_type}, 'candidates': candidates,
+    }
+    if href:
+        result['map_href'] = href.replace('&amp;', '&')
+    if extra_sources:
+        result['additional_sources'] = list(extra_sources)
+    return result
 
 
 def bolivia_2025_ballots():
