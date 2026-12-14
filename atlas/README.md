@@ -26,6 +26,14 @@ The test command discovers `test_*.py` unit modules in the managed package and i
 
 [Deployment, testing and rollback](managed/README.md) · [Homepage UX review](managed/HOME-UX-REVIEW.md)
 
+## Public MCP and search discovery
+
+Atlas MCP is public and read-only. The Worker accepts browser requests from the Atlas origin and allows requests without an Origin header for non-browser MCP clients. The origin check is not authentication. JSON request bodies are capped at 32 KiB; the local MCP tests assert that disallowed origins and oversized bodies are rejected. Rejected requests do not change election data.
+
+Atlas CI audits the separate npm workspace at high severity and above. The repository security workflow checks tracked files for credential patterns; it is not a substitute for keeping tokens out of the repository.
+
+The sitemap covers canonical HTML routes, excluding errors, redirects, and API endpoints. Leave sitemap modification dates absent when there is no verified date of a substantive page change. Election dates, file checkout times, and rebuild times do not establish that date.
+
 The canonical deploy builds static assets and the read-only MCP Worker from this checkout. Local build output, runtime state, historical deployment binaries and secrets are intentionally excluded. The datasets checked into the publication snapshot already drive the public Atlas. All election dates, source methods and coverage limits should be validated against the underlying records before publishing additions. [Sources and coverage](https://atlas.blakeoxford.com/regional#atlas-methodology).
 
 To regenerate the optional regional publication inputs after source updates, see [Latam UI build](latam-ui/README.md) and the instructions in the data preparation script. Raw third-party archives are not part of this snapshot.
