@@ -237,3 +237,6 @@ search-relevance-results.json
 test-results.json
 vectorize-data.json
 .vectorize-temp-input.json
+
+# Recreated from the Atlas base and four-country supplement
+/atlas/latam-ui/output/regional-votes.json

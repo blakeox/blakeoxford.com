@@ -27,7 +27,7 @@ The home page at `/` is the editorial entry point built by `home.py`, while `/re
 
 ## Regional map explorer
 
-The live map workspace source is `latam-ui/explorer/regional.{html,css,js}`. The production builder copies the JS and CSS to versioned URLs; bump the suffix in the HTML and builder when shipping incompatible changes. The separate `latam-ui/output` pipeline continues to provide the unchanged election, context, and geographic datasets. Run `python managed/test-regional.py <origin>` for the browser smoke test with the same Playwright setup as the navigation test.
+The live map workspace source is `latam-ui/explorer/regional.{html,css,js}`. The production builder copies the JS and CSS to versioned URLs; bump the suffix in the HTML and builder when shipping incompatible changes. Build-time vote inputs are documented in the [regional data guide](../latam-ui/README.md#election-data-inputs); the published snapshot still supplies context and geography. Run `python managed/test-regional.py <origin>` for the browser smoke test with the same Playwright setup as the navigation test.
 
 ## Recent elections
 
