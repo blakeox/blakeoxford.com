@@ -240,3 +240,5 @@ vectorize-data.json
 
 # Atlas browser test tooling
 /atlas/.venv/
+# Recreated from the Atlas base and four-country supplement
+/atlas/latam-ui/output/regional-votes.json
