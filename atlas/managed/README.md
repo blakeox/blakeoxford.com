@@ -19,6 +19,12 @@ The build assembles the committed publication snapshots from `styled/` and `lata
 
 Atlas deploys separately from the portfolio. From a clean, approved release checkout and the correct Cloudflare account, run `npm test`, then `npm run deploy`, then `npm run test:live` from `atlas/`. The build step must succeed before deployment; deploy uses the prebuilt Worker. Check the deployment in Cloudflare before calling the release live.
 
+## Public MCP request limits
+
+The Atlas Worker applies a Cloudflare Rate Limiting binding to eligible POST requests on `/mcp` and `/mcp/`, including validation failures after the origin and method checks. Requests share a budget of about 120 per minute across both paths, per Cloudflare location and connecting IP. This is an approximate burst guard, not a global quota; people behind a common gateway share a budget. HTML, static assets and browser preflight requests do not use it.
+
+An exceeded budget returns HTTP 429 with `Retry-After: 60`; a binding outage returns 503. Clients should back off and retry, not send parallel retries. At release, verify the account-local namespace `1499261206` is reserved for Atlas; the Worker binding adds no zone-wide rule.
+
 ## Homepage and country profiles
 
 The home page at `/` is the editorial entry point built by `home.py`, while `/regional` is the canonical map workspace. Legacy home URLs with map filters or known map anchors redirect in the browser. Home uses the same Natural Earth outlines, election archive, and portfolio theme as the map. Run `python managed/test-home.py <origin>` to check navigation and old bookmarks. The UX review is in `managed/HOME-UX-REVIEW.md`.

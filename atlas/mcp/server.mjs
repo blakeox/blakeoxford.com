@@ -173,7 +173,7 @@ async function input(req){
  try{for(;;){const {value,done}=await rd.read();if(done)break;bytes+=value.byteLength;if(bytes>MAX)throw new RangeError();str+=dec.decode(value,{stream:true});}return JSON.parse(str+dec.decode());}
  catch(e){void rd.cancel().catch(()=>{});throw e;}
 }
-export async function atlasMcp(req,load){
+export async function atlasMcp(req,load,limit){
  const origin=req.headers.get('Origin');
  const method=req.method;
  const headers=new Headers({'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Vary':'Origin'});
@@ -182,6 +182,17 @@ export async function atlasMcp(req,load){
  if(origin){headers.set('Access-Control-Allow-Origin',ATLAS);headers.set('Access-Control-Allow-Methods','POST, OPTIONS');headers.set('Access-Control-Allow-Headers','Content-Type, MCP-Protocol-Version, Mcp-Method, Mcp-Name');}
  if(method==='OPTIONS')return new Response(null,{status:204,headers});
  if(method!=='POST'){headers.set('Allow','POST, OPTIONS');return failure(405,-32600,'Use POST for MCP; see /connect for setup.');}
+ if(limit){
+  try{
+   if(!(await limit()).success){
+    headers.set('Retry-After','60');
+    return failure(429,-32000,'Too many Atlas requests. Try again in one minute.');
+   }
+  }catch{
+   headers.set('Retry-After','60');
+   return failure(503,-32000,'Atlas request protection is temporarily unavailable. Try again shortly.');
+  }
+ }
  if(!/^application\/json(?:\s*;|$)/i.test(req.headers.get('content-type')??''))return failure(415,-32600,'Content-Type must be application/json.');
  let parsedBody;
  try{parsedBody=await input(req);}
