@@ -1,18 +1,10 @@
 import assert from 'node:assert/strict';
-import {readFile} from 'node:fs/promises';
 import {request as httpRequest} from 'node:http';
 const live=process.argv.includes('--live');
 const base=process.env.ATLAS_TEST_URL??'https://atlas.blakeoxford.com';
-const http=live||!!process.env.ATLAS_TEST_URL;
-const worker=http?null:(await import('../mcp-release/bundle.mjs')).default;
-const manifest=http?{}:JSON.parse(await readFile(new URL('../mcp-release/manifest.json',import.meta.url)));
-const env={ATLAS_ASSETS:{async get(name){
- const entry=Object.entries(manifest).find(([p,v])=>(v.key??p)===name);
- if(!entry)return null;
- const [p,v]=entry;
- const b=await readFile(new URL((v.key?.startsWith('mcp-v1/')?'../mcp-release/objects/':'../styled/')+p,import.meta.url));
- return {body:new Blob([v.key?.startsWith('mcp-v1/')?b:await new Response(new Blob([b]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer()]).stream()};
-}}};
+if (!live && !process.env.ATLAS_TEST_URL) {
+ throw Error('Run npm test from atlas/ to build and start the local Worker, or provide ATLAS_TEST_URL.');
+}
 function testLocal(url,options){
  return new Promise((resolve,reject)=>{
   const req=httpRequest(url,{method:options.method,headers:options.headers,timeout:15000},res=>{
@@ -28,7 +20,7 @@ function testLocal(url,options){
 }
 const f=(path,opt={})=>{
  const options={...opt,headers:{...(live?{}:{host:'atlas.blakeoxford.com'}),...opt.headers}};
- return live?fetch(base+path,{...options,signal:AbortSignal.timeout(35000)}):http?testLocal(base+path,options):worker.fetch(new Request(base+path,options),env);
+ return live?fetch(base+path,{...options,signal:AbortSignal.timeout(35000)}):testLocal(base+path,options);
 };
 let seq=0;
 async function rpc(method, params={}, {modern=false, notification=false, ...extraHeaders}={}){
@@ -60,7 +52,7 @@ assert.equal((await call('presidential_results',{country:'Haiti',year:2016})).fi
 assert.match((await call('presidential_results',{country:'Cuba'})).coverageNote,/Assembly|Asamblea/i);
 const arg=await call('presidential_results',{country:'argentina',year:2023},true);assert.equal(arg.runoff.items[0].sharePct,55.651);assert.equal(arg.firstRound.items[0].candidate,'Sergio Massa');assert.match(arg.sources[0].url,/electoral.gov.ar/);
 assert.equal((await call('presidential_results',{country:'VEN',year:2024})).status,'not_in_atlas');
-if (http) {
+{
  const record=await call('presidential_results',{country:'CRI',year:2026,limit:25});
  assert.equal(record.firstRound.date,'2026-02-01');
  assert.equal(record.firstRound.total,20);
@@ -123,7 +115,7 @@ assert.equal(history.presidential_1925.national.figueroa, 185987);
 assert.equal(history.presidential_1989.national.valid, 6979859);
 assert.equal(history.plebiscite_1988.national.no, 3967579);
 assert.equal(history.events.find(e => e.date === '1973-09-11').end, '1990-03-11');
-console.log('MCP transport, all 9 tools, input safety, and 16 Atlas paths passed',live?'(live)':http?'(local Cloudflare runtime)':'(legacy R2 fixture)');
+console.log('MCP transport, all 9 tools, input safety, and 16 Atlas paths passed',live?'(live)':'(local Cloudflare runtime)');
 
 const directory = await f('/timelines');
 assert.equal(directory.status, 200);
