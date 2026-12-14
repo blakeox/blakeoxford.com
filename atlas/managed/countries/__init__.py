@@ -521,5 +521,5 @@ def build_country_pages(target, overlay, page_shell):
         (folder/f'{slug}.html').write_text(page_shell(f'{row["name"]} election history',f'Explore {row["name"]} election results, voting trends, constituency coverage and national context.',f'/countries/{slug}',profile(code,profile_row,contexts.get(code,{}),geography.get(code,[]),row),assets))
         if profile_row['pres']:
             (folder/f'{slug}-presidential.csv').write_text(national_csv(profile_row))
-    for file in ('profile-v1.css','profile-v2.css','profile-v3.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
+    for file in ('profile-v2.css','profile-v3.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
         shutil.copyfile(Path(__file__).parent/file, folder/file)
