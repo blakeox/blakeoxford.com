@@ -3,6 +3,8 @@ from pathlib import Path
 import json
 import re
 import shutil
+import subprocess
+import sys
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
 from home import content as atlas_home
@@ -16,6 +18,7 @@ from comparison.regional import build_regional_comparisons
 from comparison.cross_country import build_cross_country
 from world import build_world
 from discovery import write_discovery
+from asset_headers import write_asset_headers
 from comparison.chamber_fallback import build_chamber_fallbacks
 from subnational.uruguay import build_uruguay_departments
 from subnational.santa_fe import build_santa_fe
@@ -54,7 +57,7 @@ base = root / 'styled'
 overlay = root / 'latam-ui/output'
 target = here / 'public.next'
 HTMLS = {'regional.html', 'index.html', 'local.html', 'context.html', 'south-america.html'}
-OVERLAYS = HTMLS | {'regional-votes.json', 'regional-geography.json', 'regional-context.json', 'regional.js', 'regional.css'}
+OVERLAYS = HTMLS | {'regional-geography.json', 'regional-context.json', 'regional.js', 'regional.css'}
 
 def public_path(f):
     rel = f.relative_to(base)
@@ -108,10 +111,15 @@ def argentina_breadcrumb(route):
 if target.exists():
     shutil.rmtree(target)
 target.mkdir()
+votes_file = target / 'regional-votes.json'
+subprocess.run([sys.executable, str(root / 'latam-ui/build.py'), '--votes-only', str(votes_file)], check=True)
+initial_votes = json.loads(votes_file.read_text())
 for source in sorted(base.rglob('*')):
     if not source.is_file() or source.is_symlink() or not public_path(source):
         continue
     rel = source.relative_to(base).as_posix()
+    if rel == 'regional-votes.json':
+        continue  # Generated from the disjoint sources above, not copied.
     input_file = overlay / rel if rel in OVERLAYS else source
     if rel == 'regional.html':
         input_file = root / 'latam-ui/explorer' / rel
@@ -128,13 +136,12 @@ for source in sorted(base.rglob('*')):
             picker = '<!-- country-picker -->'
             if picker not in html:
                 raise RuntimeError('Missing regional country picker slot')
-            html = html.replace(picker, map_country_list(json.loads((overlay / 'regional-votes.json').read_text())), 1)
+            html = html.replace(picker, map_country_list(initial_votes), 1)
             path.write_text(html)
             (target / 'connect.html').write_text(docs())
     else:
         shutil.copyfile(input_file, path)
-votes_file = target / 'regional-votes.json'
-votes = apply_official_presidential(json.loads(votes_file.read_text()), root / 'latam-data/official')
+votes = apply_official_presidential(initial_votes, root / 'latam-data/official')
 votes = apply_official_legislative(votes, root / "latam-data/official",
                                   json.loads((target / "regional-geography.json").read_text()))
 votes_file.write_text(json.dumps(votes, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
@@ -208,6 +215,7 @@ for asset in ('atlas-menu-v2.css', 'atlas-menu-v2.js', 'atlas-menu-v3.css', 'atl
     shutil.copyfile(here / asset, target / asset)
 shutil.copyfile(here / 'social-card.jpg', target / 'social-card.jpg')
 write_discovery(target)
+write_asset_headers(target)
 if (here / 'public').exists():
     shutil.rmtree(here / 'public')
 target.rename(here / 'public')
