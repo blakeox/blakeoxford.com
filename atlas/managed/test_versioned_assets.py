@@ -43,5 +43,5 @@ class VersionedAssetsTest(TestCase):
         self.assertEqual(referenced, published)
         self.assertFalse((PUBLIC / 'regional.js').exists())
         self.assertFalse((PUBLIC / 'regional.css').exists())
-        for asset in ('regional-explorer-v3.css', 'regional-explorer-v3.js'):
+        for asset in ('regional-explorer-v4.css', 'regional-explorer-v4.js'):
             self.assertIn('/' + asset, (PUBLIC / 'regional.html').read_text(encoding='utf-8'))

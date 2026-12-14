@@ -8,6 +8,7 @@ import sys
 from navigation import header, PORTFOLIO_FOOTER
 from recent import content as election_index
 from site_tools import publish_site_tools
+from regional_payloads import write_regional_views
 from home import content as atlas_home
 from countries import COUNTRY_VIEW_ASSETS, build_country_pages, country_map_defaults, country_views, map_country_list
 from countries.salvador import build_salvador_municipal
@@ -147,6 +148,7 @@ votes = apply_official_presidential(initial_votes, root / 'latam-data/official')
 votes = apply_official_legislative(votes, root / "latam-data/official",
                                   json.loads((target / "regional-geography.json").read_text()))
 votes_file.write_text(json.dumps(votes, ensure_ascii=False, separators=(',', ':'), allow_nan=False) + '\n')
+write_regional_views(target, votes)
 (target / 'index.html').write_text(homepage())
 (target / 'elections.html').write_text(recent_page())
 build_country_pages(target, target, page_shell)
@@ -210,7 +212,7 @@ build_cross_country(target, page_shell)
 shutil.copyfile(here / "governors-v1.css", target / "governors-v1.css")
 shutil.copyfile(here / ELECTION_DISCLOSURES_CSS, target / ELECTION_DISCLOSURES_CSS)
 for suffix in ('css', 'js'):
-    shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v3.{suffix}')
+    shutil.copyfile(root / 'latam-ui/explorer' / f'regional.{suffix}', target / f'regional-explorer-v4.{suffix}')
 for asset in ('atlas-menu-v3.js', 'atlas-menu-v5.css', 'recent-v2.css', 'recent-v2.js',
               'atlas-home-v2.css', 'atlas-home-compat-v1.js', 'compare-v1.css', 'compare-v1.js',
               'history-v1.css', 'timeline-filter-v1.js', 'upcoming-v1.css', 'upcoming-v1.js'):
