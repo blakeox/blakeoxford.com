@@ -237,3 +237,6 @@ search-relevance-results.json
 test-results.json
 vectorize-data.json
 .vectorize-temp-input.json
+
+# Atlas browser test tooling
+/atlas/.venv/

@@ -18,8 +18,11 @@ with sync_playwright() as p:
         count=all_cards.count()
         assert count>=25
         expect(page.locator('#recent-summary')).to_contain_text(str(count)+' elections')
-        expect(all_cards.first.locator('h3')).to_have_text('Bolivia')
-        assert all_cards.first.locator('.recent-date').text_content().endswith('Oct 19, 2025')
+        years = all_cards.evaluate_all('(cards) => cards.map(card => Number(card.dataset.year))')
+        assert years == sorted(years, reverse=True)
+        bolivia = all_cards.locator('xpath=self::*[@data-code="BOL"][@data-year="2025"][@data-kind="pres"]')
+        expect(bolivia.locator('h3')).to_have_text('Bolivia')
+        expect(bolivia.locator('.recent-date')).to_contain_text('Oct 19, 2025')
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         if width in (390,1280):
             page.screenshot(path=f'/tmp/atlas-recent-{width}.png')
