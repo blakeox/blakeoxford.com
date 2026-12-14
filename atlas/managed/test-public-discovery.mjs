@@ -3,7 +3,7 @@ const base = process.env.ATLAS_TEST_URL;
 const origin = 'https://atlas.blakeoxford.com';
 assert.ok(base, 'Run the managed Worker integration suite.');
 
-const get = (path) => fetch(base + path, { redirect: 'manual', signal: AbortSignal.timeout(10000) });
+const get = (path) => globalThis.fetch(base + path, { redirect: 'manual', signal: globalThis.AbortSignal.timeout(10000) });
 const sitemap = await get('/sitemap.xml');
 assert.equal(sitemap.status, 200);
 const xml = await sitemap.text();
