@@ -6,6 +6,13 @@ from urllib.parse import urlsplit
 
 from playwright.sync_api import expect, sync_playwright
 
+PROVINCIAL_SCHEDULES = (
+    ('arg-neuquen-general-2027', '2027-02-14', '1860/2026'),
+    ('arg-chubut-general-2027', '2027-03-21', '1872/2026'),
+    ('arg-tucuman-general-2027', '2027-05-09', '11/2026'),
+    ('arg-salta-general-2027', '2027-05-16', '762/2026'),
+)
+
 base = sys.argv[1]
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.getenv('CHROMIUM_BIN'), args=['--no-sandbox'])
@@ -31,6 +38,12 @@ with sync_playwright() as p:
             assert (row['country_code'], row['profile'], row['date'], row['precision'], row['confidence']) == (
                 'ARG', '/countries/arg', date, 'day', 'scheduled')
             assert '2759/2026' in row['authority']
+            expect(page.locator(f'#{event_id} time')).to_have_attribute('datetime', date)
+        for event_id, date, decree in PROVINCIAL_SCHEDULES:
+            row = by_id[event_id]
+            assert (row['country_code'], row['profile'], row['date'], row['precision'], row['confidence']) == (
+                'ARG', '/countries/arg', date, 'day', 'scheduled')
+            assert decree in row['authority']
             expect(page.locator(f'#{event_id} time')).to_have_attribute('datetime', date)
         assert (by_id['arg-general']['date'], by_id['arg-general']['confidence']) == ('2027-10-24', 'statutory')
         future = [r for r in rows if (r['through'] or r['date']) >= '2026-12-01']
@@ -70,5 +83,8 @@ with sync_playwright() as p:
     expect(page.locator('#blz-municipal')).to_contain_text('Authority-announced date')
     expect(page.locator('#esp-local')).to_contain_text('Statutory estimate')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
+    for event_id, date, _ in PROVINCIAL_SCHEDULES:
+        expect(page.locator(f'#{event_id} time')).to_have_attribute('datetime', date)
+        expect(page.locator(f'#{event_id}')).to_contain_text('Official schedule')
     browser.close()
 print('Upcoming calendar data, navigation, filters, mobile and no-JS passed.')
