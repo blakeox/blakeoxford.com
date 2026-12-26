@@ -21,6 +21,7 @@ npm run dev
 ```
 
 Atlas CI runs `npm test` and an Atlas-only dependency audit on relevant changes.
+The Atlas CI job also checks the opted-in Python data boundaries with mypy (see `pyproject.toml` and `requirements-types.txt`). This is incremental: type checks cover annotated functions in the country, comparison, world, and timeline builders.
 The test command discovers `test_*.py` unit modules in the managed package and its comparison, country, and Iberian packages. It also runs standalone data checks and the local Worker integration suite. Python Playwright scripts are separate browser checks.
 
 [Deployment, testing and rollback](managed/README.md) · [Homepage UX review](managed/HOME-UX-REVIEW.md)

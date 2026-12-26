@@ -1,5 +1,9 @@
 """Static country profiles for the Latin America Election Atlas."""
 from collections import Counter
+from collections.abc import Iterable, Mapping
+from typing import Any
+
+from atlas_types import PageShell
 from copy import deepcopy
 from datetime import date
 from html import escape
@@ -36,10 +40,10 @@ CONTEXT = {
     'GC.XPN.TRFT.ZS': ('Subsidies and transfers','percent'),
 }
 
-def esc(value):
+def esc(value: object) -> str:
     return escape(str(value), quote=True)
 
-def valid_url(value):
+def valid_url(value: object) -> str | None:
     if not isinstance(value,str):
         return None
     try:
@@ -48,24 +52,26 @@ def valid_url(value):
     except ValueError:
         return None
 
-def source_link(name, url=None):
-    url = valid_url(url) or SOURCES.get(name)
+def source_link(name: str | None, url: object = None) -> str:
+    url = valid_url(url) or SOURCES.get(name or '')
     return f'<a href="{esc(url)}">{esc(name)}</a>' if name and url else esc(name or 'Source not labeled in this record')
 
-def href_map(code, mode='pres', key=None, fragment=''):
-    q={'country':code,'view':mode}
+def href_map(code: str, mode: str = 'pres', key: str | int | None = None, fragment: str = '') -> str:
+    q: dict[str, str | int] = {'country': code, 'view': mode}
     if key is not None:
         q['election']=key
     return '/regional?' + esc(urlencode(q)) + fragment
 
-def date_label(value, year):
+def date_label(value: str | None, year: str | int) -> str:
     try:
+        if value is None:
+            return str(year)
         d=date.fromisoformat(value)
         return f'{d:%b} {d.day}, {d.year}'
     except (TypeError,ValueError):
         return str(year)
 
-def pres_key(e):
+def pres_key(e: Mapping[str, Any]) -> str | int:
     return e.get('id') or e.get('date') or e['year']
 
 def date_options(records, pres=False):
@@ -76,10 +82,10 @@ def date_options(records, pres=False):
         labels=[(e['id'],f"{e['year']} · record {e['id']}" if counts[e['year']]>1 else e['year']) for e in records]
     return ''.join(f'<option value="{esc(k)}">{esc(v)}</option>' for k,v in labels)
 
-def number(value, digits=1):
+def number(value: float, digits: int = 1) -> str:
     return f'{value:,.{digits}f}'
 
-def span(records):
+def span(records: Iterable[Mapping[str, str | int]]) -> str:
     years=sorted({int(e['year']) for e in records})
     return 'Not in archive' if not years else str(years[0]) if len(years)==1 else f'{years[0]}–{years[-1]}'
 
@@ -504,7 +510,7 @@ def directory(votes):
         body.append(f'<section class="ct-directory-region" id="{slug}"><header><h2>{esc(label)}</h2><span>{len(group)} {"country" if len(group)==1 else "countries"}</span></header><ul>{"".join(cards)}</ul></section>')
     return f'<div class="ct-page ct-directory"><header class="ct-hero"><p class="eyebrow">Latin America Election Atlas</p><h1>Country profiles</h1><p class="sub">Explore election history, voting trends and local results across {len(votes)} Latin American countries.</p><p class="ct-map-return"><a href="/regional">Browse on the map <span aria-hidden="true">›</span></a> · <a href="/timelines">Browse election timelines</a> · <a href="/coverage">Check coverage by country</a> · <a href="/iberia">Iberian peers</a></p></header><div class="ct-find" hidden><label for="ct-country-query">Find a country</label><input type="search" id="ct-country-query" placeholder="e.g. Brazil" autocomplete="off" spellcheck="false"><p id="ct-country-count" role="status">{len(votes)} countries</p><p id="ct-country-empty" hidden>No matches. Try a shorter name.</p></div><nav class="ct-jump" aria-label="Select a region">'+''.join(f'<a href="#{slug}">{esc(label)}</a>' for slug,label in REGION.values())+'</nav>'+''.join(body)+'</div>'
 
-def build_country_pages(target, overlay, page_shell):
+def build_country_pages(target: Path, overlay: Path, page_shell: PageShell) -> None:
     votes=json.loads((overlay/'regional-votes.json').read_text())
     contexts=json.loads((overlay/'regional-context.json').read_text())
     geography=json.loads((overlay/'regional-geography.json').read_text())['districts']
@@ -521,5 +527,5 @@ def build_country_pages(target, overlay, page_shell):
         (folder/f'{slug}.html').write_text(page_shell(f'{row["name"]} election history',f'Explore {row["name"]} election results, voting trends, constituency coverage and national context.',f'/countries/{slug}',profile(code,profile_row,contexts.get(code,{}),geography.get(code,[]),row),assets))
         if profile_row['pres']:
             (folder/f'{slug}-presidential.csv').write_text(national_csv(profile_row))
-    for file in ('profile-v1.css','profile-v2.css','profile-v3.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
+    for file in ('profile-v2.css','profile-v3.css','profile-v1.js','directory-v1.css','directory-v1.js','views-v1.css','views-v1.js'):
         shutil.copyfile(Path(__file__).parent/file, folder/file)

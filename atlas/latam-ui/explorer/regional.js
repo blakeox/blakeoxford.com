@@ -15,9 +15,25 @@ const O={ctxUrban:['SP.URB.TOTL.IN.ZS',100,'%'],ctxGdp:['NY.GDP.PCAP.CD',25000,'
 const metrics=()=>mode==='context'?overlays:specs[mode];
 const metricLabel=()=>metrics().find(([key])=>key===metric)?.[1]||'Map metric';
 const ranges=[['2015–2018',2015,2018],['2010–2014',2010,2014],['2005–2009',2005,2009],['2000–2004',2000,2004],['1995–1999',1995,1999],['1990–1994',1990,1994]];
+const modeFromQuery=()=>{
+ const q=new URLSearchParams(location.search);
+ return Object.hasOwn(O,q.get('metric'))?'context':Object.hasOwn(specs,q.get('view'))?q.get('view'):(specs.blocs.some(([k])=>k===q.get('metric'))||/^[1-5]$/.test(q.get('window')||'')?'blocs':'pres');
+};
+const json=async url=>{
+ const res=await fetch(url);
+ if(!res.ok)throw Error('Could not load regional data: '+url);
+ return res.json();
+};
+const frames=new Map();
+function frame(next){
+ if(!frames.has(next)){
+  frames.set(next,json('/global-map-'+next+'.json').catch(error=>{frames.delete(next);throw error;}));
+ }
+ return frames.get(next);
+}
 let db,geo,ctx;
-try{[db,geo,ctx]=await Promise.all(['regional-votes','regional-geography','regional-context'].map(n=>fetch(n+'.json').then(r=>{if(!r.ok)throw Error(n);return r.json();})));}
-catch(e){$('summary').textContent='Election data did not load. Try reloading the page.';return;}
+try{[db,geo,ctx]=await Promise.all([frame(modeFromQuery()),json('/regional-geography.json'),json('/regional-context.json')]);}
+catch{ $('summary').textContent='Election data did not load. Try reloading the page.';return; }
 const sorted=Object.keys(db).sort((a,b)=>db[a].name.localeCompare(db[b].name));
 let mode, country, metric, region, windowId, electionId, district, localParty;
 let camera=null, cameraRegion=null;
@@ -51,7 +67,7 @@ const sourceLink = (name, url) => {
 };
 function loadState(){
  const q=new URLSearchParams(location.search);
- mode=Object.hasOwn(O,q.get('metric'))?'context':Object.hasOwn(specs,q.get('view'))?q.get('view'):(specs.blocs.some(([k])=>k===q.get('metric'))||/^[1-5]$/.test(q.get('window')||'')?'blocs':'pres');
+ mode=modeFromQuery();
  const k=q.get('country');
  country=Object.hasOwn(db,k)?k:'';
  region=(Object.hasOwn(regionName,q.get('region'))?regionName[q.get('region')]:'both');
@@ -278,9 +294,9 @@ const pRow=(name,sub,p)=>[name,sub,p,'#713592'];
 function drillLinks(d){
  const args=['<a class="context-link" href="'+countryUrl(country)+'">Open '+esc(db[country].name)+' profile</a>'];
  if(country==='ARG')args.push('<a class="context-link" href="/argentina">Argentina 2023: provinces</a>','<a class="context-link" href="/local">Municipalities &amp; voting circuits</a>');
- if(mode!=='pres'&&d.pres.length)args.push('<button type="button" data-drill="pres">National election results</button>');
- if(mode!=='leg'&&d.leg.length)args.push('<button type="button" data-drill="leg">Explore constituencies</button>');
- const scope=country==='ARG'?'Argentina 2023 goes deeper where official section and circuit returns exist.':d.leg.length?'Local results follow electoral constituencies, which may not match provinces or city limits.':'No verified constituency or city-level returns are available here.';
+ if(mode!=='pres'&&d.available.pres)args.push('<button type="button" data-drill="pres">National election results</button>');
+ if(mode!=='leg'&&d.available.leg)args.push('<button type="button" data-drill="leg">Explore constituencies</button>');
+ const scope=country==='ARG'?'Argentina 2023 goes deeper where official section and circuit returns exist.':d.available.leg?'Local results follow electoral constituencies, which may not match provinces or city limits.':'No verified constituency or city-level returns are available here.';
  return '<div class="bo-drill-actions">'+args.join('')+'</div><p class="regional-mini muted">'+scope+'</p>';
 }
 function details(){
@@ -378,24 +394,43 @@ function render(){
 function resetSelection(){electionId='';district=-1;localParty='';}
 function setRegion(value){camera=null;region=value;country=value==='Mexico'?'MEX':'';resetSelection();writeState(true);render();}
 function setCountry(value){if(country!==value)camera=null;country=Object.hasOwn(db,value)?value:''; if(country)region=db[country].region;resetSelection();writeState(true);render();}
-function setMode(value){mode=value;windowId='0';metric=specs[mode][0][0];resetSelection();writeState(true);render();}
+let transition=0;
+async function applyFrame(next, update){
+ if(!Object.hasOwn(specs,next))return false;
+ const token=++transition;
+ $('summary').textContent='Loading '+(next==='leg'?'constituency':next==='pres'?'presidential':next==='blocs'?'voting bloc':'context')+' data…';
+ let nextDb;
+ try{nextDb=await frame(next);}
+ catch{
+  if(token===transition){options();$('summary').textContent='That view did not load. Select it again to retry.';}
+  return false;
+ }
+ if(token!==transition)return false;
+ db=nextDb;
+ update();
+ render();
+ return true;
+}
+function setMode(value){
+ return applyFrame(value,()=>{mode=value;windowId='0';metric=specs[mode][0][0];resetSelection();writeState(true);});
+}
 function moveFocus(target){
  target?.focus({preventScroll:true});
  if(target && innerWidth<761)target.scrollIntoView({block:'start'});
 }
-function navigate(ev){
+async function navigate(ev){
  if(ev.target.closest('.map-country-link'))return;
  const c=ev.target.closest('[data-country]'), k=ev.target.closest('[data-election]'), a=ev.target.closest('[data-district]'), b=ev.target.closest('[data-view]'), r=ev.target.closest('[data-region]'), deeper=ev.target.closest('[data-drill]');
  if(r){setRegion(r.dataset.region);return;}
  if(c){setCountry(c.dataset.country);moveFocus($('details'));return;}
- if(deeper){setMode(deeper.dataset.drill);if(mode==='leg'){const t=$('districts');t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView({block:'start'});} else moveFocus($('details'));return;}
+ if(deeper){if(!await setMode(deeper.dataset.drill))return;if(mode==='leg'){const t=$('districts');t.tabIndex=-1;t.focus({preventScroll:true});t.scrollIntoView({block:'start'});} else moveFocus($('details'));return;}
  if(b){setMode(b.dataset.view);return;}
  if(k){electionId=k.dataset.election;writeState();render();document.querySelector('[data-election="'+electionId+'"]')?.focus();return;}
  if(a){district=Number(a.dataset.district);writeState(true);districtTable();crumbs();$('district-result').tabIndex=-1;$('district-result').focus();}
 }
 document.addEventListener('click',navigate);
 document.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&ev.target.matches('path[role="button"]')){ev.preventDefault();navigate(ev);}});
-window.addEventListener('popstate',()=>{camera=null;loadState();render();});
+window.addEventListener('popstate',()=>applyFrame(modeFromQuery(),()=>{camera=null;loadState();}));
 $('country').onchange=ev=>setCountry(ev.target.value);
 $('region').onchange=ev=>setRegion(ev.target.value);
 $('metric').onchange=ev=>{metric=ev.target.value;writeState();render();};

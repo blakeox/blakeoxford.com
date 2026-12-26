@@ -17,7 +17,15 @@ The build assembles the committed publication snapshots from `styled/` and `lata
 
 ## Release and verify
 
-Atlas deploys separately from the portfolio. From a clean, approved release checkout and the correct Cloudflare account, run `npm test`, then `npm run deploy`, then `npm run test:live` from `atlas/`. The build step must succeed before deployment; deploy uses the prebuilt Worker. Check the deployment in Cloudflare before calling the release live.
+Atlas deploys separately from the portfolio. After approval, from a fresh, clean checkout of the exact current `main` commit, run `npm ci`, then `ATLAS_APPROVED_COMMIT=<full SHA> npm run deploy` from `atlas/` with the proper Cloudflare credentials. The command pins the production account, rejects changed or out-of-date source, rebuilds and tests, deploys without provisioning, then checks the live home page, country pages and MCP. Supply `--check-only` to `bash managed/deploy-production.sh` to verify release guards without building or deploying.
+
+The equivalent **Deploy Atlas Worker** GitHub workflow is manual-only and requires the approved full main SHA. A failed smoke check means the release is not verified. Inspect the Cloudflare deployment and follow the rollback section if needed.
+
+## Public MCP request limits
+
+The Atlas Worker applies a Cloudflare Rate Limiting binding to eligible POST requests on `/mcp` and `/mcp/`, including validation failures after the origin and method checks. Requests share a budget of about 120 per minute across both paths, per Cloudflare location and connecting IP. This is an approximate burst guard, not a global quota; people behind a common gateway share a budget. HTML, static assets and browser preflight requests do not use it.
+
+An exceeded budget returns HTTP 429 with `Retry-After: 60`; a binding outage returns 503. Clients should back off and retry, not send parallel retries. At release, verify the account-local namespace `1499261206` is reserved for Atlas; the Worker binding adds no zone-wide rule.
 
 ## Homepage and country profiles
 
@@ -27,7 +35,7 @@ The home page at `/` is the editorial entry point built by `home.py`, while `/re
 
 ## Regional map explorer
 
-The live map workspace source is `latam-ui/explorer/regional.{html,css,js}`. The production builder copies the JS and CSS to versioned URLs; bump the suffix in the HTML and builder when shipping incompatible changes. The separate `latam-ui/output` pipeline continues to provide the unchanged election, context, and geographic datasets. Run `python managed/test-regional.py <origin>` for the browser smoke test with the same Playwright setup as the navigation test.
+The live map workspace source is `latam-ui/explorer/regional.{html,css,js}`. The production builder copies the JS and CSS to versioned URLs; bump the suffix in the HTML and builder when shipping incompatible changes. Build-time vote inputs are documented in the [regional data guide](../latam-ui/README.md#election-data-inputs); the published snapshot still supplies context and geography. Run `python managed/test-regional.py <origin>` for the browser smoke test with the same Playwright setup as the navigation test.
 
 ## Recent elections
 
@@ -39,7 +47,17 @@ On phones the header keeps direct Map, Countries and Recent elections links visi
 
 Edit `navigation.py` to update destinations and labels on every Atlas page. `prepare.py` renders the shared header at build time; the menu uses native HTML disclosures, with a small script for the mobile toggle and Escape behavior. Colors and typography use the same theme tokens as the rest of the Atlas. The portfolio links are in the footer.
 
-To run the optional browser check, install Python Playwright and Chromium and start the local Cloudflare runtime on port 8278. Run `python managed/test-navigation.py` from the project root, or pass the live origin to check production. Set `CHROMIUM_BIN` only to use a non-default Chromium binary.
+Run the full Chromium suite locally from `atlas/` after `npm ci`:
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-dev.txt
+.venv/bin/python -m playwright install chromium
+npm run build
+.venv/bin/python managed/run-browser-tests.py
+```
+
+Atlas Browser CI runs the same suite on relevant PRs. The runner starts and stops a loopback-only Worker. Pass test basenames to run a subset, or set `CHROMIUM_BIN` for a non-default executable.
 
 ## Rollback
 

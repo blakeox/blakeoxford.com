@@ -19,8 +19,8 @@ with sync_playwright() as p:
         page.get_by_role('link',name='Argentina Records').click()
         assert page.url.endswith('/countries/arg')
         expect(page.locator('h1')).to_have_text('Argentina')
-        expect(page.locator('.ct-result:not([hidden])')).to_contain_text('Javier Milei')
-        expect(page.locator('.ct-result:not([hidden]) h4')).to_have_count(2)
+        expect(page.locator('.ct-result[open]:not([hidden])')).to_contain_text('Javier Milei')
+        expect(page.locator('.ct-result[open]:not([hidden]) h4')).to_have_count(2)
         expect(page.locator('.ct-district-map')).to_be_visible()
         assert page.locator('.ct-district-map path[class]').count()>0
         if width in (390,1440):
@@ -29,7 +29,7 @@ with sync_playwright() as p:
         keys=first.locator('option').evaluate_all('(options) => options.map(o=>o.value)')
         assert len(keys)>2
         first.select_option(keys[-1])
-        expect(page.locator('.ct-result:not([hidden])')).to_have_attribute('data-contest',keys[-1])
+        expect(page.locator('.ct-result[open]:not([hidden])')).to_have_attribute('data-contest',keys[-1])
         page.reload()
         expect(first).to_have_value(keys[-1])
         leg=page.locator('[data-country-control=leg]')
@@ -39,7 +39,7 @@ with sync_playwright() as p:
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         page.goto(base+'/countries/mex')
         expect(page.locator('h1')).to_have_text('Mexico')
-        expect(page.locator('.ct-result:not([hidden])')).to_contain_text('Claudia Sheinbaum')
+        expect(page.locator('.ct-result[open]:not([hidden])')).to_contain_text('Claudia Sheinbaum')
         expect(page.locator('#ct-district-status')).to_contain_text('No one-to-one boundary matches')
         expect(page.locator('.ct-plot')).to_have_count(3)
         page.goto(base+'/countries/blz')

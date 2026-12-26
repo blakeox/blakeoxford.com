@@ -6,8 +6,9 @@ import unittest
 
 from comparison.regional import ballot, build_regional_comparisons, structure_comparison
 
-OVERLAY = Path(__file__).resolve().parents[2] / 'latam-ui' / 'output'
-PROFILES = json.loads((OVERLAY / 'regional-votes.json').read_text())
+ATLAS = Path(__file__).resolve().parents[2]
+PROFILES = (json.loads((ATLAS / 'styled/regional-votes.json').read_text())
+            | json.loads((ATLAS / 'latam-data/votes-extra.json').read_text()))
 MISSING = {'BLZ', 'CUB', 'GUY', 'HTI', 'SUR'}
 
 
@@ -15,7 +16,8 @@ class RegionalComparisonTest(unittest.TestCase):
     def test_coverage_and_links(self):
         with TemporaryDirectory() as tmp:
             out = Path(tmp)
-            build_regional_comparisons(out, OVERLAY, lambda title, desc, route, body, css: css + body)
+            (out / 'regional-votes.json').write_text(json.dumps(PROFILES, ensure_ascii=False))
+            build_regional_comparisons(out, out, lambda title, desc, route, body, css: css + body)
             outputs = out / 'compare'
             self.assertEqual(len(list(outputs.glob('*.json'))), 21)
             self.assertEqual(len(list(outputs.glob('*.html'))), 21)

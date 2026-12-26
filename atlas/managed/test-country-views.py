@@ -27,25 +27,31 @@ with sync_playwright() as p:
     for country in countries:
         assert page.goto(base + country).ok
         nav = page.locator('.ct-views')
-        expected = ['Results', 'Timeline', 'Congress', 'Compare']
-        if country == '/countries/chl':
-            expected.insert(3, 'Runoffs')
-            expected.insert(4, 'Regional governors')
-        if country == '/countries/per':
-            expected.insert(3, 'Regional governors')
-        if country == '/countries/nic':
-            expected.insert(3, 'Regional councils')
-        if country in ('/countries/ury', '/countries/pry'):
-            expected.insert(3, 'Departments')
-        if country == '/countries/bra':
-            expected.insert(3, 'State elections')
-        if country == '/countries/cub':
-            expected.append('Local elections')
-        if country == '/countries/guy':
-            expected.append('Regional councils')
-        if country in ('/countries/slv', '/countries/blz'):
-            expected.append('Municipal')
-        assert nav.locator('li').all_text_contents() == expected
+        links = nav.locator('li').all_text_contents()
+        core = ['Results', 'Timeline', 'Congress', 'Compare']
+        assert [link for link in links if link in core] == core, (country, links)
+        expected_details = {
+            'arg': ('Santa Fe governors',),
+            'bol': ('2025 runoff',),
+            'bra': ('State elections', '2026 presidential', '2026 by state', '2026 Senate',
+                    '2026 Chamber', '2026 State assemblies'),
+            'chl': ('First rounds', 'Runoffs', 'Regional governors'),
+            'cri': ('2026 areas', '2022 areas'),
+            'cub': ('Local elections',),
+            'gtm': ('2023 areas',),
+            'guy': ('Regional councils',),
+            'hti': ('Departments',),
+            'mex': ('2027 state contests',),
+            'nic': ('Regional councils',),
+            'pan': ('2024 areas',),
+            'per': ('Regional governors', '2026 presidential'),
+            'pry': ('Departments',),
+            'slv': ('Municipal',),
+            'blz': ('Municipal',),
+            'ury': ('Departments',),
+        }
+        for label in expected_details.get(country.rsplit('/', 1)[-1], ()):
+            assert links.count(label) == 1, (country, label, links)
         expect(nav.locator('[aria-current=page]')).to_have_text('Results')
         for view in ('timeline', 'congress'):
             path = nav.locator(f'[data-country-view={view}]').get_attribute('href')

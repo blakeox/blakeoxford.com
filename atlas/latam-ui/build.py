@@ -29,31 +29,36 @@ def readj(file):
 def writej(file, data):
     file.write_text(json.dumps(data, ensure_ascii=False,separators=(',', ':'),allow_nan=False)+'\n')
 
-def map_data(base, data, out, geosource, preview):
+def merge_votes(base, data, preview=False):
     votes = readj(base/'regional-votes.json')
-    context = readj(base/'regional-context.json')
     if set(votes) & set(ADDITIONS):
         raise ValueError('Build from the original 19-country styled base; refuse to replace existing country records.')
     if preview:
         extra = {c: {'name': n, 'region': r, 'blocs': [], 'leg': [], 'pres': []}
                  for c,(n,r) in ADDITIONS.items()}
-        cx = {}
     else:
-        extra, cx = readj(data/'votes-extra.json'), readj(data/'context-extra.json')
+        extra = readj(data/'votes-extra.json')
     assert extra.keys() == ADDITIONS.keys(), 'Missing a requested country'
-    assert set(cx) <= set(ADDITIONS), 'Additional context must only contain the four new country codes'
     for c, (name, region) in ADDITIONS.items():
-        row=extra[c]
+        row = extra[c]
         assert row['name'] == name and row['region'] == region, (c,row['name'],row['region'])
-        assert all(isinstance(row[k], list) for k in ('blocs','leg','pres')), c
+        assert all(isinstance(row[k], list) for k in ('blocs', 'leg', 'pres')), c
         for election in row['leg']:
             for area in election['areas']:
-                assert len(area) in (4,5) and (len(area)==4 or area[4] is None), (c,area)
+                assert len(area) in (4, 5) and (len(area) == 4 or area[4] is None), (c, area)
+    assert sum(len(v['pres'])+len(v['leg'])+len(v['blocs']) for v in extra.values()) or preview, 'No new elections'
     votes.update(extra)
     assert len(votes) == 23
+    return votes
+
+
+def map_data(base, data, out, geosource, preview):
+    votes = merge_votes(base, data, preview)
+    context = readj(base/'regional-context.json')
+    cx = {} if preview else readj(data/'context-extra.json')
+    assert set(cx) <= set(ADDITIONS), 'Additional context must only contain the four new country codes'
     context.update(cx)
     expanded = expand_geo(readj(base/'regional-geography.json'), votes, geosource)
-    assert sum(len(v['pres'])+len(v['leg'])+len(v['blocs']) for v in extra.values()) or preview, 'No new elections'
     writej(out/'regional-votes.json', votes)
     writej(out/'regional-context.json', context)
     writej(out/'regional-geography.json', expanded)
@@ -181,7 +186,15 @@ def main():
     p.add_argument('--geography', type=Path, default=SOURCE)
     p.add_argument('--output', type=Path, default=HERE/'output')
     p.add_argument('--preview-no-data', action='store_true')
+    p.add_argument('--votes-only', type=Path, help='Write the canonical merged election input and stop.')
     args=p.parse_args()
+    if args.votes_only:
+        if args.votes_only.resolve() in {
+            (args.base / 'regional-votes.json').resolve(), (args.data / 'votes-extra.json').resolve(),
+        }:
+            p.error('--votes-only cannot overwrite either source')
+        writej(args.votes_only, merge_votes(args.base, args.data, args.preview_no_data))
+        return
     assert args.output.resolve()!=args.base.resolve(), 'Keep output separate from base and production'
     args.output.mkdir(parents=True,exist_ok=True)
     votes=map_data(args.base,args.data,args.output,args.geography,args.preview_no_data)

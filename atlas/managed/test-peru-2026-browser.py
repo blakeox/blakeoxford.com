@@ -24,7 +24,7 @@ with sync_playwright() as p:
         overseas.locator('summary').click()
         expect(overseas).to_contain_text('121,769')
         expect(page.get_by_role('link', name='Download runoff area CSV')).to_have_attribute('href', '/countries/per/presidential-2026-runoff.csv')
-        expect(page.locator('.ct-page details.chl-first-region')).to_have_count(60)
+        expect(page.locator('.ct-page details.election-disclosure-region')).to_have_count(60)
         assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
         page.close()
     browser.close()
