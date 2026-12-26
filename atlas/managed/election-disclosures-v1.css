@@ -1,0 +1,8 @@
+.election-disclosure-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,24rem),1fr)); gap: .75rem; }
+.election-disclosure-region { margin-block: .6rem; padding: .75rem; scroll-margin-top: 1rem; }
+.election-disclosure-region > summary, .election-disclosure-year > summary { cursor: pointer; min-height: 44px; padding: .55rem .2rem; font-weight: 700; }
+.election-disclosure-year { min-width: 0; padding: .65rem; border: 1px solid var(--runtime-border); border-radius: var(--size-radius-lg); }
+.ct-page .election-disclosure-year table { min-width: 0; width: 100%; table-layout: fixed; white-space: normal; }
+.election-disclosure-year caption { text-align: start; }
+.election-disclosure-year :is(th,td) { overflow-wrap: anywhere; white-space: normal; padding: .4rem .25rem; text-align: right; }
+.election-disclosure-year th:first-child { width: 46%; text-align: left; }
