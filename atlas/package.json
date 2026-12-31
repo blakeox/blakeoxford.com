@@ -8,7 +8,7 @@
     "managed"
   ],
   "engines": {
-    "node": ">=22.18"
+    "node": ">=22.19.0"
   },
   "scripts": {
     "build": "npm run build --workspace blakeoxford-atlas-managed",
@@ -20,9 +20,6 @@
   },
   "overrides": {
     "@cloudflare/vite-plugin@2.2.3": {
-      "ws": "8.23.4"
-    },
-    "miniflare@5.20261203.0-beta": {
       "ws": "8.23.4"
     },
     "miniflare@5.20261217.1": {
