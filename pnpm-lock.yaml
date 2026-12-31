@@ -101,8 +101,8 @@ importers:
         specifier: ^1.65.0
         version: 1.65.0
       '@rollup/rollup-linux-x64-gnu':
-        specifier: ^4.68.1
-        version: 4.68.1
+        specifier: ^5.2.1
+        version: 5.2.1
       '@sentry/cli':
         specifier: ^3.8.2
         version: 3.8.2
@@ -1681,8 +1681,8 @@ packages:
   '@rolldown/pluginutils@1.1.2':
     resolution: {integrity: sha512-9r1cDtD0TxNBF9lVoW3Xj29xy+K+6581w4SN++wpqCDp+PG7i6hL1iU6H3pxy0ULkApALahn4s8uvN/AsKAIWA==}
 
-  '@rollup/rollup-linux-x64-gnu@4.68.1':
-    resolution: {integrity: sha512-J2KJofHPtGP7AZQUbRfylo7f1ZKdSjY2XG5VXjDwh+Mu2oM/bJN53mDWSjBGzNU3AGaXBqIxIhEAa0tSHQdO6w==}
+  '@rollup/rollup-linux-x64-gnu@5.2.1':
+    resolution: {integrity: sha512-Ii01pEVTu5X2AJWm0a4X0GGZbpPPfr9qbkTs1ibNoWrLXxZ0lSuuSBQzy3pXsZBjIdIRed/g3pb+g0Akp8aVPg==}
     cpu: [x64]
     os: [linux]
     libc: [glibc]
@@ -7114,7 +7114,7 @@ snapshots:
 
   '@rolldown/pluginutils@1.1.2': {}
 
-  '@rollup/rollup-linux-x64-gnu@4.68.1': {}
+  '@rollup/rollup-linux-x64-gnu@5.2.1': {}
 
   '@sentry/astro@11.11.0(astro@7.5.3(@types/node@26.6.6)(@typescript-eslint/types@8.72.1)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.3)(yaml@2.8.3))':
     dependencies:
