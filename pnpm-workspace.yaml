@@ -18,10 +18,10 @@ overrides:
   '@emnapi/runtime': '1.11.3'
   nanoid: '3.3.18'
   # GHSA-c859-jr93-m5j4, GHSA-cf2h-pxjq-68xw, GHSA-p9q2-3w37-w9wr: patched matcher.
-  minimatch: '11.0.25'
+  minimatch: '11.0.26'
   # GHSA-qxr8-q827-836c: keep modern glob consumers on patched traversal.
-  'glob@>=9 <14.0.6': '14.0.6'
-  brace-expansion: '^5.0.12'
+  'glob@>=9 <15.0.14': '15.0.14'
+  brace-expansion: '^5.1.6'
   rollup: '4.59.0'
   undici: '7.30.1'
   tmp: '0.2.7'
@@ -60,7 +60,7 @@ overrides:
   # SVGO 4.1 uses only ESM is/selectAll/selectOne; remove this override when upstream supports 7.
   'svgo@4.1.0>css-select': '7.0.0'
   # js-yaml DoS via unbounded merge-key CPU (GHSA alerts 189/190)
-  'js-yaml@^3': '3.15.2'
+  'js-yaml@^3': '3.15.3'
   'js-yaml@^4': '4.3.2'
   # Keep the transitive PostCSS advisory out of all toolchain paths.
   postcss: '8.5.25'
@@ -73,8 +73,8 @@ overrides:
   # GHSA-w3gc-668g-rf8f: keep the command runner on the patched 7.x line.
   'cross-spawn@>=7 <7.1.1': '7.1.1'
   # GHSA-37g9-w4hg-h9qr: use the respective major-version fixes.
-  'ws@>=7 <7.5.14': '7.5.14'
-  'ws@>=8 <8.23.0': '8.23.0'
+  'ws@>=7 <7.5.16': '7.5.16'
+  'ws@>=8 <8.23.4': '8.23.4'
   # GHSA-6jpm-p5cq-9q44: Vite's optional minifier.
   'terser@>=5 <5.51.3': '5.51.3'
 
