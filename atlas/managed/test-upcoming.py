@@ -51,6 +51,15 @@ with sync_playwright() as p:
         assert all(urlsplit(r['source_url']).scheme == 'https' for r in rows)
         assert all(page.request.get(base + r['profile']).ok for r in rows)
         assert next(r for r in rows if r['id'] == 'prt-azores')['date'] == '2028-09'
+        midoes = by_id['prt-midoes-parish-2027']
+        assert (midoes['country_code'], midoes['profile'], midoes['date'], midoes['precision'], midoes['confidence']) == (
+            'PRT', '/iberia/prt', '2027-02-28', 'day', 'scheduled')
+        assert midoes['source_url'] == 'https://www.cne.pt/content/af-de-midoes-tabuacoimbra'
+        assert '15408/2026' in midoes['authority']
+        assert (by_id['prt-parish']['date'], by_id['prt-parish']['confidence']) == ('2027-01-10', 'scheduled')
+        assert by_id['slv-general']['date'] == midoes['date']
+        expect(page.locator('#prt-midoes-parish-2027 time')).to_have_attribute('datetime', '2027-02-28')
+        expect(page.locator('#prt-midoes-parish-2027')).to_contain_text('Not a national or general local election.')
         assert {r['country']: r['region'] for r in rows}.items() >= {
             'Peru': 'South America', 'El Salvador': 'Central America', 'Costa Rica': 'Central America', 'Belize': 'Central America',
             'Mexico': 'Mexico', 'Guatemala': 'Central America', 'Haiti': 'Selected Caribbean',
@@ -82,6 +91,8 @@ with sync_playwright() as p:
     expect(page.locator('#cri-municipal')).to_contain_text('Authority-announced date')
     expect(page.locator('#blz-municipal')).to_contain_text('Authority-announced date')
     expect(page.locator('#esp-local')).to_contain_text('Statutory estimate')
+    expect(page.locator('#prt-midoes-parish-2027 time')).to_have_attribute('datetime', '2027-02-28')
+    expect(page.locator('#prt-midoes-parish-2027')).to_contain_text('Official schedule')
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth + 1')
     for event_id, date, _ in PROVINCIAL_SCHEDULES:
         expect(page.locator(f'#{event_id} time')).to_have_attribute('datetime', date)
