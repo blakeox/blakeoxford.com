@@ -26,7 +26,7 @@ const people=['Milei','Massa','Bullrich','Schiaretti','Bregman'];
 const full=['Javier Milei','Sergio Massa','Patricia Bullrich','Juan Schiaretti','Myriam Bregman'];
 const inks=['#743bab','#167e9e','#a66a00','#517155','#a33c50'], fills=['#a87ed1','#6cb5cc','#e8bc62','#91b897','#d68998'];
 const gains=['#e5def5','#d2bbed','#b48bda','#935dc5','#673296'];
-const $=s=>document.getElementById(s), fmt=new Intl.NumberFormat('en-US');
+const $=s=>document.getElementById(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), fmt=new Intl.NumberFormat('en-US');
 const specs={first:[5,'a'],run:[2,'b']};
 const rates=(d,m)=>{const [len,field]=specs[m], counts=d[field].slice(0,len), sum=counts.reduce((x,v)=>x+v,0);return counts.map(x=>x*100/sum)};
 const leader=(d,m)=>{const rr=rates(d,m);return rr.indexOf(Math.max(...rr))};
@@ -58,17 +58,17 @@ function render(){
  function paint(p,d){const v=gain(d), i=leader(d,round);p.setAttribute('fill',mode==='gain'?gains[Math.max(0,Math.min(4,Math.floor(v/10)))]:fills[i]);p.classList.toggle('selected',selected===d.n);if(p.hasAttribute('role')){p.setAttribute('aria-pressed',String(selected===d.n));p.setAttribute('aria-label',d.n+': '+(mode==='gain'?asGain(v):people[i]+' '+asPct(rates(d,round)[i])))}}
  for(const d of districts)paint(paths.get(d.n),d);paint(marker,byName.get(markerName));
  const swatch=(color,label)=>'<span><i class="swatch" style="background:'+color+'"></i>'+label+'</span>';
- $('legend').innerHTML=mode==='gain'?'<span class="mode-label">Milei’s change in vote share</span>'+['0–<10 pp','10–<20 pp','20–<30 pp','30–<40 pp','40+ pp'].map((t,i)=>swatch(gains[i],t.replace('<','&lt;'))).join(''):'<span class="mode-label">'+(mode==='first'?'First-round leader':'Runoff winner')+'</span>'+people.slice(0,mode==='first'?3:2).map((x,i)=>swatch(fills[i],x)).join('');
+ $('legend').innerHTML=mode==='gain'?'<span class="mode-label">Milei’s change in vote share</span>'+['0–<10 pp','10–<20 pp','20–<30 pp','30–<40 pp','40+ pp'].map((t,i)=>swatch(gains[i],esc(t))).join(''):'<span class="mode-label">'+(mode==='first'?'First-round leader':'Runoff winner')+'</span>'+people.slice(0,mode==='first'?3:2).map((x,i)=>swatch(fills[i],x)).join('');
  const d=byName.get(selected)||nation, a=rates(d,'first'), b=rates(d,'run');
  function group(title,rate,counts){return '<div class="group"><h3>'+title+'</h3>'+rate.map((p,i)=>({p,i})).sort((x,y)=>y.p-x.p).map(({p,i})=>'<div class="candidate"><span>'+full[i]+'</span><b>'+asPct(p)+' <span class="muted small">· '+fmt.format(counts[i])+'</span></b><span class="bar" aria-hidden="true"><i style="width:'+p+'%;background:'+inks[i]+'"></i></span></div>').join('')+'</div>'}
- $('detail').innerHTML='<span class="eyebrow">Selected district</span><h2>'+d.n+'</h2><div class="stats">'+[[asPct(a[0]),'Milei · October'],[asPct(b[0]),'Milei · November'],[asGain(gain(d)),'Vote share gain']].map(([v,l])=>'<div class="stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join('')+'</div>'+group('October 22 · First round',a,d.a)+group('November 19 · Runoff',b,d.b)+'<p class="footerline muted small">Ballots cast: '+fmt.format(d.a[6])+' in October · '+fmt.format(d.b[3])+' in November.</p>'+(d===nation?'':'<p class="footerline"><a href="local.html?d='+(localNames.indexOf(d.n)+1)+'&amp;m='+mode+'">Zoom into '+d.n+'</a></p>');
+ $('detail').innerHTML='<span class="eyebrow">Selected district</span><h2>'+esc(d.n)+'</h2><div class="stats">'+[[asPct(a[0]),'Milei · October'],[asPct(b[0]),'Milei · November'],[asGain(gain(d)),'Vote share gain']].map(([v,l])=>'<div class="stat"><strong>'+v+'</strong><span>'+l+'</span></div>').join('')+'</div>'+group('October 22 · First round',a,d.a)+group('November 19 · Runoff',b,d.b)+'<p class="footerline muted small">Ballots cast: '+fmt.format(d.a[6])+' in October · '+fmt.format(d.b[3])+' in November.</p>'+(d===nation?'':'<p class="footerline"><a href="local.html?d='+(localNames.indexOf(d.n)+1)+'&amp;m='+mode+'">Zoom into '+esc(d.n)+'</a></p>');
  const id=localNames.indexOf(d.n)+1;
  $('regional-context').href=AtlasContext.link(id||4);
  if(regional&&id)$('detail').insertAdjacentHTML('beforeend','<a class="context-link" href="'+AtlasContext.link(id)+'">Map these indicators</a>'+AtlasContext.profile(regional,id));
  $('rank-title').textContent=mode==='gain'?'Where Milei gained most':mode==='first'?'October results by district':'November results by district';
  $('rankmetric').textContent=mode==='gain'?'Runoff leader share':'Leader share';
  const sorted=[...districts].sort((x,y)=>mode==='gain'?gain(y)-gain(x):rates(y,round)[0]-rates(x,round)[0]);
- $('ranking').innerHTML=sorted.map(d=>{const i=leader(d,round);return '<tr class="'+(selected===d.n?'active-row':'')+'"><td><button type="button" data-district="'+d.n+'">'+d.n+'</button></td><td>'+people[i]+'</td><td>'+asPct(rates(d,round)[i])+'</td><td>'+asPct(rates(d,'first')[0])+'</td><td>'+asPct(rates(d,'run')[0])+'</td><td>'+asGain(gain(d))+'</td></tr>'}).join('');
+ $('ranking').innerHTML=sorted.map(d=>{const i=leader(d,round);return '<tr class="'+(selected===d.n?'active-row':'')+'"><td><button type="button" data-district="'+esc(d.n)+'">'+esc(d.n)+'</button></td><td>'+people[i]+'</td><td>'+asPct(rates(d,round)[i])+'</td><td>'+asPct(rates(d,'first')[0])+'</td><td>'+asPct(rates(d,'run')[0])+'</td><td>'+asGain(gain(d))+'</td></tr>'}).join('');
 }
 $('ranking').addEventListener('click',e=>{const btn=e.target.closest('button[data-district]');if(btn){const n=btn.dataset.district;pick(n);[...$('ranking').querySelectorAll('button')].find(b=>b.dataset.district===n)?.focus({preventScroll:true});$('detail').scrollIntoView({block:'nearest'});}});
 render();

@@ -51,7 +51,7 @@ function crumbs(){
  const r=country&&region==='both'?db[country].region:region;
  const level=r!=='both'?'<button type="button" data-region="'+esc(r)+'">'+esc(r)+'</button>':'';
  const e=country?selected():null, area=mode==='leg'&&e?.areas[district];
- const nation=country?(area?'<button type="button" data-country="'+country+'">'+esc(db[country].name)+'</button>':'<span aria-current="page">'+esc(db[country].name)+'</span>'):'';
+ const nation=country?(area?'<button type="button" data-country="'+esc(country)+'">'+esc(db[country].name)+'</button>':'<span aria-current="page">'+esc(db[country].name)+'</span>'):'';
  $('atlas-trail').innerHTML=clear+level+nation+(area?'<span aria-current="page">'+esc(area[0])+'</span>':'');
 }
 const countries=()=>sorted.filter(k=>region==='both'||db[k].region===region);
@@ -101,7 +101,7 @@ function map(){
  $('map').classList.toggle('map-central',region==='Central America');
  $('map').innerHTML=def+Object.entries(geo.countries).sort(([k],[j])=>Number(k===country)-Number(j===country)).map(([k,g])=>{
   const active=keys.has(k), e=active?pick(k):null, v=active?value(k,e):null, s=active?db[k].name+', '+(e&&!O[metric]?e.year+', ':'')+vfmt(v):'';
-  const t=active?' data-country="'+k+'" class="province '+(k===country?'selected':'')+'" tabindex="0" role="button" aria-label="'+esc(s)+'"':'';
+  const t=active?' data-country="'+esc(k)+'" class="province '+(k===country?'selected':'')+'" tabindex="0" role="button" aria-label="'+esc(s)+'"':'';
   return '<path fill-rule="evenodd" d="'+g.d+'" fill="'+(active?fill(v):'#d1d9e4')+'" stroke="#fff" stroke-width=".6"'+t+'>'+(active?'<title>'+esc(s)+'</title>':'')+'</path>';
  }).join('')+($('physical').checked?'<g aria-hidden="true" pointer-events="none">'+geo.rivers.map(d=>'<path d="'+d+'" stroke="#205c81" stroke-opacity=".46" stroke-width=".6" fill="none"/>').join('')+geo.terrain.filter(x=>region==='both'||(region==='Central America'?x[0].startsWith('Central'):!x[0].startsWith('Central'))).map(([n,x,y])=>'<text class="terrain-label" x="'+x+'" y="'+y+'" text-anchor="middle">'+esc(n)+'</text>').join('')+'</g>':'')+($('names').checked?countries().map(k=>{
  const g=geo.countries[k];return g.xy?'<text class="region-label" x="'+g.xy[0]+'" y="'+g.xy[1]+'" text-anchor="middle">'+esc(region==='both'&&['BLZ','GTM','HND','SLV','NIC','CRI','PAN','GUY','SUR'].includes(k)?k:db[k].name)+'</text>':'';
@@ -131,7 +131,7 @@ function drillLinks(d){
 function details(){
  if(!country){
   const title=region==='both'?'Choose a region or country':region;
-  $('details').innerHTML='<h2>'+title+'</h2><p class="regional-note">Select a country on the map or from the country list to see its election history and available local results.</p>'+(region==='both'?'<div class="bo-drill-actions"><button data-region="South America" type="button">South America · 12 countries</button><button data-region="Central America" type="button">Central America · 7 countries</button></div>':'')+'<p class="regional-mini muted">Local coverage varies by country. City and voting-circuit returns are available in the Argentina 2023 atlas.</p>';
+  $('details').innerHTML='<h2>'+esc(title)+'</h2><p class="regional-note">Select a country on the map or from the country list to see its election history and available local results.</p>'+(region==='both'?'<div class="bo-drill-actions"><button data-region="South America" type="button">South America · 12 countries</button><button data-region="Central America" type="button">Central America · 7 countries</button></div>':'')+'<p class="regional-mini muted">Local coverage varies by country. City and voting-circuit returns are available in the Argentina 2023 atlas.</p>';
   return;
  }
  const d=db[country], e=selected(), detail=$('details');
@@ -197,7 +197,7 @@ function districtTable(){
 }
 function compare(){
  const a=countries().map(k=>[k,pick(k),value(k,pick(k))]).sort((a,b)=>(b[2]??-Infinity)-(a[2]??-Infinity));
- const rows=a.map(([k,e,v])=>'<tr class="'+(country===k?'active-row':'')+'"><td><button type="button" data-country="'+k+'">'+esc(db[k].name)+'</button></td><td>'+(O[metric]?'2023':e?e.year:'—')+'</td><td>'+vfmt(v)+'</td></tr>').join('');
+ const rows=a.map(([k,e,v])=>'<tr class="'+(country===k?'active-row':'')+'"><td><button type="button" data-country="'+esc(k)+'">'+esc(db[k].name)+'</button></td><td>'+(O[metric]?'2023':e?e.year:'—')+'</td><td>'+vfmt(v)+'</td></tr>').join('');
  const m=[...specs[mode],...overlays].find(x=>x[0]===metric)[1];
  $('compare').innerHTML='<div class="rank-head"><h2>Compare countries</h2><button id="csv" type="button">Download this view</button></div><p class="muted regional-mini">'+(O[metric]?'2023 country context from World Bank WDI.':'Countries without a result for the selected window or metric remain unshaded.')+'</p><div class="table-wrap"><table><thead><tr><th scope="col">Country</th><th scope="col">Year</th><th scope="col">'+esc(m)+'</th></tr></thead><tbody>'+rows+'</tbody></table></div>';
  $('csv').onclick=()=>{const q=x=>'"'+String(x??'').replaceAll('"','""')+'"';const terms=[['Country','Year',m],...a.map(([k,e,v])=>[db[k].name,O[metric]?2023:e?.year,v])];const url=URL.createObjectURL(new Blob([terms.map(r=>r.map(q).join(',')).join('\n')],{type:'text/csv'}));const l=document.createElement('a');l.href=url;l.download='regional-voting-view.csv';l.click();setTimeout(()=>URL.revokeObjectURL(url),1000);};
