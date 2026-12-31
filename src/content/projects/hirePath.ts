@@ -33,7 +33,7 @@ export const ALSO_BUILT: HireGroup = {
   id: 'also',
   title: 'Also built',
   description: 'Product engineering experience that keeps usability and reliability in view.',
-  slugs: ['ferment-app', 'fanalyx-deterministic-finance-platform'],
+  slugs: ['ferment-app', 'fanalyx-deterministic-finance-platform', 'latin-america-election-atlas'],
 };
 
 export interface HireStudyLink {
